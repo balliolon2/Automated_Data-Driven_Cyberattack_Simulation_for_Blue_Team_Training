@@ -19,7 +19,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.23'
+          go-version: '1.25'
           cache: true
 
       - name: Backend Lint, Vet & Unit Tests
@@ -121,7 +121,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.23'
+          go-version: '1.25'
           cache: true
 
       - name: Set up Python
@@ -164,12 +164,13 @@ jobs:
           PORT: "8080"
           ENABLE_SWAGGER: "false"
         run: |
-          go run main.go > backend.log 2>&1 &
+          go build -o /tmp/soc_backend main.go
+          /tmp/soc_backend > backend.log 2>&1 &
           BACKEND_PID=$!
 
           # Poll health check until backend responds healthy
           for i in {1..30}; do
-            if curl -s http://localhost:8080/api/health | grep -q "healthy"; then
+            if curl -s http://127.0.0.1:8080/api/health | grep -q "healthy"; then
               echo "Backend API is up and healthy!"
               break
             fi
@@ -177,7 +178,7 @@ jobs:
             sleep 1
           done
 
-          if ! curl -s http://localhost:8080/api/health | grep -q "healthy"; then
+          if ! curl -s http://127.0.0.1:8080/api/health | grep -q "healthy"; then
             echo "Error: Backend API failed to start. Logs:"
             cat backend.log
             exit 1
@@ -198,19 +199,28 @@ jobs:
           SMTP_HOST: "localhost"
           SMTP_PORT: "1025"
           SMTP_TLS_MODE: "none"
-          PORT: "8080"
+          PORT: "8081"
+          API_BASE_URL: "http://127.0.0.1:8081/api"
           ENABLE_SWAGGER: "false"
         run: |
-          go run main.go > backend_verify.log 2>&1 &
+          /tmp/soc_backend > backend_verify.log 2>&1 &
           BACKEND_PID=$!
           trap "kill $BACKEND_PID 2>/dev/null || true" EXIT
 
           for i in {1..30}; do
-            if curl -s http://localhost:8080/api/health | grep -q "healthy"; then
+            if curl -s http://127.0.0.1:8081/api/health | grep -q "healthy"; then
+              echo "Verification Backend API is up and healthy!"
               break
             fi
+            echo "Waiting for verification backend API startup ($i/30)..."
             sleep 1
           done
+
+          if ! curl -s http://127.0.0.1:8081/api/health | grep -q "healthy"; then
+            echo "Error: Verification Backend API failed to start. Logs:"
+            cat backend_verify.log
+            exit 1
+          fi
 
           python scripts/test_email_verification_integration.py
 
