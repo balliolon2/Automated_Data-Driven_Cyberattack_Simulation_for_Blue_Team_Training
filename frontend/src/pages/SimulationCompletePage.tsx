@@ -4,6 +4,12 @@ import axios from "axios";
 import { AlertTriangle, Award, ChevronRight, Loader2 } from "lucide-react";
 import DomainBreakdown from "../components/DomainBreakdown";
 import { useI18n } from "../i18n";
+import { resolveApiError } from "../i18n/format";
+import {
+  resolvePostTestEligibility,
+  resolveStartPostTestErrorAction,
+  type SimulationStatusEligibilityInput,
+} from "../lib/postTestUnlock";
 
 interface DomainStatus {
   domain_id: string;
@@ -16,12 +22,11 @@ interface DomainStatus {
 export default function SimulationCompletePage() {
   const { t } = useI18n();
   const [loading, setLoading] = useState(true);
+  const [startingPostTest, setStartingPostTest] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
   const [statusError, setStatusError] = useState(false);
   const [domainProficiencies, setDomainProficiencies] = useState<DomainStatus[]>([]);
-  const [completedScenarios, setCompletedScenarios] = useState(0);
-  const [maxScenarios, setMaxScenarios] = useState(15);
-  const [needsTraining, setNeedsTraining] = useState(false);
-  const [allPassed, setAllPassed] = useState(false);
+  const [statusPayload, setStatusPayload] = useState<SimulationStatusEligibilityInput>({});
 
   const navigate = useNavigate();
 
@@ -39,10 +44,7 @@ export default function SimulationCompletePage() {
         });
 
         setDomainProficiencies(res.data.domains || []);
-        setCompletedScenarios(res.data.completed_scenarios || 0);
-        setMaxScenarios(res.data.max_scenarios || 15);
-        setNeedsTraining(Boolean(res.data.needs_training));
-        setAllPassed(res.data.all_domains_passed || false);
+        setStatusPayload(res.data || {});
         setStatusError(false);
       } catch (err) {
         console.error("Failed to load simulation status:", err);
@@ -56,7 +58,8 @@ export default function SimulationCompletePage() {
   }, [navigate]);
 
   const handleStartPostTest = async () => {
-    setLoading(true);
+    setStartingPostTest(true);
+    setStartError(null);
     try {
       const token = localStorage.getItem("token");
       await axios.post("/api/exams/post-test", {}, {
@@ -65,9 +68,13 @@ export default function SimulationCompletePage() {
       navigate("/post-test");
     } catch (err) {
       console.error("Failed to start post-test:", err);
-      navigate("/post-test");
+      if (resolveStartPostTestErrorAction(err) === "resume_active") {
+        navigate("/post-test");
+      } else {
+        setStartError(resolveApiError(err, t, t("simComplete.startPostTestFailed")));
+      }
     } finally {
-      setLoading(false);
+      setStartingPostTest(false);
     }
   };
 
@@ -95,7 +102,12 @@ export default function SimulationCompletePage() {
     );
   }
 
-  const capReached = !allPassed && (!needsTraining || completedScenarios >= maxScenarios);
+  const completedScenarios = statusPayload.completed_scenarios ?? 0;
+  const maxScenarios = statusPayload.max_scenarios ?? 15;
+  const eligibility = resolvePostTestEligibility(statusPayload);
+  const postTestEligible = eligibility.eligible;
+  const unlockedByMastery = eligibility.unlockedByMastery;
+  const unlockedByCap = eligibility.unlockedByCap;
 
   return (
     <div className="max-w-3xl mx-auto space-y-8 animate-fade-in">
@@ -104,10 +116,21 @@ export default function SimulationCompletePage() {
           <Award className="w-8 h-8 text-emerald-400" />
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-          {allPassed ? t("simComplete.titleComplete") : t("simComplete.titleOverview")}
+          {unlockedByMastery
+            ? t("simComplete.titleComplete")
+            : unlockedByCap
+            ? t("simComplete.titleCapUnlocked")
+            : t("simComplete.titleOverview")}
         </h1>
         <p className="text-base text-graphite-300 leading-relaxed font-normal">
-          {allPassed ? t("simComplete.descComplete") : t("simComplete.descIncomplete")}
+          {unlockedByMastery
+            ? t("simComplete.descComplete")
+            : unlockedByCap
+            ? t("simComplete.descCapUnlocked", {
+                completed: completedScenarios,
+                max: maxScenarios,
+              })
+            : t("simComplete.descIncomplete")}
         </p>
       </div>
 
@@ -134,11 +157,11 @@ export default function SimulationCompletePage() {
               </div>
               <div className="flex justify-between py-1.5 border-b border-graphite-800/60">
                 <span className="text-graphite-400">{t("simComplete.statusLabel")}</span>
-                <span className={allPassed ? "text-emerald-400 font-semibold" : "text-amber-400 font-semibold"}>
-                  {allPassed
+                <span className={postTestEligible ? "text-emerald-400 font-semibold" : "text-amber-400 font-semibold"}>
+                  {unlockedByMastery
                     ? t("simComplete.readyForExam")
-                    : capReached
-                    ? t("simComplete.scenarioCapReachedStatus")
+                    : unlockedByCap
+                    ? t("simComplete.capUnlockedStatus")
                     : t("simComplete.trainingInProgress")}
                 </span>
               </div>
@@ -146,33 +169,58 @@ export default function SimulationCompletePage() {
           </div>
 
           <div className="space-y-2.5">
-            {!allPassed ? (
+            {startError && (
+              <div className="p-3.5 rounded border border-red-500/40 bg-red-950/30 text-red-200 text-sm leading-relaxed">
+                {startError}
+              </div>
+            )}
+
+            {postTestEligible ? (
               <>
-                {capReached ? (
-                  <>
-                    <div className="p-3.5 rounded border border-indigo-500/30 bg-indigo-950/20 text-indigo-200 text-xs sm:text-sm leading-relaxed">
-                      {t("simComplete.capReachedNotice", {
-                        completed: completedScenarios,
-                        max: maxScenarios,
-                      })}
-                    </div>
-                    <button
-                      onClick={() => navigate("/evaluation")}
-                      className="w-full py-2.5 bg-white hover:bg-white/90 text-black font-semibold text-sm rounded-md transition-all duration-200 shadow-sm cursor-pointer"
-                    >
-                      {t("simComplete.backToEvaluation")}
-                    </button>
-                  </>
-                ) : (
+                {unlockedByCap && (
+                  <div className="p-3.5 rounded border border-emerald-500/30 bg-emerald-950/20 text-emerald-200 text-xs sm:text-sm leading-relaxed">
+                    {t("simComplete.capReachedNotice", {
+                      completed: completedScenarios,
+                      max: maxScenarios,
+                    })}
+                  </div>
+                )}
+                <button
+                  onClick={handleStartPostTest}
+                  disabled={startingPostTest}
+                  className="w-full py-2.5 bg-white text-black font-semibold text-sm rounded-md hover:bg-white/90 disabled:opacity-60 transition-all duration-200 flex items-center justify-center gap-2 shadow cursor-pointer disabled:cursor-wait"
+                >
+                  {startingPostTest ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      {t("simComplete.startingPostTest")}
+                    </>
+                  ) : (
+                    <>
+                      {t("simComplete.startPostTest")}
+                      <ChevronRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+                {unlockedByCap && (
                   <button
-                    onClick={() => navigate("/simulation")}
-                    className="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-black font-semibold text-sm rounded-md transition-all duration-200 shadow-sm cursor-pointer"
+                    onClick={() => navigate("/evaluation")}
+                    className="w-full py-2.5 bg-graphite-800 hover:bg-graphite-700 text-graphite-200 border border-graphite-700 font-semibold text-sm rounded-md transition-all duration-200 cursor-pointer"
                   >
-                    {t("simComplete.continueSimulation")}
+                    {t("simComplete.backToEvaluation")}
                   </button>
                 )}
+              </>
+            ) : (
+              <>
+                <button
+                  onClick={() => navigate("/simulation")}
+                  className="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-black font-semibold text-sm rounded-md transition-all duration-200 shadow-sm cursor-pointer"
+                >
+                  {t("simComplete.continueSimulation")}
+                </button>
                 <div className="p-3.5 rounded border border-amber-900/50 bg-amber-950/20 text-amber-300/90 text-xs sm:text-sm leading-relaxed">
-                  {t("simComplete.postTestLockedNotice")}
+                  {t("simComplete.postTestLockedNotice", { max: maxScenarios })}
                 </div>
                 <button
                   disabled
@@ -181,14 +229,6 @@ export default function SimulationCompletePage() {
                   {t("simComplete.startPostTestLocked")}
                 </button>
               </>
-            ) : (
-              <button
-                onClick={handleStartPostTest}
-                className="w-full py-2.5 bg-white text-black font-semibold text-sm rounded-md hover:bg-white/90 transition-all duration-200 flex items-center justify-center gap-2 shadow cursor-pointer"
-              >
-                {t("simComplete.startPostTest")}
-                <ChevronRight className="w-4 h-4" />
-              </button>
             )}
           </div>
         </div>

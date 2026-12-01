@@ -20,11 +20,13 @@ import {
   AlertCircle,
 } from "lucide-react";
 import DomainBreakdown from "../components/DomainBreakdown";
+import PreTestLevelUpCallout from "../components/PreTestLevelUpCallout";
 import QuestionTranslationToggle from "../components/QuestionTranslationToggle";
 import QuestionnairePromptBanner from "../components/QuestionnairePromptBanner";
 import type { QuestionnaireStatusResponse } from "../lib/questionnaire";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError, resolveDomainName } from "../i18n/format.ts";
+import { shouldShowPreTestLevelUpCallout } from "../lib/postTestUnlock";
 import { resolveLocalizedQuestion } from "../lib/questionLocale.ts";
 import { cn } from "../lib/utils";
 import {
@@ -704,6 +706,10 @@ export default function ExamReviewPage() {
     passed: ds.passed,
     score_meta: `${ds.correct}/${ds.total}`,
   }));
+  const showPreTestLevelUp = shouldShowPreTestLevelUpCallout({
+    examType: session.exam_type,
+    domains: breakdownDomains,
+  });
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 animate-fade-in">
@@ -800,6 +806,9 @@ export default function ExamReviewPage() {
           </div>
         )}
       </div>
+
+      {/* Non-blocking Early-Pass Pre-Test Level-Up Coming Soon Callout */}
+      {showPreTestLevelUp && <PreTestLevelUpCallout />}
 
       {/* Post-Test Pre->Post Learning Gain Card */}
       {isPostTest && pre_comparison && (

@@ -114,6 +114,16 @@ func RunMigrations(db *gorm.DB) error {
 			END IF;
 		END $$`,
 		`CREATE INDEX IF NOT EXISTS idx_users_verification_token_hash ON users(verification_token_hash) WHERE verification_token_hash IS NOT NULL`,
+		`ALTER TABLE exam_sessions ADD COLUMN IF NOT EXISTS post_test_unlock_reason VARCHAR(32)`,
+		`DO $$ BEGIN
+			IF NOT EXISTS (
+				SELECT 1 FROM pg_constraint WHERE conname = 'chk_exam_sessions_post_test_unlock_reason'
+			) THEN
+				ALTER TABLE exam_sessions
+					ADD CONSTRAINT chk_exam_sessions_post_test_unlock_reason
+					CHECK (post_test_unlock_reason IS NULL OR post_test_unlock_reason IN ('all_domains_passed', 'max_scenarios_reached'));
+			END IF;
+		END $$`,
 		`ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS translations JSONB NOT NULL DEFAULT '{}'::jsonb`,
 		`ALTER TABLE questions ADD COLUMN IF NOT EXISTS translations JSONB NOT NULL DEFAULT '{}'::jsonb`,
 		`CREATE TABLE IF NOT EXISTS specialist_applications (

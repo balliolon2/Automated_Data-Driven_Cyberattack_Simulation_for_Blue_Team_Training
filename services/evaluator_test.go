@@ -724,3 +724,121 @@ func TestEvaluationWeightsPreserved(t *testing.T) {
 		t.Fatalf("unexpected threshold/min_scenarios: %.1f / %d", ProficiencyThreshold, MinScenarios)
 	}
 }
+
+func makeProfiles(scores map[string]float64) []models.UserSkillProfile {
+	order := []string{"domain1", "domain2", "domain3", "domain4", "domain5"}
+	out := make([]models.UserSkillProfile, 0, len(scores))
+	for _, dom := range order {
+		if score, ok := scores[dom]; ok {
+			out = append(out, models.UserSkillProfile{
+				DomainID:         dom,
+				ProficiencyScore: score,
+			})
+		}
+	}
+	return out
+}
+
+func TestEvaluatePostTestEligibility(t *testing.T) {
+	passing := makeProfiles(map[string]float64{
+		"domain1": 70, "domain2": 75, "domain3": 80, "domain4": 85, "domain5": 90,
+	})
+	failing := makeProfiles(map[string]float64{
+		"domain1": 80, "domain2": 55, "domain3": 75, "domain4": 60, "domain5": 90,
+	})
+
+	t.Run("locked when below cap and at least one domain below threshold", func(t *testing.T) {
+		got := EvaluatePostTestEligibility(failing, 14, 15, MinScenarios, 70.0, false)
+		if got.AllDomainsPassed || got.CapReached || got.PostTestEligible || got.StartGateAllowed {
+			t.Fatalf("expected locked state, got %+v", got)
+		}
+		if !got.NeedsTraining {
+			t.Fatalf("expected NeedsTraining=true, got %+v", got)
+		}
+		if got.PostTestUnlockReason != "" || got.StartGateUnlockReason != "" {
+			t.Fatalf("expected empty unlock reasons when locked, got %+v", got)
+		}
+		if got.FirstFailingDomainID != "domain2" || got.FirstFailingScore != 55 {
+			t.Fatalf("expected first failing domain2=55, got %s=%.1f", got.FirstFailingDomainID, got.FirstFailingScore)
+		}
+	})
+
+	t.Run("unlocked via max_scenarios_reached when cap reached below threshold", func(t *testing.T) {
+		got := EvaluatePostTestEligibility(failing, 15, 15, MinScenarios, 70.0, false)
+		if got.AllDomainsPassed || !got.CapReached || !got.PostTestEligible || !got.StartGateAllowed || got.NeedsTraining {
+			t.Fatalf("expected cap-unlocked state, got %+v", got)
+		}
+		if got.PostTestUnlockReason != PostTestUnlockReasonMaxScenariosReached ||
+			got.StartGateUnlockReason != PostTestUnlockReasonMaxScenariosReached {
+			t.Fatalf("expected max_scenarios_reached reasons, got %+v", got)
+		}
+	})
+
+	t.Run("unlocked via all_domains_passed before cap", func(t *testing.T) {
+		got := EvaluatePostTestEligibility(passing, 3, 15, MinScenarios, 70.0, false)
+		if !got.AllDomainsPassed || got.CapReached || !got.PostTestEligible || !got.StartGateAllowed || got.NeedsTraining {
+			t.Fatalf("expected mastery-unlocked state, got %+v", got)
+		}
+		if got.PostTestUnlockReason != PostTestUnlockReasonAllDomainsPassed ||
+			got.StartGateUnlockReason != PostTestUnlockReasonAllDomainsPassed {
+			t.Fatalf("expected all_domains_passed reasons, got %+v", got)
+		}
+	})
+
+	t.Run("all_domains_passed takes precedence over max_scenarios_reached on final scenario", func(t *testing.T) {
+		got := EvaluatePostTestEligibility(passing, 15, 15, MinScenarios, 70.0, false)
+		if !got.AllDomainsPassed || !got.CapReached || !got.PostTestEligible || !got.StartGateAllowed || got.NeedsTraining {
+			t.Fatalf("expected both passed and cap reached with eligible=true, got %+v", got)
+		}
+		if got.PostTestUnlockReason != PostTestUnlockReasonAllDomainsPassed ||
+			got.StartGateUnlockReason != PostTestUnlockReasonAllDomainsPassed {
+			t.Fatalf("expected all_domains_passed precedence, got %+v", got)
+		}
+	})
+
+	t.Run("early-pass pre-test with 0 scenarios keeps NeedsTraining true but allows direct StartPostTest", func(t *testing.T) {
+		got := EvaluatePostTestEligibility(passing, 0, 15, MinScenarios, 70.0, false)
+		if !got.AllDomainsPassed || got.CapReached || !got.NeedsTraining || got.PostTestEligible {
+			t.Fatalf("expected NeedsTraining=true and PostTestEligible=false at 0 scenarios, got %+v", got)
+		}
+		if got.PostTestUnlockReason != "" {
+			t.Fatalf("expected empty status unlock reason at 0 scenarios, got %q", got.PostTestUnlockReason)
+		}
+		if !got.StartGateAllowed || got.StartGateUnlockReason != PostTestUnlockReasonAllDomainsPassed {
+			t.Fatalf("expected StartGateAllowed=true with all_domains_passed, got %+v", got)
+		}
+	})
+
+	t.Run("env bypass unlocks StartGate with empty unlock reason when neither mastery nor cap holds", func(t *testing.T) {
+		got := EvaluatePostTestEligibility(failing, 2, 15, MinScenarios, 70.0, true)
+		if !got.StartGateAllowed || got.StartGateUnlockReason != "" {
+			t.Fatalf("expected StartGateAllowed=true and empty StartGateUnlockReason on bypass, got %+v", got)
+		}
+		if got.PostTestEligible || !got.NeedsTraining {
+			t.Fatalf("expected PostTestEligible=false and NeedsTraining=true in status, got %+v", got)
+		}
+	})
+
+	t.Run("env bypass still records all_domains_passed when mastery actually holds", func(t *testing.T) {
+		got := EvaluatePostTestEligibility(passing, 2, 15, MinScenarios, 70.0, true)
+		if !got.StartGateAllowed || got.StartGateUnlockReason != PostTestUnlockReasonAllDomainsPassed {
+			t.Fatalf("expected all_domains_passed even under bypass, got %+v", got)
+		}
+	})
+
+	t.Run("incomplete profile count cannot pass all_domains_passed but can unlock at cap", func(t *testing.T) {
+		partial := makeProfiles(map[string]float64{"domain1": 90, "domain2": 95})
+		locked := EvaluatePostTestEligibility(partial, 2, 15, MinScenarios, 70.0, false)
+		if locked.AllDomainsPassed || locked.StartGateAllowed || locked.PostTestEligible {
+			t.Fatalf("expected locked with <5 profiles and <cap, got %+v", locked)
+		}
+
+		atCap := EvaluatePostTestEligibility(partial, 15, 15, MinScenarios, 70.0, false)
+		if atCap.AllDomainsPassed || !atCap.CapReached || !atCap.PostTestEligible || !atCap.StartGateAllowed {
+			t.Fatalf("expected cap unlock even with <5 profiles, got %+v", atCap)
+		}
+		if atCap.PostTestUnlockReason != PostTestUnlockReasonMaxScenariosReached {
+			t.Fatalf("expected max_scenarios_reached, got %+v", atCap)
+		}
+	})
+}

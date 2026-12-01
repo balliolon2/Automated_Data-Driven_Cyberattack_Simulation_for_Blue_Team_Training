@@ -25,16 +25,18 @@ type fakeExamStore struct {
 	questions       map[string]models.Question
 	profiles        map[string][]models.UserSkillProfile
 	learnSeen       map[string]map[string]bool
+	completedSims   map[string]int64
 	nextSessCounter int
 }
 
 func newFakeExamStore() *fakeExamStore {
 	return &fakeExamStore{
-		sessions:  make(map[string]*models.ExamSession),
-		sessionQs: make(map[string][]models.ExamSessionQuestion),
-		questions: make(map[string]models.Question),
-		profiles:  make(map[string][]models.UserSkillProfile),
-		learnSeen: make(map[string]map[string]bool),
+		sessions:      make(map[string]*models.ExamSession),
+		sessionQs:     make(map[string][]models.ExamSessionQuestion),
+		questions:     make(map[string]models.Question),
+		profiles:      make(map[string][]models.UserSkillProfile),
+		learnSeen:     make(map[string]map[string]bool),
+		completedSims: make(map[string]int64),
 	}
 }
 
@@ -91,6 +93,10 @@ func (f *fakeExamStore) HasCompletedPreTest(userID string) (bool, error) {
 
 func (f *fakeExamStore) GetUserSkillProfiles(userID string) ([]models.UserSkillProfile, error) {
 	return f.profiles[userID], nil
+}
+
+func (f *fakeExamStore) CountCompletedSimulations(userID string) (int64, error) {
+	return f.completedSims[userID], nil
 }
 
 func (f *fakeExamStore) SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool) ([]models.Question, error) {
@@ -1011,5 +1017,141 @@ func TestExamController_PostReviewWithoutPreTestReturnsNilComparison(t *testing.
 	if rev.PreComparison != nil {
 		t.Fatalf("expected nil pre_comparison when no completed pre-test exists, got %+v", rev.PreComparison)
 	}
+}
+
+func TestExamController_PostTestMaxScenariosCapAndUnlockReason(t *testing.T) {
+	t.Setenv("JWT_SECRET", "exam-test-secret")
+	t.Setenv("MAX_SCENARIOS_CAP", "15")
+
+	failingProfiles := func(uid string) []models.UserSkillProfile {
+		return []models.UserSkillProfile{
+			{UserID: uid, DomainID: "domain1", ProficiencyScore: 80},
+			{UserID: uid, DomainID: "domain2", ProficiencyScore: 55},
+			{UserID: uid, DomainID: "domain3", ProficiencyScore: 75},
+			{UserID: uid, DomainID: "domain4", ProficiencyScore: 60},
+			{UserID: uid, DomainID: "domain5", ProficiencyScore: 90},
+		}
+	}
+	passingProfiles := func(uid string) []models.UserSkillProfile {
+		return []models.UserSkillProfile{
+			{UserID: uid, DomainID: "domain1", ProficiencyScore: 80},
+			{UserID: uid, DomainID: "domain2", ProficiencyScore: 72},
+			{UserID: uid, DomainID: "domain3", ProficiencyScore: 75},
+			{UserID: uid, DomainID: "domain4", ProficiencyScore: 80},
+			{UserID: uid, DomainID: "domain5", ProficiencyScore: 90},
+		}
+	}
+
+	t.Run("below cap and below threshold stays locked with 403 EXAM_POSTTEST_LOCKED and scenario params", func(t *testing.T) {
+		store := newFakeExamStore()
+		store.seedExamPool("lock", map[string]int{"domain1": 8, "domain2": 14, "domain3": 10, "domain4": 16, "domain5": 12})
+		uid := "u-cap-locked"
+		store.sessions["pre-done"] = &models.ExamSession{
+			SessionID: "pre-done", UserID: uid, ExamType: "pre", Status: "completed", TotalQuestions: 30,
+		}
+		store.profiles[uid] = failingProfiles(uid)
+		store.completedSims[uid] = 14
+
+		ec := NewExamControllerWithStore(store)
+		r := makeExamRouter(ec)
+		w := doJSONReq(t, r, http.MethodPost, "/api/exams/post-test", nil, map[string]string{
+			"Authorization": "Bearer " + signExamJWT(t, uid),
+		})
+		if w.Code != http.StatusForbidden {
+			t.Fatalf("expected 403, got %d: %s", w.Code, w.Body.String())
+		}
+		var body map[string]any
+		_ = json.Unmarshal(w.Body.Bytes(), &body)
+		params, _ := body["params"].(map[string]any)
+		if body["code"] != "EXAM_POSTTEST_LOCKED" || params["completed_scenarios"] != float64(14) || params["max_scenarios"] != float64(15) {
+			t.Fatalf("expected EXAM_POSTTEST_LOCKED with completed_scenarios=14, max_scenarios=15, got %+v", body)
+		}
+	})
+
+	t.Run("at max scenarios cap below 70% unlocks with 201 and persists max_scenarios_reached", func(t *testing.T) {
+		store := newFakeExamStore()
+		store.seedExamPool("cap", map[string]int{"domain1": 8, "domain2": 14, "domain3": 10, "domain4": 16, "domain5": 12})
+		uid := "u-cap-unlock"
+		store.sessions["pre-done"] = &models.ExamSession{
+			SessionID: "pre-done", UserID: uid, ExamType: "pre", Status: "completed", TotalQuestions: 30,
+		}
+		store.profiles[uid] = failingProfiles(uid)
+		store.completedSims[uid] = 15
+
+		ec := NewExamControllerWithStore(store)
+		r := makeExamRouter(ec)
+		w := doJSONReq(t, r, http.MethodPost, "/api/exams/post-test", nil, map[string]string{
+			"Authorization": "Bearer " + signExamJWT(t, uid),
+		})
+		if w.Code != http.StatusCreated {
+			t.Fatalf("expected 201 Created at max scenarios cap, got %d: %s", w.Code, w.Body.String())
+		}
+		var resp struct {
+			Session models.ExamSession `json:"session"`
+		}
+		_ = json.Unmarshal(w.Body.Bytes(), &resp)
+		if resp.Session.PostTestUnlockReason == nil || *resp.Session.PostTestUnlockReason != services.PostTestUnlockReasonMaxScenariosReached {
+			t.Fatalf("expected post_test_unlock_reason=%q, got %v", services.PostTestUnlockReasonMaxScenariosReached, resp.Session.PostTestUnlockReason)
+		}
+		stored := store.sessions[resp.Session.SessionID]
+		if stored == nil || stored.PostTestUnlockReason == nil || *stored.PostTestUnlockReason != services.PostTestUnlockReasonMaxScenariosReached {
+			t.Fatalf("expected persisted session PostTestUnlockReason=%q, got %+v", services.PostTestUnlockReasonMaxScenariosReached, stored)
+		}
+	})
+
+	t.Run("all domains passed on final scenario records all_domains_passed precedence", func(t *testing.T) {
+		store := newFakeExamStore()
+		store.seedExamPool("master", map[string]int{"domain1": 8, "domain2": 14, "domain3": 10, "domain4": 16, "domain5": 12})
+		uid := "u-master-final"
+		store.sessions["pre-done"] = &models.ExamSession{
+			SessionID: "pre-done", UserID: uid, ExamType: "pre", Status: "completed", TotalQuestions: 30,
+		}
+		store.profiles[uid] = passingProfiles(uid)
+		store.completedSims[uid] = 15
+
+		ec := NewExamControllerWithStore(store)
+		r := makeExamRouter(ec)
+		w := doJSONReq(t, r, http.MethodPost, "/api/exams/post-test", nil, map[string]string{
+			"Authorization": "Bearer " + signExamJWT(t, uid),
+		})
+		if w.Code != http.StatusCreated {
+			t.Fatalf("expected 201 Created, got %d: %s", w.Code, w.Body.String())
+		}
+		var resp struct {
+			Session models.ExamSession `json:"session"`
+		}
+		_ = json.Unmarshal(w.Body.Bytes(), &resp)
+		if resp.Session.PostTestUnlockReason == nil || *resp.Session.PostTestUnlockReason != services.PostTestUnlockReasonAllDomainsPassed {
+			t.Fatalf("expected all_domains_passed precedence, got %v", resp.Session.PostTestUnlockReason)
+		}
+	})
+
+	t.Run("env bypass without mastery or cap starts 201 with nil unlock reason", func(t *testing.T) {
+		t.Setenv("BYPASS_POST_TEST_THRESHOLD", "true")
+		store := newFakeExamStore()
+		store.seedExamPool("byp", map[string]int{"domain1": 8, "domain2": 14, "domain3": 10, "domain4": 16, "domain5": 12})
+		uid := "u-bypass"
+		store.sessions["pre-done"] = &models.ExamSession{
+			SessionID: "pre-done", UserID: uid, ExamType: "pre", Status: "completed", TotalQuestions: 30,
+		}
+		store.profiles[uid] = failingProfiles(uid)
+		store.completedSims[uid] = 1
+
+		ec := NewExamControllerWithStore(store)
+		r := makeExamRouter(ec)
+		w := doJSONReq(t, r, http.MethodPost, "/api/exams/post-test", nil, map[string]string{
+			"Authorization": "Bearer " + signExamJWT(t, uid),
+		})
+		if w.Code != http.StatusCreated {
+			t.Fatalf("expected 201 Created on bypass, got %d: %s", w.Code, w.Body.String())
+		}
+		var resp struct {
+			Session models.ExamSession `json:"session"`
+		}
+		_ = json.Unmarshal(w.Body.Bytes(), &resp)
+		if resp.Session.PostTestUnlockReason != nil {
+			t.Fatalf("expected nil post_test_unlock_reason on env bypass, got %v", *resp.Session.PostTestUnlockReason)
+		}
+	})
 }
 

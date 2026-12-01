@@ -3,11 +3,18 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { AlertTriangle, BookOpen, CheckCircle, ShieldAlert, Award, PlayCircle, Loader2, ClipboardCheck, ArrowRight } from "lucide-react";
 import DomainBreakdown from "../components/DomainBreakdown";
+import PreTestLevelUpCallout from "../components/PreTestLevelUpCallout";
 import QuestionnairePromptBanner from "../components/QuestionnairePromptBanner";
 import type { QuestionnaireStatusResponse } from "../lib/questionnaire";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError } from "../i18n/format.ts";
 import { formatSignedDelta, getExamTypeBadgeClass, type ExamHistoryItem, type ExamHistoryResponse } from "../lib/examReview";
+import {
+  resolveEvaluationCtaMode,
+  resolvePostTestEligibility,
+  shouldShowPreTestLevelUpCallout,
+  type SimulationStatusEligibilityInput,
+} from "../lib/postTestUnlock";
 
 interface DomainStatus {
   domain_id: string;
@@ -26,9 +33,7 @@ export default function EvaluationPage() {
   const { t, formatDate } = useI18n();
   const [loading, setLoading] = useState(true);
   const [domains, setDomains] = useState<DomainStatus[]>([]);
-  const [completedScenarios, setCompletedScenarios] = useState(0);
-  const [maxScenarios, setMaxScenarios] = useState(15);
-  const [needsTraining, setNeedsTraining] = useState(false);
+  const [statusPayload, setStatusPayload] = useState<SimulationStatusEligibilityInput>({});
   const [theoryCompleted, setTheoryCompleted] = useState(false);
   const [completedTheoryDomains, setCompletedTheoryDomains] = useState<string[]>([]);
   const [examHistory, setExamHistory] = useState<ExamHistoryResponse | null>(null);
@@ -84,9 +89,7 @@ export default function EvaluationPage() {
         }
 
         setDomains(res.data.domains || []);
-        setCompletedScenarios(res.data.completed_scenarios || 0);
-        setMaxScenarios(res.data.max_scenarios || 15);
-        setNeedsTraining(res.data.needs_training);
+        setStatusPayload(res.data || {});
         setTheoryCompleted(Boolean(res.data.theory_completed));
         setCompletedTheoryDomains(Array.isArray(res.data.completed_theory_domains) ? res.data.completed_theory_domains : []);
       } catch (err: unknown) {
@@ -149,6 +152,22 @@ export default function EvaluationPage() {
     ? examHistory.sessions.find((s) => s.session_id === examHistory.latest_post_session_id)
     : undefined;
   const preToPostDelta = examHistory?.latest_pre_to_post_delta ?? null;
+  const completedScenarios = statusPayload.completed_scenarios ?? 0;
+  const maxScenarios = statusPayload.max_scenarios ?? 15;
+  const eligibility = resolvePostTestEligibility({
+    ...statusPayload,
+    all_domains_passed:
+      statusPayload.all_domains_passed ??
+      (domains.length >= 5 && failedDomains.length === 0),
+  });
+  const ctaMode = resolveEvaluationCtaMode({
+    eligible: eligibility.eligible,
+    hasCompletedPostTest: Boolean(latestPostExam),
+  });
+  const showLevelUpCallout = shouldShowPreTestLevelUpCallout({
+    domains,
+    completedScenarios,
+  });
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-fade-in">
@@ -183,6 +202,8 @@ export default function EvaluationPage() {
         </div>
       </div>
 
+      {showLevelUpCallout && <PreTestLevelUpCallout />}
+
       <div className="bg-graphite-900 border border-graphite-800/80 p-6 rounded-lg space-y-4">
         <h3 className="text-lg font-semibold flex items-center gap-2 text-white border-b border-graphite-800 pb-3">
           <AlertTriangle className="text-amber-500 w-4 h-4" />
@@ -190,7 +211,36 @@ export default function EvaluationPage() {
         </h3>
         
         <ul className="space-y-4 text-base text-graphite-300 font-normal leading-relaxed">
-          {failedDomains.length > 0 ? (
+          {eligibility.unlockedByCap ? (
+            <>
+              <li className="flex gap-3 items-start">
+                <CheckCircle className="text-emerald-500 shrink-0 w-5 h-5 mt-0.5" />
+                <span>
+                  <strong className="text-white">{t("evaluation.capUnlockedLabel")}</strong>{" "}
+                  {t("evaluation.capUnlockedNotice", {
+                    completed: completedScenarios,
+                    max: maxScenarios,
+                  })}
+                </span>
+              </li>
+              {!theoryCompleted && (
+                <li className="flex gap-3 items-start">
+                  <BookOpen className="text-amber-500 shrink-0 w-5 h-5 mt-0.5" />
+                  <span>
+                    <strong className="text-white">{t("evaluation.requiredPreSimLabel")}</strong>{" "}
+                    {t("evaluation.requiredPreSimBeforeLink")}
+                    <button
+                      onClick={() => navigate("/learn")}
+                      className="text-white underline hover:text-emerald-400 transition-colors cursor-pointer"
+                    >
+                      {t("evaluation.learningTheoryHubLink")}
+                    </button>
+                    {t("evaluation.requiredPreSimAfterLink", { completed: completedTheoryDomains.length })}
+                  </span>
+                </li>
+              )}
+            </>
+          ) : failedDomains.length > 0 ? (
             <>
               <li className="flex gap-3 items-start">
                 <ShieldAlert className="text-amber-500 shrink-0 w-5 h-5 mt-0.5" />
@@ -237,8 +287,8 @@ export default function EvaluationPage() {
           )}
         </ul>
 
-        <div className="pt-4 border-t border-graphite-800 flex justify-end">
-          {needsTraining ? (
+        <div className="pt-4 border-t border-graphite-800 flex flex-wrap justify-end gap-3">
+          {ctaMode === "training" ? (
             !theoryCompleted ? (
               <button
                 onClick={() => navigate("/learn")}
@@ -259,6 +309,23 @@ export default function EvaluationPage() {
                 })}
               </button>
             )
+          ) : ctaMode === "start_post_test" ? (
+            <>
+              <button
+                onClick={() => navigate("/simulation/complete")}
+                className="px-5 py-2.5 bg-graphite-800 hover:bg-graphite-700 text-graphite-200 border border-graphite-700 font-semibold text-sm rounded-md transition-all duration-200 flex items-center gap-2 cursor-pointer"
+              >
+                <Award className="w-4 h-4" />
+                {t("evaluation.viewTrainingSummary")}
+              </button>
+              <button
+                onClick={() => navigate("/post-test")}
+                className="px-5 py-2.5 bg-white text-black font-semibold text-sm rounded-md hover:bg-white/90 transition-all duration-200 flex items-center gap-2 cursor-pointer"
+              >
+                <span>{t("evaluation.startPostTest")}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </>
           ) : (
             <button
               onClick={() => navigate("/simulation/complete")}

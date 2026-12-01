@@ -547,3 +547,36 @@
     - `scripts/repair_tp_fp_verdicts.py` (default `--dry-run`, single-transaction `--apply`) infers verdicts from `verdict_support`, repairs `scenarios` + `scenario_snapshots`, reports ambiguous rows and affected completed sessions without rescoring; user runs it on GCP after deploy (checkpoint).
     - Single PR before Tue Dec 1 morning; `IsActive default:true` bug class tracked as a separate issue.
     - See `workflows/tp_fp_verdict_integrity.md`.
+
+## Active Feature Roadmap Order
+
+- Planned implementation order across remaining issues: **`#102` → `#103` → `#104` → `#107` → `#105` → `#108` → `#109` → `#110` → `#106` (Epic) → `#111` (Training Level-Up Prompt)**.
+
+## Canonical Terms (Issue #102: Post-Test Unlock on Max Scenarios Cap)
+
+- **Post-Test Unlock Reason (`post_test_unlock_reason`)**: Nullable `VARCHAR(32)` audit column on `exam_sessions` (`'all_domains_passed'` | `'max_scenarios_reached'`, `NULL` for Pre-Tests, legacy rows, or env-bypass starts) enabling research analytics (`GET /api/analytics/research-summary`, `#105` Admin Learner Inspector/Exports) to separate mastery unlocks from scenario-cap unlocks.
+- **Post-Test Eligibility Evaluator (`services.EvaluatePostTestEligibility`)**: Pure Go seam computing `AllDomainsPassed`, `CapReached`, `NeedsTraining`, `PostTestEligible`, `PostTestUnlockReason`, and `StartGateAllowed`/`StartGateUnlockReason` from profiles, completed count, effective `max_scenarios`, `min_scenarios`, threshold, and bypass flag — shared across `StartPostTest`, `GetStatus`, `SubmitScenario`, and `GetResearchSummary`, and ready for `#107` per-learner `selected_max_scenarios`.
+- **Early-Pass Pre-Test Level-Up Callout (`PreTestLevelUpCallout`)**: Reusable, non-blocking bilingual Coming Soon banner shown on `ExamReviewPage` (Pre-Test with all 5 domains `>= 70%`) and `EvaluationPage` (`all_domains_passed && completed_scenarios === 0`) asking whether the learner wants to level up to a higher training track (`Beginner → Intermediate → Advanced`), acting as the placeholder hook for **Issue #111**.
+
+## Settled Decisions (Issue #102: Post-Test Cap Unlock — `/loop-me` Q1–Q9)
+
+73. **Backend Post-Test Gate, Precedence, Migration & Endpoint Alignment (`Q1–Q3`)**:
+    - Preserves `201 Created` on `POST /api/exams/post-test` (not `200 OK`) for full API/test/Swagger compatibility.
+    - Adds nullable `exam_sessions.post_test_unlock_reason VARCHAR(32)` with `CHECK` constraint (`'all_domains_passed'`, `'max_scenarios_reached'`) in both `init.sql` and idempotent `models/migrate.go`; leaves historical rows `NULL` with no backfill.
+    - Unifies eligibility in `services.EvaluatePostTestEligibility`:
+      - Precedence: `all_domains_passed` wins over `max_scenarios_reached` (even on the final scenario); `NULL` only when unlocked solely via `BYPASS_POST_TEST_THRESHOLD=true` or `threshold <= 0`.
+      - `GET /api/simulation/status` uses `examGateThreshold()`, returns `post_test_eligible` (`(allPassed && completed >= MinScenarios) || capReached`, matching `!needs_training`) and `post_test_unlock_reason` (`"all_domains_passed"` | `"max_scenarios_reached"` | `""`).
+      - `StartPostTest` keeps permitting 0-scenario Pre-Test mastery (`allPassed` at `0` scenarios) while now also allowing `completed >= maxScenarios`.
+    - Aligns `POST /api/simulation/submit` (`eligible`) and `GET /api/analytics/research-summary` (`eligible_for_post` + additive `post_test_unlock_reason`), and keeps Swagger/OpenAPI docs in sync; Admin Evaluation dashboard/CSV remains out of scope for `#102` (handled by `#105`).
+
+74. **Frontend Unlock UX, Early-Pass Level-Up Callout & Autonomous Hotfix Delivery (`Q4–Q9`)**:
+    - `SimulationCompletePage.tsx`: removes disabled Post-Test trap when `post_test_eligible === true`; displays encouraging bilingual quota-unlocked notice + enabled primary **"Start Final Post-Test"** CTA + secondary **"Back to Skill Evaluation"**; `handleStartPostTest` navigates to `/post-test` on `201` or `400 EXAM_SESSION_ACTIVE` and renders an inline localized error via `resolveApiError` on any other error.
+    - `EvaluationPage.tsx`: shows quota-unlocked message in Skill Gap Analysis when `max_scenarios_reached`; renders primary **"Start Final Post-Test"** (`/post-test`) + secondary **"View Training Summary"** (`/simulation/complete`) when `post_test_eligible && !latestPostExam`, and keeps single **"View Completion Summary"** once `latestPostExam` exists.
+    - `ScenarioResultPage.tsx`: keeps routing to `/simulation/complete` when `!needsTraining` with clear Post-Test-ready CTA copy and quota-unlocked hint.
+    - `PreTestLevelUpCallout` (shared component): non-blocking bilingual Coming Soon callout rendered on `ExamReviewPage` (Pre-Test passing all 5 domains) and `EvaluationPage` (`all_domains_passed && completed_scenarios === 0`), using Training Level vocabulary aligned with `#106`–`#110` (zero extra DB schema/API).
+    - Runs autonomously with zero blocking human checkpoints (P0 hotfix) and reports Verification Brief on completion.
+    - See `workflows/post_test_max_scenarios_unlock.md`.
+
+## Proposed / Deferred Loops (Updated)
+
+- **Training Level-Up / Multi-Run Loop (Issue #111, blocked by `#102`, `#106`)**: Once Multi-Level Training Tracks (`Beginner` / `Intermediate` / `Advanced`, `#106`–`#110`) are shipped, upgrade `PreTestLevelUpCallout` so learners who pass Pre-Test `>= 70%` across all 5 domains on `beginner` or `intermediate` can opt in to promote to the next training level (`beginner → intermediate → advanced`) and start a fresh level-scoped run while preserving prior run history.

@@ -20,16 +20,17 @@ type ExamSessionDTO struct {
 	UserID         string     `json:"user_id" example:"123e4567-e89b-12d3-a456-426614174000"`
 	ExamType       string     `json:"exam_type" example:"pre"`
 	Status         string     `json:"status" example:"in_progress"`
-	Score          float64    `json:"score" example:"80.0"`
-	TotalQuestions int        `json:"total_questions" example:"30"`
-	StartedAt      time.Time  `json:"started_at"`
+	Score                float64    `json:"score" example:"80.0"`
+	TotalQuestions       int        `json:"total_questions" example:"30"`
+	PostTestUnlockReason *string    `json:"post_test_unlock_reason,omitempty" example:"all_domains_passed"`
+	StartedAt            time.Time  `json:"started_at"`
 	CompletedAt    *time.Time `json:"completed_at,omitempty"`
 }
 
 // ExamSessionResponse represents the response when starting or resuming an exam
 type ExamSessionResponse struct {
-	Session   any           `json:"session"`
-	Questions []QuestionDTO `json:"questions"`
+	Session   ExamSessionDTO `json:"session"`
+	Questions []QuestionDTO  `json:"questions"`
 }
 
 // SubmitAnswerRequest defines the payload for submitting an answer to an exam question

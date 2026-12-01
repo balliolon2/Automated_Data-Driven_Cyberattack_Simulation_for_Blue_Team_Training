@@ -494,6 +494,53 @@ func writeSimError(c *gin.Context, status int, code string, msg string) {
 	})
 }
 
+func buildSimulationStatusResponse(
+	profiles []models.UserSkillProfile,
+	completedCount int,
+	theoryCompleted bool,
+	completedTheoryDomains []string,
+	completedSubtopics []string,
+) SimulationStatusResponse {
+	gateThreshold := examGateThreshold()
+	displayThreshold := examDisplayThreshold()
+	maxScenarios := services.ResolveMaxScenariosCap()
+
+	elig := services.EvaluatePostTestEligibility(
+		profiles,
+		completedCount,
+		maxScenarios,
+		services.MinScenarios,
+		gateThreshold,
+		false,
+	)
+
+	domains := make([]DomainStatus, 0, len(profiles))
+	for _, p := range profiles {
+		domains = append(domains, DomainStatus{
+			DomainID:         p.DomainID,
+			DomainName:       domainNames[p.DomainID],
+			ProficiencyScore: math.Round(p.ProficiencyScore*100) / 100,
+			Threshold:        displayThreshold,
+			Passed:           p.ProficiencyScore >= displayThreshold,
+		})
+	}
+
+	return SimulationStatusResponse{
+		NeedsTraining:          elig.NeedsTraining,
+		Domains:                domains,
+		CompletedScenarios:     completedCount,
+		MaxScenarios:           maxScenarios,
+		AllDomainsPassed:       elig.AllDomainsPassed,
+		PostTestEligible:       elig.PostTestEligible,
+		PostTestUnlockReason:   elig.PostTestUnlockReason,
+		TheoryCompleted:        theoryCompleted,
+		CompletedTheoryDomains: completedTheoryDomains,
+		CompletedSubtopicCount: len(completedSubtopics),
+		TotalSubtopics:         len(services.OrderedTheorySubtopics),
+		CompletedSubtopics:     completedSubtopics,
+	}
+}
+
 // GetStatus godoc
 // @Summary Get learner simulation status
 // @Description Returns per-domain proficiency status, completed scenario count, and training eligibility.
@@ -517,28 +564,13 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 
 	if len(profiles) == 0 {
 		c.JSON(http.StatusOK, gin.H{
-			"error":          "No skill profile found. Please complete the pre-test first.",
-			"code":           "SIM_NO_SKILL_PROFILE",
-			"needs_training": true,
+			"error":                   "No skill profile found. Please complete the pre-test first.",
+			"code":                    "SIM_NO_SKILL_PROFILE",
+			"needs_training":          true,
+			"post_test_eligible":      false,
+			"post_test_unlock_reason": "",
 		})
 		return
-	}
-
-	// Build domain status
-	domains := make([]DomainStatus, 0, len(profiles))
-	allPassed := (len(profiles) >= 5)
-	for _, p := range profiles {
-		passed := p.ProficiencyScore >= ProficiencyThreshold
-		if !passed {
-			allPassed = false
-		}
-		domains = append(domains, DomainStatus{
-			DomainID:         p.DomainID,
-			DomainName:       domainNames[p.DomainID],
-			ProficiencyScore: math.Round(p.ProficiencyScore*100) / 100,
-			Threshold:        ProficiencyThreshold,
-			Passed:           passed,
-		})
 	}
 
 	// Count completed scenarios
@@ -549,24 +581,13 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 
 	completedTheoryDomains, completedSubtopics, theoryCompleted, _ := sc.getUserTheoryProgressSummary(userID)
 
-	maxScenarios := services.ResolveMaxScenariosCap()
-	needsTraining := !allPassed || int(completedCount) < MinScenarios
-	if int(completedCount) >= maxScenarios {
-		needsTraining = false
-	}
-
-	c.JSON(http.StatusOK, SimulationStatusResponse{
-		NeedsTraining:          needsTraining,
-		Domains:                domains,
-		CompletedScenarios:     int(completedCount),
-		MaxScenarios:           maxScenarios,
-		AllDomainsPassed:       allPassed,
-		TheoryCompleted:        theoryCompleted,
-		CompletedTheoryDomains: completedTheoryDomains,
-		CompletedSubtopicCount: len(completedSubtopics),
-		TotalSubtopics:         len(services.OrderedTheorySubtopics),
-		CompletedSubtopics:     completedSubtopics,
-	})
+	c.JSON(http.StatusOK, buildSimulationStatusResponse(
+		profiles,
+		int(completedCount),
+		theoryCompleted,
+		completedTheoryDomains,
+		completedSubtopics,
+	))
 }
 
 func (sc *SimulationController) attemptDynamicScenarioGeneration(
@@ -1318,7 +1339,6 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 	session.ElapsedSeconds = int(time.Since(session.StartedAt).Seconds())
 
 	// Update user_skill_profiles with weighted average
-	allDomainsAboveThreshold := true
 	for domainID, newScore := range result.DomainScoreMap {
 		var profile models.UserSkillProfile
 		err := tx.Where("user_id = ? AND domain_id = ?", userID, domainID).First(&profile).Error
@@ -1337,9 +1357,6 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 				writeSimError(c, http.StatusInternalServerError, "SIM_PROFILE_UPDATE_FAILED", "Failed to update skill profile")
 				return
 			}
-			if newScore < ProficiencyThreshold {
-				allDomainsAboveThreshold = false
-			}
 		} else {
 			// Weighted average update using Evaluator calculation
 			profile.ProficiencyScore = services.CalculateUpdatedProficiency(profile.ProficiencyScore, newScore)
@@ -1351,21 +1368,15 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 				writeSimError(c, http.StatusInternalServerError, "SIM_PROFILE_UPDATE_FAILED", "Failed to update skill profile")
 				return
 			}
-			if profile.ProficiencyScore < ProficiencyThreshold {
-				allDomainsAboveThreshold = false
-			}
 		}
 	}
 
-	// Check total profiles count across all 5 domains
-	var totalProfilesCount int64
-	if err := tx.Model(&models.UserSkillProfile{}).Where("user_id = ?", userID).Count(&totalProfilesCount).Error; err != nil {
+	// Re-evaluate full domain profiles after updates using the consolidated eligibility seam
+	var allProfiles []models.UserSkillProfile
+	if err := tx.Where("user_id = ?", userID).Find(&allProfiles).Error; err != nil {
 		tx.Rollback()
 		writeSimError(c, http.StatusInternalServerError, "SIM_PROFILE_UPDATE_FAILED", "Failed to update skill profile")
 		return
-	}
-	if totalProfilesCount < 5 {
-		allDomainsAboveThreshold = false
 	}
 
 	// Determine completion reason based on stopping rules
@@ -1379,10 +1390,16 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 	totalCompletedCount++
 
 	maxScenarios := services.ResolveMaxScenariosCap()
-	if allDomainsAboveThreshold {
-		session.CompletionReason = "all_domains_passed"
-	} else if int(totalCompletedCount) >= maxScenarios {
-		session.CompletionReason = "max_scenarios_reached"
+	elig := services.EvaluatePostTestEligibility(
+		allProfiles,
+		int(totalCompletedCount),
+		maxScenarios,
+		services.MinScenarios,
+		examGateThreshold(),
+		false,
+	)
+	if elig.PostTestUnlockReason != "" {
+		session.CompletionReason = elig.PostTestUnlockReason
 	} else if session.ElapsedSeconds >= session.TimeLimitSeconds {
 		session.CompletionReason = "time_limit_reached"
 	} else {
@@ -1403,7 +1420,7 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"result":            result,
 		"completion_reason": session.CompletionReason,
-		"eligible":          allDomainsAboveThreshold,
+		"eligible":          elig.PostTestEligible,
 	})
 }
 
@@ -1662,6 +1679,27 @@ func sanitizePlaybookSteps(steps any, sessionID string) any {
 	return sanitized
 }
 
+func resolveResearchPostTestStatus(
+	profiles []models.UserSkillProfile,
+	completedScenarios int,
+	hasPost bool,
+	postExam models.ExamSession,
+) (allPassed bool, eligibleForPost bool, unlockReason string) {
+	elig := services.EvaluatePostTestEligibility(
+		profiles,
+		completedScenarios,
+		services.ResolveMaxScenariosCap(),
+		services.MinScenarios,
+		examGateThreshold(),
+		false,
+	)
+	unlockReason = elig.PostTestUnlockReason
+	if hasPost && postExam.PostTestUnlockReason != nil && strings.TrimSpace(*postExam.PostTestUnlockReason) != "" {
+		unlockReason = *postExam.PostTestUnlockReason
+	}
+	return elig.AllDomainsPassed, elig.PostTestEligible, unlockReason
+}
+
 // GetResearchSummary godoc
 // @Summary Get research evaluation summary
 // @Description Returns structured research and experiment metrics across pre-test, scenario loop, and post-test pursuant to the evaluation protocol.
@@ -1695,13 +1733,9 @@ func (sc *SimulationController) GetResearchSummary(c *gin.Context) {
 	var profiles []models.UserSkillProfile
 	sc.DB.Where("user_id = ?", userID).Find(&profiles)
 
-	allPassed := len(profiles) >= 5
 	avgProficiency := 0.0
 	for _, p := range profiles {
 		avgProficiency += p.ProficiencyScore
-		if p.ProficiencyScore < ProficiencyThreshold {
-			allPassed = false
-		}
 	}
 	if len(profiles) > 0 {
 		avgProficiency = math.Round((avgProficiency/float64(len(profiles)))*100) / 100
@@ -1710,6 +1744,14 @@ func (sc *SimulationController) GetResearchSummary(c *gin.Context) {
 	// 4. Get simulation sessions count & total actions
 	var completedSessions []models.SimulationSession
 	sc.DB.Where("user_id = ? AND status = 'completed'", userID).Find(&completedSessions)
+
+	allPassed, eligibleForPost, unlockReason := resolveResearchPostTestStatus(
+		profiles,
+		len(completedSessions),
+		hasPost,
+		postExam,
+	)
+	displayThreshold := examDisplayThreshold()
 
 	totalActions := 0
 	totalSimElapsed := 0
@@ -1730,8 +1772,8 @@ func (sc *SimulationController) GetResearchSummary(c *gin.Context) {
 			DomainID:         p.DomainID,
 			DomainName:       domainNames[p.DomainID],
 			ProficiencyScore: math.Round(p.ProficiencyScore*100) / 100,
-			Threshold:        ProficiencyThreshold,
-			Passed:           p.ProficiencyScore >= ProficiencyThreshold,
+			Threshold:        displayThreshold,
+			Passed:           p.ProficiencyScore >= displayThreshold,
 		})
 	}
 
@@ -1771,7 +1813,8 @@ func (sc *SimulationController) GetResearchSummary(c *gin.Context) {
 		PostTestScore:            postExam.Score,
 		ImprovementScore:         scoreImprovement,
 		AllDomainsPassed:         allPassed,
-		EligibleForPost:          allPassed && len(completedSessions) >= MinScenarios,
+		EligibleForPost:          eligibleForPost,
+		PostTestUnlockReason:     unlockReason,
 		TheoryCompleted:          theoryCompleted,
 		CompletedTheoryDomains:   completedTheoryDomains,
 		TheoryCompletedAt:        theoryCompletedAt,

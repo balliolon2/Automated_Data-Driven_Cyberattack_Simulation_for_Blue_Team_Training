@@ -87,6 +87,7 @@ CREATE TABLE exam_sessions (
   status session_status DEFAULT 'in_progress',
   score FLOAT,
   total_questions INT NOT NULL DEFAULT 30,
+  post_test_unlock_reason VARCHAR(32) CHECK (post_test_unlock_reason IN ('all_domains_passed', 'max_scenarios_reached')),
   started_at TIMESTAMP DEFAULT now(),
   completed_at TIMESTAMP,
   time_spent_seconds INT

@@ -3586,6 +3586,45 @@ const docTemplate = `{
                 }
             }
         },
+        "dto.ExamSessionDTO": {
+            "type": "object",
+            "properties": {
+                "completed_at": {
+                    "type": "string"
+                },
+                "exam_type": {
+                    "type": "string",
+                    "example": "pre"
+                },
+                "post_test_unlock_reason": {
+                    "type": "string",
+                    "example": "all_domains_passed"
+                },
+                "score": {
+                    "type": "number",
+                    "example": 80
+                },
+                "session_id": {
+                    "type": "string",
+                    "example": "987e6543-e21b-12d3-a456-426614174000"
+                },
+                "started_at": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string",
+                    "example": "in_progress"
+                },
+                "total_questions": {
+                    "type": "integer",
+                    "example": 30
+                },
+                "user_id": {
+                    "type": "string",
+                    "example": "123e4567-e89b-12d3-a456-426614174000"
+                }
+            }
+        },
         "dto.ExamSessionResponse": {
             "type": "object",
             "properties": {
@@ -3595,7 +3634,9 @@ const docTemplate = `{
                         "$ref": "#/definitions/dto.QuestionDTO"
                     }
                 },
-                "session": {}
+                "session": {
+                    "$ref": "#/definitions/dto.ExamSessionDTO"
+                }
             }
         },
         "dto.FinalizeExamRequest": {
@@ -5043,6 +5084,10 @@ const docTemplate = `{
                     "type": "number",
                     "example": 85
                 },
+                "post_test_unlock_reason": {
+                    "type": "string",
+                    "example": "max_scenarios_reached"
+                },
                 "pre_test_score": {
                     "type": "number",
                     "example": 65
@@ -5294,6 +5339,14 @@ const docTemplate = `{
                 "needs_training": {
                     "type": "boolean",
                     "example": true
+                },
+                "post_test_eligible": {
+                    "type": "boolean",
+                    "example": false
+                },
+                "post_test_unlock_reason": {
+                    "type": "string",
+                    "example": "all_domains_passed"
                 },
                 "theory_completed": {
                     "type": "boolean",

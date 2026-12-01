@@ -18,6 +18,8 @@ type SimulationStatusResponse struct {
 	CompletedScenarios     int               `json:"completed_scenarios" example:"2"`
 	MaxScenarios           int               `json:"max_scenarios" example:"15"`
 	AllDomainsPassed       bool              `json:"all_domains_passed" example:"false"`
+	PostTestEligible       bool              `json:"post_test_eligible" example:"false"`
+	PostTestUnlockReason   string            `json:"post_test_unlock_reason" example:"all_domains_passed"`
 	TheoryCompleted        bool              `json:"theory_completed" example:"true"`
 	CompletedTheoryDomains []string          `json:"completed_theory_domains"`
 	CompletedSubtopicCount int               `json:"completed_subtopic_count" example:"28"`
@@ -121,6 +123,7 @@ type ResearchSummaryResponse struct {
 	ImprovementScore   *float64          `json:"improvement_score" example:"20.0"`
 	AllDomainsPassed       bool              `json:"all_domains_passed" example:"true"`
 	EligibleForPost        bool              `json:"eligible_for_post" example:"true"`
+	PostTestUnlockReason   string            `json:"post_test_unlock_reason,omitempty" example:"max_scenarios_reached"`
 	TheoryCompleted        bool                       `json:"theory_completed" example:"true"`
 	CompletedTheoryDomains []string                   `json:"completed_theory_domains"`
 	TheoryCompletedAt      *time.Time                 `json:"theory_completed_at,omitempty"`

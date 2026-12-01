@@ -31,7 +31,82 @@ const (
 	EvidencePenaltyPerLog = 2
 	// DefaultFindingPoints is used when a Key Finding omits its points value.
 	DefaultFindingPoints = 10
+
+	PostTestUnlockReasonAllDomainsPassed    = "all_domains_passed"
+	PostTestUnlockReasonMaxScenariosReached = "max_scenarios_reached"
 )
+
+// PostTestEligibility captures the unified Post-Test unlock status and reason
+// evaluated from domain mastery, completed simulation count, and scenario cap.
+type PostTestEligibility struct {
+	AllDomainsPassed      bool
+	CapReached            bool
+	NeedsTraining         bool
+	PostTestEligible      bool
+	PostTestUnlockReason  string
+	StartGateAllowed      bool
+	StartGateUnlockReason string
+	FirstFailingDomainID  string
+	FirstFailingScore     float64
+}
+
+// EvaluatePostTestEligibility computes Post-Test unlock state and precedence
+// uniformly across exam gating, simulation status, and research analytics.
+func EvaluatePostTestEligibility(
+	profiles []models.UserSkillProfile,
+	completedScenarios int,
+	maxScenarios int,
+	minScenarios int,
+	threshold float64,
+	bypassThreshold bool,
+) PostTestEligibility {
+	compareThreshold := threshold
+	if compareThreshold <= 0 {
+		compareThreshold = ProficiencyThreshold
+	}
+
+	allPassed := len(profiles) >= 5
+	firstFailingID := ""
+	firstFailingScore := 0.0
+	for _, p := range profiles {
+		if p.ProficiencyScore < compareThreshold {
+			allPassed = false
+			if firstFailingID == "" {
+				firstFailingID = p.DomainID
+				firstFailingScore = p.ProficiencyScore
+			}
+		}
+	}
+
+	capReached := maxScenarios > 0 && completedScenarios >= maxScenarios
+	needsTraining := (!allPassed || completedScenarios < minScenarios) && !capReached
+
+	var statusReason string
+	if allPassed && completedScenarios >= minScenarios {
+		statusReason = PostTestUnlockReasonAllDomainsPassed
+	} else if capReached {
+		statusReason = PostTestUnlockReasonMaxScenariosReached
+	}
+
+	var startReason string
+	if allPassed {
+		startReason = PostTestUnlockReasonAllDomainsPassed
+	} else if capReached {
+		startReason = PostTestUnlockReasonMaxScenariosReached
+	}
+
+	return PostTestEligibility{
+		AllDomainsPassed:      allPassed,
+		CapReached:            capReached,
+		NeedsTraining:         needsTraining,
+		PostTestEligible:      !needsTraining,
+		PostTestUnlockReason:  statusReason,
+		StartGateAllowed:      bypassThreshold || threshold <= 0 || allPassed || capReached,
+		StartGateUnlockReason: startReason,
+		FirstFailingDomainID:  firstFailingID,
+		FirstFailingScore:     firstFailingScore,
+	}
+}
 
 // ResolveMaxScenariosCap returns the configured scenario cap from MAX_SCENARIOS_CAP,
 // accepting values in [1, 50] and defaulting to DefaultMaxScenarios (15) when unset,

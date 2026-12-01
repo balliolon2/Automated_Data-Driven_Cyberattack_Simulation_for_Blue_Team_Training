@@ -5,6 +5,7 @@ import { CheckCircle2, XCircle, ChevronRight, Award, ShieldAlert, ShieldCheck, L
 import DomainBreakdown from "../components/DomainBreakdown";
 import { useI18n } from "../i18n";
 import { resolveScenarioLocale } from "../i18n/format";
+import { resolvePostTestEligibility, type SimulationStatusEligibilityInput } from "../lib/postTestUnlock";
 import type { LocalizableScenario } from "../i18n/types";
 import { cn } from "../lib/utils";
 
@@ -177,7 +178,7 @@ export default function ScenarioResultPage() {
   const [scenario, setScenario] = useState<Scenario | null>(null);
   const [result, setResult] = useState<ResultData | null>(null);
   const [domainProficiencies, setDomainProficiencies] = useState<DomainStatus[]>([]);
-  const [needsTraining, setNeedsTraining] = useState<boolean>(true);
+  const [statusPayload, setStatusPayload] = useState<SimulationStatusEligibilityInput>({ needs_training: true });
   const [linkedThreads, setLinkedThreads] = useState<any[]>([]);
   const [threadsLoading, setThreadsLoading] = useState(false);
   const [backfillingTranslation, setBackfillingTranslation] = useState(false);
@@ -217,7 +218,7 @@ export default function ScenarioResultPage() {
         const statusRes = await axios.get("/api/simulation/status", {
           headers: { Authorization: `Bearer ${token}` }
         });
-        setNeedsTraining(statusRes.data.needs_training);
+        setStatusPayload(statusRes.data || {});
 
         // 3. Fetch linked analysis threads if scenario exists
         if (res.data.session?.scenario_id) {
@@ -284,11 +285,16 @@ export default function ScenarioResultPage() {
     };
   }, [locale, id, scenario]);
 
+  const completedScenarios = statusPayload.completed_scenarios ?? 0;
+  const maxScenarios = statusPayload.max_scenarios ?? 15;
+  const needsTraining = Boolean(statusPayload.needs_training);
+  const eligibility = resolvePostTestEligibility(statusPayload);
+
   const handleNext = () => {
     if (id) {
       localStorage.setItem(`ack_session_${id}`, "true");
     }
-    if (needsTraining) {
+    if (!eligibility.eligible && needsTraining) {
       navigate("/simulation");
     } else {
       navigate("/simulation/complete");
@@ -387,19 +393,28 @@ export default function ScenarioResultPage() {
           {/* Domain Breakdown */}
           <DomainBreakdown domains={domainProficiencies} title={t("result.updatedDomainProficiency")} />
 
+          {eligibility.unlockedByCap && (
+            <div className="p-3.5 rounded border border-emerald-500/30 bg-emerald-950/20 text-emerald-200 text-xs sm:text-sm leading-relaxed">
+              {t("result.capReachedUnlockedHint", {
+                completed: completedScenarios,
+                max: maxScenarios,
+              })}
+            </div>
+          )}
+
           {/* Action Button */}
           <button
             onClick={handleNext}
             className="w-full py-2.5 bg-white text-black font-semibold text-sm rounded-md hover:bg-white/90 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
           >
-            {needsTraining ? (
+            {!eligibility.eligible && needsTraining ? (
               <>
                 {t("result.nextTrainingScenario")}
                 <ChevronRight className="w-4 h-4" />
               </>
             ) : (
               <>
-                {t("result.completeSimulation")}
+                {t("result.proceedToPostTestSummary")}
                 <CheckCircle2 className="w-4 h-4" />
               </>
             )}

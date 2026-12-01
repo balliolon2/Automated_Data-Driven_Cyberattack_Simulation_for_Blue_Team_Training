@@ -21,15 +21,16 @@ type Question struct {
 }
 
 type ExamSession struct {
-	SessionID        string     `gorm:"type:uuid;primaryKey;default:gen_random_uuid()" json:"session_id"`
-	UserID           string     `gorm:"type:uuid;not null" json:"user_id"`
-	ExamType         string     `gorm:"type:test_type;not null" json:"exam_type"`
-	Status           string     `gorm:"type:session_status;default:'in_progress'" json:"status"`
-	Score            *float64   `json:"score"`
-	TotalQuestions   int        `gorm:"default:30" json:"total_questions"`
-	StartedAt        time.Time  `gorm:"default:now()" json:"started_at"`
-	CompletedAt      *time.Time `json:"completed_at"`
-	TimeSpentSeconds *int       `json:"time_spent_seconds"`
+	SessionID            string     `gorm:"type:uuid;primaryKey;default:gen_random_uuid()" json:"session_id"`
+	UserID               string     `gorm:"type:uuid;not null" json:"user_id"`
+	ExamType             string     `gorm:"type:test_type;not null" json:"exam_type"`
+	Status               string     `gorm:"type:session_status;default:'in_progress'" json:"status"`
+	Score                *float64   `json:"score"`
+	TotalQuestions       int        `gorm:"default:30" json:"total_questions"`
+	PostTestUnlockReason *string    `gorm:"type:varchar(32)" json:"post_test_unlock_reason,omitempty"`
+	StartedAt            time.Time  `gorm:"default:now()" json:"started_at"`
+	CompletedAt          *time.Time `json:"completed_at"`
+	TimeSpentSeconds     *int       `json:"time_spent_seconds"`
 }
 
 type ExamSessionQuestion struct {

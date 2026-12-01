@@ -56,6 +56,7 @@ type ExamStore interface {
 	GetActiveSessionForUser(userID string) (*models.ExamSession, error)
 	HasCompletedPreTest(userID string) (bool, error)
 	GetUserSkillProfiles(userID string) ([]models.UserSkillProfile, error)
+	CountCompletedSimulations(userID string) (int64, error)
 	SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool) ([]models.Question, error)
 	CreateExamSession(session *models.ExamSession, questions []models.Question) error
 	GetSessionQuestions(sessionID string) ([]QuestionResponse, error)
@@ -101,6 +102,16 @@ func (s *gormExamStore) GetUserSkillProfiles(userID string) ([]models.UserSkillP
 		return nil, err
 	}
 	return profiles, nil
+}
+
+func (s *gormExamStore) CountCompletedSimulations(userID string) (int64, error) {
+	var count int64
+	if err := s.DB.Model(&models.SimulationSession{}).
+		Where("user_id = ? AND status = 'completed'", userID).
+		Count(&count).Error; err != nil {
+		return 0, err
+	}
+	return count, nil
 }
 
 func (s *gormExamStore) SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool) ([]models.Question, error) {
@@ -615,46 +626,58 @@ func (ec *ExamController) StartPostTest(c *gin.Context) {
 	}
 
 	// 2. Verify all 5 domains have reached the proficiency threshold (Default 70%)
+	// OR the learner has completed the effective maximum scenarios cap.
 	threshold := examGateThreshold()
 	bypassThreshold := os.Getenv("BYPASS_POST_TEST_THRESHOLD") == "true"
 
-	if !bypassThreshold && threshold > 0 {
-		profiles, err := ec.store.GetUserSkillProfiles(userIDStr)
-		if err != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to verify skill profiles", "code": "INTERNAL_SERVER_ERROR"})
-			return
-		}
+	profiles, err := ec.store.GetUserSkillProfiles(userIDStr)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to verify skill profiles", "code": "INTERNAL_SERVER_ERROR"})
+		return
+	}
 
+	completedSims, err := ec.store.CountCompletedSimulations(userIDStr)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to verify simulation progress", "code": "INTERNAL_SERVER_ERROR"})
+		return
+	}
+
+	maxScenarios := services.ResolveMaxScenariosCap()
+	elig := services.EvaluatePostTestEligibility(
+		profiles,
+		int(completedSims),
+		maxScenarios,
+		services.MinScenarios,
+		threshold,
+		bypassThreshold,
+	)
+
+	if !elig.StartGateAllowed {
+		params := gin.H{
+			"threshold":           threshold,
+			"completed_scenarios": completedSims,
+			"max_scenarios":       maxScenarios,
+		}
+		payload := gin.H{
+			"error":               "You are not eligible for the Post-Test yet. Reach the 70% proficiency threshold across all 5 security domains or complete the maximum scenario quota.",
+			"eligible":            false,
+			"reason":              "threshold_not_reached",
+			"threshold":           threshold,
+			"completed_scenarios": completedSims,
+			"max_scenarios":       maxScenarios,
+			"code":                "EXAM_POSTTEST_LOCKED",
+			"params":              params,
+		}
 		if len(profiles) < 5 {
-			c.JSON(http.StatusForbidden, gin.H{
-				"error":    "You are not eligible for the Post-Test. Skill profiles for all 5 security domains must be established.",
-				"eligible": false,
-				"reason":   "threshold_not_reached",
-				"code":     "EXAM_POSTTEST_LOCKED",
-				"params":   gin.H{"threshold": threshold},
-			})
-			return
+			payload["error"] = "You are not eligible for the Post-Test yet. Skill profiles for all 5 security domains must be established or the maximum scenario quota completed."
+		} else if elig.FirstFailingDomainID != "" {
+			params["domain_id"] = elig.FirstFailingDomainID
+			params["proficiency_score"] = elig.FirstFailingScore
+			payload["domain_id"] = elig.FirstFailingDomainID
+			payload["proficiency_score"] = elig.FirstFailingScore
 		}
-
-		for _, p := range profiles {
-			if p.ProficiencyScore < threshold {
-				c.JSON(http.StatusForbidden, gin.H{
-					"error":             "You are not eligible for the Post-Test. All 5 CompTIA Security+ domains must reach the 70% proficiency threshold in simulation training.",
-					"eligible":          false,
-					"reason":            "threshold_not_reached",
-					"domain_id":         p.DomainID,
-					"proficiency_score": p.ProficiencyScore,
-					"threshold":         threshold,
-					"code":              "EXAM_POSTTEST_LOCKED",
-					"params": gin.H{
-						"domain_id":         p.DomainID,
-						"proficiency_score": p.ProficiencyScore,
-						"threshold":         threshold,
-					},
-				})
-				return
-			}
-		}
+		c.JSON(http.StatusForbidden, payload)
+		return
 	}
 
 	// Exclude all questions from user's PRE test and Learn sample questions (Zero-Overlap)
@@ -677,12 +700,19 @@ func (ec *ExamController) StartPostTest(c *gin.Context) {
 		return
 	}
 
+	var unlockReasonPtr *string
+	if elig.StartGateUnlockReason != "" {
+		reason := elig.StartGateUnlockReason
+		unlockReasonPtr = &reason
+	}
+
 	session := models.ExamSession{
-		UserID:         userIDStr,
-		ExamType:       "post",
-		Status:         "in_progress",
-		TotalQuestions: 30,
-		StartedAt:      time.Now(),
+		UserID:               userIDStr,
+		ExamType:             "post",
+		Status:               "in_progress",
+		TotalQuestions:       30,
+		PostTestUnlockReason: unlockReasonPtr,
+		StartedAt:            time.Now(),
 	}
 
 	if err := ec.store.CreateExamSession(&session, allSelectedQuestions); err != nil {

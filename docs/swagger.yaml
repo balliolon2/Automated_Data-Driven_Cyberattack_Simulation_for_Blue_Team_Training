@@ -795,13 +795,42 @@ definitions:
       session:
         $ref: '#/definitions/dto.ExamHistoryItemDTO'
     type: object
+  dto.ExamSessionDTO:
+    properties:
+      completed_at:
+        type: string
+      exam_type:
+        example: pre
+        type: string
+      post_test_unlock_reason:
+        example: all_domains_passed
+        type: string
+      score:
+        example: 80
+        type: number
+      session_id:
+        example: 987e6543-e21b-12d3-a456-426614174000
+        type: string
+      started_at:
+        type: string
+      status:
+        example: in_progress
+        type: string
+      total_questions:
+        example: 30
+        type: integer
+      user_id:
+        example: 123e4567-e89b-12d3-a456-426614174000
+        type: string
+    type: object
   dto.ExamSessionResponse:
     properties:
       questions:
         items:
           $ref: '#/definitions/dto.QuestionDTO'
         type: array
-      session: {}
+      session:
+        $ref: '#/definitions/dto.ExamSessionDTO'
     type: object
   dto.FinalizeExamRequest:
     properties:
@@ -1835,6 +1864,9 @@ definitions:
       post_test_score:
         example: 85
         type: number
+      post_test_unlock_reason:
+        example: max_scenarios_reached
+        type: string
       pre_test_score:
         example: 65
         type: number
@@ -2019,6 +2051,12 @@ definitions:
       needs_training:
         example: true
         type: boolean
+      post_test_eligible:
+        example: false
+        type: boolean
+      post_test_unlock_reason:
+        example: all_domains_passed
+        type: string
       theory_completed:
         example: true
         type: boolean

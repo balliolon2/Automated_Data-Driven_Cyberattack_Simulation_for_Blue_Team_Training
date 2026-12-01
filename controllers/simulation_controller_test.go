@@ -609,3 +609,82 @@ func TestAttemptDynamicScenarioGeneration_EmptyKeyAndSuccessPaths(t *testing.T) 
 		rel()
 	})
 }
+
+func TestBuildSimulationStatusResponse_PostTestEligibilityAndReason(t *testing.T) {
+	t.Setenv("MAX_SCENARIOS_CAP", "15")
+
+	failing := []models.UserSkillProfile{
+		{DomainID: "domain1", ProficiencyScore: 80},
+		{DomainID: "domain2", ProficiencyScore: 55},
+		{DomainID: "domain3", ProficiencyScore: 75},
+		{DomainID: "domain4", ProficiencyScore: 85},
+		{DomainID: "domain5", ProficiencyScore: 90},
+	}
+	passing := []models.UserSkillProfile{
+		{DomainID: "domain1", ProficiencyScore: 80},
+		{DomainID: "domain2", ProficiencyScore: 70},
+		{DomainID: "domain3", ProficiencyScore: 75},
+		{DomainID: "domain4", ProficiencyScore: 85},
+		{DomainID: "domain5", ProficiencyScore: 90},
+	}
+
+	t.Run("locked when below cap and failing domain", func(t *testing.T) {
+		resp := buildSimulationStatusResponse(failing, 14, true, []string{"domain1", "domain2", "domain3", "domain4", "domain5"}, nil)
+		if !resp.NeedsTraining || resp.PostTestEligible || resp.PostTestUnlockReason != "" {
+			t.Fatalf("expected locked status, got needs=%v eligible=%v reason=%q", resp.NeedsTraining, resp.PostTestEligible, resp.PostTestUnlockReason)
+		}
+	})
+
+	t.Run("unlocked via max_scenarios_reached when cap reached below 70%", func(t *testing.T) {
+		resp := buildSimulationStatusResponse(failing, 15, true, []string{"domain1", "domain2", "domain3", "domain4", "domain5"}, nil)
+		if resp.NeedsTraining || !resp.PostTestEligible || resp.PostTestUnlockReason != services.PostTestUnlockReasonMaxScenariosReached {
+			t.Fatalf("expected max_scenarios_reached unlock, got needs=%v eligible=%v reason=%q", resp.NeedsTraining, resp.PostTestEligible, resp.PostTestUnlockReason)
+		}
+		if resp.AllDomainsPassed {
+			t.Fatalf("expected AllDomainsPassed=false when unlocked by cap")
+		}
+	})
+
+	t.Run("unlocked via all_domains_passed takes precedence at cap", func(t *testing.T) {
+		resp := buildSimulationStatusResponse(passing, 15, true, []string{"domain1", "domain2", "domain3", "domain4", "domain5"}, nil)
+		if resp.NeedsTraining || !resp.PostTestEligible || !resp.AllDomainsPassed || resp.PostTestUnlockReason != services.PostTestUnlockReasonAllDomainsPassed {
+			t.Fatalf("expected all_domains_passed precedence, got %+v", resp)
+		}
+	})
+}
+
+func TestResolveResearchPostTestStatus(t *testing.T) {
+	t.Setenv("MAX_SCENARIOS_CAP", "15")
+
+	failing := []models.UserSkillProfile{
+		{DomainID: "domain1", ProficiencyScore: 80},
+		{DomainID: "domain2", ProficiencyScore: 55},
+		{DomainID: "domain3", ProficiencyScore: 75},
+		{DomainID: "domain4", ProficiencyScore: 85},
+		{DomainID: "domain5", ProficiencyScore: 90},
+	}
+
+	t.Run("cap reached without post-test returns eligible true and max_scenarios_reached", func(t *testing.T) {
+		allPassed, eligible, reason := resolveResearchPostTestStatus(failing, 15, false, models.ExamSession{})
+		if allPassed || !eligible || reason != services.PostTestUnlockReasonMaxScenariosReached {
+			t.Fatalf("expected allPassed=false eligible=true reason=max_scenarios_reached, got %v %v %q", allPassed, eligible, reason)
+		}
+	})
+
+	t.Run("persisted post-test unlock reason overrides derived reason", func(t *testing.T) {
+		persisted := services.PostTestUnlockReasonAllDomainsPassed
+		allPassed, eligible, reason := resolveResearchPostTestStatus(failing, 15, true, models.ExamSession{
+			PostTestUnlockReason: &persisted,
+		})
+		if !eligible || reason != services.PostTestUnlockReasonAllDomainsPassed || allPassed {
+			t.Fatalf("expected persisted unlock reason %q, got %v %v %q", persisted, allPassed, eligible, reason)
+		}
+	})
+
+	t.Run("below cap and failing stays ineligible with empty reason", func(t *testing.T) {
+		allPassed, eligible, reason := resolveResearchPostTestStatus(failing, 3, false, models.ExamSession{})
+		if allPassed || eligible || reason != "" {
+			t.Fatalf("expected ineligible empty reason, got %v %v %q", allPassed, eligible, reason)
+		}
+	})
+}
