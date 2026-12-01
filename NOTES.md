@@ -532,3 +532,18 @@
     - Dispatches a **single dual-language (TH + EN) email** asynchronously via standard SMTP (`SMTP_HOST/PORT/USER/PASSWORD/FROM/TLS_MODE`, `APP_BASE_URL`), safely skipping without logging raw tokens when `SMTP_HOST` is unconfigured, with opt-in Docker Compose `mailpit` (`profiles: ["dev-email"]`, `127.0.0.1:8025`) for local visual testing.
     - Supports `POST /api/verify-email` (`24h` single-use SHA-256 token), `POST /api/resend-verification` (`60s` cooldown + neutral enumeration-safe responses), Frontend `/verify-email` + inline resend UI on `/register` and `/login`, Admin queue filtering (`users.email_verified = true`), and CI overrides via `REQUIRE_EMAIL_VERIFICATION=false`. Admin Approve/Reject outbound emails remain out of scope for `#69`.
     - See `workflows/registration_email_verification.md`.
+
+## Canonical Terms (Issue #100: TP/FP Verdict Integrity)
+
+- **Target Verdict (`ScenarioDiversityContext.TargetIsTruePositive`)**: The TP/FP verdict chosen by the ~70/30 cadence before generation; authoritative over whatever `is_true_positive` the LLM returns.
+- **Verdict Mismatch**: A Scenario whose stored `is_true_positive` disagrees with its content (findings' `verdict_support`). Caused by the GORM `default:true` zero-value skip on `models.Scenario.IsTruePositive`.
+- **Ambiguous Verdict (repair)**: A stored Scenario whose findings carry both `benign` and `malicious`, or no `verdict_support`; never auto-repaired.
+
+## Settled Decisions (Issue #100: TP/FP Verdict Integrity — `/loop-me` Q1–Q9)
+
+72. **TP/FP Verdict Integrity & One-off Repair (`Q1–Q9`, all recommended)**:
+    - Removes `default:true` from the `models.Scenario.IsTruePositive` GORM tag (`gorm:"not null"`), keeping the `init.sql` DB default untouched.
+    - Forces `micro.IsTruePositive = TargetIsTruePositive` after every LLM parse; FP scenarios must have zero `malicious` findings (new validator rule), violations flow through existing retry → fallback.
+    - `scripts/repair_tp_fp_verdicts.py` (default `--dry-run`, single-transaction `--apply`) infers verdicts from `verdict_support`, repairs `scenarios` + `scenario_snapshots`, reports ambiguous rows and affected completed sessions without rescoring; user runs it on GCP after deploy (checkpoint).
+    - Single PR before Tue Dec 1 morning; `IsActive default:true` bug class tracked as a separate issue.
+    - See `workflows/tp_fp_verdict_integrity.md`.

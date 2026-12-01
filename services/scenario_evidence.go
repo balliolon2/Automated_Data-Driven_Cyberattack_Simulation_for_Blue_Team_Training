@@ -842,6 +842,9 @@ func validateMappedFindings(mapped []mappedAIFinding, logs []map[string]interfac
 		errs = append(errs, "True Positive requires at least one malicious finding")
 	}
 	if !isTruePositive {
+		if hasMalicious {
+			errs = append(errs, "False Positive must not contain malicious findings")
+		}
 		if !hasBenign {
 			errs = append(errs, "False Positive requires at least one benign finding")
 		}
@@ -1642,6 +1645,9 @@ func validateScenarioEvidenceContractWithLegacySupport(s *models.Scenario, infer
 		return fmt.Errorf("content_validation_failed: True Positive requires at least one malicious finding")
 	}
 	if !s.IsTruePositive {
+		if hasMalicious {
+			return fmt.Errorf("content_validation_failed: False Positive must not contain malicious findings")
+		}
 		if !hasBenign {
 			return fmt.Errorf("content_validation_failed: False Positive requires at least one benign finding")
 		}

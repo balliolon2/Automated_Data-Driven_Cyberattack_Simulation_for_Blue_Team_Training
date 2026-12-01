@@ -507,6 +507,28 @@ func TestValidateScenarioCandidate_RejectsInvalidEvidenceContracts(t *testing.T)
 			t.Fatalf("expected benign context error, got %v", err)
 		}
 	})
+
+	t.Run("rejects false positive with malicious finding", func(t *testing.T) {
+		fpBase := synthesizeFullScenario(evidenceTestMicro(false), "domain4", "Security Operations")
+		s := deepCloneScenarioForTest(t, fpBase)
+		findings := findingsForScenario(t, s)
+		if len(findings) == 0 {
+			t.Fatalf("expected at least one finding in FP base scenario")
+		}
+		findings = append(findings, map[string]interface{}{
+			"id":                   "f-extra-mal",
+			"description":          "Contradictory malicious finding",
+			"domain_id":            "domain4",
+			"points":               10,
+			"evidence_log_indices": []int{0},
+			"verdict_support":      "malicious",
+		})
+		replaceFindingsForTest(t, s, findings)
+		err := ValidateScenarioCandidate(s)
+		if err == nil || !strings.Contains(err.Error(), "malicious") {
+			t.Fatalf("expected FP malicious-finding rejection, got %v", err)
+		}
+	})
 }
 
 func TestNormalizeAIFindings_LegacyKeyFindingCompatibility(t *testing.T) {

@@ -608,6 +608,7 @@ Output ONLY valid JSON matching this exact structure:
 		recordOutcome("fallback", err)
 		return nil, err
 	}
+	enforceTargetVerdict(micro, divCtx.TargetIsTruePositive)
 
 	// Synthesize the full SIEM environment, validate the evidence contract once
 	// more with the LLM, then fall back to a deterministic single finding.
@@ -628,6 +629,7 @@ Output ONLY valid JSON matching this exact structure:
 		if parseErr != nil {
 			return aiMicroScenario{}, parseErr
 		}
+		enforceTargetVerdict(revised, divCtx.TargetIsTruePositive)
 		return *revised, nil
 	})
 	if len(evidenceErrs) > 0 {
@@ -728,6 +730,16 @@ func stripJSONFences(raw string) string {
 		return strings.TrimSpace(strings.TrimSuffix(trimmed, "```"))
 	}
 	return trimmed
+}
+
+func enforceTargetVerdict(micro *aiMicroScenario, target bool) {
+	if micro == nil {
+		return
+	}
+	if micro.IsTruePositive != target {
+		log.Printf("[LLM] verdict mismatch: llm=%t target=%t; forcing target", micro.IsTruePositive, target)
+		micro.IsTruePositive = target
+	}
 }
 
 func parseAIMicroScenario(rawJSON string) (*aiMicroScenario, error) {

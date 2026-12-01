@@ -141,6 +141,41 @@ func TestScoreSubmission_WrongTPFP(t *testing.T) {
 	}
 }
 
+func TestScoreSubmission_FalsePositiveScenario(t *testing.T) {
+	scenario := createMockScenario()
+	scenario.IsTruePositive = false
+	scenario.TpFpExplanation = "This is a False Positive authorized maintenance window."
+
+	t.Run("learner_selects_false_positive_is_correct", func(t *testing.T) {
+		result := ScoreSubmission(scenario, models.SubmitScenarioInput{
+			SessionID:          "sess-fp-correct",
+			IsTruePositive:     false,
+			TPFPSelected:       true,
+			SelectedActions:    []string{"c1", "e1", "r1"},
+			SelectedLogIndices: []int{15, 17},
+		})
+		if !result.TPFPCorrect || result.TPFPPoints != 20.0 {
+			t.Fatalf("expected correct FP classification with 20 points, got correct=%v points=%f", result.TPFPCorrect, result.TPFPPoints)
+		}
+		if result.TPFPExplanation != scenario.TpFpExplanation {
+			t.Fatalf("expected TPFPExplanation %q, got %q", scenario.TpFpExplanation, result.TPFPExplanation)
+		}
+	})
+
+	t.Run("learner_selects_true_positive_is_incorrect", func(t *testing.T) {
+		result := ScoreSubmission(scenario, models.SubmitScenarioInput{
+			SessionID:          "sess-fp-wrong",
+			IsTruePositive:     true,
+			TPFPSelected:       true,
+			SelectedActions:    []string{"c1", "e1", "r1"},
+			SelectedLogIndices: []int{15, 17},
+		})
+		if result.TPFPCorrect || result.TPFPPoints != 0.0 {
+			t.Fatalf("expected incorrect TP classification on FP scenario with 0 points, got correct=%v points=%f", result.TPFPCorrect, result.TPFPPoints)
+		}
+	})
+}
+
 func TestScoreSubmission_DistractorPenalty(t *testing.T) {
 	scenario := createMockScenario()
 	result := ScoreSubmission(scenario, models.SubmitScenarioInput{

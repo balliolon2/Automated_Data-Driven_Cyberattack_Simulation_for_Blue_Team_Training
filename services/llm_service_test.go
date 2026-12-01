@@ -4,6 +4,8 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -1069,5 +1071,89 @@ func TestLLMLimiterNonBlockingSaturationAndRaceSafety(t *testing.T) {
 			t.Fatalf("expected non-nil release func when TryAcquireLLMSlot succeeds")
 		}
 		rel()
+	}
+}
+
+func TestGenerateLLMScenarioWithContext_EnforcesTargetVerdict(t *testing.T) {
+	// Mock LLM returns is_true_positive: true even though TargetIsTruePositive is false,
+	// while the incident logs, findings, and explanation describe a False Positive.
+	microPayload := map[string]interface{}{
+		"title":                 "Authorized PKI Root Rotation",
+		"title_th":              "การหมุนเวียนใบรับรอง PKI Root ที่ได้รับอนุญาต",
+		"description":           "Alert triggered during scheduled root certificate rotation on PKI-ROOT-CA01.",
+		"description_th":        "เกิดการแจ้งเตือนระหว่างการหมุนเวียนใบรับรองบน PKI-ROOT-CA01 ตามกำหนดการ",
+		"is_true_positive":      true,
+		"tp_fp_explanation":     "This is a False Positive authorized under CR-2025-0442.",
+		"tp_fp_explanation_th":  "เหตุการณ์นี้เป็น False Positive ที่ได้รับอนุมัติตามใบงาน CR-2025-0442",
+		"attacker_ip":           "10.42.18.7",
+		"target_host":           "PKI-ROOT-CA01",
+		"attack_log_message":    "Change request CR-2025-0442 approved for svc_pki_ops on PKI-ROOT-CA01",
+		"key_finding":           "Approved change record CR-2025-0442 matches svc_pki_ops activity on PKI-ROOT-CA01",
+		"key_finding_th":        "พบใบงาน CR-2025-0442 ที่อนุมัติการดำเนินการของ svc_pki_ops บน PKI-ROOT-CA01",
+		"containment_action":    "Verify authorized change control CR-2025-0442 for PKI-ROOT-CA01 without isolating the host",
+		"containment_action_th": "ตรวจสอบบันทึกการอนุมัติ CR-2025-0442 สำหรับ PKI-ROOT-CA01 โดยไม่แยกโฮสต์ออกจากระบบ",
+		"eradication_action":    "Document the verified benign PKI rotation pattern and refine SIEM alert exclusions",
+		"eradication_action_th": "บันทึกพฤติกรรมที่ตรวจสอบแล้วว่าปลอดภัยและปรับจูนกฎการแจ้งเตือน SIEM",
+		"recovery_action":       "Close the incident ticket as a verified False Positive and confirm baseline monitoring",
+		"recovery_action_th":    "ปิด incident ticket ในสถานะ False Positive และยืนยันการเฝ้าระวังตามปกติ",
+		"incident_logs": []map[string]interface{}{
+			{
+				"source":   "edr",
+				"severity": "medium",
+				"host":     "PKI-ROOT-CA01",
+				"message":  "CertEnroll file rewrite executed by svc_pki_ops on PKI-ROOT-CA01",
+			},
+			{
+				"source":   "change_management",
+				"severity": "low",
+				"host":     "PKI-ROOT-CA01",
+				"message":  "Change request CR-2025-0442 approved for svc_pki_ops on PKI-ROOT-CA01",
+			},
+		},
+		"findings": []map[string]interface{}{
+			{
+				"description":           "Approved change CR-2025-0442 confirms authorized maintenance on PKI-ROOT-CA01",
+				"description_th":        "ใบงาน CR-2025-0442 ยืนยันการบำรุงรักษาที่ได้รับอนุญาตบน PKI-ROOT-CA01",
+				"domain_id":             "domain1",
+				"points":                15,
+				"evidence_log_messages": []string{"Change request CR-2025-0442 approved for svc_pki_ops on PKI-ROOT-CA01"},
+				"verdict_support":       "benign",
+				"explanation":           "Change management log confirms the rotation was authorized.",
+				"explanation_th":        "บันทึก Change Management ยืนยันว่าการหมุนเวียนได้รับอนุญาต",
+			},
+		},
+	}
+	rawMicro, err := json.Marshal(microPayload)
+	if err != nil {
+		t.Fatalf("marshal mock payload: %v", err)
+	}
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"choices": []map[string]interface{}{
+				{"message": map[string]interface{}{"content": string(rawMicro)}},
+			},
+		})
+	}))
+	defer srv.Close()
+
+	t.Setenv("LLM_API_KEY", "sk-test-verdict")
+	t.Setenv("LLM_BASE_URL", srv.URL)
+	t.Setenv("LLM_MODEL", "gpt-4o-mini")
+
+	divCtx := ScenarioDiversityContext{
+		TargetSubTopicID:     "1.2",
+		TargetSubTopicTitle:  "Cryptographic Concepts",
+		TargetArchetype:      "pki_rotation",
+		TargetBriefingStyle:  "siem_escalation_ticket",
+		TargetIsTruePositive: false,
+	}
+	scenario, genErr := GenerateLLMScenarioWithContext(context.Background(), "domain1", "General Security Concepts", 45.0, nil, divCtx)
+	if genErr != nil {
+		t.Fatalf("expected GenerateLLMScenarioWithContext to succeed after enforcing target verdict, got: %v", genErr)
+	}
+	if scenario.IsTruePositive {
+		t.Fatalf("expected scenario.IsTruePositive to be forced to false matching TargetIsTruePositive, got true")
 	}
 }

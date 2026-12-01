@@ -14,7 +14,7 @@ type Scenario struct {
 	InitialLogs      any        `gorm:"type:jsonb;serializer:json;not null" json:"initial_logs"`
 	PlaybookSteps    any        `gorm:"type:jsonb;serializer:json" json:"playbook_steps"`
 	ExpectedOutcomes any        `gorm:"type:jsonb;serializer:json" json:"expected_outcomes"`
-	IsTruePositive   bool       `gorm:"not null;default:true" json:"is_true_positive"`
+	IsTruePositive   bool       `gorm:"not null" json:"is_true_positive"`
 	TpFpExplanation  string     `gorm:"type:text" json:"tp_fp_explanation"`
 	Translations     any        `gorm:"type:jsonb;serializer:json;not null;default:'{}'" json:"translations,omitempty"`
 	Status           string     `gorm:"type:scenario_status;default:'active'" json:"status"`
