@@ -1,6 +1,12 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { computeDeltaBarSegments } from "../src/lib/proficiencyHistory.ts";
+import {
+  CANONICAL_DOMAIN_IDS,
+  DOMAIN_CHART_COLORS,
+  computeDeltaBarSegments,
+  transformHistoryToChartRows,
+  type ProficiencyHistoryStep,
+} from "../src/lib/proficiencyHistory.ts";
 
 describe("computeDeltaBarSegments", () => {
   it("computes positive delta segments and transition text", () => {
@@ -46,5 +52,51 @@ describe("computeDeltaBarSegments", () => {
     assert.equal(noBefore.hasDelta, false);
     assert.equal(noBefore.direction, "flat");
     assert.equal(noBefore.baseWidthPct, 64.2);
+  });
+});
+
+describe("transformHistoryToChartRows", () => {
+  it("exposes fixed 5-domain palette and flattens steps for Recharts", () => {
+    assert.equal(CANONICAL_DOMAIN_IDS.length, 5);
+    assert.equal(DOMAIN_CHART_COLORS.domain1, "#38bdf8");
+    assert.equal(DOMAIN_CHART_COLORS.domain5, "#fb7185");
+
+    const steps: ProficiencyHistoryStep[] = [
+      {
+        step_index: 0,
+        event_type: "pre_test",
+        label: "Pre-Test",
+        session_id: "pre-1",
+        recorded_at: "2026-12-02T08:00:00Z",
+        domains: [
+          { domain_id: "domain1", domain_name: "General Security Concepts", score_before: null, score_after: 50, delta: 0, threshold: 70, passed: false },
+          { domain_id: "domain2", domain_name: "Threats, Vulnerabilities, and Mitigations", score_before: null, score_after: 60, delta: 0, threshold: 70, passed: false },
+        ],
+      },
+      {
+        step_index: 1,
+        event_type: "scenario",
+        label: "S1",
+        session_id: "sim-1",
+        scenario_id: "sc-1",
+        scenario_title: "Phishing Triage",
+        scenario_title_th: "คัดแยกฟิชชิ่ง",
+        targeted_domain_id: "domain1",
+        affected_domain_ids: ["domain1"],
+        recorded_at: "2026-12-02T09:00:00Z",
+        domains: [
+          { domain_id: "domain1", domain_name: "General Security Concepts", score_before: 50, score_after: 65, delta: 15, threshold: 70, passed: false },
+          { domain_id: "domain2", domain_name: "Threats, Vulnerabilities, and Mitigations", score_before: 60, score_after: 60, delta: 0, threshold: 70, passed: false },
+        ],
+      },
+    ];
+
+    const rows = transformHistoryToChartRows(steps);
+    assert.equal(rows.length, 2);
+    assert.equal(rows[0].label, "Pre-Test");
+    assert.equal(rows[0].domain1, 50);
+    assert.equal(rows[1].label, "S1");
+    assert.equal(rows[1].domain1, 65);
+    assert.equal(rows[1].step.scenario_title_th, "คัดแยกฟิชชิ่ง");
   });
 });

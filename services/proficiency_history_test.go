@@ -123,3 +123,45 @@ func TestMapHistoryRowsToDomainDeltas_CanonicalOrderAndThreshold(t *testing.T) {
 		t.Errorf("expected canonical domain names to be populated: %+v", deltas)
 	}
 }
+
+func TestBuildProficiencyHistoryResponse_EmptyAndPopulatedSteps(t *testing.T) {
+	emptyResp := BuildProficiencyHistoryResponse("user-empty", nil, nil, 70.0)
+	if emptyResp.UserID != "user-empty" || emptyResp.Threshold != 70.0 || emptyResp.Steps == nil || len(emptyResp.Steps) != 0 {
+		t.Fatalf("expected non-nil empty steps slice, got %+v", emptyResp)
+	}
+
+	t0 := time.Date(2026, 12, 2, 8, 0, 0, 0, time.UTC)
+	t1 := time.Date(2026, 12, 2, 9, 0, 0, 0, time.UTC)
+	b1 := 50.0
+	b4 := 40.0
+	rows := []models.UserProficiencyHistory{
+		{UserID: "u-1", SessionID: "pre-1", EventType: "pre_test", StepIndex: 0, DomainID: "domain4", ScoreAfter: 40, Delta: 0, RecordedAt: t0},
+		{UserID: "u-1", SessionID: "pre-1", EventType: "pre_test", StepIndex: 0, DomainID: "domain1", ScoreAfter: 50, Delta: 0, RecordedAt: t0},
+		{UserID: "u-1", SessionID: "sim-1", EventType: "scenario", StepIndex: 1, DomainID: "domain4", ScoreBefore: &b4, ScoreAfter: 58, Delta: 18, RecordedAt: t1},
+		{UserID: "u-1", SessionID: "sim-1", EventType: "scenario", StepIndex: 1, DomainID: "domain1", ScoreBefore: &b1, ScoreAfter: 50, Delta: 0, RecordedAt: t1},
+	}
+	meta := map[string]ScenarioStepMeta{
+		"sim-1": {
+			ScenarioID:       "sc-1",
+			ScenarioTitle:    "Suspicious PowerShell",
+			ScenarioTitleTH:  "พบ PowerShell น่าสงสัย",
+			TargetedDomainID: "domain2",
+		},
+	}
+
+	resp := BuildProficiencyHistoryResponse("u-1", rows, meta, 70.0)
+	if len(resp.Steps) != 2 {
+		t.Fatalf("expected 2 steps, got %d", len(resp.Steps))
+	}
+	if resp.Steps[0].Label != "Pre-Test" || resp.Steps[0].Domains[0].DomainID != "domain1" || resp.Steps[0].Domains[1].DomainID != "domain4" {
+		t.Fatalf("unexpected step 0: %+v", resp.Steps[0])
+	}
+	s1 := resp.Steps[1]
+	if s1.Label != "S1" || s1.ScenarioTitle != "Suspicious PowerShell" || s1.ScenarioTitleTH != "พบ PowerShell น่าสงสัย" {
+		t.Fatalf("unexpected step 1 metadata: %+v", s1)
+	}
+	// AffectedDomainIDs should be canonical union of targeted (domain2) + non-zero delta (domain4)
+	if len(s1.AffectedDomainIDs) != 2 || s1.AffectedDomainIDs[0] != "domain2" || s1.AffectedDomainIDs[1] != "domain4" {
+		t.Fatalf("unexpected affected_domain_ids: %v", s1.AffectedDomainIDs)
+	}
+}

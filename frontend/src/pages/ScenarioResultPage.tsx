@@ -3,7 +3,12 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import { CheckCircle2, XCircle, ChevronRight, Award, ShieldAlert, ShieldCheck, Loader2, MessageSquare, Plus, Search, BookOpen } from "lucide-react";
 import DomainBreakdown, { type DomainStatus } from "../components/DomainBreakdown";
-import type { DomainProficiencyDelta } from "../lib/proficiencyHistory";
+import ProficiencyHistoryChart from "../components/ProficiencyHistoryChart";
+import type {
+  DomainProficiencyDelta,
+  ProficiencyHistoryResponse,
+  ProficiencyHistoryStep,
+} from "../lib/proficiencyHistory";
 import ScenarioProgress from "../components/ScenarioProgress";
 import { useI18n } from "../i18n";
 import { resolveScenarioLocale } from "../i18n/format";
@@ -181,6 +186,8 @@ export default function ScenarioResultPage() {
   const [linkedThreads, setLinkedThreads] = useState<any[]>([]);
   const [threadsLoading, setThreadsLoading] = useState(false);
   const [backfillingTranslation, setBackfillingTranslation] = useState(false);
+  const [historySteps, setHistorySteps] = useState<ProficiencyHistoryStep[]>([]);
+  const [historyThreshold, setHistoryThreshold] = useState(70);
 
   const localeRef = useRef(locale);
   useEffect(() => {
@@ -200,10 +207,21 @@ export default function ScenarioResultPage() {
         }
 
         const requestLocale = localeRef.current;
-        // 1. Fetch result payload directly from backend evaluation endpoint
-        const res = await axios.get(`/api/simulation/result/${id}`, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        // 1. Fetch result payload and proficiency timeline in parallel
+        const [res, historySettled] = await Promise.all([
+          axios.get(`/api/simulation/result/${id}`, {
+            headers: { Authorization: `Bearer ${token}` }
+          }),
+          axios.get<ProficiencyHistoryResponse>("/api/simulation/proficiency-history", {
+            headers: { Authorization: `Bearer ${token}` }
+          }).catch(() => null),
+        ]);
+        if (historySettled?.data) {
+          setHistorySteps(Array.isArray(historySettled.data.steps) ? historySettled.data.steps : []);
+          if (typeof historySettled.data.threshold === "number") {
+            setHistoryThreshold(historySettled.data.threshold);
+          }
+        }
 
         if (requestLocale === "th" && id) {
           attemptedThSessionRef.current = id;
@@ -368,6 +386,14 @@ export default function ScenarioResultPage() {
   const localizedTpFpExplanation =
     localizedScenario.tp_fp_explanation || result.tp_fp_explanation;
 
+  const activeHistoryStep = historySteps.find((s) => s.session_id === session.session_id);
+  const highlightedDomains =
+    activeHistoryStep?.affected_domain_ids && activeHistoryStep.affected_domain_ids.length > 0
+      ? activeHistoryStep.affected_domain_ids
+      : scenario.domain_id
+        ? [scenario.domain_id]
+        : [];
+
   const showEvidenceReview = hasEvidenceReview(result, session);
   const initialLogs: TelemetryLog[] = Array.isArray(scenario.initial_logs)
     ? scenario.initial_logs
@@ -443,6 +469,14 @@ export default function ScenarioResultPage() {
 
           {/* Domain Breakdown */}
           <DomainBreakdown domains={domainProficiencies} title={t("result.updatedDomainProficiency")} />
+
+          {/* Historical Proficiency Trend Chart */}
+          <ProficiencyHistoryChart
+            steps={historySteps}
+            threshold={historyThreshold}
+            highlightDomainIds={highlightedDomains}
+            activeStepIndex={activeHistoryStep?.step_index}
+          />
 
           {eligibility.unlockedByCap && (
             <div className="p-3.5 rounded border border-emerald-500/30 bg-emerald-950/20 text-emerald-200 text-xs sm:text-sm leading-relaxed">

@@ -3,9 +3,11 @@ import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { AlertTriangle, BookOpen, CheckCircle, ShieldAlert, Award, PlayCircle, Loader2, ClipboardCheck, ArrowRight } from "lucide-react";
 import DomainBreakdown from "../components/DomainBreakdown";
+import ProficiencyHistoryChart from "../components/ProficiencyHistoryChart";
 import PreTestLevelUpCallout from "../components/PreTestLevelUpCallout";
 import QuestionnairePromptBanner from "../components/QuestionnairePromptBanner";
 import ScenarioProgress from "../components/ScenarioProgress";
+import type { ProficiencyHistoryResponse, ProficiencyHistoryStep } from "../lib/proficiencyHistory";
 import type { QuestionnaireStatusResponse } from "../lib/questionnaire";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError } from "../i18n/format.ts";
@@ -39,6 +41,8 @@ export default function EvaluationPage() {
   const [completedTheoryDomains, setCompletedTheoryDomains] = useState<string[]>([]);
   const [examHistory, setExamHistory] = useState<ExamHistoryResponse | null>(null);
   const [questionnaireStatus, setQuestionnaireStatus] = useState<QuestionnaireStatusResponse | null>(null);
+  const [historySteps, setHistorySteps] = useState<ProficiencyHistoryStep[]>([]);
+  const [historyThreshold, setHistoryThreshold] = useState(70);
   const [errorState, setErrorState] = useState<EvalErrorState>(null);
 
   const navigate = useNavigate();
@@ -52,7 +56,7 @@ export default function EvaluationPage() {
           return;
         }
 
-        const [statusRes, historyRes, qStatusRes] = await Promise.allSettled([
+        const [statusRes, historyRes, qStatusRes, profHistoryRes] = await Promise.allSettled([
           axios.get("/api/simulation/status", {
             headers: { Authorization: `Bearer ${token}` }
           }),
@@ -60,6 +64,9 @@ export default function EvaluationPage() {
             headers: { Authorization: `Bearer ${token}` }
           }),
           axios.get<QuestionnaireStatusResponse>("/api/evaluation/questionnaire/status", {
+            headers: { Authorization: `Bearer ${token}` }
+          }),
+          axios.get<ProficiencyHistoryResponse>("/api/simulation/proficiency-history", {
             headers: { Authorization: `Bearer ${token}` }
           })
         ]);
@@ -69,6 +76,12 @@ export default function EvaluationPage() {
         }
         if (qStatusRes.status === "fulfilled" && qStatusRes.value.data) {
           setQuestionnaireStatus(qStatusRes.value.data);
+        }
+        if (profHistoryRes.status === "fulfilled" && profHistoryRes.value.data) {
+          setHistorySteps(Array.isArray(profHistoryRes.value.data.steps) ? profHistoryRes.value.data.steps : []);
+          if (typeof profHistoryRes.value.data.threshold === "number") {
+            setHistoryThreshold(profHistoryRes.value.data.threshold);
+          }
         }
 
         if (statusRes.status === "rejected") {
@@ -215,6 +228,8 @@ export default function EvaluationPage() {
       </div>
 
       {showLevelUpCallout && <PreTestLevelUpCallout />}
+
+      <ProficiencyHistoryChart steps={historySteps} threshold={historyThreshold} />
 
       <div className="bg-graphite-900 border border-graphite-800/80 p-6 rounded-lg space-y-4">
         <h3 className="text-lg font-semibold flex items-center gap-2 text-white border-b border-graphite-800 pb-3">

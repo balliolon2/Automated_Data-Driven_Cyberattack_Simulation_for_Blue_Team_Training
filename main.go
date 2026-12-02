@@ -284,6 +284,7 @@ func main() {
 			simulation.POST("/select-log/clear", simController.ClearLogSelection)
 			simulation.POST("/submit", simController.SubmitScenario)
 			simulation.GET("/result/:sessionId", simController.GetResult)
+			simulation.GET("/proficiency-history", simController.GetProficiencyHistory)
 		}
 
 		// Protected analytics / research routes

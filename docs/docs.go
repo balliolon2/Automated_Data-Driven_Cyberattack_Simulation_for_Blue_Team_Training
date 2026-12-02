@@ -1805,6 +1805,46 @@ const docTemplate = `{
                 }
             }
         },
+        "/simulation/proficiency-history": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Returns the authenticated learner's chronological proficiency history across Pre-Test and completed Simulation Scenarios with bilingual scenario titles and affected domain IDs.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Simulation"
+                ],
+                "summary": "Get learner's chronological domain proficiency timeline",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ProficiencyHistoryResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/simulation/result/{sessionId}": {
             "get": {
                 "security": [
@@ -4927,6 +4967,71 @@ const docTemplate = `{
                 "pre_score": {
                     "type": "number",
                     "example": 46.7
+                }
+            }
+        },
+        "dto.ProficiencyHistoryResponse": {
+            "type": "object",
+            "properties": {
+                "steps": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.ProficiencyHistoryStepDTO"
+                    }
+                },
+                "threshold": {
+                    "type": "number",
+                    "example": 70
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.ProficiencyHistoryStepDTO": {
+            "type": "object",
+            "properties": {
+                "affected_domain_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "domains": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.DomainProficiencyDeltaDTO"
+                    }
+                },
+                "event_type": {
+                    "type": "string",
+                    "example": "scenario"
+                },
+                "label": {
+                    "type": "string",
+                    "example": "S1"
+                },
+                "recorded_at": {
+                    "type": "string"
+                },
+                "scenario_id": {
+                    "type": "string"
+                },
+                "scenario_title": {
+                    "type": "string"
+                },
+                "scenario_title_th": {
+                    "type": "string"
+                },
+                "session_id": {
+                    "type": "string"
+                },
+                "step_index": {
+                    "type": "integer",
+                    "example": 1
+                },
+                "targeted_domain_id": {
+                    "type": "string"
                 }
             }
         },

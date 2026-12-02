@@ -115,6 +115,28 @@ type DomainProficiencyDeltaDTO struct {
 	Passed      bool     `json:"passed" example:"false"`
 }
 
+// ProficiencyHistoryStepDTO represents one chronological checkpoint (Pre-Test or Scenario S1..SN)
+type ProficiencyHistoryStepDTO struct {
+	StepIndex         int                         `json:"step_index" example:"1"`
+	EventType         string                      `json:"event_type" example:"scenario"`
+	Label             string                      `json:"label" example:"S1"`
+	SessionID         string                      `json:"session_id"`
+	ScenarioID        string                      `json:"scenario_id,omitempty"`
+	ScenarioTitle     string                      `json:"scenario_title,omitempty"`
+	ScenarioTitleTH   string                      `json:"scenario_title_th,omitempty"`
+	TargetedDomainID  string                      `json:"targeted_domain_id,omitempty"`
+	AffectedDomainIDs []string                    `json:"affected_domain_ids,omitempty"`
+	RecordedAt        time.Time                   `json:"recorded_at"`
+	Domains           []DomainProficiencyDeltaDTO `json:"domains"`
+}
+
+// ProficiencyHistoryResponse returns a learner's chronological proficiency timeline
+type ProficiencyHistoryResponse struct {
+	UserID    string                      `json:"user_id"`
+	Threshold float64                     `json:"threshold" example:"70"`
+	Steps     []ProficiencyHistoryStepDTO `json:"steps"`
+}
+
 // SimulationResultResponse contains the detailed retrospective review for a completed scenario
 type SimulationResultResponse struct {
 	Session             any                         `json:"session"`

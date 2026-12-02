@@ -1752,6 +1752,50 @@ definitions:
         example: 46.7
         type: number
     type: object
+  dto.ProficiencyHistoryResponse:
+    properties:
+      steps:
+        items:
+          $ref: '#/definitions/dto.ProficiencyHistoryStepDTO'
+        type: array
+      threshold:
+        example: 70
+        type: number
+      user_id:
+        type: string
+    type: object
+  dto.ProficiencyHistoryStepDTO:
+    properties:
+      affected_domain_ids:
+        items:
+          type: string
+        type: array
+      domains:
+        items:
+          $ref: '#/definitions/dto.DomainProficiencyDeltaDTO'
+        type: array
+      event_type:
+        example: scenario
+        type: string
+      label:
+        example: S1
+        type: string
+      recorded_at:
+        type: string
+      scenario_id:
+        type: string
+      scenario_title:
+        type: string
+      scenario_title_th:
+        type: string
+      session_id:
+        type: string
+      step_index:
+        example: 1
+        type: integer
+      targeted_domain_id:
+        type: string
+    type: object
   dto.QualitativeFeedbackDTO:
     properties:
       additional_comments:
@@ -3854,6 +3898,33 @@ paths:
       security:
       - BearerAuth: []
       summary: Execute and record a telemetry log query
+      tags:
+      - Simulation
+  /simulation/proficiency-history:
+    get:
+      consumes:
+      - application/json
+      description: Returns the authenticated learner's chronological proficiency history
+        across Pre-Test and completed Simulation Scenarios with bilingual scenario
+        titles and affected domain IDs.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ProficiencyHistoryResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get learner's chronological domain proficiency timeline
       tags:
       - Simulation
   /simulation/result/{sessionId}:

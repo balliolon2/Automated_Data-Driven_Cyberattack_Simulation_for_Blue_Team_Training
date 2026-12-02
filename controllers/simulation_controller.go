@@ -1630,6 +1630,33 @@ func (sc *SimulationController) GetResult(c *gin.Context) {
 	))
 }
 
+// GetProficiencyHistory godoc
+// @Summary Get learner's chronological domain proficiency timeline
+// @Description Returns the authenticated learner's chronological proficiency history across Pre-Test and completed Simulation Scenarios with bilingual scenario titles and affected domain IDs.
+// @Tags Simulation
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Success 200 {object} dto.ProficiencyHistoryResponse
+// @Failure 401 {object} dto.ErrorResponse
+// @Failure 500 {object} dto.ErrorResponse
+// @Router /simulation/proficiency-history [get]
+func (sc *SimulationController) GetProficiencyHistory(c *gin.Context) {
+	userID, exists := c.Get("user_id")
+	if !exists {
+		writeSimError(c, http.StatusUnauthorized, "SIM_UNAUTHORIZED", "Unauthorized")
+		return
+	}
+
+	history, err := services.GetUserProficiencyHistory(sc.DB, userID.(string))
+	if err != nil {
+		writeSimError(c, http.StatusInternalServerError, "SIM_HISTORY_LOAD_FAILED", "Failed to load proficiency history")
+		return
+	}
+
+	c.JSON(http.StatusOK, history)
+}
+
 // sanitizeScenario removes answer data and deterministically shuffles Response Actions using sessionID
 func sanitizeScenario(s models.Scenario, sessionID string) ScenarioResponse {
 	seedBase := sessionID

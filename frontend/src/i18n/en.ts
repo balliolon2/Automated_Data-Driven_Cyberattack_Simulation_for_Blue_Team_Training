@@ -1586,4 +1586,15 @@ export const en = {
     NFR_RUN_NOT_FOUND: "Requested NFR evaluation run was not found.",
     INTERNAL_SERVER_ERROR: "An unexpected server error occurred. Please try again.",
   },
+  proficiencyHistory: {
+    title: "Domain Proficiency Trajectory",
+    subtitle: "Progression across Pre-Test baseline and completed simulation scenarios",
+    thresholdLabel: "{{threshold}}% Target",
+    showAll: "Show All",
+    preTestOnlyHint: "Complete simulation scenarios to plot your domain progression over time.",
+    emptyState: "No proficiency history recorded yet. Complete the Pre-Test to establish your baseline.",
+    baselineLabel: "Pre-Test Baseline",
+    viewedStepMarker: "Viewing {{label}}",
+    toggleDomainHint: "Click domains to toggle visibility",
+  },
 } as const;

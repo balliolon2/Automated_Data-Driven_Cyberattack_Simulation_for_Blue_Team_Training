@@ -1588,4 +1588,15 @@ export const th = {
     NFR_RUN_NOT_FOUND: "ไม่พบประวัติการประเมิน NFR ที่ระบุ",
     INTERNAL_SERVER_ERROR: "เกิดข้อผิดพลาดภายในเซิร์ฟเวอร์ กรุณาลองใหม่อีกครั้ง",
   },
+  proficiencyHistory: {
+    title: "เส้นทางพัฒนาการความเชี่ยวชาญรายโดเมน",
+    subtitle: "ติดตามแนวโน้มคะแนนตั้งแต่ Pre-Test จนถึงสถานการณ์จำลองที่ทำเสร็จสิ้น",
+    thresholdLabel: "เกณฑ์ {{threshold}}%",
+    showAll: "แสดงทั้งหมด",
+    preTestOnlyHint: "ทำสถานการณ์จำลองเพื่อเริ่มบันทึกเส้นกราฟพัฒนาการรายโดเมน",
+    emptyState: "ยังไม่มีประวัติคะแนนความเชี่ยวชาญ กรุณาทำ Pre-Test เพื่อสร้างฐานคะแนนเริ่มต้น",
+    baselineLabel: "ฐานคะแนน Pre-Test",
+    viewedStepMarker: "กำลังดู {{label}}",
+    toggleDomainHint: "คลิกชื่อโดเมนเพื่อซ่อนหรือแสดงเส้นกราฟ",
+  },
 } as const satisfies TranslationDictionary;
