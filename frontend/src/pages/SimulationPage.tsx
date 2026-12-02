@@ -8,6 +8,9 @@ import ResponsePanel from "../components/ResponsePanel";
 import ScenarioLoadingState from "../components/ScenarioLoadingState";
 import ScenarioProgress from "../components/ScenarioProgress";
 import SimulationBeginnerGuide from "../components/SimulationBeginnerGuide";
+import BeginnerGlossaryText from "../components/BeginnerGlossaryText";
+import TrainingLevelBadge from "../components/TrainingLevelBadge";
+import type { TrainingDifficultyLevel } from "../lib/trainingConfig";
 import { buildInvestigationShortcuts } from "../lib/siemShortcuts";
 import { useI18n } from "../i18n";
 import { resolveApiError, resolveScenarioLocale } from "../i18n/format";
@@ -43,6 +46,7 @@ interface SimulationSession {
   session_id: string;
   user_id: string;
   scenario_id: string;
+  difficulty_level?: TrainingDifficultyLevel;
   status: string;
   generation_type?: string;
   fallback_reason?: string;
@@ -98,6 +102,7 @@ export default function SimulationPage() {
   const [completedScenarios, setCompletedScenarios] = useState<number | null>(null);
   const [maxScenarios, setMaxScenarios] = useState<number | null>(null);
   const [currentScenarioNumber, setCurrentScenarioNumber] = useState<number | null>(null);
+  const [trainingLevel, setTrainingLevel] = useState<TrainingDifficultyLevel | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
@@ -240,6 +245,9 @@ export default function SimulationPage() {
     completed_scenarios?: unknown;
     max_scenarios?: unknown;
     current_scenario_number?: unknown;
+    training_level?: unknown;
+    session?: { difficulty_level?: unknown } | null;
+    scenario?: { difficulty_level?: unknown } | null;
   } | null | undefined) => {
     if (!data) return;
     if (typeof data.completed_scenarios === "number") {
@@ -250,6 +258,17 @@ export default function SimulationPage() {
     }
     if (typeof data.current_scenario_number === "number") {
       setCurrentScenarioNumber(data.current_scenario_number);
+    }
+    const candidateLevel =
+      data.training_level ??
+      data.session?.difficulty_level ??
+      data.scenario?.difficulty_level;
+    if (
+      candidateLevel === "beginner" ||
+      candidateLevel === "intermediate" ||
+      candidateLevel === "advanced"
+    ) {
+      setTrainingLevel(candidateLevel);
     }
   };
 
@@ -607,6 +626,14 @@ export default function SimulationPage() {
     initial_logs: scenario.initial_logs,
   });
 
+  const activeTrackLevel: TrainingDifficultyLevel =
+    trainingLevel ||
+    (session.difficulty_level === "beginner" ||
+    session.difficulty_level === "intermediate" ||
+    session.difficulty_level === "advanced"
+      ? session.difficulty_level
+      : "advanced");
+
   return (
     <div className="space-y-6">
       {/* Simulation Header */}
@@ -616,6 +643,8 @@ export default function SimulationPage() {
             <span className="px-2.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
               {t("simulation.activeIncidentBadge")}
             </span>
+
+            <TrainingLevelBadge level={activeTrackLevel} />
 
             {session.generation_type === "ai_generated" ? (
               <span className="px-2.5 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5 shadow-sm shadow-cyan-500/10">
@@ -731,7 +760,9 @@ export default function SimulationPage() {
                     .map((para) => para.trim())
                     .filter(Boolean)
                     .map((para, idx) => (
-                      <p key={idx}>{para}</p>
+                      <p key={idx}>
+                        <BeginnerGlossaryText text={para} enabled={activeTrackLevel === "beginner"} />
+                      </p>
                     ))}
                 </div>
               </div>

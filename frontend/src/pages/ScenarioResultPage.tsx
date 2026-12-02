@@ -10,6 +10,8 @@ import type {
   ProficiencyHistoryStep,
 } from "../lib/proficiencyHistory";
 import ScenarioProgress from "../components/ScenarioProgress";
+import TrainingLevelBadge from "../components/TrainingLevelBadge";
+import type { TrainingDifficultyLevel } from "../lib/trainingConfig";
 import { useI18n } from "../i18n";
 import { resolveScenarioLocale } from "../i18n/format";
 import { resolvePostTestEligibility, type SimulationStatusEligibilityInput } from "../lib/postTestUnlock";
@@ -51,6 +53,7 @@ interface ResponseActionResult {
 interface SimulationSession {
   session_id: string;
   scenario_id: string;
+  difficulty_level?: TrainingDifficultyLevel;
   status: string;
   final_score: number;
   skill_gap: any;
@@ -182,6 +185,7 @@ export default function ScenarioResultPage() {
     completed_scenarios?: number;
     max_scenarios?: number;
     scenario_order_number?: number;
+    training_level?: TrainingDifficultyLevel;
   }>({});
   const [linkedThreads, setLinkedThreads] = useState<any[]>([]);
   const [threadsLoading, setThreadsLoading] = useState(false);
@@ -260,6 +264,16 @@ export default function ScenarioResultPage() {
             typeof res.data.scenario_order_number === "number"
               ? res.data.scenario_order_number
               : undefined,
+          training_level:
+            res.data.training_level === "beginner" ||
+            res.data.training_level === "intermediate" ||
+            res.data.training_level === "advanced"
+              ? res.data.training_level
+              : res.data.session?.difficulty_level === "beginner" ||
+                  res.data.session?.difficulty_level === "intermediate" ||
+                  res.data.session?.difficulty_level === "advanced"
+                ? res.data.session.difficulty_level
+                : undefined,
         });
 
         // 2. Fetch the simulation status to see if training is still needed
@@ -413,12 +427,23 @@ export default function ScenarioResultPage() {
         ? result.findings_points + result.evidence_penalty
         : null;
 
+  const activeTrackLevel: TrainingDifficultyLevel =
+    resultProgress.training_level ||
+    (session.difficulty_level === "beginner" ||
+    session.difficulty_level === "intermediate" ||
+    session.difficulty_level === "advanced"
+      ? session.difficulty_level
+      : "advanced");
+
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Page Header */}
       <div className="text-center space-y-2 max-w-2xl mx-auto">
         <div className="inline-flex items-center justify-center p-3 rounded-md bg-graphite-900 border border-graphite-800 text-white mb-2">
           <Award className="w-6 h-6" />
+        </div>
+        <div className="flex justify-center">
+          <TrainingLevelBadge level={activeTrackLevel} />
         </div>
         <h1 className="text-3xl font-bold tracking-tight text-white">{t("result.pageTitle")}</h1>
         <p className="text-sm sm:text-base text-graphite-300 font-mono">
