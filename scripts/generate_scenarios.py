@@ -1331,6 +1331,17 @@ if __name__ == "__main__":
         print(str(exc), file=sys.stderr)
         sys.exit(1)
 
+    for s in scs:
+        s.setdefault("difficulty_level", "advanced")
+
+    script_dir = Path(__file__).resolve().parent
+    for extra_name in ("scenarios_beginner.json", "scenarios_intermediate.json"):
+        extra_path = script_dir / extra_name
+        if extra_path.is_file():
+            with extra_path.open("r", encoding="utf-8") as ef:
+                extra_scenarios = json.load(ef)
+            scs.extend(extra_scenarios)
+
     with open("scenarios_seed.json", "w", encoding="utf-8") as f:
         json.dump(scs, f, indent=2, ensure_ascii=False)
     translated_count = sum(1 for s in scs if isinstance(s.get("translations"), dict) and s["translations"].get("th"))

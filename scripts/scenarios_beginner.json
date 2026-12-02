@@ -1,0 +1,2356 @@
+[
+  {
+    "title": "Leaked Password Login Alert from Unknown Country",
+    "description": "You are helping check a security alert for student laptop LAB-PC04 during a weekday morning.\n\nThe login system shows someone signed in to niran's account from an unfamiliar external IP 203.0.113.45 without any multi-factor authentication (MFA) check.\n\nIf an outsider guessed or bought niran's leaked password, they could read private school files; however, if niran is using a new travel connection, locking the account right away might block their classwork—check the logs first.",
+    "domain_id": "domain1",
+    "difficulty": 1,
+    "difficulty_level": "beginner",
+    "mitre_technique": "T1078",
+    "is_true_positive": true,
+    "tp_fp_explanation": "This is a True Positive because niran's account was accessed from an unknown external IP 203.0.113.45 after a password-leak warning and without MFA protection.",
+    "source_ref": "[R11] CISA Secure Our World — Turn On Multifactor Authentication",
+    "source_url": "https://www.cisa.gov/secure-our-world/turn-mfa",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T09:00:00Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "LAB-PC01",
+        "src_ip": "10.10.1.11",
+        "user": "system",
+        "message": "Morning classroom computer check completed normally on LAB-PC01"
+      },
+      {
+        "timestamp": "2026-12-01T09:01:10Z",
+        "source": "account_guard",
+        "severity": "warning",
+        "host": "LAB-PC04",
+        "src_ip": "203.0.113.45",
+        "user": "niran",
+        "message": "Password for niran matched a known public data leak list"
+      },
+      {
+        "timestamp": "2026-12-01T09:02:05Z",
+        "source": "wifi_portal",
+        "severity": "info",
+        "host": "LAB-PC02",
+        "src_ip": "10.10.1.12",
+        "user": "suda",
+        "message": "Normal student sign-in completed for suda on LAB-PC02"
+      },
+      {
+        "timestamp": "2026-12-01T09:03:20Z",
+        "source": "auth_log",
+        "severity": "high",
+        "host": "LAB-PC04",
+        "src_ip": "203.0.113.45",
+        "user": "niran",
+        "message": "Successful login for niran from unknown country IP 203.0.113.45 (MFA disabled)"
+      },
+      {
+        "timestamp": "2026-12-01T09:04:15Z",
+        "source": "file_audit",
+        "severity": "high",
+        "host": "LAB-PC04",
+        "src_ip": "203.0.113.45",
+        "user": "niran",
+        "message": "Private folder ClassProjects opened and downloaded from 203.0.113.45"
+      },
+      {
+        "timestamp": "2026-12-01T09:05:00Z",
+        "source": "printer_service",
+        "severity": "info",
+        "host": "PRINT-01",
+        "src_ip": "10.10.1.50",
+        "user": "teacher_a",
+        "message": "Routine homework printout finished on PRINT-01"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "b1_f1",
+          "description": "Account password matched a public leak and logged in from 203.0.113.45 without MFA",
+          "domain_id": "domain1",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            3
+          ],
+          "verdict_support": "malicious",
+          "explanation": "A leaked password combined with a login from an unknown country without MFA confirms account takeover."
+        },
+        {
+          "id": "b1_f2",
+          "description": "External IP 203.0.113.45 downloaded niran's private ClassProjects folder",
+          "domain_id": "domain1",
+          "points": 10,
+          "evidence_log_indices": [
+            4
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Immediate file download from the suspicious IP shows active unauthorized data access."
+        }
+      ],
+      "noise_log_indices": [
+        0,
+        2,
+        5
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "b1_c1",
+          "label": "Lock niran's account and sign out all active sessions on LAB-PC04",
+          "is_correct": true,
+          "domain_id": "domain1",
+          "points": 10,
+          "explanation": "Immediately stops the stranger at 203.0.113.45 from using the account."
+        },
+        {
+          "id": "b1_c2",
+          "label": "Leave niran signed in and check again tomorrow morning",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Waiting gives the attacker more time to steal files."
+        },
+        {
+          "id": "b1_c3",
+          "label": "Unplug every computer in the classroom from wall power",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Unplugging all computers disrupts everyone and does not lock the cloud account."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "b1_e1",
+          "label": "Set a strong unique password for niran and turn on MFA",
+          "is_correct": true,
+          "domain_id": "domain1",
+          "points": 10,
+          "explanation": "Replaces the leaked password and adds a second verification step."
+        },
+        {
+          "id": "b1_e2",
+          "label": "Keep the same password and just rename the user profile",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "The leaked password remains usable if it is not changed."
+        },
+        {
+          "id": "b1_e3",
+          "label": "Delete all security login history records stored on LAB-PC04",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Deleting logs removes helpful evidence without securing the account."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "b1_r1",
+          "label": "Confirm niran can sign in safely with MFA and review recent files",
+          "is_correct": true,
+          "domain_id": "domain1",
+          "points": 10,
+          "explanation": "Verifies safe recovery and checks whether any files were changed."
+        },
+        {
+          "id": "b1_r2",
+          "label": "Turn off MFA prompts so niran logs in with one click",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Disabling MFA leaves the account vulnerable to future password leaks."
+        },
+        {
+          "id": "b1_r3",
+          "label": "Post niran's new password in the classroom chat group",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Sharing passwords publicly creates a new security breach."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การแจ้งเตือนเข้าสู่ระบบด้วยรหัสผ่านที่รั่วไหลจากต่างประเทศ",
+        "description": "คุณกำลังช่วยตรวจสอบการแจ้งเตือนความปลอดภัยของเครื่อง LAB-PC04 ในช่วงเช้าวันเรียน\n\nระบบพบการเข้าสู่ระบบบัญชี niran จาก IP ภายนอกที่ไม่คุ้นเคย 203.0.113.45 โดยไม่มีการยืนยันตัวตนสองชั้น (MFA)\n\nหากผู้ไม่หวังดีนำรหัสผ่านที่รั่วไหลมาใช้ อาจเข้าถึงไฟล์เรียนส่วนตัวได้ แต่หาก niran เชื่อมต่อผ่านเน็ตเดินทางใหม่ การล็อกบัญชีทันทีอาจขัดจังหวะการเรียน—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น True Positive เนื่องจากบัญชี niran ถูกเข้าสู่ระบบจาก IP ต่างประเทศ 203.0.113.45 หลังมีคำเตือนรหัสผ่านรั่วไหลและไม่มี MFA ป้องกัน",
+        "findings": {
+          "b1_f1": {
+            "description": "รหัสผ่านตรงกับรายการข้อมูลรั่วไหลและมีการล็อกอินจาก 203.0.113.45 โดยไม่มี MFA",
+            "explanation": "รหัสผ่านที่รั่วไหลร่วมกับการล็อกอินจากต่างประเทศโดยไม่มี MFA ยืนยันว่าบัญชีถูกยึด"
+          },
+          "b1_f2": {
+            "description": "IP ภายนอก 203.0.113.45 ดาวน์โหลดโฟลเดอร์ส่วนตัว ClassProjects ของ niran",
+            "explanation": "การดาวน์โหลดไฟล์ทันทีจาก IP น่าสงสัยแสดงถึงการเข้าถึงข้อมูลโดยไม่ได้รับอนุญาต"
+          }
+        },
+        "playbook_steps": {
+          "b1_c1": {
+            "label": "ล็อกบัญชี niran และออกจากระบบทุกเซสชันบน LAB-PC04",
+            "explanation": "หยุดผู้ไม่หวังดีจาก 203.0.113.45 ไม่ให้ใช้งานบัญชีต่อได้ทันที"
+          },
+          "b1_c2": {
+            "label": "ปล่อยให้ niran ล็อกอินค้างไว้แล้วค่อยตรวจใหม่พรุ่งนี้เช้า",
+            "explanation": "การรอจะเปิดโอกาสให้ผู้โจมตีขโมยไฟล์เพิ่ม"
+          },
+          "b1_c3": {
+            "label": "ถอดปลั๊กคอมพิวเตอร์ทุกเครื่องในห้องเรียนทันที",
+            "explanation": "กระทบผู้เรียนทุกคนและไม่ได้ล็อกบัญชีออนไลน์"
+          },
+          "b1_e1": {
+            "label": "ตั้งรหัสผ่านใหม่ที่แข็งแรงไม่ซ้ำใครและเปิดใช้งาน MFA",
+            "explanation": "เปลี่ยนรหัสที่รั่วไหลและเพิ่มการยืนยันตัวตนชั้นที่สอง"
+          },
+          "b1_e2": {
+            "label": "ใช้รหัสผ่านเดิมต่อและเปลี่ยนแค่ชื่อโปรไฟล์ผู้ใช้",
+            "explanation": "รหัสผ่านเดิมยังคงถูกนำไปใช้ซ้ำได้"
+          },
+          "b1_e3": {
+            "label": "ลบประวัติการเข้าสู่ระบบทั้งหมดบน LAB-PC04",
+            "explanation": "การลบ Log ทำลายหลักฐานโดยไม่ได้ช่วยป้องกันบัญชี"
+          },
+          "b1_r1": {
+            "label": "ยืนยันว่า niran เข้าใช้งานด้วย MFA ได้อย่างปลอดภัยและตรวจไฟล์ล่าสุด",
+            "explanation": "ตรวจยืนยันการกู้คืนอย่างปลอดภัยและเช็กความสมบูรณ์ของไฟล์"
+          },
+          "b1_r2": {
+            "label": "ปิดการถาม MFA เพื่อให้นิรันดร์ล็อกอินได้ในคลิกเดียว",
+            "explanation": "การปิด MFA ทำให้บัญชีเสี่ยงต่อการถูกยึดซ้ำ"
+          },
+          "b1_r3": {
+            "label": "ส่งรหัสผ่านใหม่ของ niran ลงในกลุ่มแชทห้องเรียน",
+            "explanation": "การเปิดเผยรหัสผ่านในแชททำให้ข้อมูลรั่วไหลซ้ำ"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Authorized Password Reset and MFA Setup on Known Device",
+    "description": "You are reviewing an account activity notice for staff member somsak on OFFICE-PC02.\n\nThe alert flagged a password change and new authenticator app setup from internal office IP 10.10.2.20.\n\nIf an attacker changed somsak's password, they could lock somsak out; however, if somsak requested help from IT support to turn on MFA, blocking the account would interrupt daily office work—check the logs first.",
+    "domain_id": "domain1",
+    "difficulty": 1,
+    "difficulty_level": "beginner",
+    "is_true_positive": false,
+    "tp_fp_explanation": "This is a False Positive because IT helpdesk ticket HD-204 confirms somsak reset the password and enabled MFA from their regular office computer 10.10.2.20.",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T10:10:00Z",
+        "source": "it_helpdesk",
+        "severity": "info",
+        "host": "OFFICE-PC02",
+        "src_ip": "10.10.2.20",
+        "user": "somsak",
+        "message": "Helpdesk ticket HD-204 approved: somsak scheduled MFA enrollment with IT support"
+      },
+      {
+        "timestamp": "2026-12-01T10:11:15Z",
+        "source": "auth_log",
+        "severity": "info",
+        "host": "OFFICE-PC02",
+        "src_ip": "10.10.2.20",
+        "user": "somsak",
+        "message": "Password updated by somsak from known office workstation OFFICE-PC02 (10.10.2.20)"
+      },
+      {
+        "timestamp": "2026-12-01T10:12:00Z",
+        "source": "auth_log",
+        "severity": "warning",
+        "host": "OFFICE-PC02",
+        "src_ip": "10.10.2.20",
+        "user": "somsak",
+        "message": "New MFA authenticator app registered for somsak"
+      },
+      {
+        "timestamp": "2026-12-01T10:13:10Z",
+        "source": "wifi_portal",
+        "severity": "info",
+        "host": "OFFICE-PC05",
+        "src_ip": "10.10.2.25",
+        "user": "malee",
+        "message": "Routine morning sign-in completed for malee on OFFICE-PC05"
+      },
+      {
+        "timestamp": "2026-12-01T10:14:00Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "OFFICE-PC01",
+        "src_ip": "10.10.2.10",
+        "user": "system",
+        "message": "Daily workstation health check passed on OFFICE-PC01"
+      },
+      {
+        "timestamp": "2026-12-01T10:14:005Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "SYS-MON-01",
+        "src_ip": "10.10.0.99",
+        "user": "system",
+        "message": "Routine background clock and network status check normal (#2)"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "b2_f1",
+          "description": "Helpdesk ticket HD-204 confirms somsak scheduled the MFA setup",
+          "domain_id": "domain1",
+          "points": 10,
+          "evidence_log_indices": [
+            0
+          ],
+          "verdict_support": "benign",
+          "explanation": "The documented IT helpdesk ticket proves the activity was planned and authorized."
+        },
+        {
+          "id": "b2_f2",
+          "description": "Password reset and MFA registration came from somsak's regular office IP 10.10.2.20",
+          "domain_id": "domain1",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2
+          ],
+          "verdict_support": "benign",
+          "explanation": "Both events originated from the trusted office computer matching ticket HD-204."
+        }
+      ],
+      "noise_log_indices": [
+        3,
+        4,
+        5
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "b2_c1",
+          "label": "Confirm ticket HD-204 with IT support and keep somsak's account active",
+          "is_correct": true,
+          "domain_id": "domain1",
+          "points": 10,
+          "explanation": "Verifying the helpdesk ticket avoids disrupting legitimate work."
+        },
+        {
+          "id": "b2_c2",
+          "label": "Lock somsak's account immediately and disconnect OFFICE-PC02 from Wi-Fi",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Locking a verified user account causes unnecessary downtime."
+        },
+        {
+          "id": "b2_c3",
+          "label": "Block the entire internal office network 10.10.2.0/24 for everyone",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Blocking the whole office subnet halts all staff operations."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "b2_e1",
+          "label": "Close the alert as a False Positive with reference to ticket HD-204",
+          "is_correct": true,
+          "domain_id": "domain1",
+          "points": 10,
+          "explanation": "Documents why the alert was safe and improves alert accuracy."
+        },
+        {
+          "id": "b2_e2",
+          "label": "Remove somsak's newly registered MFA authenticator app from settings",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Removing MFA weakens somsak's account security."
+        },
+        {
+          "id": "b2_e3",
+          "label": "Wipe and reinstall OFFICE-PC02 from scratch right away",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "There is no malware or intrusion on OFFICE-PC02."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "b2_r1",
+          "label": "Verify somsak's new MFA login works smoothly and resume normal monitoring",
+          "is_correct": true,
+          "domain_id": "domain1",
+          "points": 10,
+          "explanation": "Ensures smooth user experience with stronger MFA protection active."
+        },
+        {
+          "id": "b2_r2",
+          "label": "Disable all future password-change security alerts on the system permanently",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Turning off all alerts would blind the team to real attacks."
+        },
+        {
+          "id": "b2_r3",
+          "label": "Ask somsak to switch back to their old password",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Reverting to an older password reduces security."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การเปลี่ยนรหัสผ่านและตั้งค่า MFA ที่ได้รับอนุญาตบนอุปกรณ์เดิม",
+        "description": "คุณกำลังตรวจสอบแจ้งเตือนการใช้งานบัญชีของ somsak บนเครื่อง OFFICE-PC02\n\nระบบแจ้งเตือนว่ามีการเปลี่ยนรหัสผ่านและลงทะเบียนแอป MFA ใหม่จาก IP ภายในสำนักงาน 10.10.2.20\n\nหากผู้ไม่หวังดีเปลี่ยนรหัสผ่าน somsak อาจถูกล็อกออกจากบัญชี แต่หาก somsak ติดต่อทีม IT เพื่อเปิดใช้ MFA จริง การล็อกบัญชีจะกระทบงานประจำวัน—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น False Positive เนื่องจากใบคำขอ IT HD-204 ยืนยันว่า somsak เปลี่ยนรหัสผ่านและเปิด MFA จากเครื่องสำนักงานปกติ 10.10.2.20",
+        "findings": {
+          "b2_f1": {
+            "description": "ใบคำขอ IT HD-204 ยืนยันว่า somsak นัดหมายตั้งค่า MFA ล่วงหน้า",
+            "explanation": "บันทึกจากฝ่าย IT พิสูจน์ว่ากิจกรรมนี้ได้รับอนุญาตตามแผน"
+          },
+          "b2_f2": {
+            "description": "การเปลี่ยนรหัสผ่านและลงทะเบียน MFA เกิดจาก IP สำนักงาน 10.10.2.20",
+            "explanation": "เหตุการณ์ทั้งหมดมาจากเครื่องที่เชื่อถือได้ตรงตามใบคำขอ HD-204"
+          }
+        },
+        "playbook_steps": {
+          "b2_c1": {
+            "label": "ตรวจสอบยืนยันใบคำขอ HD-204 กับทีม IT และปล่อยให้บัญชี somsak ใช้งานต่อ",
+            "explanation": "การยืนยันใบคำขอช่วยป้องกันไม่ให้กระทบงานปกติ"
+          },
+          "b2_c2": {
+            "label": "ล็อกบัญชี somsak ทันทีและตัดเน็ต OFFICE-PC02",
+            "explanation": "การล็อกบัญชีที่ถูกต้องทำให้พนักงานทำงานไม่ได้โดยไม่จำเป็น"
+          },
+          "b2_c3": {
+            "label": "บล็อกเครือข่ายสำนักงานทั้งหมด 10.10.2.0/24",
+            "explanation": "การบล็อกทั้งเครือข่ายทำให้ทุกคนทำงานไม่ได้"
+          },
+          "b2_e1": {
+            "label": "ปิดการแจ้งเตือนนี้เป็น False Positive พร้อมอ้างอิงใบคำขอ HD-204",
+            "explanation": "บันทึกหลักฐานยืนยันความปลอดภัยและช่วยให้ระบบแจ้งเตือนแม่นยำขึ้น"
+          },
+          "b2_e2": {
+            "label": "ลบแอป MFA ที่ somsak เพิ่งลงทะเบียนออก",
+            "explanation": "การลบ MFA ทำให้บัญชีของ somsak ปลอดภัยน้อยลง"
+          },
+          "b2_e3": {
+            "label": "ล้างเครื่องและติดตั้งระบบ OFFICE-PC02 ใหม่ทั้งหมด",
+            "explanation": "ไม่มีหลักฐานมัลแวร์หรือการบุกรุกบนเครื่องนี้"
+          },
+          "b2_r1": {
+            "label": "ตรวจยืนยันว่า somsak ล็อกอินด้วย MFA ได้ราบรื่นและเฝ้าระวังตามปกติ",
+            "explanation": "ช่วยให้ใช้งานได้ต่อเนื่องพร้อมความปลอดภัยที่สูงขึ้น"
+          },
+          "b2_r2": {
+            "label": "ปิดการแจ้งเตือนการเปลี่ยนรหัสผ่านทั้งหมดถาวร",
+            "explanation": "จะทำให้มองไม่เห็นการโจมตีจริงในอนาคต"
+          },
+          "b2_r3": {
+            "label": "ขอให้ somsak เปลี่ยนกลับไปใช้รหัสผ่านเดิม",
+            "explanation": "การใช้รหัสผ่านเก่าลดความปลอดภัยของบัญชี"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Suspicious Phishing Email Link and Credential Harvest",
+    "description": "You are checking a user report from ploy on DESKTOP-08 after she received an urgent message claiming her school email would expire today.\n\nLogs show ploy clicked a link leading to a fake look-alike website at 198.51.100.88.\n\nIf the link is a phishing trap, ploy's password could be stolen; however, if it was an official IT reminder, blocking the site might prevent students from checking announcements—check the logs first.",
+    "domain_id": "domain2",
+    "difficulty": 1,
+    "difficulty_level": "beginner",
+    "mitre_technique": "T1566",
+    "is_true_positive": true,
+    "tp_fp_explanation": "This is a True Positive because the email came from an external spoofed address and led to a fake login form at 198.51.100.88.",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T11:00:00Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "DESKTOP-01",
+        "src_ip": "10.10.3.10",
+        "user": "system",
+        "message": "Routine email server health check passed"
+      },
+      {
+        "timestamp": "2026-12-01T11:01:20Z",
+        "source": "email_filter",
+        "severity": "warning",
+        "host": "DESKTOP-08",
+        "src_ip": "198.51.100.88",
+        "user": "ploy",
+        "message": "Spoofed urgent email 'Verify account in 1 hour' delivered to ploy"
+      },
+      {
+        "timestamp": "2026-12-01T11:02:10Z",
+        "source": "browser_guard",
+        "severity": "high",
+        "host": "DESKTOP-08",
+        "src_ip": "198.51.100.88",
+        "user": "ploy",
+        "message": "User ploy clicked fake login page http://school-login-verify.example at 198.51.100.88"
+      },
+      {
+        "timestamp": "2026-12-01T11:03:00Z",
+        "source": "browser_guard",
+        "severity": "high",
+        "host": "DESKTOP-08",
+        "src_ip": "198.51.100.88",
+        "user": "ploy",
+        "message": "Blocked password form submission to untrusted host 198.51.100.88"
+      },
+      {
+        "timestamp": "2026-12-01T11:04:05Z",
+        "source": "wifi_portal",
+        "severity": "info",
+        "host": "DESKTOP-03",
+        "src_ip": "10.10.3.13",
+        "user": "kanya",
+        "message": "Normal library portal login completed for kanya"
+      },
+      {
+        "timestamp": "2026-12-01T11:05:00Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "DESKTOP-04",
+        "src_ip": "10.10.3.14",
+        "user": "system",
+        "message": "Scheduled classroom clock sync completed"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "b3_f1",
+          "description": "Spoofed urgent email tricked ploy into opening fake login site 198.51.100.88",
+          "domain_id": "domain2",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Urgency pressure and a look-alike domain hosted at 198.51.100.88 are classic phishing indicators."
+        },
+        {
+          "id": "b3_f2",
+          "description": "Browser guard blocked ploy's password submission to 198.51.100.88",
+          "domain_id": "domain2",
+          "points": 10,
+          "evidence_log_indices": [
+            3
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Attempting to submit credentials to an untrusted external IP confirms credential harvesting."
+        }
+      ],
+      "noise_log_indices": [
+        0,
+        4,
+        5
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "b3_c1",
+          "label": "Close the fake page on DESKTOP-08 and block 198.51.100.88",
+          "is_correct": true,
+          "domain_id": "domain2",
+          "points": 10,
+          "explanation": "Stops ploy and other users from reaching the phishing site."
+        },
+        {
+          "id": "b3_c2",
+          "label": "Click the link on another computer to see what happens",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Opening phishing links on another PC puts a second device at risk."
+        },
+        {
+          "id": "b3_c3",
+          "label": "Forward the phishing email to the entire school mailing list",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Forwarding the live link spreads the phishing trap to more people."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "b3_e1",
+          "label": "Delete the phishing email, reset ploy's password, and run an antivirus check",
+          "is_correct": true,
+          "domain_id": "domain2",
+          "points": 10,
+          "explanation": "Removes the malicious message and protects ploy's account."
+        },
+        {
+          "id": "b3_e2",
+          "label": "Delete only the browser history without changing ploy's password",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Clearing history does not protect a password that may have been typed."
+        },
+        {
+          "id": "b3_e3",
+          "label": "Uninstall the email app permanently for all students",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Removing email stops legitimate communication unnecessarily."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "b3_r1",
+          "label": "Confirm ploy's account is safe and share tips on checking sender addresses",
+          "is_correct": true,
+          "domain_id": "domain2",
+          "points": 10,
+          "explanation": "Restores safe access and builds awareness against future scams."
+        },
+        {
+          "id": "b3_r2",
+          "label": "Turn off browser phishing protection so warnings do not appear",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Disabling browser guard removes an important safety net."
+        },
+        {
+          "id": "b3_r3",
+          "label": "Add phishing IP 198.51.100.88 to the trusted websites list",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Allowing a phishing IP invites future credential theft."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "ลิงก์อีเมลฟิชชิ่งและการหลอกขโมยรหัสผ่าน",
+        "description": "คุณกำลังตรวจสอบรายงานจาก ploy บนเครื่อง DESKTOP-08 หลังได้รับข้อความเร่งด่วนว่าอีเมลโรงเรียนจะหมดอายุวันนี้\n\nLog แสดงว่า ploy กดลิงก์ไปยังเว็บไซต์ปลอมที่ 198.51.100.88\n\nหากเป็นกับดักฟิชชิ่ง รหัสผ่านของ ploy อาจถูกขโมยได้ แต่หากเป็นประกาศจากทีม IT จริง การบล็อกเว็บอาจทำให้นักเรียนอ่านประกาศไม่ได้—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น True Positive เนื่องจากอีเมลปลอมแปลงผู้ส่งและพาลิงก์ไปยังหน้าล็อกอินปลอมที่ 198.51.100.88",
+        "findings": {
+          "b3_f1": {
+            "description": "อีเมลเร่งด่วนปลอมหลอกให้ ploy เปิดหน้าล็อกอินปลอมที่ 198.51.100.88",
+            "explanation": "การเร่งรัดเวลาและโดเมนที่คล้ายของจริงเป็นสัญญาณฟิชชิ่งชัดเจน"
+          },
+          "b3_f2": {
+            "description": "ตัวป้องกันเบราว์เซอร์บล็อกการส่งรหัสผ่านไปยัง 198.51.100.88",
+            "explanation": "ความพยายามส่งรหัสผ่านไปยัง IP ภายนอกยืนยันการหลอกขโมยข้อมูล"
+          }
+        },
+        "playbook_steps": {
+          "b3_c1": {
+            "label": "ปิดหน้าเว็บปลอมบน DESKTOP-08 และบล็อก IP 198.51.100.88",
+            "explanation": "หยุด ploy และผู้ใช้คนอื่นไม่ให้เข้าถึงเว็บฟิชชิ่ง"
+          },
+          "b3_c2": {
+            "label": "ลองกดลิงก์บนเครื่องอื่นเพื่อดูว่าหน้าเว็บเป็นอย่างไร",
+            "explanation": "ทำให้เครื่องอื่นเสี่ยงติดมัลแวร์หรือถูกหลอกซ้ำ"
+          },
+          "b3_c3": {
+            "label": "ส่งต่ออีเมลฟิชชิ่งให้รายชื่ออีเมลทั้งโรงเรียน",
+            "explanation": "การส่งต่อลิงก์อันตรายจะทำให้คนอื่นหลงเชื่อมากขึ้น"
+          },
+          "b3_e1": {
+            "label": "ลบอีเมลฟิชชิ่ง รีเซ็ตรหัสผ่านของ ploy และสแกนไวรัสบนเครื่อง",
+            "explanation": "กำจัดอีเมลอันตรายและป้องกันบัญชีของ ploy"
+          },
+          "b3_e2": {
+            "label": "ลบเฉพาะประวัติเบราว์เซอร์โดยไม่เปลี่ยนรหัสผ่าน ploy",
+            "explanation": "หากรหัสผ่านถูกกรอกไปแล้ว การลบประวัติไม่ได้ช่วยป้องกัน"
+          },
+          "b3_e3": {
+            "label": "ถอนการติดตั้งแอปอีเมลของนักเรียนทุกคนถาวร",
+            "explanation": "กระทบการสื่อสารปกติโดยไม่จำเป็น"
+          },
+          "b3_r1": {
+            "label": "ยืนยันว่าบัญชี ploy ปลอดภัยและแนะนำวิธีตรวจชื่อผู้ส่งและลิงก์",
+            "explanation": "กู้คืนการใช้งานอย่างปลอดภัยและเพิ่มความระมัดระวัง"
+          },
+          "b3_r2": {
+            "label": "ปิดระบบป้องกันฟิชชิ่งของเบราว์เซอร์ไม่ให้แจ้งเตือนอีก",
+            "explanation": "ทำให้ขาดเกราะป้องกันสำคัญในอนาคต"
+          },
+          "b3_r3": {
+            "label": "เพิ่ม 198.51.100.88 ในรายชื่อเว็บไซต์ที่เชื่อถือได้",
+            "explanation": "เป็นการเปิดทางให้เว็บฟิชชิ่งทำงานได้สะดวก"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Fake Free-PDF Installer Malware Download Warning",
+    "description": "You are reviewing an antivirus warning on LAB-PC09 after a student searched online for a free PDF editor.\n\nLogs show an unsigned installer file FreePDF_Setup.exe downloaded from 198.51.100.112 and tried to run hidden background tasks.\n\nIf the file is malware, it could infect LAB-PC09; however, if it is a safe class tool, deleting it might delay an assignment—check the logs first.",
+    "domain_id": "domain2",
+    "difficulty": 1,
+    "difficulty_level": "beginner",
+    "mitre_technique": "T1204",
+    "is_true_positive": true,
+    "tp_fp_explanation": "This is a True Positive because an untrusted executable downloaded from 198.51.100.112 attempted hidden persistence and was flagged as trojan malware.",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T13:00:00Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "LAB-PC07",
+        "src_ip": "10.10.4.17",
+        "user": "system",
+        "message": "Normal classroom login completed for arun on LAB-PC07"
+      },
+      {
+        "timestamp": "2026-12-01T13:01:10Z",
+        "source": "browser_guard",
+        "severity": "warning",
+        "host": "LAB-PC09",
+        "src_ip": "198.51.100.112",
+        "user": "ton",
+        "message": "Unsigned file FreePDF_Setup.exe downloaded from unknown site 198.51.100.112"
+      },
+      {
+        "timestamp": "2026-12-01T13:02:05Z",
+        "source": "antivirus",
+        "severity": "high",
+        "host": "LAB-PC09",
+        "src_ip": "198.51.100.112",
+        "user": "ton",
+        "message": "Antivirus detected Trojan.Generic inside FreePDF_Setup.exe on LAB-PC09"
+      },
+      {
+        "timestamp": "2026-12-01T13:03:00Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "LAB-PC09",
+        "src_ip": "10.10.4.19",
+        "user": "ton",
+        "message": "Hidden startup task creation blocked by antivirus on LAB-PC09"
+      },
+      {
+        "timestamp": "2026-12-01T13:04:00Z",
+        "source": "printer_service",
+        "severity": "info",
+        "host": "PRINT-02",
+        "src_ip": "10.10.4.50",
+        "user": "system",
+        "message": "Printer paper tray status normal on PRINT-02"
+      },
+      {
+        "timestamp": "2026-12-01T13:04:005Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "SYS-MON-01",
+        "src_ip": "10.10.0.99",
+        "user": "system",
+        "message": "Routine background clock and network status check normal (#4)"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "b4_f1",
+          "description": "Unsigned installer FreePDF_Setup.exe was downloaded from 198.51.100.112",
+          "domain_id": "domain2",
+          "points": 10,
+          "evidence_log_indices": [
+            1
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Downloading unsigned installers from unverified third-party websites is a common malware delivery path."
+        },
+        {
+          "id": "b4_f2",
+          "description": "Antivirus flagged Trojan.Generic and blocked a hidden startup task on LAB-PC09",
+          "domain_id": "domain2",
+          "points": 10,
+          "evidence_log_indices": [
+            2,
+            3
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Trojan detection and hidden startup persistence confirm the file is malicious."
+        }
+      ],
+      "noise_log_indices": [
+        0,
+        4,
+        5
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "b4_c1",
+          "label": "Disconnect LAB-PC09 from the network and keep FreePDF_Setup.exe quarantined",
+          "is_correct": true,
+          "domain_id": "domain2",
+          "points": 10,
+          "explanation": "Prevents malware from spreading or contacting external servers."
+        },
+        {
+          "id": "b4_c2",
+          "label": "Turn off antivirus and run FreePDF_Setup.exe as administrator",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Running trojan malware as admin gives it full control of the PC."
+        },
+        {
+          "id": "b4_c3",
+          "label": "Copy FreePDF_Setup.exe to a USB drive to test on another PC",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Copying malware risks infecting additional computers."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "b4_e1",
+          "label": "Delete FreePDF_Setup.exe permanently and run a full antivirus scan",
+          "is_correct": true,
+          "domain_id": "domain2",
+          "points": 10,
+          "explanation": "Removes the malicious installer and checks for any leftover files."
+        },
+        {
+          "id": "b4_e2",
+          "label": "Rename FreePDF_Setup.exe to notes.txt and leave it in Downloads",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Renaming a malicious file does not remove the threat."
+        },
+        {
+          "id": "b4_e3",
+          "label": "Clear only the recycle bin without running an antivirus scan",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Skips checking whether anything else was installed."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "b4_r1",
+          "label": "Reconnect LAB-PC09 after a clean scan and install approved software only",
+          "is_correct": true,
+          "domain_id": "domain2",
+          "points": 10,
+          "explanation": "Ensures a clean system and guides users to trusted official sources."
+        },
+        {
+          "id": "b4_r2",
+          "label": "Disable browser download warnings so free tools download faster",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Disabling download warnings exposes users to fake installers again."
+        },
+        {
+          "id": "b4_r3",
+          "label": "Allow untrusted download IP 198.51.100.112 in the school web filter",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Unblocking a malware host puts other students at risk."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "คำเตือนมัลแวร์จากตัวติดตั้งโปรแกรม PDF ปลอม",
+        "description": "คุณกำลังตรวจสอบคำเตือนแอนติไวรัสบนเครื่อง LAB-PC09 หลังนักเรียนค้นหาโปรแกรมแก้ไข PDF ฟรีจากอินเทอร์เน็ต\n\nLog แสดงว่าไฟล์ FreePDF_Setup.exe ที่ไม่มีลายเซ็นถูกดาวน์โหลดจาก 198.51.100.112 และพยายามสร้างงานพื้นหลัง\n\nหากไฟล์นี้เป็นมัลแวร์ อาจทำให้ LAB-PC09 ติดเชื้อได้ แต่หากเป็นเครื่องมือเรียนที่ปลอดภัย การลบออกอาจทำให้งานล่าช้า—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น True Positive เนื่องจากไฟล์ติดตั้งที่ไม่น่าเชื่อถือจาก 198.51.100.112 พยายามฝังตัวและถูกตรวจพบว่าเป็น Trojan",
+        "findings": {
+          "b4_f1": {
+            "description": "ไฟล์ FreePDF_Setup.exe ที่ไม่มีลายเซ็นถูกดาวน์โหลดจาก 198.51.100.112",
+            "explanation": "การดาวน์โหลดตัวติดตั้งจากเว็บที่ไม่น่าเชื่อถือเป็นช่องทางแพร่กระจายมัลแวร์ที่พบบ่อย"
+          },
+          "b4_f2": {
+            "description": "แอนติไวรัสตรวจพบ Trojan.Generic และบล็อกการสร้างงานเริ่มต้นระบบแบบซ่อน",
+            "explanation": "การตรวจพบโทรจันและการพยายามฝังตัวอัตโนมัติยืนยันว่าเป็นมัลแวร์จริง"
+          }
+        },
+        "playbook_steps": {
+          "b4_c1": {
+            "label": "ตัดการเชื่อมต่อเน็ตของ LAB-PC09 และกักกันไฟล์ FreePDF_Setup.exe ไว้",
+            "explanation": "ป้องกันไม่ให้มัลแวร์แพร่กระจายหรือเชื่อมต่อภายนอก"
+          },
+          "b4_c2": {
+            "label": "ปิดแอนติไวรัสแล้วกดรัน FreePDF_Setup.exe ด้วยสิทธิ์ผู้ดูแลระบบ",
+            "explanation": "เป็นการเปิดทางให้มัลแวร์ควบคุมเครื่องได้เต็มที่"
+          },
+          "b4_c3": {
+            "label": "คัดลอก FreePDF_Setup.exe ใส่แฟลชไดรฟ์ไปลองเปิดบนเครื่องอื่น",
+            "explanation": "ทำให้เครื่องอื่นเสี่ยงติดมัลแวร์ตามไปด้วย"
+          },
+          "b4_e1": {
+            "label": "ลบ FreePDF_Setup.exe ถาวรและสั่งสแกนไวรัสทั้งเครื่อง",
+            "explanation": "กำจัดตัวติดตั้งอันตรายและตรวจหาไฟล์ตกค้าง"
+          },
+          "b4_e2": {
+            "label": "เปลี่ยนชื่อไฟล์เป็น notes.txt แล้วปล่อยไว้ในโฟลเดอร์ดาวน์โหลด",
+            "explanation": "การเปลี่ยนชื่อไม่ได้ทำให้มัลแวร์หายไป"
+          },
+          "b4_e3": {
+            "label": "ล้างแค่ถังขยะโดยไม่สแกนไวรัส",
+            "explanation": "ไม่สามารถยืนยันได้ว่าไม่มีส่วนประกอบอื่นหลงเหลืออยู่"
+          },
+          "b4_r1": {
+            "label": "ต่อเน็ต LAB-PC09 หลังสแกนสะอาดและแนะนำให้ใช้โปรแกรมจากแหล่งทางการ",
+            "explanation": "คืนเครื่องที่ปลอดภัยและป้องกันการดาวน์โหลดจากเว็บเถื่อนซ้ำ"
+          },
+          "b4_r2": {
+            "label": "ปิดคำเตือนการดาวน์โหลดของเบราว์เซอร์เพื่อให้โหลดได้เร็วขึ้น",
+            "explanation": "ลดการป้องกันและเพิ่มความเสี่ยงในอนาคต"
+          },
+          "b4_r3": {
+            "label": "อนุญาตเว็บ 198.51.100.112 ในตัวกรองอินเทอร์เน็ต",
+            "explanation": "การเปิดให้เข้าเว็บปล่อยมัลแวร์จะทำให้นักเรียนคนอื่นเสี่ยง"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Unsecured Public Wi-Fi and Misconfigured Folder Sharing",
+    "description": "You are checking a security notice for tablet TAB-02 used by kanya at a public cafe.\n\nLogs show TAB-02 connected to an unencrypted public Wi-Fi network at 198.51.100.62 and a private cloud folder was switched to public link access.\n\nIf outsiders can see the shared link, private files could leak; however, if kanya intentionally shared a public poster, locking it might delay group work—check the logs first.",
+    "domain_id": "domain3",
+    "difficulty": 1,
+    "difficulty_level": "beginner",
+    "is_true_positive": true,
+    "tp_fp_explanation": "This is a True Positive because TAB-02 used unencrypted public Wi-Fi and exposed a private StudentRecords folder via an Anyone-with-Link setting.",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T14:00:00Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "TAB-01",
+        "src_ip": "10.10.5.10",
+        "user": "system",
+        "message": "Routine battery and OS check completed on TAB-01"
+      },
+      {
+        "timestamp": "2026-12-01T14:01:20Z",
+        "source": "wifi_guard",
+        "severity": "warning",
+        "host": "TAB-02",
+        "src_ip": "198.51.100.62",
+        "user": "kanya",
+        "message": "Device TAB-02 joined open unencrypted public Wi-Fi (198.51.100.62)"
+      },
+      {
+        "timestamp": "2026-12-01T14:02:15Z",
+        "source": "cloud_drive",
+        "severity": "high",
+        "host": "TAB-02",
+        "src_ip": "198.51.100.62",
+        "user": "kanya",
+        "message": "Folder StudentRecords permission changed from Private to Anyone-with-Link"
+      },
+      {
+        "timestamp": "2026-12-01T14:03:05Z",
+        "source": "cloud_drive",
+        "severity": "high",
+        "host": "TAB-02",
+        "src_ip": "198.51.100.62",
+        "user": "anonymous",
+        "message": "Unauthenticated guest download of StudentRecords from 198.51.100.62"
+      },
+      {
+        "timestamp": "2026-12-01T14:04:00Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "TAB-03",
+        "src_ip": "10.10.5.13",
+        "user": "system",
+        "message": "Normal cloud sync completed on TAB-03"
+      },
+      {
+        "timestamp": "2026-12-01T14:04:005Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "SYS-MON-01",
+        "src_ip": "10.10.0.99",
+        "user": "system",
+        "message": "Routine background clock and network status check normal (#5)"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "b5_f1",
+          "description": "TAB-02 joined open unencrypted Wi-Fi and changed StudentRecords to public link access",
+          "domain_id": "domain3",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Open Wi-Fi and public link permissions expose sensitive files to anyone nearby or with the URL."
+        },
+        {
+          "id": "b5_f2",
+          "description": "Anonymous guest downloaded StudentRecords from 198.51.100.62",
+          "domain_id": "domain3",
+          "points": 10,
+          "evidence_log_indices": [
+            3
+          ],
+          "verdict_support": "malicious",
+          "explanation": "An unauthenticated download confirms that unauthorized access occurred."
+        }
+      ],
+      "noise_log_indices": [
+        0,
+        4,
+        5
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "b5_c1",
+          "label": "Disconnect TAB-02 from public Wi-Fi and disable the public folder link",
+          "is_correct": true,
+          "domain_id": "domain3",
+          "points": 10,
+          "explanation": "Immediately stops public downloads and unsafe network traffic."
+        },
+        {
+          "id": "b5_c2",
+          "label": "Keep the folder public until everyone finishes downloading",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Leaving private records public allows ongoing data exposure."
+        },
+        {
+          "id": "b5_c3",
+          "label": "Erase all apps on TAB-02 without turning off the cloud link",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Wiping the tablet does not revoke the public cloud sharing link."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "b5_e1",
+          "label": "Restrict StudentRecords to invited users only and enable device firewall",
+          "is_correct": true,
+          "domain_id": "domain3",
+          "points": 10,
+          "explanation": "Fixes the misconfigured sharing permission and protects the device."
+        },
+        {
+          "id": "b5_e2",
+          "label": "Turn off HTTPS encryption to make cloud sharing faster",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Turning off HTTPS exposes traffic in plain text."
+        },
+        {
+          "id": "b5_e3",
+          "label": "Rename the folder while keeping Anyone-with-Link turned on",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "The public link still works even if the folder is renamed."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "b5_r1",
+          "label": "Connect via trusted Wi-Fi or VPN and verify folder permissions",
+          "is_correct": true,
+          "domain_id": "domain3",
+          "points": 10,
+          "explanation": "Restores encrypted connectivity and confirms private access."
+        },
+        {
+          "id": "b5_r2",
+          "label": "Remove the screen lock password on TAB-02 for convenience",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Removing screen lock leaves the tablet unprotected if lost."
+        },
+        {
+          "id": "b5_r3",
+          "label": "Share the private folder link on social media",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Posting links publicly defeats access control."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การใช้ Wi-Fi สาธารณะที่ไม่ปลอดภัยและการตั้งค่าแชร์โฟลเดอร์ผิดพลาด",
+        "description": "คุณกำลังตรวจสอบคำเตือนความปลอดภัยของแท็บเล็ต TAB-02 ที่ kanya ใช้งานในร้านกาแฟ\n\nLog แสดงว่า TAB-02 เชื่อมต่อ Wi-Fi สาธารณะที่ไม่เข้ารหัสที่ 198.51.100.62 และมีการเปลี่ยนโฟลเดอร์ส่วนตัวบนคลาวด์เป็นลิงก์สาธารณะ\n\nหากคนภายนอกเห็นลิงก์ดังกล่าว ไฟล์ส่วนตัวอาจรั่วไหลได้ แต่หาก kanya ตั้งใจแชร์โปสเตอร์สาธารณะ การปิดลิงก์อาจทำให้งานกลุ่มล่าช้า—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น True Positive เนื่องจาก TAB-02 ใช้ Wi-Fi ไม่เข้ารหัสและเปิดสิทธิ์โฟลเดอร์ StudentRecords เป็น Anyone-with-Link จนมีบุคคลภายนอกดาวน์โหลดไป",
+        "findings": {
+          "b5_f1": {
+            "description": "TAB-02 ต่อ Wi-Fi สาธารณะไม่เข้ารหัสและเปลี่ยน StudentRecords เป็นลิงก์สาธารณะ",
+            "explanation": "Wi-Fi เปิดร่วมกับสิทธิ์ลิงก์สาธารณะทำให้ใครก็เข้าถึงไฟล์ได้"
+          },
+          "b5_f2": {
+            "description": "มีผู้ใช้งานนิรนามดาวน์โหลด StudentRecords จาก 198.51.100.62",
+            "explanation": "การดาวน์โหลดโดยไม่ยืนยันตัวตนยืนยันว่าข้อมูลถูกเข้าถึงจริง"
+          }
+        },
+        "playbook_steps": {
+          "b5_c1": {
+            "label": "ตัดการเชื่อมต่อ TAB-02 จาก Wi-Fi สาธารณะและปิดลิงก์แชร์สาธารณะ",
+            "explanation": "หยุดการดาวน์โหลดจากภายนอกและการส่งข้อมูลผ่านเครือข่ายไม่ปลอดภัยทันที"
+          },
+          "b5_c2": {
+            "label": "เปิดโฟลเดอร์เป็นสาธารณะไว้ก่อนจนกว่าจะโหลดเสร็จ",
+            "explanation": "เปิดช่องให้ข้อมูลส่วนบุคคลรั่วไหลต่อเนื่อง"
+          },
+          "b5_c3": {
+            "label": "ล้างแอปทั้งหมดบน TAB-02 โดยไม่ปิดลิงก์คลาวด์",
+            "explanation": "ลิงก์สาธารณะบนคลาวด์ยังคงใช้งานได้อยู่"
+          },
+          "b5_e1": {
+            "label": "ตั้งสิทธิ์ StudentRecords ให้เฉพาะผู้ได้รับเชิญและเปิดไฟร์วอลล์อุปกรณ์",
+            "explanation": "แก้สิทธิ์การแชร์ที่ผิดพลาดและเพิ่มความปลอดภัยให้อุปกรณ์"
+          },
+          "b5_e2": {
+            "label": "ปิดการเข้ารหัส HTTPS เพื่อให้ซิงค์ไฟล์เร็วขึ้น",
+            "explanation": "ทำให้ข้อมูลถูกดักฟังได้ง่ายขึ้น"
+          },
+          "b5_e3": {
+            "label": "เปลี่ยนชื่อโฟลเดอร์โดยยังคงสิทธิ์ Anyone-with-Link ไว้",
+            "explanation": "ผู้ที่มีลิงก์เดิมยังเข้าถึงไฟล์ได้เช่นเดิม"
+          },
+          "b5_r1": {
+            "label": "เชื่อมต่อผ่าน Wi-Fi ที่เชื่อถือได้หรือ VPN และตรวจสิทธิ์โฟลเดอร์อีกครั้ง",
+            "explanation": "กลับมาใช้งานบนเครือข่ายที่เข้ารหัสและสิทธิ์ที่ถูกต้อง"
+          },
+          "b5_r2": {
+            "label": "ปิดรหัสล็อกหน้าจอบน TAB-02 เพื่อความสะดวก",
+            "explanation": "ทำให้อุปกรณ์เสี่ยงหากสูญหาย"
+          },
+          "b5_r3": {
+            "label": "โพสต์ลิงก์โฟลเดอร์ส่วนตัวลงในโซเชียลมีเดีย",
+            "explanation": "เป็นการเปิดเผยข้อมูลส่วนตัวสู่สาธารณะ"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Scheduled Operating System Update and Encrypted Backup",
+    "description": "You are reviewing an overnight network activity alert on LAB-SERVER01.\n\nLogs show automated system downloads and a large encrypted backup upload around 02:00 AM.\n\nIf an attacker is stealing data at night, files could be lost; however, if this is the scheduled weekly update and backup job, stopping it could leave systems unpatched—check the logs first.",
+    "domain_id": "domain3",
+    "difficulty": 1,
+    "difficulty_level": "beginner",
+    "is_true_positive": false,
+    "tp_fp_explanation": "This is a False Positive because the update used a digitally signed vendor package and the encrypted backup matched the scheduled Friday maintenance job.",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T02:00:00Z",
+        "source": "system_update",
+        "severity": "info",
+        "host": "LAB-SERVER01",
+        "src_ip": "10.10.6.10",
+        "user": "system",
+        "message": "Scheduled Friday security update started on LAB-SERVER01 (signed vendor package)"
+      },
+      {
+        "timestamp": "2026-12-01T02:01:30Z",
+        "source": "backup_service",
+        "severity": "warning",
+        "host": "LAB-SERVER01",
+        "src_ip": "10.10.6.10",
+        "user": "backup_job",
+        "message": "Weekly encrypted 3-2-1 backup transfer started to verified vault VAULT-01"
+      },
+      {
+        "timestamp": "2026-12-01T02:03:00Z",
+        "source": "backup_service",
+        "severity": "info",
+        "host": "LAB-SERVER01",
+        "src_ip": "10.10.6.10",
+        "user": "backup_job",
+        "message": "Backup integrity check passed with matching SHA-256 checksum"
+      },
+      {
+        "timestamp": "2026-12-01T02:04:10Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "LAB-SERVER02",
+        "src_ip": "10.10.6.11",
+        "user": "system",
+        "message": "Overnight temperature and disk check normal on LAB-SERVER02"
+      },
+      {
+        "timestamp": "2026-12-01T02:05:00Z",
+        "source": "wifi_portal",
+        "severity": "info",
+        "host": "AP-HALL01",
+        "src_ip": "10.10.6.50",
+        "user": "system",
+        "message": "Access point heartbeat normal on AP-HALL01"
+      },
+      {
+        "timestamp": "2026-12-01T02:05:005Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "SYS-MON-01",
+        "src_ip": "10.10.0.99",
+        "user": "system",
+        "message": "Routine background clock and network status check normal (#6)"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "b6_f1",
+          "description": "Update used a signed vendor package during the scheduled Friday window",
+          "domain_id": "domain3",
+          "points": 10,
+          "evidence_log_indices": [
+            0
+          ],
+          "verdict_support": "benign",
+          "explanation": "Signed official updates during a scheduled maintenance window are safe and expected."
+        },
+        {
+          "id": "b6_f2",
+          "description": "Encrypted backup went to verified vault VAULT-01 and passed integrity check",
+          "domain_id": "domain3",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2
+          ],
+          "verdict_support": "benign",
+          "explanation": "Encrypted transfers to the authorized backup vault confirm routine 3-2-1 backup activity."
+        }
+      ],
+      "noise_log_indices": [
+        3,
+        4,
+        5
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "b6_c1",
+          "label": "Verify the Friday maintenance schedule and allow the backup to finish",
+          "is_correct": true,
+          "domain_id": "domain3",
+          "points": 10,
+          "explanation": "Avoids interrupting an essential security update and backup."
+        },
+        {
+          "id": "b6_c2",
+          "label": "Power off LAB-SERVER01 immediately while the update is still installing",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Powering off mid-update can corrupt system files."
+        },
+        {
+          "id": "b6_c3",
+          "label": "Delete all VAULT-01 backup files from the storage server",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Deleting backups leaves the school without recovery copies."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "b6_e1",
+          "label": "Mark the alert as a False Positive linked to scheduled backup maintenance",
+          "is_correct": true,
+          "domain_id": "domain3",
+          "points": 10,
+          "explanation": "Records the benign finding accurately."
+        },
+        {
+          "id": "b6_e2",
+          "label": "Turn off automatic security updates permanently on LAB-SERVER01",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Disabling updates leaves known software flaws unpatched."
+        },
+        {
+          "id": "b6_e3",
+          "label": "Disable backup encryption to reduce nighttime network traffic load",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Unencrypted backups expose sensitive data."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "b6_r1",
+          "label": "Confirm LAB-SERVER01 is patched and the encrypted backup completed cleanly",
+          "is_correct": true,
+          "domain_id": "domain3",
+          "points": 10,
+          "explanation": "Verifies both patching and backup protection succeeded."
+        },
+        {
+          "id": "b6_r2",
+          "label": "Disable all overnight security monitoring alerts on the server permanently",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Turning off overnight alerts hides real nighttime attacks."
+        },
+        {
+          "id": "b6_r3",
+          "label": "Roll back the signed security update to an older version",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Downgrading reintroduces patched vulnerabilities."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การอัปเดตระบบปฏิบัติการและสำรองข้อมูลแบบเข้ารหัสตามกำหนดเวลา",
+        "description": "คุณกำลังตรวจสอบการแจ้งเตือนการใช้งานเครือข่ายช่วงกลางคืนบน LAB-SERVER01\n\nLog แสดงการดาวน์โหลดอัปเดตระบบอัตโนมัติและการส่งข้อมูลสำรองขนาดใหญ่เวลา 02:00 น.\n\nหากผู้โจมตีกำลังขโมยข้อมูลตอนกลางคืน ไฟล์อาจสูญหาย แต่หากเป็นรอบอัปเดตและสำรองข้อมูลประจำสัปดาห์ การสั่งหยุดอาจทำให้ระบบไม่ได้รับแพตช์—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น False Positive เนื่องจากแพ็กเกจอัปเดตมีลายเซ็นดิจิทัลจากผู้ผลิตและการสำรองข้อมูลแบบเข้ารหัสตรงกับรอบบำรุงรักษาวันศุกร์",
+        "findings": {
+          "b6_f1": {
+            "description": "การอัปเดตใช้แพ็กเกจที่มีลายเซ็นถูกต้องตามรอบวันศุกร์",
+            "explanation": "อัปเดตทางการในช่วงบำรุงรักษาที่กำหนดไว้ถือเป็นกิจกรรมปลอดภัย"
+          },
+          "b6_f2": {
+            "description": "ข้อมูลสำรองแบบเข้ารหัสส่งไปยัง VAULT-01 และผ่านการตรวจความสมบูรณ์",
+            "explanation": "ปลายทางที่ถูกต้องและค่า SHA-256 ที่ตรงกันยืนยันการสำรองข้อมูลตามแผน 3-2-1"
+          }
+        },
+        "playbook_steps": {
+          "b6_c1": {
+            "label": "ตรวจยืนยันตารางบำรุงรักษาวันศุกร์และปล่อยให้สำรองข้อมูลจนเสร็จ",
+            "explanation": "ไม่ขัดจังหวะการอัปเดตความปลอดภัยและการสำรองข้อมูลสำคัญ"
+          },
+          "b6_c2": {
+            "label": "ปิดเครื่อง LAB-SERVER01 ทันทีระหว่างกำลังอัปเดต",
+            "explanation": "อาจทำให้ไฟล์ระบบเสียหายได้"
+          },
+          "b6_c3": {
+            "label": "ลบไฟล์สำรองบน VAULT-01 ทิ้งทั้งหมด",
+            "explanation": "ทำให้ไม่มีข้อมูลสำรองไว้กู้คืนหากเกิดเหตุฉุกเฉิน"
+          },
+          "b6_e1": {
+            "label": "บันทึกการแจ้งเตือนนี้เป็น False Positive ตามรอบสำรองข้อมูล",
+            "explanation": "ช่วยบันทึกข้อมูลที่ถูกต้องให้ระบบ"
+          },
+          "b6_e2": {
+            "label": "ปิดระบบอัปเดตความปลอดภัยอัตโนมัติบน LAB-SERVER01",
+            "explanation": "ทำให้ระบบเสี่ยงต่อช่องโหว่ที่ยังไม่ได้แก้ไข"
+          },
+          "b6_e3": {
+            "label": "ปิดการเข้ารหัสไฟล์สำรองเพื่อลดปริมาณข้อมูล",
+            "explanation": "ไฟล์สำรองที่ไม่เข้ารหัสเสี่ยงต่อการรั่วไหล"
+          },
+          "b6_r1": {
+            "label": "ตรวจยืนยันว่า LAB-SERVER01 ได้รับแพตช์และสำรองข้อมูลสำเร็จ",
+            "explanation": "มั่นใจได้ว่าระบบทันสมัยและมีข้อมูลสำรองที่ปลอดภัย"
+          },
+          "b6_r2": {
+            "label": "ปิดการแจ้งเตือนช่วงกลางคืนทั้งหมดถาวร",
+            "explanation": "จะทำให้ไม่เห็นการโจมตีจริงในเวลากลางคืน"
+          },
+          "b6_r3": {
+            "label": "ถอยเวอร์ชันอัปเดตกลับไปเป็นรุ่นเก่ากว่า",
+            "explanation": "ทำให้ช่องโหว่เดิมกลับมาเปิดใช้งานได้อีก"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Unauthorized USB Drive Inserted and Sensitive Files Copied",
+    "description": "You are checking an endpoint alert on front-desk computer PC-FRONT03.\n\nLogs show an unregistered USB flash drive was plugged in while the desk was briefly unattended, followed by a copy of StaffRoster.xlsx.\n\nIf an unauthorized person copied the staff roster, personal details could be stolen; however, if an IT technician used a clean drive for a repair, locking the PC might pause reception work—check the logs first.",
+    "domain_id": "domain4",
+    "difficulty": 1,
+    "difficulty_level": "beginner",
+    "mitre_technique": "T1052",
+    "is_true_positive": true,
+    "tp_fp_explanation": "This is a True Positive because an unregistered USB device mounted on PC-FRONT03 under guest01 and copied sensitive StaffRoster.xlsx files.",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T15:00:00Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "PC-FRONT01",
+        "src_ip": "10.10.7.10",
+        "user": "system",
+        "message": "Front desk check-in terminal PC-FRONT01 idle"
+      },
+      {
+        "timestamp": "2026-12-01T15:01:05Z",
+        "source": "usb_monitor",
+        "severity": "warning",
+        "host": "PC-FRONT03",
+        "src_ip": "10.10.7.33",
+        "user": "guest01",
+        "message": "Unregistered USB flash drive plugged into PC-FRONT03"
+      },
+      {
+        "timestamp": "2026-12-01T15:01:55Z",
+        "source": "file_audit",
+        "severity": "high",
+        "host": "PC-FRONT03",
+        "src_ip": "10.10.7.33",
+        "user": "guest01",
+        "message": "Sensitive file StaffRoster.xlsx copied to external USB drive on PC-FRONT03"
+      },
+      {
+        "timestamp": "2026-12-01T15:02:40Z",
+        "source": "antivirus",
+        "severity": "warning",
+        "host": "PC-FRONT03",
+        "src_ip": "10.10.7.33",
+        "user": "guest01",
+        "message": "Blocked unknown autorun script on USB drive attached to PC-FRONT03"
+      },
+      {
+        "timestamp": "2026-12-01T15:03:30Z",
+        "source": "printer_service",
+        "severity": "info",
+        "host": "PRINT-03",
+        "src_ip": "10.10.7.50",
+        "user": "reception",
+        "message": "Visitor badge printed normally on PRINT-03"
+      },
+      {
+        "timestamp": "2026-12-01T15:03:305Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "SYS-MON-01",
+        "src_ip": "10.10.0.99",
+        "user": "system",
+        "message": "Routine background clock and network status check normal (#7)"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "b7_f1",
+          "description": "Unregistered USB flash drive plugged into PC-FRONT03 with autorun script",
+          "domain_id": "domain4",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            3
+          ],
+          "verdict_support": "malicious",
+          "explanation": "An unregistered USB device carrying an autorun script poses a clear physical and malware risk."
+        },
+        {
+          "id": "b7_f2",
+          "description": "Sensitive file StaffRoster.xlsx copied to the external USB drive",
+          "domain_id": "domain4",
+          "points": 10,
+          "evidence_log_indices": [
+            2
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Copying internal staff records onto an unapproved USB drive confirms unauthorized data removal."
+        }
+      ],
+      "noise_log_indices": [
+        0,
+        4,
+        5
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "b7_c1",
+          "label": "Eject the unknown USB drive safely, lock PC-FRONT03, and alert IT support",
+          "is_correct": true,
+          "domain_id": "domain4",
+          "points": 10,
+          "explanation": "Stops further file copying and secures the unattended computer."
+        },
+        {
+          "id": "b7_c2",
+          "label": "Open every file on the unknown USB drive to see what is inside",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Opening files from an unknown USB drive can trigger malware."
+        },
+        {
+          "id": "b7_c3",
+          "label": "Format the main hard drive of PC-FRONT03 immediately",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Wiping the hard drive destroys local records unnecessarily."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "b7_e1",
+          "label": "Run a full antivirus scan on PC-FRONT03 and block unregistered USB storage",
+          "is_correct": true,
+          "domain_id": "domain4",
+          "points": 10,
+          "explanation": "Checks for USB malware and prevents unapproved drives in the future."
+        },
+        {
+          "id": "b7_e2",
+          "label": "Delete the USB alert logs so the warning goes away",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Removing logs hides what happened without fixing the risk."
+        },
+        {
+          "id": "b7_e3",
+          "label": "Turn off real-time antivirus protection on front-desk computer PC-FRONT03",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Disabling antivirus removes protection against infected USB drives."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "b7_r1",
+          "label": "Verify PC-FRONT03 is clean, enable auto-lock, and review front-desk access",
+          "is_correct": true,
+          "domain_id": "domain4",
+          "points": 10,
+          "explanation": "Ensures the PC is safe and prevents unattended screen access."
+        },
+        {
+          "id": "b7_r2",
+          "label": "Leave guest01 signed in without a screen lock password",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Unattended unlocked computers invite repeat incidents."
+        },
+        {
+          "id": "b7_r3",
+          "label": "Allow any unknown USB drive to run programs automatically",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Autorun makes USB malware spread effortlessly."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การเสียบแฟลชไดรฟ์โดยไม่ได้รับอนุญาตและคัดลอกไฟล์สำคัญ",
+        "description": "คุณกำลังตรวจสอบการแจ้งเตือนบนเครื่องเคาน์เตอร์ต้อนรับ PC-FRONT03\n\nLog แสดงว่ามีการเสียบแฟลชไดรฟ์ที่ไม่ได้ลงทะเบียนขณะไม่มีผู้ดูแล ตามด้วยการคัดลอกไฟล์ StaffRoster.xlsx\n\nหากผู้ไม่หวังดีคัดลอกรายชื่อเจ้าหน้าที่ไป ข้อมูลส่วนตัวอาจรั่วไหลได้ แต่หากช่าง IT นำแฟลชไดรฟ์สะอาดมาซ่อมเครื่อง การล็อกเครื่องอาจทำให้งานต้อนรับสะดุด—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น True Positive เนื่องจากแฟลชไดรฟ์ที่ไม่ได้ลงทะเบียนถูกเสียบเข้า PC-FRONT03 ภายใต้บัญชี guest01 และคัดลอกไฟล์ StaffRoster.xlsx",
+        "findings": {
+          "b7_f1": {
+            "description": "มีการเสียบแฟลชไดรฟ์ที่ไม่ได้ลงทะเบียนพร้อมสคริปต์ autorun บน PC-FRONT03",
+            "explanation": "อุปกรณ์ USB แปลกหน้าที่มี autorun เป็นความเสี่ยงทั้งด้านข้อมูลและมัลแวร์"
+          },
+          "b7_f2": {
+            "description": "ไฟล์สำคัญ StaffRoster.xlsx ถูกคัดลอกไปยังแฟลชไดรฟ์ภายนอก",
+            "explanation": "การคัดลอกข้อมูลเจ้าหน้าที่ใส่อุปกรณ์ที่ไม่ได้รับอนุญาตยืนยันการนำข้อมูลออก"
+          }
+        },
+        "playbook_steps": {
+          "b7_c1": {
+            "label": "ถอดแฟลชไดรฟ์อย่างปลอดภัย ล็อกหน้าจอ PC-FRONT03 และแจ้งทีม IT",
+            "explanation": "หยุดการคัดลอกข้อมูลและป้องกันเครื่องที่ไม่มีคนเฝ้า"
+          },
+          "b7_c2": {
+            "label": "เปิดไฟล์ทั้งหมดในแฟลชไดรฟ์แปลกหน้าเพื่อตรวจดู",
+            "explanation": "อาจทำให้มัลแวร์ทำงานทันที"
+          },
+          "b7_c3": {
+            "label": "ฟอร์แมตฮาร์ดดิสก์หลักของ PC-FRONT03 ทันที",
+            "explanation": "ทำให้ข้อมูลงานในเครื่องสูญหายโดยไม่จำเป็น"
+          },
+          "b7_e1": {
+            "label": "สแกนไวรัสทั้งเครื่อง PC-FRONT03 และบล็อกพอร์ต USB ที่ไม่ได้ลงทะเบียน",
+            "explanation": "ตรวจหามัลแวร์ตกค้างและป้องกันการใช้ USB แปลกหน้าซ้ำ"
+          },
+          "b7_e2": {
+            "label": "ลบประวัติแจ้งเตือน USB เพื่อให้คำเตือนหายไป",
+            "explanation": "เป็นการซ่อนปัญหาโดยไม่ได้แก้ไข"
+          },
+          "b7_e3": {
+            "label": "ปิดโปรแกรมแอนติไวรัสบน PC-FRONT03",
+            "explanation": "ทำให้เครื่องไม่มีเกราะป้องกันมัลแวร์จาก USB"
+          },
+          "b7_r1": {
+            "label": "ยืนยันว่า PC-FRONT03 สะอาด เปิดระบบล็อกหน้าจออัตโนมัติ และตรวจการเข้าถึง",
+            "explanation": "กู้คืนการใช้งานอย่างปลอดภัยและป้องกันการทิ้งเครื่องไว้โดยไม่ล็อก"
+          },
+          "b7_r2": {
+            "label": "ปล่อยบัญชี guest01 ล็อกอินค้างไว้โดยไม่ตั้งรหัสผ่าน",
+            "explanation": "เปิดโอกาสให้เกิดเหตุซ้ำได้ง่าย"
+          },
+          "b7_r3": {
+            "label": "อนุญาตให้แฟลชไดรฟ์ทุกตัวรันโปรแกรมอัตโนมัติ",
+            "explanation": "ทำให้มัลแวร์แพร่กระจายผ่าน USB ได้ทันที"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Legitimate IT Helpdesk Routine Antivirus Scan Alert",
+    "description": "You are reviewing a high-CPU and file-read alert on classroom computer LAB-PC12.\n\nLogs show thousands of files being read rapidly by a background process.\n\nIf ransomware is encrypting files, LAB-PC12 could lose data; however, if IT helpdesk started the weekly scheduled antivirus scan, stopping it could leave the scan incomplete—check the logs first.",
+    "domain_id": "domain4",
+    "difficulty": 1,
+    "difficulty_level": "beginner",
+    "is_true_positive": false,
+    "tp_fp_explanation": "This is a False Positive because the file-read activity was performed by the signed IT-managed antivirus scanner during its scheduled Wednesday check.",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T16:00:00Z",
+        "source": "it_helpdesk",
+        "severity": "info",
+        "host": "LAB-PC12",
+        "src_ip": "10.10.8.12",
+        "user": "it_admin",
+        "message": "Weekly Wednesday full antivirus scan scheduled by IT Helpdesk on LAB-PC12"
+      },
+      {
+        "timestamp": "2026-12-01T16:01:00Z",
+        "source": "antivirus",
+        "severity": "warning",
+        "host": "LAB-PC12",
+        "src_ip": "10.10.8.12",
+        "user": "system",
+        "message": "Signed antivirus scanner reading Documents folder rapidly (0 threats found)"
+      },
+      {
+        "timestamp": "2026-12-01T16:02:10Z",
+        "source": "antivirus",
+        "severity": "info",
+        "host": "LAB-PC12",
+        "src_ip": "10.10.8.12",
+        "user": "system",
+        "message": "Scheduled scan completed on LAB-PC12 with 0 malicious files detected"
+      },
+      {
+        "timestamp": "2026-12-01T16:03:00Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "LAB-PC11",
+        "src_ip": "10.10.8.11",
+        "user": "system",
+        "message": "Normal classroom workstation heartbeat on LAB-PC11"
+      },
+      {
+        "timestamp": "2026-12-01T16:04:00Z",
+        "source": "wifi_portal",
+        "severity": "info",
+        "host": "AP-LAB02",
+        "src_ip": "10.10.8.50",
+        "user": "system",
+        "message": "Normal wireless status check on AP-LAB02"
+      },
+      {
+        "timestamp": "2026-12-01T16:04:005Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "SYS-MON-01",
+        "src_ip": "10.10.0.99",
+        "user": "system",
+        "message": "Routine background clock and network status check normal (#8)"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "b8_f1",
+          "description": "IT Helpdesk scheduled the Wednesday weekly antivirus scan on LAB-PC12",
+          "domain_id": "domain4",
+          "points": 10,
+          "evidence_log_indices": [
+            0
+          ],
+          "verdict_support": "benign",
+          "explanation": "The scan matches an authorized IT maintenance schedule."
+        },
+        {
+          "id": "b8_f2",
+          "description": "Signed antivirus scanner finished cleanly with 0 threats found",
+          "domain_id": "domain4",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2
+          ],
+          "verdict_support": "benign",
+          "explanation": "Read-only scanning by a signed antivirus tool with zero threats confirms benign activity."
+        }
+      ],
+      "noise_log_indices": [
+        3,
+        4,
+        5
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "b8_c1",
+          "label": "Confirm the scheduled IT scan and allow LAB-PC12 to remain online",
+          "is_correct": true,
+          "domain_id": "domain4",
+          "points": 10,
+          "explanation": "Avoids interrupting legitimate antivirus protection."
+        },
+        {
+          "id": "b8_c2",
+          "label": "Force-shut down LAB-PC12 by holding the power button",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Abruptly shutting down a healthy PC interrupts classwork."
+        },
+        {
+          "id": "b8_c3",
+          "label": "Uninstall the managed antivirus software from LAB-PC12 immediately",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Removing antivirus leaves the computer unprotected."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "b8_e1",
+          "label": "Close the alert as a False Positive caused by the scheduled antivirus scan",
+          "is_correct": true,
+          "domain_id": "domain4",
+          "points": 10,
+          "explanation": "Documents the benign root cause accurately."
+        },
+        {
+          "id": "b8_e2",
+          "label": "Delete all files inside the Documents folder on LAB-PC12",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Deleting clean user files causes unnecessary data loss."
+        },
+        {
+          "id": "b8_e3",
+          "label": "Block LAB-PC12 from accessing the school network permanently",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Isolating a clean computer is unnecessary."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "b8_r1",
+          "label": "Confirm LAB-PC12 runs smoothly and keep weekly antivirus scans enabled",
+          "is_correct": true,
+          "domain_id": "domain4",
+          "points": 10,
+          "explanation": "Maintains ongoing malware protection without disruption."
+        },
+        {
+          "id": "b8_r2",
+          "label": "Disable scheduled antivirus scans on all classroom computers",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Disabling scans leaves classroom PCs vulnerable."
+        },
+        {
+          "id": "b8_r3",
+          "label": "Turn off all file-safety alerts for the rest of the year",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Turning off alerts blinds the team to real ransomware."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การแจ้งเตือนจากการสแกนไวรัสตามรอบปกติของทีม IT",
+        "description": "คุณกำลังตรวจสอบการแจ้งเตือนการใช้ CPU สูงและการอ่านไฟล์จำนวนมากบนเครื่อง LAB-PC12\n\nLog แสดงว่ามีการอ่านไฟล์หลายพันไฟล์อย่างรวดเร็วในโฟลเดอร์เอกสาร\n\nหากเป็นมัลแวร์เรียกค่าไถ่ ไฟล์อาจถูกเข้ารหัสได้ แต่หากเป็นรอบสแกนไวรัสประจำสัปดาห์ของทีม IT การสั่งหยุดจะทำให้การสแกนไม่สมบูรณ์—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น False Positive เนื่องจากการอ่านไฟล์เกิดจากโปรแกรมแอนติไวรัสที่มีลายเซ็นถูกต้องตามรอบสแกนวันพุธของทีม IT",
+        "findings": {
+          "b8_f1": {
+            "description": "ทีม IT ตั้งตารางสแกนไวรัสประจำวันพุธบน LAB-PC12 ไว้ล่วงหน้า",
+            "explanation": "สอดคล้องกับตารางบำรุงรักษาที่ได้รับอนุญาต"
+          },
+          "b8_f2": {
+            "description": "ตัวสแกนที่มีลายเซ็นถูกต้องทำงานเสร็จสิ้นโดยไม่พบภัยคุกคาม",
+            "explanation": "การอ่านไฟล์แบบ read-only ของแอนติไวรัสที่ไม่พบภัยยืนยันว่าเป็นกิจกรรมปกติ"
+          }
+        },
+        "playbook_steps": {
+          "b8_c1": {
+            "label": "ตรวจยืนยันรอบสแกนของทีม IT และปล่อยให้ LAB-PC12 ใช้งานต่อ",
+            "explanation": "ไม่ขัดจังหวะการป้องกันไวรัสที่ถูกต้อง"
+          },
+          "b8_c2": {
+            "label": "กดปุ่มปิดเครื่อง LAB-PC12 ทันที",
+            "explanation": "ทำให้เครื่องดับกะทันหันโดยไม่จำเป็น"
+          },
+          "b8_c3": {
+            "label": "ถอนการติดตั้งโปรแกรมแอนติไวรัสออกทันที",
+            "explanation": "ทำให้เครื่องขาดการป้องกัน"
+          },
+          "b8_e1": {
+            "label": "ปิดแจ้งเตือนเป็น False Positive จากการสแกนไวรัสตามรอบ",
+            "explanation": "บันทึกสาเหตุที่ถูกต้อง"
+          },
+          "b8_e2": {
+            "label": "ลบไฟล์ทั้งหมดในโฟลเดอร์ Documents บน LAB-PC12",
+            "explanation": "ทำให้ไฟล์งานที่ปลอดภัยสูญหาย"
+          },
+          "b8_e3": {
+            "label": "ตัดเครื่อง LAB-PC12 ออกจากเครือข่ายโรงเรียนถาวร",
+            "explanation": "ไม่มีเหตุจำเป็นต้องแยกเครื่องที่ปลอดภัย"
+          },
+          "b8_r1": {
+            "label": "ตรวจสอบให้ LAB-PC12 ทำงานปกติและคงรอบสแกนไวรัสประจำสัปดาห์ไว้",
+            "explanation": "รักษาการป้องกันต่อเนื่องโดยไม่กระทบการเรียน"
+          },
+          "b8_r2": {
+            "label": "ปิดการสแกนไวรัสอัตโนมัติบนเครื่องห้องเรียนทั้งหมด",
+            "explanation": "ทำให้เครื่องเสี่ยงต่อมัลแวร์ในอนาคต"
+          },
+          "b8_r3": {
+            "label": "ปิดการแจ้งเตือนความปลอดภัยไฟล์ทั้งหมดตลอดปี",
+            "explanation": "ทำให้มองไม่เห็นมัลแวร์เรียกค่าไถ่หากเกิดขึ้นจริง"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Publicly Exposed Personal Contact Sheet (PDPA Risk)",
+    "description": "You are checking a privacy warning on school portal PORTAL-01.\n\nLogs show a spreadsheet containing student phone numbers and home addresses was accidentally set to public access and downloaded from 198.51.100.91.\n\nIf personal information is exposed publicly, it breaks PDPA privacy rules; however, if the sheet only holds public club schedules, unsharing it might confuse students—check the logs first.",
+    "domain_id": "domain5",
+    "difficulty": 1,
+    "difficulty_level": "beginner",
+    "is_true_positive": true,
+    "tp_fp_explanation": "This is a True Positive because StudentContacts.csv containing personal phone numbers and national IDs was set to public access and downloaded by 198.51.100.91.",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T17:00:00Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "PORTAL-01",
+        "src_ip": "10.10.9.10",
+        "user": "system",
+        "message": "Normal portal backup check completed on PORTAL-01"
+      },
+      {
+        "timestamp": "2026-12-01T17:01:15Z",
+        "source": "privacy_guard",
+        "severity": "warning",
+        "host": "PORTAL-01",
+        "src_ip": "10.10.9.25",
+        "user": "staff_helper",
+        "message": "File StudentContacts.csv (phone numbers and IDs) changed to Public link on PORTAL-01"
+      },
+      {
+        "timestamp": "2026-12-01T17:02:30Z",
+        "source": "access_log",
+        "severity": "high",
+        "host": "PORTAL-01",
+        "src_ip": "198.51.100.91",
+        "user": "anonymous",
+        "message": "External download of StudentContacts.csv from unknown IP 198.51.100.91"
+      },
+      {
+        "timestamp": "2026-12-01T17:03:15Z",
+        "source": "privacy_guard",
+        "severity": "high",
+        "host": "PORTAL-01",
+        "src_ip": "198.51.100.91",
+        "user": "anonymous",
+        "message": "PDPA sensitive personal data alert triggered for StudentContacts.csv"
+      },
+      {
+        "timestamp": "2026-12-01T17:04:00Z",
+        "source": "wifi_portal",
+        "severity": "info",
+        "host": "PORTAL-02",
+        "src_ip": "10.10.9.12",
+        "user": "teacher_b",
+        "message": "Normal staff sign-in completed on PORTAL-02"
+      },
+      {
+        "timestamp": "2026-12-01T17:04:005Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "SYS-MON-01",
+        "src_ip": "10.10.0.99",
+        "user": "system",
+        "message": "Routine background clock and network status check normal (#9)"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "b9_f1",
+          "description": "StudentContacts.csv containing phone numbers and IDs was set to Public link",
+          "domain_id": "domain5",
+          "points": 10,
+          "evidence_log_indices": [
+            1
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Making personal contact and ID records public violates PDPA data protection rules."
+        },
+        {
+          "id": "b9_f2",
+          "description": "Unknown external IP 198.51.100.91 downloaded the personal data file",
+          "domain_id": "domain5",
+          "points": 10,
+          "evidence_log_indices": [
+            2,
+            3
+          ],
+          "verdict_support": "malicious",
+          "explanation": "An external anonymous download confirms that sensitive personal data was exposed."
+        }
+      ],
+      "noise_log_indices": [
+        0,
+        4,
+        5
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "b9_c1",
+          "label": "Turn off the public link on PORTAL-01 and restrict access immediately",
+          "is_correct": true,
+          "domain_id": "domain5",
+          "points": 10,
+          "explanation": "Immediately stops anyone else from downloading the personal data."
+        },
+        {
+          "id": "b9_c2",
+          "label": "Wait until next Monday's meeting before changing the file link",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Waiting leaves personal data exposed for days."
+        },
+        {
+          "id": "b9_c3",
+          "label": "Shut down the entire school website for everyone",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Shutting down the whole website is unnecessary when only one file link is public."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "b9_e1",
+          "label": "Notify the privacy officer, review access logs, and require login permissions",
+          "is_correct": true,
+          "domain_id": "domain5",
+          "points": 10,
+          "explanation": "Follows PDPA incident reporting and fixes sharing controls."
+        },
+        {
+          "id": "b9_e2",
+          "label": "Rename the file without removing the public link permission",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "The public link still exposes the renamed file."
+        },
+        {
+          "id": "b9_e3",
+          "label": "Delete all portal access logs so no one sees the mistake",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Deleting logs violates audit and PDPA transparency requirements."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "b9_r1",
+          "label": "Confirm only authorized staff can view StudentContacts.csv and train staff on PDPA",
+          "is_correct": true,
+          "domain_id": "domain5",
+          "points": 10,
+          "explanation": "Verifies safe permissions and prevents future accidental public sharing."
+        },
+        {
+          "id": "b9_r2",
+          "label": "Allow anonymous downloads for all future school spreadsheets",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Increases the risk of repeated personal data leaks."
+        },
+        {
+          "id": "b9_r3",
+          "label": "Post StudentContacts.csv openly on the school public announcement board",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Exposes personal phone numbers and IDs even more widely."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การเปิดเผยไฟล์ข้อมูลติดต่อส่วนบุคคลเป็นสาธารณะ (ความเสี่ยง PDPA)",
+        "description": "คุณกำลังตรวจสอบคำเตือนความเป็นส่วนตัวบนพอร์ทัล PORTAL-01\n\nLog แสดงว่าไฟล์ตารางข้อมูลที่มีเบอร์โทรศัพท์และที่อยู่นักเรียนถูกตั้งค่าเป็นสาธารณะโดยไม่ได้ตั้งใจและถูกดาวน์โหลดจาก 198.51.100.91\n\nหากข้อมูลส่วนบุคคลรั่วไหลออกสู่สาธารณะ จะผิดหลัก PDPA แต่หากไฟล์มีแค่ตารางกิจกรรมชมรมสาธารณะ การปิดลิงก์อาจทำให้นักเรียนสับสน—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น True Positive เนื่องจากไฟล์ StudentContacts.csv ที่มีเบอร์โทรศัพท์และเลขประจำตัวถูกเปิดเป็นลิงก์สาธารณะและถูกดาวน์โหลดจาก 198.51.100.91",
+        "findings": {
+          "b9_f1": {
+            "description": "ไฟล์ StudentContacts.csv ที่มีเบอร์โทรและเลขประจำตัวถูกเปลี่ยนเป็นลิงก์สาธารณะ",
+            "explanation": "การเปิดข้อมูลส่วนบุคคลเป็นสาธารณะละเมิดหลักการคุ้มครองข้อมูล PDPA"
+          },
+          "b9_f2": {
+            "description": "IP ภายนอก 198.51.100.91 ดาวน์โหลดไฟล์ข้อมูลส่วนบุคคลออกไป",
+            "explanation": "การดาวน์โหลดจากภายนอกยืนยันว่าข้อมูลส่วนบุคคลรั่วไหลแล้ว"
+          }
+        },
+        "playbook_steps": {
+          "b9_c1": {
+            "label": "ปิดลิงก์สาธารณะบน PORTAL-01 และจำกัดสิทธิ์การเข้าถึงทันที",
+            "explanation": "หยุดการดาวน์โหลดข้อมูลส่วนบุคคลจากภายนอกได้ทันที"
+          },
+          "b9_c2": {
+            "label": "รอประชุมวันจันทร์หน้าก่อนค่อยแก้สิทธิ์ไฟล์",
+            "explanation": "ทำให้ข้อมูลส่วนบุคคลรั่วไหลต่อเนื่องหลายวัน"
+          },
+          "b9_c3": {
+            "label": "ปิดเว็บไซต์ทั้งหมดของโรงเรียนทันที",
+            "explanation": "กระทบผู้ใช้งานทั้งหมดโดยไม่จำเป็น"
+          },
+          "b9_e1": {
+            "label": "แจ้งผู้ดูแลข้อมูลส่วนบุคคล (DPO) ตรวจ Log และบังคับล็อกอินก่อนเข้าถึง",
+            "explanation": "ปฏิบัติตามขั้นตอนแจ้งเหตุ PDPA และแก้ไขสิทธิ์ให้ปลอดภัย"
+          },
+          "b9_e2": {
+            "label": "เปลี่ยนชื่อไฟล์โดยไม่ปิดสิทธิ์ลิงก์สาธารณะ",
+            "explanation": "ลิงก์เดิมยังคงเปิดให้ดาวน์โหลดไฟล์ได้อยู่"
+          },
+          "b9_e3": {
+            "label": "ลบประวัติการเข้าถึงไฟล์ทั้งหมดเพื่อปกปิดความผิดพลาด",
+            "explanation": "ขัดต่อหลักการตรวจสอบและกฎหมาย PDPA"
+          },
+          "b9_r1": {
+            "label": "ยืนยันว่ามีเฉพาะเจ้าหน้าที่ที่ได้รับอนุญาตเข้าถึงได้และอบรมเรื่อง PDPA",
+            "explanation": "ป้องกันการตั้งค่าแชร์สาธารณะผิดพลาดซ้ำในอนาคต"
+          },
+          "b9_r2": {
+            "label": "อนุญาตให้ดาวน์โหลดไฟล์ตารางข้อมูลแบบไม่ล็อกอินได้ทุกไฟล์",
+            "explanation": "เพิ่มความเสี่ยงข้อมูลรั่วไหลซ้ำ"
+          },
+          "b9_r3": {
+            "label": "นำไฟล์ StudentContacts.csv ขึ้นประกาศหน้าเว็บสาธารณะ",
+            "explanation": "เป็นการเผยแพร่ข้อมูลส่วนบุคคลให้คนทั่วไปเห็นมากขึ้น"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Approved Internal Privacy Policy Compliance Check",
+    "description": "You are reviewing a document access alert on POLICY-SRV01.\n\nLogs show an internal compliance officer opened the annual privacy checklist and ran a permission audit script.\n\nIf an outsider is snooping through policy files, access should be blocked; however, if this is the approved quarterly privacy checkup, blocking the officer would stall compliance reporting—check the logs first.",
+    "domain_id": "domain5",
+    "difficulty": 1,
+    "difficulty_level": "beginner",
+    "is_true_positive": false,
+    "tp_fp_explanation": "This is a False Positive because internal compliance officer dpo_natt ran the quarterly PDPA permission review approved under audit notice AUD-2026-Q4.",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T18:00:00Z",
+        "source": "compliance_portal",
+        "severity": "info",
+        "host": "POLICY-SRV01",
+        "src_ip": "10.10.10.15",
+        "user": "dpo_natt",
+        "message": "Approved quarterly PDPA audit AUD-2026-Q4 started by dpo_natt"
+      },
+      {
+        "timestamp": "2026-12-01T18:01:10Z",
+        "source": "privacy_guard",
+        "severity": "warning",
+        "host": "POLICY-SRV01",
+        "src_ip": "10.10.10.15",
+        "user": "dpo_natt",
+        "message": "Read-only folder permission audit check run on POLICY-SRV01 (0 public links found)"
+      },
+      {
+        "timestamp": "2026-12-01T18:02:05Z",
+        "source": "compliance_portal",
+        "severity": "info",
+        "host": "POLICY-SRV01",
+        "src_ip": "10.10.10.15",
+        "user": "dpo_natt",
+        "message": "Quarterly privacy compliance report saved internally by dpo_natt"
+      },
+      {
+        "timestamp": "2026-12-01T18:03:00Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "POLICY-SRV02",
+        "src_ip": "10.10.10.20",
+        "user": "system",
+        "message": "Normal disk space check completed on POLICY-SRV02"
+      },
+      {
+        "timestamp": "2026-12-01T18:04:00Z",
+        "source": "printer_service",
+        "severity": "info",
+        "host": "PRINT-04",
+        "src_ip": "10.10.10.50",
+        "user": "system",
+        "message": "Printer standby mode normal on PRINT-04"
+      },
+      {
+        "timestamp": "2026-12-01T18:04:005Z",
+        "source": "system_health",
+        "severity": "info",
+        "host": "SYS-MON-01",
+        "src_ip": "10.10.0.99",
+        "user": "system",
+        "message": "Routine background clock and network status check normal (#10)"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "b10_f1",
+          "description": "Approved audit AUD-2026-Q4 confirms dpo_natt started the quarterly checkup",
+          "domain_id": "domain5",
+          "points": 10,
+          "evidence_log_indices": [
+            0
+          ],
+          "verdict_support": "benign",
+          "explanation": "The documented audit reference confirms authorized compliance activity."
+        },
+        {
+          "id": "b10_f2",
+          "description": "Audit check was read-only from internal IP 10.10.10.15 and found zero public links",
+          "domain_id": "domain5",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2
+          ],
+          "verdict_support": "benign",
+          "explanation": "Read-only internal verification with no data export confirms benign compliance work."
+        }
+      ],
+      "noise_log_indices": [
+        3,
+        4,
+        5
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "b10_c1",
+          "label": "Verify audit AUD-2026-Q4 and let dpo_natt complete the privacy review",
+          "is_correct": true,
+          "domain_id": "domain5",
+          "points": 10,
+          "explanation": "Supports authorized compliance reporting without disruption."
+        },
+        {
+          "id": "b10_c2",
+          "label": "Lock dpo_natt's account immediately and disconnect POLICY-SRV01 from network",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Blocking an authorized privacy officer interrupts compliance duties."
+        },
+        {
+          "id": "b10_c3",
+          "label": "Delete the quarterly privacy report file right away",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Deleting official audit records harms governance."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "b10_e1",
+          "label": "Close the alert as a False Positive referencing AUD-2026-Q4",
+          "is_correct": true,
+          "domain_id": "domain5",
+          "points": 10,
+          "explanation": "Accurately records the authorized compliance check."
+        },
+        {
+          "id": "b10_e2",
+          "label": "Revoke dpo_natt's read-only permission to view policy folders",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Removes access required for privacy audits."
+        },
+        {
+          "id": "b10_e3",
+          "label": "Reformat POLICY-SRV01 completely before checking the approved audit ticket",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Destroys policy records unnecessarily."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "b10_r1",
+          "label": "Log the verified checkup and continue normal privacy monitoring",
+          "is_correct": true,
+          "domain_id": "domain5",
+          "points": 10,
+          "explanation": "Maintains clean audit trails and steady security monitoring."
+        },
+        {
+          "id": "b10_r2",
+          "label": "Disable all future privacy-guard data alerts on POLICY-SRV01 permanently",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Turning off privacy alerts hides real data leaks."
+        },
+        {
+          "id": "b10_r3",
+          "label": "Publish the internal compliance report to the public web",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Internal audit reports should stay restricted."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การตรวจสอบนโยบายความเป็นส่วนตัวภายในที่ได้รับอนุมัติ",
+        "description": "คุณกำลังตรวจสอบการแจ้งเตือนการเข้าถึงเอกสารบนเครื่อง POLICY-SRV01\n\nLog แสดงว่าเจ้าหน้าที่ดูแลความเป็นส่วนตัวเปิดรายการตรวจประจำปีและรันสคริปต์ตรวจสิทธิ์โฟลเดอร์\n\nหากมีคนภายนอกแอบดูไฟล์นโยบายต้องสั่งบล็อก แต่หากเป็นการตรวจความเป็นส่วนตัวประจำไตรมาสที่ได้รับอนุมัติ การล็อกบัญชีจะทำให้งานรายงานชะงัก—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น False Positive เนื่องจากเจ้าหน้าที่ dpo_natt ดำเนินการตรวจสิทธิ์ PDPA ประจำไตรมาสตามเอกสารอนุมัติ AUD-2026-Q4",
+        "findings": {
+          "b10_f1": {
+            "description": "เอกสาร AUD-2026-Q4 ยืนยันว่า dpo_natt เริ่มการตรวจประจำไตรมาสตามแผน",
+            "explanation": "เลขอ้างอิงการตรวจยืนยันว่าเป็นการปฏิบัติงานที่ได้รับอนุญาต"
+          },
+          "b10_f2": {
+            "description": "การตรวจเป็นแบบอ่านอย่างเดียวจาก IP ภายใน 10.10.10.15 และไม่พบลิงก์สาธารณะ",
+            "explanation": "ไม่มีการส่งออกข้อมูลและทำงานจากภายในองค์กรยืนยันว่าปลอดภัย"
+          }
+        },
+        "playbook_steps": {
+          "b10_c1": {
+            "label": "ยืนยันเลขอ้างอิง AUD-2026-Q4 และให้ dpo_natt ตรวจจนเสร็จ",
+            "explanation": "สนับสนุนงานตรวจสอบตามกฎระเบียบโดยไม่รบกวนการทำงาน"
+          },
+          "b10_c2": {
+            "label": "ล็อกบัญชี dpo_natt ทันทีและตัดเน็ต POLICY-SRV01",
+            "explanation": "ทำให้เจ้าหน้าที่ปฏิบัติงานตรวจสอบไม่ได้โดยไม่จำเป็น"
+          },
+          "b10_c3": {
+            "label": "ลบไฟล์รายงานความสอดคล้องประจำไตรมาสทิ้งทันที",
+            "explanation": "ทำลายเอกสารการตรวจสอบสำคัญ"
+          },
+          "b10_e1": {
+            "label": "ปิดแจ้งเตือนนี้เป็น False Positive โดยอ้างอิง AUD-2026-Q4",
+            "explanation": "บันทึกผลการตรวจสอบที่ถูกต้อง"
+          },
+          "b10_e2": {
+            "label": "ถอดสิทธิ์อ่านโฟลเดอร์นโยบายของ dpo_natt ออก",
+            "explanation": "ทำให้เจ้าหน้าที่ไม่สามารถตรวจเช็กสิทธิ์ได้"
+          },
+          "b10_e3": {
+            "label": "ล้างเครื่อง POLICY-SRV01 ก่อนเช็กเอกสารอนุมัติ",
+            "explanation": "ทำลายข้อมูลนโยบายโดยไม่จำเป็น"
+          },
+          "b10_r1": {
+            "label": "บันทึกการตรวจสอบที่ยืนยันแล้วและเฝ้าระวังความเป็นส่วนตัวตามปกติ",
+            "explanation": "รักษาประวัติการตรวจสอบและระบบป้องกันต่อเนื่อง"
+          },
+          "b10_r2": {
+            "label": "ปิดการแจ้งเตือนความปลอดภัยข้อมูลส่วนบุคคลทั้งหมดถาวร",
+            "explanation": "จะทำให้ไม่เห็นเหตุข้อมูลรั่วไหลจริงในอนาคต"
+          },
+          "b10_r3": {
+            "label": "เผยแพร่รายงานการตรวจสอบภายในขึ้นหน้าเว็บสาธารณะ",
+            "explanation": "เอกสารตรวจสอบภายในควรจำกัดสิทธิ์เฉพาะผู้เกี่ยวข้อง"
+          }
+        }
+      }
+    }
+  }
+]

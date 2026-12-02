@@ -768,6 +768,11 @@ def validate_seed(
             errors.append("Each seed scenario must be a JSON object")
             continue
 
+        # Beginner and Intermediate pools are authored in scenarios_beginner.json /
+        # scenarios_intermediate.json and validated by scripts/validate_scenario_banks.py.
+        if (scenario.get("difficulty_level") or "advanced").strip().lower() in ("beginner", "intermediate"):
+            continue
+
         title = scenario.get("title")
         if not isinstance(title, str) or not title:
             errors.append("A seed scenario is missing its title")

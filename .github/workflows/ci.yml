@@ -83,6 +83,7 @@ jobs:
           python scripts/test_evidence_drafting.py
           python scripts/validate_evidence_mapping.py --mapping scripts/evidence_mapping.json --require-complete
           python scripts/validate_evidence_mapping.py --seed scenarios_seed.json --require-all-th
+          python scripts/validate_scenario_banks.py --require-levels advanced,beginner
 
       - name: Learning Theory Bilingual Curriculum Gate
         run: |
