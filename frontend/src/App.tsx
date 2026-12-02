@@ -10,6 +10,7 @@ import AdminSpecialistsPage from "./pages/AdminSpecialistsPage"
 import AdminEvaluationsPage from "./pages/AdminEvaluationsPage"
 import AdminStatisticsPage from "./pages/AdminStatisticsPage"
 import AdminNfrPage from "./pages/AdminNfrPage"
+import AdminTrainingConfigPage from "./pages/AdminTrainingConfigPage"
 import ExamPage from "./pages/ExamPage"
 import ExamRedirectPage from "./pages/ExamRedirectPage"
 import ExamReviewPage from "./pages/ExamReviewPage"
@@ -39,6 +40,7 @@ function App() {
             <Route path="admin/evaluations" element={<AdminEvaluationsPage />} />
             <Route path="admin/evaluations/statistics" element={<AdminStatisticsPage />} />
             <Route path="admin/nfr" element={<AdminNfrPage />} />
+            <Route path="admin/training-config" element={<AdminTrainingConfigPage />} />
             <Route path="specialist/reviews" element={<SpecialistReviewPage />} />
             <Route path="discussions" element={<DiscussionsFeedPage />} />
             <Route path="discussions/new" element={<ThreadEditorPage />} />

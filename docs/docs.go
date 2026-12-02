@@ -618,6 +618,110 @@ const docTemplate = `{
                 }
             }
         },
+        "/admin/training-config": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Returns platform-wide default max scenarios, allowed [min, max] bounds, optional default training level, and last update audit metadata.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Get admin training configuration bounds",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.AdminTrainingConfigResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Updates default max scenarios, allowed [min, max] bounds (1..50, min \u003c= default \u003c= max), and optional default training level.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Update admin training configuration bounds",
+                "parameters": [
+                    {
+                        "description": "Updated training bounds configuration",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.UpdateAdminTrainingConfigRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.AdminTrainingConfigResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/analytics/research-summary": {
             "get": {
                 "security": [
@@ -2752,6 +2856,35 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/dto.CronbachAlphaDTO"
                     }
+                }
+            }
+        },
+        "dto.AdminTrainingConfigResponse": {
+            "type": "object",
+            "properties": {
+                "default_max_scenarios": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "default_training_level": {
+                    "type": "string",
+                    "example": "advanced"
+                },
+                "max_allowed_scenarios": {
+                    "type": "integer",
+                    "example": 15
+                },
+                "min_allowed_scenarios": {
+                    "type": "integer",
+                    "example": 3
+                },
+                "updated_at": {
+                    "type": "string",
+                    "example": "2026-12-02T09:00:00Z"
+                },
+                "updated_by_nickname": {
+                    "type": "string",
+                    "example": "admin"
                 }
             }
         },
@@ -6066,6 +6199,27 @@ const docTemplate = `{
                 "title": {
                     "type": "string",
                     "example": "Compare and contrast various types of security controls"
+                }
+            }
+        },
+        "dto.UpdateAdminTrainingConfigRequest": {
+            "type": "object",
+            "properties": {
+                "default_max_scenarios": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "default_training_level": {
+                    "type": "string",
+                    "example": "advanced"
+                },
+                "max_allowed_scenarios": {
+                    "type": "integer",
+                    "example": 15
+                },
+                "min_allowed_scenarios": {
+                    "type": "integer",
+                    "example": 3
                 }
             }
         },

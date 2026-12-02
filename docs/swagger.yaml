@@ -175,6 +175,27 @@ definitions:
           $ref: '#/definitions/dto.CronbachAlphaDTO'
         type: array
     type: object
+  dto.AdminTrainingConfigResponse:
+    properties:
+      default_max_scenarios:
+        example: 10
+        type: integer
+      default_training_level:
+        example: advanced
+        type: string
+      max_allowed_scenarios:
+        example: 15
+        type: integer
+      min_allowed_scenarios:
+        example: 3
+        type: integer
+      updated_at:
+        example: "2026-12-02T09:00:00Z"
+        type: string
+      updated_by_nickname:
+        example: admin
+        type: string
+    type: object
   dto.AttemptSampleQuestionRequest:
     properties:
       answer:
@@ -2533,6 +2554,21 @@ definitions:
         example: Compare and contrast various types of security controls
         type: string
     type: object
+  dto.UpdateAdminTrainingConfigRequest:
+    properties:
+      default_max_scenarios:
+        example: 10
+        type: integer
+      default_training_level:
+        example: advanced
+        type: string
+      max_allowed_scenarios:
+        example: 15
+        type: integer
+      min_allowed_scenarios:
+        example: 3
+        type: integer
+    type: object
   dto.UpdateLanguageRequest:
     properties:
       language:
@@ -3102,6 +3138,74 @@ paths:
       security:
       - BearerAuth: []
       summary: Reset in-memory HTTP and LLM telemetry window (Admin only)
+      tags:
+      - Admin
+  /admin/training-config:
+    get:
+      description: Returns platform-wide default max scenarios, allowed [min, max]
+        bounds, optional default training level, and last update audit metadata.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AdminTrainingConfigResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get admin training configuration bounds
+      tags:
+      - Admin
+    put:
+      consumes:
+      - application/json
+      description: Updates default max scenarios, allowed [min, max] bounds (1..50,
+        min <= default <= max), and optional default training level.
+      parameters:
+      - description: Updated training bounds configuration
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateAdminTrainingConfigRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AdminTrainingConfigResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update admin training configuration bounds
       tags:
       - Admin
   /analytics/research-summary:

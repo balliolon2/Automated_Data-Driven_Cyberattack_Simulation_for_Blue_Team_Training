@@ -152,6 +152,7 @@ func main() {
 	simController := controllers.NewSimulationController(db)
 	specialistController := controllers.NewSpecialistController(db)
 	adminController := controllers.NewAdminController(db)
+	trainingController := controllers.NewTrainingController(db)
 	threadController := controllers.NewThreadController(db)
 	commentController := controllers.NewCommentController(db)
 	upvoteController := controllers.NewUpvoteController(db)
@@ -249,6 +250,8 @@ func main() {
 			admin.DELETE("/nfr/runs/:runId", nfrController.DeleteNFRRun)
 			admin.POST("/nfr/probe/scalability", nfrController.RunScalabilityProbe)
 			admin.GET("/nfr/export", nfrController.ExportNFRReport)
+			admin.GET("/training-config", trainingController.GetAdminTrainingConfig)
+			admin.PUT("/training-config", trainingController.UpdateAdminTrainingConfig)
 		}
 
 		// Protected exam routes

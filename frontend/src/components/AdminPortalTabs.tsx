@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
-import { Activity, BarChart3, FileSpreadsheet, ShieldCheck } from "lucide-react";
+import { Activity, BarChart3, FileSpreadsheet, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { useI18n } from "../i18n/index.tsx";
 import { cn } from "../lib/utils";
 
 interface AdminPortalTabsProps {
-  active: "specialists" | "evaluations" | "statistics" | "nfr";
+  active: "specialists" | "evaluations" | "statistics" | "nfr" | "training-config";
 }
 
 export default function AdminPortalTabs({ active }: AdminPortalTabsProps) {
@@ -34,6 +34,12 @@ export default function AdminPortalTabs({ active }: AdminPortalTabsProps) {
       to: "/admin/nfr",
       icon: Activity,
       label: t("admin.portalTabs.nfr"),
+    },
+    {
+      key: "training-config" as const,
+      to: "/admin/training-config",
+      icon: SlidersHorizontal,
+      label: t("admin.portalTabs.trainingConfig"),
     },
   ];
 
