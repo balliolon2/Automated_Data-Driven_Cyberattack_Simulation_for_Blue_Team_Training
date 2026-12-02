@@ -269,6 +269,110 @@
                 }
             }
         },
+        "/admin/learners/export": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Exports all matching active learners (omitting email PII, using participant_code) in 31 flat research-ready columns.",
+                "produces": [
+                    "text/csv",
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Export filtered learner progress dataset (CSV or JSON)",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Export format: csv (default) | json",
+                        "name": "format",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Case-insensitive search by nickname or email",
+                        "name": "search",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by difficulty level",
+                        "name": "level",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by stage",
+                        "name": "stage",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Minimum selected_max_scenarios",
+                        "name": "min_scenarios",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Maximum selected_max_scenarios",
+                        "name": "max_scenarios",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Sort column",
+                        "name": "sort_by",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Sort direction: asc | desc",
+                        "name": "sort_dir",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.AdminLearnerExportJSONResponseDTO"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
         "/admin/learners/{id}/history": {
             "get": {
                 "security": [
@@ -3164,6 +3268,125 @@
                 },
                 "pre_test": {
                     "$ref": "#/definitions/dto.AdminLearnerExamSummaryDTO"
+                }
+            }
+        },
+        "dto.AdminLearnerExportItemDTO": {
+            "type": "object",
+            "properties": {
+                "average_proficiency": {
+                    "type": "number"
+                },
+                "completed_scenarios": {
+                    "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "current_domain1": {
+                    "type": "number"
+                },
+                "current_domain2": {
+                    "type": "number"
+                },
+                "current_domain3": {
+                    "type": "number"
+                },
+                "current_domain4": {
+                    "type": "number"
+                },
+                "current_domain5": {
+                    "type": "number"
+                },
+                "current_stage": {
+                    "type": "string"
+                },
+                "difficulty_level": {
+                    "type": "string"
+                },
+                "email_verified": {
+                    "type": "boolean"
+                },
+                "last_login": {
+                    "type": "string"
+                },
+                "learning_gain": {
+                    "type": "number"
+                },
+                "nickname": {
+                    "type": "string"
+                },
+                "participant_code": {
+                    "type": "string"
+                },
+                "post_domain1": {
+                    "type": "number"
+                },
+                "post_domain2": {
+                    "type": "number"
+                },
+                "post_domain3": {
+                    "type": "number"
+                },
+                "post_domain4": {
+                    "type": "number"
+                },
+                "post_domain5": {
+                    "type": "number"
+                },
+                "post_score": {
+                    "type": "number"
+                },
+                "post_test_unlock_reason": {
+                    "type": "string"
+                },
+                "pre_domain1": {
+                    "type": "number"
+                },
+                "pre_domain2": {
+                    "type": "number"
+                },
+                "pre_domain3": {
+                    "type": "number"
+                },
+                "pre_domain4": {
+                    "type": "number"
+                },
+                "pre_domain5": {
+                    "type": "number"
+                },
+                "pre_score": {
+                    "type": "number"
+                },
+                "questionnaire_submitted": {
+                    "type": "boolean"
+                },
+                "selected_max_scenarios": {
+                    "type": "integer"
+                },
+                "total_simulation_elapsed_sec": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.AdminLearnerExportJSONResponseDTO": {
+            "type": "object",
+            "properties": {
+                "exported_at": {
+                    "type": "string"
+                },
+                "filters": {
+                    "type": "object",
+                    "additionalProperties": {}
+                },
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.AdminLearnerExportItemDTO"
+                    }
+                },
+                "total_count": {
+                    "type": "integer"
                 }
             }
         },

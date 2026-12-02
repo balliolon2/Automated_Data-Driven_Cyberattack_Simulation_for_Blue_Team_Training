@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  buildAdminLearnersExportUrl,
   buildAdminLearnersQueryParams,
+  extractDownloadFilename,
   formatElapsedDuration,
   formatLearningGain,
   formatScorePct,
@@ -54,4 +56,30 @@ test("builds URLSearchParams omitting default sort and page", () => {
   assert.equal(params.get("sort_dir"), "asc");
   assert.equal(params.get("page"), "2");
   assert.equal(params.has("page_size"), false);
+});
+
+test("builds export URL without pagination and extracts Content-Disposition filename", () => {
+  const url = buildAdminLearnersExportUrl(
+    {
+      search: "alice",
+      level: "advanced",
+      stage: "",
+      minScenarios: "5",
+      maxScenarios: "10",
+      sortBy: "learning_gain",
+      sortDir: "desc",
+      page: 3,
+      pageSize: 50,
+    },
+    "csv",
+  );
+  assert.equal(
+    url,
+    "/api/admin/learners/export?search=alice&level=advanced&min_scenarios=5&max_scenarios=10&sort_by=learning_gain&format=csv",
+  );
+  assert.equal(
+    extractDownloadFilename('attachment; filename="learner_progress_20261202.csv"', "fallback.csv"),
+    "learner_progress_20261202.csv",
+  );
+  assert.equal(extractDownloadFilename(undefined, "fallback.csv"), "fallback.csv");
 });

@@ -1,6 +1,8 @@
 package services
 
 import (
+	"bytes"
+	"encoding/csv"
 	"encoding/json"
 	"fmt"
 	"sort"
@@ -420,4 +422,114 @@ func ParseScenarioTPFPVerdict(skillGap any, expectedIsTruePositive bool) (*bool,
 // ExtractScenarioThaiTitle returns the Thai title from scenario translations JSONB.
 func ExtractScenarioThaiTitle(translations any) string {
 	return extractThaiTitle(translations)
+}
+
+var adminLearnerCSVHeaders = []string{
+	"participant_code",
+	"nickname",
+	"email_verified",
+	"difficulty_level",
+	"selected_max_scenarios",
+	"completed_scenarios",
+	"current_stage",
+	"post_test_unlock_reason",
+	"questionnaire_submitted",
+	"pre_score",
+	"post_score",
+	"learning_gain",
+	"average_proficiency",
+	"total_simulation_elapsed_sec",
+	"pre_domain1",
+	"pre_domain2",
+	"pre_domain3",
+	"pre_domain4",
+	"pre_domain5",
+	"current_domain1",
+	"current_domain2",
+	"current_domain3",
+	"current_domain4",
+	"current_domain5",
+	"post_domain1",
+	"post_domain2",
+	"post_domain3",
+	"post_domain4",
+	"post_domain5",
+	"created_at",
+	"last_login",
+}
+
+// BuildAdminLearnerCSV serializes pseudonymized learner research rows into a UTF-8 BOM
+// RFC 4180 CSV with formula neutralization and empty strings for nil values.
+func BuildAdminLearnerCSV(items []dto.AdminLearnerExportItemDTO) ([]byte, error) {
+	var buf bytes.Buffer
+	buf.Write([]byte{0xEF, 0xBB, 0xBF})
+
+	w := csv.NewWriter(&buf)
+	if err := w.Write(adminLearnerCSVHeaders); err != nil {
+		return nil, err
+	}
+
+	fmtOptStr := func(s *string) string {
+		if s == nil {
+			return ""
+		}
+		return *s
+	}
+	fmtOptFloat := func(f *float64) string {
+		if f == nil {
+			return ""
+		}
+		return fmt.Sprintf("%.2f", *f)
+	}
+	fmtOptTime := func(t *time.Time) string {
+		if t == nil {
+			return ""
+		}
+		return t.UTC().Format(time.RFC3339)
+	}
+
+	for _, it := range items {
+		record := []string{
+			it.ParticipantCode,
+			NeutralizeCSVFormula(it.Nickname),
+			strconv.FormatBool(it.EmailVerified),
+			fmtOptStr(it.DifficultyLevel),
+			strconv.Itoa(it.SelectedMaxScenarios),
+			strconv.Itoa(it.CompletedScenarios),
+			it.CurrentStage,
+			fmtOptStr(it.PostTestUnlockReason),
+			strconv.FormatBool(it.QuestionnaireSubmitted),
+			fmtOptFloat(it.PreScore),
+			fmtOptFloat(it.PostScore),
+			fmtOptFloat(it.LearningGain),
+			fmtOptFloat(it.AverageProficiency),
+			strconv.Itoa(it.TotalSimulationElapsedSec),
+			fmtOptFloat(it.PreDomain1),
+			fmtOptFloat(it.PreDomain2),
+			fmtOptFloat(it.PreDomain3),
+			fmtOptFloat(it.PreDomain4),
+			fmtOptFloat(it.PreDomain5),
+			fmtOptFloat(it.CurrentDomain1),
+			fmtOptFloat(it.CurrentDomain2),
+			fmtOptFloat(it.CurrentDomain3),
+			fmtOptFloat(it.CurrentDomain4),
+			fmtOptFloat(it.CurrentDomain5),
+			fmtOptFloat(it.PostDomain1),
+			fmtOptFloat(it.PostDomain2),
+			fmtOptFloat(it.PostDomain3),
+			fmtOptFloat(it.PostDomain4),
+			fmtOptFloat(it.PostDomain5),
+			it.CreatedAt.UTC().Format(time.RFC3339),
+			fmtOptTime(it.LastLogin),
+		}
+		if err := w.Write(record); err != nil {
+			return nil, err
+		}
+	}
+
+	w.Flush()
+	if err := w.Error(); err != nil {
+		return nil, err
+	}
+	return buf.Bytes(), nil
 }

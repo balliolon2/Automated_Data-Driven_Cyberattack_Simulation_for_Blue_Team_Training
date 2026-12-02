@@ -2,10 +2,12 @@ package controllers
 
 import (
 	"errors"
+	"fmt"
 	"math"
 	"net/http"
 	"regexp"
 	"strings"
+	"time"
 
 	"cybersim/dto"
 	"cybersim/models"
@@ -25,6 +27,7 @@ var ErrAdminLearnerNotFound = errors.New("learner not found")
 type AdminLearnerStore interface {
 	ListActiveLearnerRows() ([]dto.AdminLearnerRowDTO, error)
 	GetLearnerHistory(userID string) (*dto.AdminLearnerHistoryResponseDTO, error)
+	GetExamDomainScoresByUser(userIDs []string) (map[string]dto.AdminLearnerDomainScoresDTO, map[string]dto.AdminLearnerDomainScoresDTO, error)
 }
 
 type gormAdminLearnerStore struct {
@@ -681,4 +684,231 @@ func (s *gormAdminLearnerStore) loadExamSummary(ex *models.ExamSession) (*servic
 		UnlockReason:     ex.PostTestUnlockReason,
 		DomainScores:     review.DomainScores,
 	}, nil
+}
+
+func (s *gormAdminLearnerStore) GetExamDomainScoresByUser(userIDs []string) (map[string]dto.AdminLearnerDomainScoresDTO, map[string]dto.AdminLearnerDomainScoresDTO, error) {
+	preMap := make(map[string]dto.AdminLearnerDomainScoresDTO, len(userIDs))
+	postMap := make(map[string]dto.AdminLearnerDomainScoresDTO, len(userIDs))
+	if len(userIDs) == 0 {
+		return preMap, postMap, nil
+	}
+
+	var completedExams []models.ExamSession
+	if err := s.DB.
+		Where("user_id IN ? AND status = ?", userIDs, "completed").
+		Order("started_at DESC, session_id ASC").
+		Find(&completedExams).Error; err != nil {
+		return nil, nil, err
+	}
+
+	latestPreByUser := make(map[string]*models.ExamSession)
+	latestPostByUser := make(map[string]*models.ExamSession)
+	for i := range completedExams {
+		ex := &completedExams[i]
+		if ex.ExamType == "pre" && isNewerExamSession(ex, latestPreByUser[ex.UserID]) {
+			latestPreByUser[ex.UserID] = ex
+		} else if ex.ExamType == "post" && isNewerExamSession(ex, latestPostByUser[ex.UserID]) {
+			latestPostByUser[ex.UserID] = ex
+		}
+	}
+
+	sessionToUserType := make(map[string]struct {
+		userID   string
+		examType string
+	})
+	sessionIDs := make([]string, 0, len(latestPreByUser)+len(latestPostByUser))
+	for uid, ex := range latestPreByUser {
+		sessionIDs = append(sessionIDs, ex.SessionID)
+		sessionToUserType[ex.SessionID] = struct {
+			userID   string
+			examType string
+		}{uid, "pre"}
+	}
+	for uid, ex := range latestPostByUser {
+		sessionIDs = append(sessionIDs, ex.SessionID)
+		sessionToUserType[ex.SessionID] = struct {
+			userID   string
+			examType string
+		}{uid, "post"}
+	}
+	if len(sessionIDs) == 0 {
+		return preMap, postMap, nil
+	}
+
+	type rawAggRow struct {
+		SessionID string
+		DomainID  string
+		Total     int64
+		Correct   int64
+	}
+	var aggRows []rawAggRow
+	if err := s.DB.Table("exam_session_questions esq").
+		Select("esq.session_id, q.domain_id, COUNT(*) AS total, SUM(CASE WHEN COALESCE(esq.is_correct, false) THEN 1 ELSE 0 END) AS correct").
+		Joins("JOIN questions q ON q.question_id = esq.question_id").
+		Where("esq.session_id IN ?", sessionIDs).
+		Group("esq.session_id, q.domain_id").
+		Scan(&aggRows).Error; err != nil {
+		return nil, nil, err
+	}
+
+	bySession := make(map[string]map[string]float64)
+	for _, r := range aggRows {
+		if r.Total <= 0 {
+			continue
+		}
+		m, ok := bySession[r.SessionID]
+		if !ok {
+			m = make(map[string]float64, 5)
+			bySession[r.SessionID] = m
+		}
+		m[r.DomainID] = services.RoundExamScore(float64(r.Correct) / float64(r.Total) * 100)
+	}
+
+	for sid, meta := range sessionToUserType {
+		ds, _ := buildDomainScoresAndAvg(bySession[sid])
+		if meta.examType == "pre" {
+			preMap[meta.userID] = ds
+		} else {
+			postMap[meta.userID] = ds
+		}
+	}
+
+	return preMap, postMap, nil
+}
+
+// ExportLearners downloads the filtered, sorted, unpaginated cohort as pseudonymized CSV or JSON.
+// @Summary Export filtered learner progress dataset (CSV or JSON)
+// @Description Exports all matching active learners (omitting email PII, using participant_code) in 31 flat research-ready columns.
+// @Tags Admin
+// @Produce text/csv,application/json
+// @Security BearerAuth
+// @Param format query string false "Export format: csv (default) | json"
+// @Param search query string false "Case-insensitive search by nickname or email"
+// @Param level query string false "Filter by difficulty level"
+// @Param stage query string false "Filter by stage"
+// @Param min_scenarios query int false "Minimum selected_max_scenarios"
+// @Param max_scenarios query int false "Maximum selected_max_scenarios"
+// @Param sort_by query string false "Sort column"
+// @Param sort_dir query string false "Sort direction: asc | desc"
+// @Success 200 {object} dto.AdminLearnerExportJSONResponseDTO
+// @Failure 400 {object} map[string]interface{}
+// @Failure 401 {object} map[string]interface{}
+// @Failure 403 {object} map[string]interface{}
+// @Failure 500 {object} map[string]interface{}
+// @Router /admin/learners/export [get]
+func (alc *AdminLearnerController) ExportLearners(c *gin.Context) {
+	format := strings.TrimSpace(strings.ToLower(c.Query("format")))
+	if format == "" {
+		format = "csv"
+	}
+	if format != "csv" && format != "json" {
+		respondAPIError(c, http.StatusBadRequest, "VALIDATION_ERROR", "format must be csv or json")
+		return
+	}
+
+	q, err := services.ParseAdminLearnersQuery(services.AdminLearnersQueryInput{
+		Search:       c.Query("search"),
+		Level:        c.Query("level"),
+		Stage:        c.Query("stage"),
+		MinScenarios: c.Query("min_scenarios"),
+		MaxScenarios: c.Query("max_scenarios"),
+		SortBy:       c.Query("sort_by"),
+		SortDir:      c.Query("sort_dir"),
+	})
+	if err != nil {
+		respondAPIError(c, http.StatusBadRequest, "VALIDATION_ERROR", err.Error())
+		return
+	}
+
+	store := alc.effectiveStore()
+	if store == nil {
+		respondAPIError(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Learner store is not configured")
+		return
+	}
+
+	allRows, err := store.ListActiveLearnerRows()
+	if err != nil {
+		respondAPIError(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Failed to load learner cohort")
+		return
+	}
+
+	filtered := services.FilterAdminLearnerRows(allRows, q)
+	services.SortAdminLearnerRows(filtered, q.SortBy, q.SortDir)
+
+	userIDs := make([]string, len(filtered))
+	for i, r := range filtered {
+		userIDs[i] = r.UserID
+	}
+	preByUser, postByUser, err := store.GetExamDomainScoresByUser(userIDs)
+	if err != nil {
+		respondAPIError(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Failed to load exam domain scores")
+		return
+	}
+
+	exportItems := make([]dto.AdminLearnerExportItemDTO, 0, len(filtered))
+	for _, r := range filtered {
+		preD := preByUser[r.UserID]
+		postD := postByUser[r.UserID]
+		exportItems = append(exportItems, dto.AdminLearnerExportItemDTO{
+			ParticipantCode:           r.ParticipantCode,
+			Nickname:                  r.Nickname,
+			EmailVerified:             r.EmailVerified,
+			DifficultyLevel:           r.DifficultyLevel,
+			SelectedMaxScenarios:      r.SelectedMaxScenarios,
+			CompletedScenarios:        r.CompletedScenarios,
+			CurrentStage:              r.CurrentStage,
+			PostTestUnlockReason:      r.PostTestUnlockReason,
+			QuestionnaireSubmitted:    r.QuestionnaireSubmitted,
+			PreScore:                  r.PreTestScore,
+			PostScore:                 r.PostTestScore,
+			LearningGain:              r.LearningGain,
+			AverageProficiency:        r.AverageProficiency,
+			TotalSimulationElapsedSec: r.TotalSimulationElapsedSec,
+			PreDomain1:                preD.Domain1,
+			PreDomain2:                preD.Domain2,
+			PreDomain3:                preD.Domain3,
+			PreDomain4:                preD.Domain4,
+			PreDomain5:                preD.Domain5,
+			CurrentDomain1:            r.DomainScores.Domain1,
+			CurrentDomain2:            r.DomainScores.Domain2,
+			CurrentDomain3:            r.DomainScores.Domain3,
+			CurrentDomain4:            r.DomainScores.Domain4,
+			CurrentDomain5:            r.DomainScores.Domain5,
+			PostDomain1:               postD.Domain1,
+			PostDomain2:               postD.Domain2,
+			PostDomain3:               postD.Domain3,
+			PostDomain4:               postD.Domain4,
+			PostDomain5:               postD.Domain5,
+			CreatedAt:                 r.CreatedAt,
+			LastLogin:                 r.LastLogin,
+		})
+	}
+
+	dateStamp := time.Now().UTC().Format("20060102")
+	if format == "json" {
+		c.Header("Content-Disposition", fmt.Sprintf(`attachment; filename="learner_progress_%s.json"`, dateStamp))
+		c.JSON(http.StatusOK, dto.AdminLearnerExportJSONResponseDTO{
+			ExportedAt: time.Now().UTC(),
+			Filters: map[string]any{
+				"search":        q.Search,
+				"level":         q.Level,
+				"stage":         q.Stage,
+				"min_scenarios": q.MinScenarios,
+				"max_scenarios": q.MaxScenarios,
+				"sort_by":       q.SortBy,
+				"sort_dir":      q.SortDir,
+			},
+			TotalCount: len(exportItems),
+			Items:      exportItems,
+		})
+		return
+	}
+
+	csvBytes, err := services.BuildAdminLearnerCSV(exportItems)
+	if err != nil {
+		respondAPIError(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Failed to build CSV export")
+		return
+	}
+	c.Header("Content-Disposition", fmt.Sprintf(`attachment; filename="learner_progress_%s.csv"`, dateStamp))
+	c.Data(http.StatusOK, "text/csv; charset=utf-8", csvBytes)
 }

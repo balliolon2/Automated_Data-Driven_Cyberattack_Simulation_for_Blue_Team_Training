@@ -248,6 +248,7 @@ func main() {
 			admin.POST("/applications/:id/approve", adminController.Approve)
 			admin.POST("/applications/:id/reject", adminController.Reject)
 			admin.GET("/learners", adminLearnerController.ListLearners)
+			admin.GET("/learners/export", adminLearnerController.ExportLearners)
 			admin.GET("/learners/:id/history", adminLearnerController.GetLearnerHistory)
 			admin.GET("/evaluations", evaluationController.GetAdminEvaluations)
 			admin.GET("/evaluations/statistics", evaluationController.GetAdminStatistics)

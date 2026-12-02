@@ -142,6 +142,28 @@ export function buildAdminLearnersQueryParams(state: AdminLearnersFilterState): 
   return params;
 }
 
+export function buildAdminLearnersExportUrl(
+  state: AdminLearnersFilterState,
+  format: "csv" | "json",
+): string {
+  const params = buildAdminLearnersQueryParams({
+    ...state,
+    page: 1,
+    pageSize: 20,
+  });
+  params.set("format", format);
+  return `/api/admin/learners/export?${params.toString()}`;
+}
+
+export function extractDownloadFilename(
+  contentDisposition: string | undefined,
+  fallback: string,
+): string {
+  if (!contentDisposition) return fallback;
+  const match = /filename="?([^";\n]+)"?/i.exec(contentDisposition);
+  return match?.[1]?.trim() || fallback;
+}
+
 export interface AdminLearnerDomainScoreItem {
   domain_id: string;
   domain_name: string;

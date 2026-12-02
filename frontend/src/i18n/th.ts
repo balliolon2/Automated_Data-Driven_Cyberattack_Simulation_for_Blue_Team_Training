@@ -889,6 +889,10 @@ export const th = {
       sortElapsed: "เวลาฝึก",
       scenarioProgress: "{{completed}} / {{max}} สถานการณ์",
       questionnaireSubmittedTag: "ส่งแบบสอบถามแล้ว",
+      exportCsv: "ส่งออก CSV",
+      exportJson: "ส่งออก JSON",
+      exporting: "กำลังส่งออก...",
+      exportFailed: "ไม่สามารถส่งออกชุดข้อมูลผู้เรียนได้",
       dossier: {
         backToLearners: "กลับไปหน้ารายชื่อผู้เรียน",
         loadFailed: "ไม่สามารถโหลดประวัติผู้เรียนได้",

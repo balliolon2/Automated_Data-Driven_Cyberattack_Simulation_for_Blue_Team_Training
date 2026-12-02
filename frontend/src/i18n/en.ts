@@ -887,6 +887,10 @@ export const en = {
       sortElapsed: "Training Time",
       scenarioProgress: "{{completed}} / {{max}} scenarios",
       questionnaireSubmittedTag: "Survey Done",
+      exportCsv: "Export CSV",
+      exportJson: "Export JSON",
+      exporting: "Exporting...",
+      exportFailed: "Failed to export learner dataset.",
       dossier: {
         backToLearners: "Back to Learners",
         loadFailed: "Failed to load learner dossier.",

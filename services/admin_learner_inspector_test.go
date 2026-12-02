@@ -1,6 +1,9 @@
 package services
 
 import (
+	"bytes"
+	"encoding/csv"
+	"strings"
 	"testing"
 	"time"
 
@@ -227,4 +230,70 @@ func TestParseScenarioTPFPVerdict(t *testing.T) {
 
 func boolPtr(v bool) *bool {
 	return &v
+}
+
+func TestBuildAdminLearnerCSV(t *testing.T) {
+	t0 := time.Date(2026, 12, 1, 10, 0, 0, 0, time.UTC)
+	adv := "advanced"
+	zero := 0.0
+
+	items := []dto.AdminLearnerExportItemDTO{
+		{
+			ParticipantCode:           "P-11111111",
+			Nickname:                  "=CMD()",
+			EmailVerified:             true,
+			DifficultyLevel:           &adv,
+			SelectedMaxScenarios:      10,
+			CompletedScenarios:        2,
+			CurrentStage:              "training",
+			QuestionnaireSubmitted:    false,
+			PreScore:                  &zero,
+			PostScore:                 nil,
+			LearningGain:              nil,
+			AverageProficiency:        nil,
+			TotalSimulationElapsedSec: 420,
+			PreDomain1:                &zero,
+			CreatedAt:                 t0,
+			LastLogin:                 nil,
+		},
+	}
+
+	raw, err := BuildAdminLearnerCSV(items)
+	if err != nil {
+		t.Fatalf("BuildAdminLearnerCSV error: %v", err)
+	}
+	bom := []byte{0xEF, 0xBB, 0xBF}
+	if !bytes.HasPrefix(raw, bom) {
+		t.Fatalf("expected UTF-8 BOM prefix")
+	}
+
+	records, err := csv.NewReader(bytes.NewReader(raw[len(bom):])).ReadAll()
+	if err != nil {
+		t.Fatalf("parse CSV: %v", err)
+	}
+	if len(records) != 2 {
+		t.Fatalf("expected 2 rows (header + 1 item), got %d", len(records))
+	}
+	if len(records[0]) != 31 {
+		t.Fatalf("expected 31 columns, got %d", len(records[0]))
+	}
+	for _, h := range records[0] {
+		if h == "email" {
+			t.Fatalf("email PII column must be omitted from export")
+		}
+	}
+
+	row := records[1]
+	if row[0] != "P-11111111" {
+		t.Fatalf("participant_code = %q", row[0])
+	}
+	if !strings.HasPrefix(row[1], "'") {
+		t.Fatalf("expected formula neutralization on nickname, got %q", row[1])
+	}
+	if row[9] != "0.00" {
+		t.Fatalf("expected pre_score=0.00 for explicit 0, got %q", row[9])
+	}
+	if row[10] != "" || row[11] != "" || row[24] != "" {
+		t.Fatalf("expected empty string for nil post_score/learning_gain/post_domain1, got %q / %q / %q", row[10], row[11], row[24])
+	}
 }

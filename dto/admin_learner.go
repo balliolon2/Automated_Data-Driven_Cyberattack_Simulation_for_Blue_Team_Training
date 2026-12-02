@@ -135,3 +135,46 @@ type AdminLearnerHistoryResponseDTO struct {
 	ProficiencyHistory ProficiencyHistoryResponse     `json:"proficiency_history"`
 	ScenarioHistory    []AdminLearnerScenarioItemDTO  `json:"scenario_history"`
 }
+
+// AdminLearnerExportItemDTO represents one pseudonymized 31-column research record (omits email PII).
+type AdminLearnerExportItemDTO struct {
+	ParticipantCode           string     `json:"participant_code"`
+	Nickname                  string     `json:"nickname"`
+	EmailVerified             bool       `json:"email_verified"`
+	DifficultyLevel           *string    `json:"difficulty_level"`
+	SelectedMaxScenarios      int        `json:"selected_max_scenarios"`
+	CompletedScenarios        int        `json:"completed_scenarios"`
+	CurrentStage              string     `json:"current_stage"`
+	PostTestUnlockReason      *string    `json:"post_test_unlock_reason"`
+	QuestionnaireSubmitted    bool       `json:"questionnaire_submitted"`
+	PreScore                  *float64   `json:"pre_score"`
+	PostScore                 *float64   `json:"post_score"`
+	LearningGain              *float64   `json:"learning_gain"`
+	AverageProficiency        *float64   `json:"average_proficiency"`
+	TotalSimulationElapsedSec int        `json:"total_simulation_elapsed_sec"`
+	PreDomain1                *float64   `json:"pre_domain1"`
+	PreDomain2                *float64   `json:"pre_domain2"`
+	PreDomain3                *float64   `json:"pre_domain3"`
+	PreDomain4                *float64   `json:"pre_domain4"`
+	PreDomain5                *float64   `json:"pre_domain5"`
+	CurrentDomain1            *float64   `json:"current_domain1"`
+	CurrentDomain2            *float64   `json:"current_domain2"`
+	CurrentDomain3            *float64   `json:"current_domain3"`
+	CurrentDomain4            *float64   `json:"current_domain4"`
+	CurrentDomain5            *float64   `json:"current_domain5"`
+	PostDomain1               *float64   `json:"post_domain1"`
+	PostDomain2               *float64   `json:"post_domain2"`
+	PostDomain3               *float64   `json:"post_domain3"`
+	PostDomain4               *float64   `json:"post_domain4"`
+	PostDomain5               *float64   `json:"post_domain5"`
+	CreatedAt                 time.Time  `json:"created_at"`
+	LastLogin                 *time.Time `json:"last_login"`
+}
+
+// AdminLearnerExportJSONResponseDTO is the JSON export envelope for GET /api/admin/learners/export?format=json.
+type AdminLearnerExportJSONResponseDTO struct {
+	ExportedAt time.Time                   `json:"exported_at"`
+	Filters    map[string]any              `json:"filters"`
+	TotalCount int                         `json:"total_count"`
+	Items      []AdminLearnerExportItemDTO `json:"items"`
+}

@@ -7,7 +7,9 @@ import {
   ArrowUpDown,
   ChevronLeft,
   ChevronRight,
+  Download,
   Eye,
+  FileJson,
   Loader2,
   Search,
   ShieldAlert,
@@ -25,7 +27,9 @@ import {
   type LearnerSortBy,
   type LearnerStage,
   type SortDir,
+  buildAdminLearnersExportUrl,
   buildAdminLearnersQueryParams,
+  extractDownloadFilename,
   formatElapsedDuration,
   formatLearningGain,
   formatScorePct,
@@ -83,6 +87,7 @@ export default function AdminLearnersPage() {
 
   const [data, setData] = useState<AdminLearnersResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [exportingFormat, setExportingFormat] = useState<"csv" | "json" | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -190,6 +195,36 @@ export default function AdminLearnersPage() {
     });
   };
 
+  const handleExport = async (format: "csv" | "json") => {
+    if (!token || !rangeValid || exportingFormat) return;
+    try {
+      setExportingFormat(format);
+      setError("");
+      const url = buildAdminLearnersExportUrl(filterState, format);
+      const res = await axios.get<Blob>(url, {
+        headers: { Authorization: `Bearer ${token}` },
+        responseType: "blob",
+      });
+      const fallbackName = `learner_progress.${format}`;
+      const filename = extractDownloadFilename(
+        res.headers["content-disposition"] as string | undefined,
+        fallbackName,
+      );
+      const blobUrl = URL.createObjectURL(res.data);
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(blobUrl);
+    } catch (err: unknown) {
+      setError(resolveApiError(err, t, t("admin.learners.exportFailed")));
+    } finally {
+      setExportingFormat(null);
+    }
+  };
+
   if (userRole !== "admin") {
     return (
       <div className="max-w-3xl mx-auto py-16 px-4">
@@ -293,6 +328,43 @@ export default function AdminLearnersPage() {
             </span>
           </div>
           <p className="text-sm text-graphite-300 max-w-3xl">{t("admin.learners.subtitle")}</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            disabled={loading || !rangeValid || exportingFormat !== null}
+            onClick={() => handleExport("csv")}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-graphite-700 bg-graphite-900 text-sm font-medium text-graphite-100 hover:text-white hover:border-graphite-600 disabled:opacity-40 transition-colors"
+          >
+            {exportingFormat === "csv" ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <Download className="w-4 h-4" />
+            )}
+            <span>
+              {exportingFormat === "csv"
+                ? t("admin.learners.exporting")
+                : t("admin.learners.exportCsv")}
+            </span>
+          </button>
+          <button
+            type="button"
+            disabled={loading || !rangeValid || exportingFormat !== null}
+            onClick={() => handleExport("json")}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-graphite-700 bg-graphite-900 text-sm font-medium text-graphite-100 hover:text-white hover:border-graphite-600 disabled:opacity-40 transition-colors"
+          >
+            {exportingFormat === "json" ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <FileJson className="w-4 h-4" />
+            )}
+            <span>
+              {exportingFormat === "json"
+                ? t("admin.learners.exporting")
+                : t("admin.learners.exportJson")}
+            </span>
+          </button>
         </div>
       </div>
 
