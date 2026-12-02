@@ -6,6 +6,7 @@ import KqlSearchBar from "../components/KqlSearchBar";
 import LogTable from "../components/LogTable";
 import ResponsePanel from "../components/ResponsePanel";
 import ScenarioLoadingState from "../components/ScenarioLoadingState";
+import ScenarioProgress from "../components/ScenarioProgress";
 import SimulationBeginnerGuide from "../components/SimulationBeginnerGuide";
 import { buildInvestigationShortcuts } from "../lib/siemShortcuts";
 import { useI18n } from "../i18n";
@@ -95,6 +96,8 @@ export default function SimulationPage() {
   const [activeTab, setActiveTab] = useState<"scenario" | "detect" | "response">("scenario");
   const [siemQuery, setSiemQuery] = useState("");
   const [completedScenarios, setCompletedScenarios] = useState<number | null>(null);
+  const [maxScenarios, setMaxScenarios] = useState<number | null>(null);
+  const [currentScenarioNumber, setCurrentScenarioNumber] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
@@ -233,6 +236,23 @@ export default function SimulationPage() {
   };
   const navigate = useNavigate();
 
+  const hydrateProgressState = (data: {
+    completed_scenarios?: unknown;
+    max_scenarios?: unknown;
+    current_scenario_number?: unknown;
+  } | null | undefined) => {
+    if (!data) return;
+    if (typeof data.completed_scenarios === "number") {
+      setCompletedScenarios(data.completed_scenarios);
+    }
+    if (typeof data.max_scenarios === "number") {
+      setMaxScenarios(data.max_scenarios);
+    }
+    if (typeof data.current_scenario_number === "number") {
+      setCurrentScenarioNumber(data.current_scenario_number);
+    }
+  };
+
   useEffect(() => {
     let cancelled = false;
     const initSimulation = async () => {
@@ -272,18 +292,8 @@ export default function SimulationPage() {
             setScenario({ ...activeRes.data.scenario, initial_logs: hydratedLogs });
             setFilteredLogs(hydratedLogs);
             setSelectedLogIndices(restoredSelection);
+            hydrateProgressState(activeRes.data);
             setLoading(false);
-            // Hydrate completed_scenarios fail-open so Scenario 1 browser refreshes keep beginner guide state accurate
-            axios
-              .get("/api/simulation/status", {
-                headers: { Authorization: `Bearer ${token}` },
-              })
-              .then((statusRes) => {
-                if (!cancelled && typeof statusRes.data?.completed_scenarios === "number") {
-                  setCompletedScenarios(statusRes.data.completed_scenarios);
-                }
-              })
-              .catch(() => undefined);
             return;
           }
         } catch (sessionErr) {
@@ -304,6 +314,9 @@ export default function SimulationPage() {
         preTestVerified = true;
         if (typeof statusRes.data.completed_scenarios === "number") {
           setCompletedScenarios(statusRes.data.completed_scenarios);
+        }
+        if (typeof statusRes.data.max_scenarios === "number") {
+          setMaxScenarios(statusRes.data.max_scenarios);
         }
 
         if (!statusRes.data.needs_training) {
@@ -340,6 +353,7 @@ export default function SimulationPage() {
         setScenario({ ...startRes.data.scenario, initial_logs: hydratedLogs });
         setFilteredLogs(hydratedLogs);
         setSelectedLogIndices(restoredSelection);
+        hydrateProgressState(startRes.data);
       } catch (err: any) {
         if (cancelled) return;
         console.error("Failed to initialize simulation:", err);
@@ -638,6 +652,16 @@ export default function SimulationPage() {
             {localizedScenario.title}
           </h1>
         </div>
+
+        {completedScenarios !== null && (
+          <ScenarioProgress
+            variant="compact"
+            mode="active"
+            completedScenarios={completedScenarios}
+            maxScenarios={maxScenarios}
+            currentScenarioNumber={currentScenarioNumber}
+          />
+        )}
       </div>
 
       {/* First-Scenario Beginner Quick-Guide & 10-Term SOC Glossary above Simulation Tabs (Static & Zero Spoilers) */}

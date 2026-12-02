@@ -503,7 +503,7 @@ func buildSimulationStatusResponse(
 ) SimulationStatusResponse {
 	gateThreshold := examGateThreshold()
 	displayThreshold := examDisplayThreshold()
-	maxScenarios := services.ResolveMaxScenariosCap()
+	maxScenarios := services.ResolveEffectiveMaxScenarios()
 
 	elig := services.EvaluatePostTestEligibility(
 		profiles,
@@ -539,6 +539,40 @@ func buildSimulationStatusResponse(
 		TotalSubtopics:         len(services.OrderedTheorySubtopics),
 		CompletedSubtopics:     completedSubtopics,
 	}
+}
+
+func (sc *SimulationController) countCompletedScenarios(userID any) int {
+	var completedCount int64
+	sc.DB.Model(&models.SimulationSession{}).
+		Where("user_id = ? AND status = 'completed'", userID).
+		Count(&completedCount)
+	return int(completedCount)
+}
+
+func buildActiveSimulationPayload(
+	responseType string,
+	session models.SimulationSession,
+	scenario models.Scenario,
+	selectedLogIndices []int,
+	completedCount int,
+	maxScenarios int,
+) gin.H {
+	if selectedLogIndices == nil {
+		selectedLogIndices = []int{}
+	}
+	progress := services.BuildActiveScenarioProgress(completedCount, maxScenarios)
+	payload := gin.H{
+		"session":                 session,
+		"scenario":                sanitizeScenario(scenario, session.SessionID),
+		"selected_log_indices":    selectedLogIndices,
+		"completed_scenarios":     progress.CompletedScenarios,
+		"max_scenarios":           progress.MaxScenarios,
+		"current_scenario_number": progress.CurrentScenarioNumber,
+	}
+	if responseType != "" {
+		payload["type"] = responseType
+	}
+	return payload
 }
 
 // GetStatus godoc
@@ -691,11 +725,16 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 			return
 		}
 		sc.prepareSessionScenarioResponse(c, &scenario, fromSnapshot)
-		c.JSON(http.StatusOK, gin.H{
-			"session":              activeSession,
-			"scenario":             sanitizeScenario(scenario, activeSession.SessionID),
-			"selected_log_indices": sc.selectedLogIndices(activeSession.SessionID),
-		})
+		completedCount := sc.countCompletedScenarios(userID)
+		maxScenarios := services.ResolveEffectiveMaxScenarios()
+		c.JSON(http.StatusOK, buildActiveSimulationPayload(
+			"",
+			activeSession,
+			scenario,
+			sc.selectedLogIndices(activeSession.SessionID),
+			completedCount,
+			maxScenarios,
+		))
 		return
 	}
 
@@ -722,19 +761,17 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 		return
 	}
 
-	var completedCount int64
-	sc.DB.Model(&models.SimulationSession{}).
-		Where("user_id = ? AND status = 'completed'", userID).
-		Count(&completedCount)
-
-	maxScenarios := services.ResolveMaxScenariosCap()
+	completedCount := sc.countCompletedScenarios(userID)
+	maxScenarios := services.ResolveEffectiveMaxScenarios()
 	// Check max cap
-	if int(completedCount) >= maxScenarios {
+	if completedCount >= maxScenarios {
 		c.JSON(http.StatusOK, gin.H{
-			"message":     "Maximum scenario limit reached",
-			"completed":   true,
-			"cap_reached": true,
-			"status":      "max_scenarios_reached",
+			"message":             "Maximum scenario limit reached",
+			"completed":           true,
+			"cap_reached":         true,
+			"status":              "max_scenarios_reached",
+			"completed_scenarios": completedCount,
+			"max_scenarios":       maxScenarios,
 		})
 		return
 	}
@@ -747,11 +784,13 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 			break
 		}
 	}
-	if allPassed && int(completedCount) >= MinScenarios {
+	if allPassed && completedCount >= MinScenarios {
 		c.JSON(http.StatusOK, gin.H{
-			"message":   "All domains meet the proficiency threshold",
-			"completed": true,
-			"status":    "eligible_for_post_test",
+			"message":             "All domains meet the proficiency threshold",
+			"completed":           true,
+			"status":              "eligible_for_post_test",
+			"completed_scenarios": completedCount,
+			"max_scenarios":       maxScenarios,
 		})
 		return
 	}
@@ -839,12 +878,14 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 
 	if err != nil && scenario.ScenarioID == "" {
 		// Scenario pool exhausted for static scenarios and fallback failed
-		if allPassed || int(completedCount) >= maxScenarios {
+		if allPassed || completedCount >= maxScenarios {
 			c.JSON(http.StatusOK, gin.H{
-				"message":        "All required scenarios completed",
-				"completed":      true,
-				"pool_exhausted": true,
-				"status":         "eligible_for_post_test",
+				"message":             "All required scenarios completed",
+				"completed":           true,
+				"pool_exhausted":      true,
+				"status":              "eligible_for_post_test",
+				"completed_scenarios": completedCount,
+				"max_scenarios":       maxScenarios,
 			})
 		} else {
 			c.JSON(http.StatusOK, gin.H{
@@ -912,11 +953,14 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 		log.Printf("Failed to persist scenario snapshot for session %s: %v", session.SessionID, err)
 	}
 
-	c.JSON(http.StatusCreated, gin.H{
-		"session":              session,
-		"scenario":             sanitizeScenario(scenario, session.SessionID),
-		"selected_log_indices": []int{},
-	})
+	c.JSON(http.StatusCreated, buildActiveSimulationPayload(
+		"",
+		session,
+		scenario,
+		[]int{},
+		completedCount,
+		maxScenarios,
+	))
 }
 
 // GetActiveSession godoc
@@ -938,6 +982,9 @@ func (sc *SimulationController) GetActiveSession(c *gin.Context) {
 		return
 	}
 
+	completedCount := sc.countCompletedScenarios(userID)
+	maxScenarios := services.ResolveEffectiveMaxScenarios()
+
 	// First, check for an in-progress session
 	var activeSession models.SimulationSession
 	err := sc.DB.Where("user_id = ? AND status = 'in_progress'", userID).
@@ -951,12 +998,14 @@ func (sc *SimulationController) GetActiveSession(c *gin.Context) {
 			return
 		}
 		sc.prepareSessionScenarioResponse(c, &scenario, fromSnapshot)
-		c.JSON(http.StatusOK, gin.H{
-			"type":                 "in_progress",
-			"session":              activeSession,
-			"scenario":             sanitizeScenario(scenario, activeSession.SessionID),
-			"selected_log_indices": sc.selectedLogIndices(activeSession.SessionID),
-		})
+		c.JSON(http.StatusOK, buildActiveSimulationPayload(
+			"in_progress",
+			activeSession,
+			scenario,
+			sc.selectedLogIndices(activeSession.SessionID),
+			completedCount,
+			maxScenarios,
+		))
 		return
 	}
 
@@ -970,9 +1019,11 @@ func (sc *SimulationController) GetActiveSession(c *gin.Context) {
 	if err == nil {
 		// Return result data for this session
 		c.JSON(http.StatusOK, gin.H{
-			"type":       "completed",
-			"session":    lastCompleted,
-			"session_id": lastCompleted.SessionID,
+			"type":                "completed",
+			"session":             lastCompleted,
+			"session_id":          lastCompleted.SessionID,
+			"completed_scenarios": completedCount,
+			"max_scenarios":       maxScenarios,
 		})
 		return
 	}

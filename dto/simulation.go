@@ -48,10 +48,13 @@ type ScenarioResponse struct {
 
 // ActiveSimulationResponse contains the active session and corresponding scenario
 type ActiveSimulationResponse struct {
-	Session            any              `json:"session"`
-	Scenario           ScenarioResponse `json:"scenario"`
-	Actions            any              `json:"actions,omitempty"`
-	SelectedLogIndices []int            `json:"selected_log_indices" example:"0,3"`
+	Session               any              `json:"session"`
+	Scenario              ScenarioResponse `json:"scenario"`
+	Actions               any              `json:"actions,omitempty"`
+	SelectedLogIndices    []int            `json:"selected_log_indices" example:"0,3"`
+	CompletedScenarios    int              `json:"completed_scenarios" example:"4"`
+	MaxScenarios          int              `json:"max_scenarios" example:"15"`
+	CurrentScenarioNumber int              `json:"current_scenario_number" example:"5"`
 }
 
 // LogQueryRequest defines the query string executed by the learner against telemetry logs

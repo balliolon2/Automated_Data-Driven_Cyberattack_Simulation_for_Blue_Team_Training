@@ -3,6 +3,15 @@ definitions:
   dto.ActiveSimulationResponse:
     properties:
       actions: {}
+      completed_scenarios:
+        example: 4
+        type: integer
+      current_scenario_number:
+        example: 5
+        type: integer
+      max_scenarios:
+        example: 15
+        type: integer
       scenario:
         $ref: '#/definitions/dto.ScenarioResponse'
       selected_log_indices:

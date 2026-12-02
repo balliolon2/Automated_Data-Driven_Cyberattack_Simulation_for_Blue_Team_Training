@@ -2464,6 +2464,18 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "actions": {},
+                "completed_scenarios": {
+                    "type": "integer",
+                    "example": 4
+                },
+                "current_scenario_number": {
+                    "type": "integer",
+                    "example": 5
+                },
+                "max_scenarios": {
+                    "type": "integer",
+                    "example": 15
+                },
                 "scenario": {
                     "$ref": "#/definitions/dto.ScenarioResponse"
                 },

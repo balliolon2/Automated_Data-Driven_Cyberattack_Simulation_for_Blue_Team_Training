@@ -688,3 +688,43 @@ func TestResolveResearchPostTestStatus(t *testing.T) {
 		}
 	})
 }
+
+func TestBuildActiveSimulationPayload(t *testing.T) {
+	scenario := *services.GenerateFallbackScenario("domain4", "Security Operations")
+	scenario.ScenarioID = "scen-progress-payload"
+	session := models.SimulationSession{
+		SessionID:  "sess-progress-001",
+		ScenarioID: scenario.ScenarioID,
+		Status:     "in_progress",
+	}
+
+	t.Run("includes progress metadata for active session without type", func(t *testing.T) {
+		payload := buildActiveSimulationPayload("", session, scenario, []int{2, 5}, 4, 10)
+		if _, hasType := payload["type"]; hasType {
+			t.Fatalf("expected no type key when empty, got %v", payload["type"])
+		}
+		if payload["completed_scenarios"] != 4 {
+			t.Fatalf("completed_scenarios = %v, want 4", payload["completed_scenarios"])
+		}
+		if payload["max_scenarios"] != 10 {
+			t.Fatalf("max_scenarios = %v, want 10", payload["max_scenarios"])
+		}
+		if payload["current_scenario_number"] != 5 {
+			t.Fatalf("current_scenario_number = %v, want 5", payload["current_scenario_number"])
+		}
+	})
+
+	t.Run("includes type=in_progress for session recovery", func(t *testing.T) {
+		payload := buildActiveSimulationPayload("in_progress", session, scenario, nil, 0, 15)
+		if payload["type"] != "in_progress" {
+			t.Fatalf("type = %v, want in_progress", payload["type"])
+		}
+		if payload["completed_scenarios"] != 0 || payload["max_scenarios"] != 15 || payload["current_scenario_number"] != 1 {
+			t.Fatalf("unexpected progress fields: %+v", payload)
+		}
+		indices, ok := payload["selected_log_indices"].([]int)
+		if !ok || len(indices) != 0 {
+			t.Fatalf("expected empty []int selected_log_indices, got %T %v", payload["selected_log_indices"], payload["selected_log_indices"])
+		}
+	})
+}
