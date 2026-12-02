@@ -549,6 +549,37 @@ func (sc *SimulationController) countCompletedScenarios(userID any) int {
 	return int(completedCount)
 }
 
+func (sc *SimulationController) resolveScenarioOrderNumber(userID any, sessionID string) (int, int) {
+	var orderedIDs []string
+	sc.DB.Model(&models.SimulationSession{}).
+		Where("user_id = ? AND status = 'completed'", userID).
+		Order("COALESCE(completed_at, started_at) ASC, started_at ASC, session_id ASC").
+		Pluck("session_id", &orderedIDs)
+	return len(orderedIDs), services.ResolveScenarioOrderNumber(orderedIDs, sessionID)
+}
+
+func buildSimulationResultPayload(
+	session models.SimulationSession,
+	scenario models.Scenario,
+	actions []models.SessionAction,
+	evalResult models.ScenarioResult,
+	domainProficiencies []DomainStatus,
+	completedCount int,
+	maxScenarios int,
+	orderNumber int,
+) gin.H {
+	return gin.H{
+		"session":               session,
+		"scenario":              scenario,
+		"actions":               actions,
+		"result":                evalResult,
+		"domain_proficiencies":  domainProficiencies,
+		"completed_scenarios":   completedCount,
+		"max_scenarios":         maxScenarios,
+		"scenario_order_number": orderNumber,
+	}
+}
+
 func buildActiveSimulationPayload(
 	responseType string,
 	session models.SimulationSession,
@@ -1554,13 +1585,19 @@ func (sc *SimulationController) GetResult(c *gin.Context) {
 		})
 	}
 
-	c.JSON(http.StatusOK, gin.H{
-		"session":              session,
-		"scenario":             scenario,
-		"actions":              actions,
-		"result":               evalResult,
-		"domain_proficiencies": domainProficiencies,
-	})
+	completedCount, orderNumber := sc.resolveScenarioOrderNumber(userID, session.SessionID)
+	maxScenarios := services.ResolveEffectiveMaxScenarios()
+
+	c.JSON(http.StatusOK, buildSimulationResultPayload(
+		session,
+		scenario,
+		actions,
+		evalResult,
+		domainProficiencies,
+		completedCount,
+		maxScenarios,
+		orderNumber,
+	))
 }
 
 // sanitizeScenario removes answer data and deterministically shuffles Response Actions using sessionID

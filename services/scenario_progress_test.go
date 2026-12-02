@@ -52,3 +52,28 @@ func TestBuildActiveScenarioProgress(t *testing.T) {
 		}
 	})
 }
+
+func TestResolveScenarioOrderNumber(t *testing.T) {
+	ordered := []string{"sess-1", "sess-2", "sess-3", "sess-4", "sess-5"}
+
+	t.Run("returns 1-based chronological rank for first, historical, and latest sessions", func(t *testing.T) {
+		if got := ResolveScenarioOrderNumber(ordered, "sess-1"); got != 1 {
+			t.Fatalf("sess-1 rank = %d, want 1", got)
+		}
+		if got := ResolveScenarioOrderNumber(ordered, "sess-2"); got != 2 {
+			t.Fatalf("sess-2 rank = %d, want 2", got)
+		}
+		if got := ResolveScenarioOrderNumber(ordered, "sess-5"); got != 5 {
+			t.Fatalf("sess-5 rank = %d, want 5", got)
+		}
+	})
+
+	t.Run("returns 0 when session is missing or list is empty", func(t *testing.T) {
+		if got := ResolveScenarioOrderNumber(ordered, "sess-missing"); got != 0 {
+			t.Fatalf("missing rank = %d, want 0", got)
+		}
+		if got := ResolveScenarioOrderNumber(nil, "sess-1"); got != 0 {
+			t.Fatalf("empty list rank = %d, want 0", got)
+		}
+	})
+}

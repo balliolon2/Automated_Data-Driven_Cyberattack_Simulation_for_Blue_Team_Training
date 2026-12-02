@@ -728,3 +728,33 @@ func TestBuildActiveSimulationPayload(t *testing.T) {
 		}
 	})
 }
+
+func TestBuildSimulationResultPayload(t *testing.T) {
+	scenario := *services.GenerateFallbackScenario("domain4", "Security Operations")
+	session := models.SimulationSession{
+		SessionID:  "sess-res-2",
+		ScenarioID: scenario.ScenarioID,
+		Status:     "completed",
+	}
+
+	payload := buildSimulationResultPayload(
+		session,
+		scenario,
+		nil,
+		models.ScenarioResult{TotalScore: 85},
+		nil,
+		5,
+		10,
+		2,
+	)
+
+	if payload["completed_scenarios"] != 5 {
+		t.Fatalf("completed_scenarios = %v, want 5", payload["completed_scenarios"])
+	}
+	if payload["max_scenarios"] != 10 {
+		t.Fatalf("max_scenarios = %v, want 10", payload["max_scenarios"])
+	}
+	if payload["scenario_order_number"] != 2 {
+		t.Fatalf("scenario_order_number = %v, want 2", payload["scenario_order_number"])
+	}
+}

@@ -29,3 +29,14 @@ func BuildActiveScenarioProgress(completedScenarios, maxScenarios int) ScenarioP
 		CurrentScenarioNumber: completedScenarios + 1,
 	}
 }
+
+// ResolveScenarioOrderNumber returns the deterministic 1-based chronological
+// rank of targetSessionID within orderedCompletedSessionIDs, or 0 if absent.
+func ResolveScenarioOrderNumber(orderedCompletedSessionIDs []string, targetSessionID string) int {
+	for i, sid := range orderedCompletedSessionIDs {
+		if sid == targetSessionID {
+			return i + 1
+		}
+	}
+	return 0
+}

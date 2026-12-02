@@ -5296,14 +5296,26 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "actions": {},
+                "completed_scenarios": {
+                    "type": "integer",
+                    "example": 5
+                },
                 "domain_proficiencies": {
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/dto.DomainStatusDTO"
                     }
                 },
+                "max_scenarios": {
+                    "type": "integer",
+                    "example": 15
+                },
                 "result": {},
                 "scenario": {},
+                "scenario_order_number": {
+                    "type": "integer",
+                    "example": 5
+                },
                 "session": {}
             }
         },

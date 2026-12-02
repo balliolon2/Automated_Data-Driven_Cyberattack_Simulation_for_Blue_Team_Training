@@ -2020,12 +2020,21 @@ definitions:
   dto.SimulationResultResponse:
     properties:
       actions: {}
+      completed_scenarios:
+        example: 5
+        type: integer
       domain_proficiencies:
         items:
           $ref: '#/definitions/dto.DomainStatusDTO'
         type: array
+      max_scenarios:
+        example: 15
+        type: integer
       result: {}
       scenario: {}
+      scenario_order_number:
+        example: 5
+        type: integer
       session: {}
     type: object
   dto.SimulationStatusResponse:

@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import { CheckCircle2, XCircle, ChevronRight, Award, ShieldAlert, ShieldCheck, Loader2, MessageSquare, Plus, Search, BookOpen } from "lucide-react";
 import DomainBreakdown from "../components/DomainBreakdown";
+import ScenarioProgress from "../components/ScenarioProgress";
 import { useI18n } from "../i18n";
 import { resolveScenarioLocale } from "../i18n/format";
 import { resolvePostTestEligibility, type SimulationStatusEligibilityInput } from "../lib/postTestUnlock";
@@ -179,6 +180,11 @@ export default function ScenarioResultPage() {
   const [result, setResult] = useState<ResultData | null>(null);
   const [domainProficiencies, setDomainProficiencies] = useState<DomainStatus[]>([]);
   const [statusPayload, setStatusPayload] = useState<SimulationStatusEligibilityInput>({ needs_training: true });
+  const [resultProgress, setResultProgress] = useState<{
+    completed_scenarios?: number;
+    max_scenarios?: number;
+    scenario_order_number?: number;
+  }>({});
   const [linkedThreads, setLinkedThreads] = useState<any[]>([]);
   const [threadsLoading, setThreadsLoading] = useState(false);
   const [backfillingTranslation, setBackfillingTranslation] = useState(false);
@@ -213,6 +219,20 @@ export default function ScenarioResultPage() {
         setScenario(res.data.scenario);
         setDomainProficiencies(res.data.domain_proficiencies);
         setResult(res.data.result);
+        setResultProgress({
+          completed_scenarios:
+            typeof res.data.completed_scenarios === "number"
+              ? res.data.completed_scenarios
+              : undefined,
+          max_scenarios:
+            typeof res.data.max_scenarios === "number"
+              ? res.data.max_scenarios
+              : undefined,
+          scenario_order_number:
+            typeof res.data.scenario_order_number === "number"
+              ? res.data.scenario_order_number
+              : undefined,
+        });
 
         // 2. Fetch the simulation status to see if training is still needed
         const statusRes = await axios.get("/api/simulation/status", {
@@ -285,10 +305,17 @@ export default function ScenarioResultPage() {
     };
   }, [locale, id, scenario]);
 
-  const completedScenarios = statusPayload.completed_scenarios ?? 0;
-  const maxScenarios = statusPayload.max_scenarios ?? 15;
+  const completedScenarios =
+    resultProgress.completed_scenarios ?? statusPayload.completed_scenarios ?? 0;
+  const maxScenarios =
+    resultProgress.max_scenarios ?? statusPayload.max_scenarios ?? null;
+  const scenarioOrderNumber = resultProgress.scenario_order_number ?? null;
   const needsTraining = Boolean(statusPayload.needs_training);
-  const eligibility = resolvePostTestEligibility(statusPayload);
+  const eligibility = resolvePostTestEligibility({
+    ...statusPayload,
+    completed_scenarios: completedScenarios,
+    max_scenarios: maxScenarios ?? undefined,
+  });
 
   const handleNext = () => {
     if (id) {
@@ -388,6 +415,20 @@ export default function ScenarioResultPage() {
             )}>
               {result.total_score >= 70 ? t("result.tacticalPass") : t("result.retrainingAdvised")}
             </div>
+            <div className="w-full border-t border-graphite-800/80 pt-4 text-left">
+              <ScenarioProgress
+                variant="card"
+                mode="completed"
+                summaryTextMode="summary"
+                showRemaining
+                completedScenarios={completedScenarios}
+                maxScenarios={maxScenarios}
+                scenarioOrderNumber={scenarioOrderNumber}
+                postTestEligible={eligibility.eligible}
+                unlockedByMastery={eligibility.unlockedByMastery}
+                unlockedByCap={eligibility.unlockedByCap}
+              />
+            </div>
           </div>
 
           {/* Domain Breakdown */}
@@ -397,7 +438,7 @@ export default function ScenarioResultPage() {
             <div className="p-3.5 rounded border border-emerald-500/30 bg-emerald-950/20 text-emerald-200 text-xs sm:text-sm leading-relaxed">
               {t("result.capReachedUnlockedHint", {
                 completed: completedScenarios,
-                max: maxScenarios,
+                max: maxScenarios ?? "—",
               })}
             </div>
           )}

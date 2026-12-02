@@ -111,6 +111,9 @@ type SimulationResultResponse struct {
 	Actions             any               `json:"actions"`
 	Result              any               `json:"result"`
 	DomainProficiencies []DomainStatusDTO `json:"domain_proficiencies"`
+	CompletedScenarios  int               `json:"completed_scenarios" example:"5"`
+	MaxScenarios        int               `json:"max_scenarios" example:"15"`
+	ScenarioOrderNumber int               `json:"scenario_order_number" example:"5"`
 }
 
 // ResearchSummaryResponse provides experimental analytics across pre-test, scenarios, and post-test
