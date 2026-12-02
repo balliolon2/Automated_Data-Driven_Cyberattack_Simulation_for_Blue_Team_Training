@@ -76,7 +76,7 @@ func TestEvaluateStage2TheoryGate(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			gateErr := evaluateStage2TheoryGate(tt.bypassEnv, tt.role, func() ([]string, []string) {
+			gateErr := evaluateStage2TheoryGate(tt.bypassEnv, tt.role, len(services.OrderedTheorySubtopics), func() ([]string, []string) {
 				return tt.completedSubtopics, tt.completedDomains
 			})
 

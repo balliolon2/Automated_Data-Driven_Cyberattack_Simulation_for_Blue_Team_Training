@@ -505,6 +505,10 @@ func (sc *SimulationController) userTrainingLevel(userID any) string {
 	return lvl
 }
 
+func (sc *SimulationController) requiredTheorySubtopics(userID any) int {
+	return services.CountRequiredSubtopicsForLevel(sc.DB, sc.userTrainingLevel(userID))
+}
+
 func buildSimulationStatusResponse(
 	profiles []models.UserSkillProfile,
 	completedCount int,
@@ -690,6 +694,7 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 		maxScenarios,
 	)
 	statusResp.TrainingLevel = trainingLevel
+	statusResp.TotalSubtopics = sc.requiredTheorySubtopics(userID)
 	c.JSON(http.StatusOK, statusResp)
 }
 
@@ -820,9 +825,11 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 		return
 	}
 
-	// Stage 2 Theory Gate: Learners must complete all 5 Domain Essentials before
+	// Stage 2 Theory Gate: Learners must complete all Domain Essentials before
 	// starting new simulation scenarios (unless BYPASS_THEORY_GATE=true or Staff).
-	if gateErr := evaluateStage2TheoryGate(os.Getenv("BYPASS_THEORY_GATE"), c.GetString("role"), func() ([]string, []string) {
+	trainingLevel := sc.userTrainingLevel(userID)
+	requiredSubtopics := services.CountRequiredSubtopicsForLevel(sc.DB, trainingLevel)
+	if gateErr := evaluateStage2TheoryGate(os.Getenv("BYPASS_THEORY_GATE"), c.GetString("role"), requiredSubtopics, func() ([]string, []string) {
 		completedTheoryDomains, completedSubtopics, _, _ := sc.getUserTheoryProgressSummary(userID)
 		return completedSubtopics, completedTheoryDomains
 	}); gateErr != nil {
@@ -897,7 +904,7 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 			Where("user_id = ? AND status IN ('completed', 'in_progress')", userID)
 
 		// Try to find a scenario for the weakest domain that hasn't been done
-		err = sc.DB.Where("domain_id = ? AND status = 'active' AND scenario_id NOT IN (?)", weakestDomain, completedSubquery).
+		err = sc.DB.Where("domain_id = ? AND difficulty_level = ? AND status = 'active' AND scenario_id NOT IN (?)", weakestDomain, trainingLevel, completedSubquery).
 			Order("RANDOM()").
 			First(&scenario).Error
 
@@ -910,7 +917,7 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 				if p.ProficiencyScore >= ProficiencyThreshold {
 					continue
 				}
-				err = sc.DB.Where("domain_id = ? AND status = 'active' AND scenario_id NOT IN (?)", p.DomainID, completedSubquery).
+				err = sc.DB.Where("domain_id = ? AND difficulty_level = ? AND status = 'active' AND scenario_id NOT IN (?)", p.DomainID, trainingLevel, completedSubquery).
 					Order("RANDOM()").
 					First(&scenario).Error
 				if err == nil {
@@ -922,7 +929,7 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 
 		if err != nil {
 			// No scenarios left for any weak domain — try any remaining scenario
-			err = sc.DB.Where("status = 'active' AND scenario_id NOT IN (?)", completedSubquery).
+			err = sc.DB.Where("difficulty_level = ? AND status = 'active' AND scenario_id NOT IN (?)", trainingLevel, completedSubquery).
 				Order("RANDOM()").
 				First(&scenario).Error
 			if err == nil {
@@ -974,6 +981,7 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 	session := models.SimulationSession{
 		UserID:             userID.(string),
 		ScenarioID:         scenario.ScenarioID,
+		DifficultyLevel:    trainingLevel,
 		Status:             "in_progress",
 		GenerationType:     generationType,
 		FallbackReason:     fallbackReason,
@@ -2148,7 +2156,7 @@ func (sc *SimulationController) getUserTheoryProgressSummary(userID any) ([]stri
 // evaluateStage2TheoryGate returns a structured 403 TheoryGateErrorResponse when
 // Stage 2 (5/5 Domain Essentials completed) is not yet satisfied, bypassEnv is not
 // "true", and the caller is not Staff (specialist/admin).
-func evaluateStage2TheoryGate(bypassEnv, role string, loadProgress func() ([]string, []string)) *dto.TheoryGateErrorResponse {
+func evaluateStage2TheoryGate(bypassEnv, role string, totalSubtopics int, loadProgress func() ([]string, []string)) *dto.TheoryGateErrorResponse {
 	if bypassEnv == "true" || role == "specialist" || role == "admin" {
 		return nil
 	}
@@ -2159,7 +2167,9 @@ func evaluateStage2TheoryGate(bypassEnv, role string, loadProgress func() ([]str
 	doneDomCount := len(completedDomains)
 	totalDomains := len(services.OrderedTheoryDomains)
 	doneSubCount := len(completedSubtopics)
-	totalSubtopics := len(services.OrderedTheorySubtopics)
+	if totalSubtopics <= 0 {
+		totalSubtopics = len(services.OrderedTheorySubtopics)
+	}
 	return &dto.TheoryGateErrorResponse{
 		Error:                  "Please complete all 5 Domain Essentials in the Learning Theory Hub before starting simulation scenarios.",
 		Code:                   "SIM_THEORY_INCOMPLETE",

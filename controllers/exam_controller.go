@@ -59,7 +59,7 @@ type ExamStore interface {
 	CountCompletedSimulations(userID string) (int64, error)
 	ResolveUserMaxScenarios(userID string) int
 	GetUserTrainingSetup(userID string) (*string, error)
-	SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool) ([]models.Question, error)
+	SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool, difficultyLevel string) ([]models.Question, error)
 	CreateExamSession(session *models.ExamSession, questions []models.Question) error
 	GetSessionQuestions(sessionID string) ([]QuestionResponse, error)
 	FindActiveSessionByIDAndUser(sessionID, userID string) (*models.ExamSession, error)
@@ -128,13 +128,14 @@ func (s *gormExamStore) CountCompletedSimulations(userID string) (int64, error) 
 	return count, nil
 }
 
-func (s *gormExamStore) SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool) ([]models.Question, error) {
+func (s *gormExamStore) SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool, difficultyLevel string) ([]models.Question, error) {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	var allSelectedQuestions []models.Question
 	for domain, count := range domainCounts {
 		var qList []models.Question
-		query := s.DB.Where("domain_id = ? AND is_active = true", domain)
+		query := s.DB.Where("domain_id = ? AND difficulty_level = ? AND is_active = true", domain, level)
 		if excludePreAndLearn {
-			query = s.DB.Where("domain_id = ? AND is_active = true AND question_id NOT IN (?)", domain, BuildPostTestExclusionQuery(s.DB, userID))
+			query = query.Where("question_id NOT IN (?)", BuildPostTestExclusionQuery(s.DB, userID))
 		}
 		if err := query.Order("RANDOM()").Limit(count).Find(&qList).Error; err != nil {
 			return nil, err
@@ -577,7 +578,7 @@ func (ec *ExamController) StartPreTest(c *gin.Context) {
 		"domain5": 6,
 	}
 
-	allSelectedQuestions, err := ec.store.SelectQuestionsByDomains(userIDStr, domains, false)
+	allSelectedQuestions, err := ec.store.SelectQuestionsByDomains(userIDStr, domains, false, trainingLevel)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve questions", "code": "INTERNAL_SERVER_ERROR"})
 		return
@@ -724,7 +725,10 @@ func (ec *ExamController) StartPostTest(c *gin.Context) {
 		"domain5": 6,
 	}
 
-	allSelectedQuestions, err := ec.store.SelectQuestionsByDomains(userIDStr, domains, true)
+	trainingLevelPtr, _ := ec.store.GetUserTrainingSetup(userIDStr)
+	trainingLevel := models.NormalizeDifficultyLevel(trainingLevelPtr)
+
+	allSelectedQuestions, err := ec.store.SelectQuestionsByDomains(userIDStr, domains, true, trainingLevel)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve questions", "code": "INTERNAL_SERVER_ERROR"})
 		return
@@ -744,6 +748,7 @@ func (ec *ExamController) StartPostTest(c *gin.Context) {
 	session := models.ExamSession{
 		UserID:               userIDStr,
 		ExamType:             "post",
+		DifficultyLevel:      trainingLevel,
 		Status:               "in_progress",
 		TotalQuestions:       30,
 		PostTestUnlockReason: unlockReasonPtr,

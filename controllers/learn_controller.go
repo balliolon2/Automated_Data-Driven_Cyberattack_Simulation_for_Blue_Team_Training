@@ -34,8 +34,11 @@ type LearnStore interface {
 	LoadSubtopics() ([]services.TheorySubtopicContent, error)
 	LoadModulesByLocale(locale string) ([]services.TheoryModuleContent, error)
 	LoadSubtopicsByLocale(locale string) ([]services.TheorySubtopicContent, error)
+	LoadModulesByLocaleForLevel(locale, difficultyLevel string) ([]services.TheoryModuleContent, error)
+	LoadSubtopicsByLocaleForLevel(locale, difficultyLevel string) ([]services.TheorySubtopicContent, error)
+	ResolveLearnLevel(userID, role, queryLevel string) string
 	GetUserPreferredLanguage(userID string) string
-	GetOrAssignSampleQuestions(userID, role, subTopicID, domainID string) ([]models.UserTheorySampleQuestionDetail, error)
+	GetOrAssignSampleQuestions(userID, role, subTopicID, domainID, difficultyLevel string) ([]models.UserTheorySampleQuestionDetail, error)
 	SubmitSampleQuestionAttempt(userID, role, subTopicID, questionID, answer string) (dto.AttemptSampleQuestionResponse, error)
 }
 
@@ -85,6 +88,22 @@ func (s *gormLearnStore) LoadModulesByLocale(locale string) ([]services.TheoryMo
 
 func (s *gormLearnStore) LoadSubtopicsByLocale(locale string) ([]services.TheorySubtopicContent, error) {
 	return services.LoadTheorySubtopicsByLocale(s.DB, locale)
+}
+
+func (s *gormLearnStore) LoadModulesByLocaleForLevel(locale, difficultyLevel string) ([]services.TheoryModuleContent, error) {
+	return services.LoadTheoryModulesByLocaleForLevel(s.DB, locale, difficultyLevel)
+}
+
+func (s *gormLearnStore) LoadSubtopicsByLocaleForLevel(locale, difficultyLevel string) ([]services.TheorySubtopicContent, error) {
+	return services.LoadTheorySubtopicsByLocaleForLevel(s.DB, locale, difficultyLevel)
+}
+
+func (s *gormLearnStore) ResolveLearnLevel(userID, role, queryLevel string) string {
+	if isStaffRole(role) && models.IsValidDifficultyLevel(queryLevel) {
+		return strings.TrimSpace(strings.ToLower(queryLevel))
+	}
+	lvl, _, _, _, _ := services.ResolveUserTrainingLevel(s.DB, userID)
+	return lvl
 }
 
 func (s *gormLearnStore) GetUserPreferredLanguage(userID string) string {
@@ -171,9 +190,10 @@ func (s *gormLearnStore) loadAssignedSampleDetails(tx *gorm.DB, userID, subTopic
 	return details, nil
 }
 
-func (s *gormLearnStore) GetOrAssignSampleQuestions(userID, role, subTopicID, domainID string) ([]models.UserTheorySampleQuestionDetail, error) {
+func (s *gormLearnStore) GetOrAssignSampleQuestions(userID, role, subTopicID, domainID, difficultyLevel string) ([]models.UserTheorySampleQuestionDetail, error) {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	if role != "learner" {
-		return s.loadStaffPreviewSampleQuestions(subTopicID, domainID)
+		return s.loadStaffPreviewSampleQuestions(subTopicID, domainID, level)
 	}
 
 	existing, err := s.loadAssignedSampleDetails(s.DB, userID, subTopicID)
@@ -200,8 +220,8 @@ func (s *gormLearnStore) GetOrAssignSampleQuestions(userID, role, subTopicID, do
 
 		var primary []models.Question
 		if qErr := tx.Where(
-			"domain_id = ? AND sub_topic_id = ? AND is_active = true AND question_id NOT IN (?)",
-			domainID, subTopicID, exclusionQuery,
+			"domain_id = ? AND sub_topic_id = ? AND difficulty_level = ? AND is_active = true AND question_id NOT IN (?)",
+			domainID, subTopicID, level, exclusionQuery,
 		).Order("RANDOM()").Limit(2).Find(&primary).Error; qErr != nil {
 			return qErr
 		}
@@ -210,8 +230,8 @@ func (s *gormLearnStore) GetOrAssignSampleQuestions(userID, role, subTopicID, do
 		if len(primary) < 2 {
 			needed := 2 - len(primary)
 			fbQuery := tx.Where(
-				"domain_id = ? AND is_active = true AND question_id NOT IN (?)",
-				domainID, exclusionQuery,
+				"domain_id = ? AND difficulty_level = ? AND is_active = true AND question_id NOT IN (?)",
+				domainID, level, exclusionQuery,
 			)
 			if len(primary) > 0 {
 				primaryIDs := make([]string, 0, len(primary))
@@ -266,9 +286,10 @@ func (s *gormLearnStore) GetOrAssignSampleQuestions(userID, role, subTopicID, do
 	return existing, err
 }
 
-func (s *gormLearnStore) loadStaffPreviewSampleQuestions(subTopicID, domainID string) ([]models.UserTheorySampleQuestionDetail, error) {
+func (s *gormLearnStore) loadStaffPreviewSampleQuestions(subTopicID, domainID, difficultyLevel string) ([]models.UserTheorySampleQuestionDetail, error) {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	var primary []models.Question
-	if err := s.DB.Where("domain_id = ? AND sub_topic_id = ? AND is_active = true", domainID, subTopicID).
+	if err := s.DB.Where("domain_id = ? AND sub_topic_id = ? AND difficulty_level = ? AND is_active = true", domainID, subTopicID, level).
 		Order("question_id ASC").
 		Limit(2).
 		Find(&primary).Error; err != nil {
@@ -276,7 +297,7 @@ func (s *gormLearnStore) loadStaffPreviewSampleQuestions(subTopicID, domainID st
 	}
 	var fallback []models.Question
 	if len(primary) < 2 {
-		fbQ := s.DB.Where("domain_id = ? AND is_active = true", domainID)
+		fbQ := s.DB.Where("domain_id = ? AND difficulty_level = ? AND is_active = true", domainID, level)
 		if len(primary) > 0 {
 			fbQ = fbQ.Where("question_id <> ?", primary[0].QuestionID)
 		}
@@ -626,14 +647,15 @@ func (lc *LearnController) GetDomains(c *gin.Context) {
 	locale := resolveRequestLocale(c, func() string {
 		return lc.Store.GetUserPreferredLanguage(userID)
 	})
+	level := lc.Store.ResolveLearnLevel(userID, c.GetString("role"), c.Query("level"))
 
-	modules, err := lc.Store.LoadModulesByLocale(locale)
+	modules, err := lc.Store.LoadModulesByLocaleForLevel(locale, level)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "Failed to load theory modules", Code: "INTERNAL_SERVER_ERROR"})
 		return
 	}
 
-	subtopics, err := lc.Store.LoadSubtopicsByLocale(locale)
+	subtopics, err := lc.Store.LoadSubtopicsByLocaleForLevel(locale, level)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "Failed to load theory sub-topics", Code: "INTERNAL_SERVER_ERROR"})
 		return
@@ -732,7 +754,7 @@ func (lc *LearnController) GetDomains(c *gin.Context) {
 		CompletedCount:         completedCount,
 		TotalDomains:           totalDomains,
 		CompletedSubtopicCount: len(completedSubtopics),
-		TotalSubtopics:         len(services.OrderedTheorySubtopics),
+		TotalSubtopics:         len(subtopics),
 		CompletedDomains:       completedDomains,
 		CompletedSubtopics:     completedSubtopics,
 		Domains:                domainDTOs,
@@ -820,11 +842,6 @@ func (lc *LearnController) CompleteDomain(c *gin.Context) {
 // @Router /learn/subtopics/{subTopicId} [get]
 func (lc *LearnController) GetSubTopic(c *gin.Context) {
 	subTopicID := c.Param("subTopicId")
-	spec, okSpec := services.GetSubtopicSpec(subTopicID)
-	if !okSpec {
-		c.JSON(http.StatusNotFound, dto.ErrorResponse{Error: "Unknown sub_topic_id", Code: "LEARN_SUBTOPIC_NOT_FOUND"})
-		return
-	}
 
 	userID, _, ok := lc.requireStage1Access(c)
 	if !ok {
@@ -835,17 +852,20 @@ func (lc *LearnController) GetSubTopic(c *gin.Context) {
 	locale := resolveRequestLocale(c, func() string {
 		return lc.Store.GetUserPreferredLanguage(userID)
 	})
+	level := lc.Store.ResolveLearnLevel(userID, role, c.Query("level"))
 
-	subtopics, err := lc.Store.LoadSubtopicsByLocale(locale)
+	subtopics, err := lc.Store.LoadSubtopicsByLocaleForLevel(locale, level)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "Failed to load theory sub-topics", Code: "INTERNAL_SERVER_ERROR"})
 		return
 	}
 
 	var matchedSub *services.TheorySubtopicContent
+	matchedIdx := -1
 	for i := range subtopics {
 		if subtopics[i].SubTopicID == subTopicID {
 			matchedSub = &subtopics[i]
+			matchedIdx = i
 			break
 		}
 	}
@@ -870,7 +890,7 @@ func (lc *LearnController) GetSubTopic(c *gin.Context) {
 		}
 	}
 
-	samples, err := lc.Store.GetOrAssignSampleQuestions(userID, role, subTopicID, spec.DomainID)
+	samples, err := lc.Store.GetOrAssignSampleQuestions(userID, role, subTopicID, matchedSub.DomainID, level)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "Failed to assign sample questions", Code: "INTERNAL_SERVER_ERROR"})
 		return
@@ -901,7 +921,13 @@ func (lc *LearnController) GetSubTopic(c *gin.Context) {
 		sampleDTOs = append(sampleDTOs, item)
 	}
 
-	prevID, nextID := services.GetSubtopicNeighbors(subTopicID)
+	var prevID, nextID string
+	if matchedIdx > 0 {
+		prevID = subtopics[matchedIdx-1].SubTopicID
+	}
+	if matchedIdx >= 0 && matchedIdx+1 < len(subtopics) {
+		nextID = subtopics[matchedIdx+1].SubTopicID
+	}
 	requiredCount := len(sampleDTOs)
 	previewMode := isStaffRole(role)
 

@@ -210,6 +210,21 @@ func (f *fakeLearnStore) LoadSubtopicsByLocale(locale string) ([]services.Theory
 	return services.LoadTheorySubtopicsByLocale(nil, locale)
 }
 
+func (f *fakeLearnStore) LoadModulesByLocaleForLevel(locale, difficultyLevel string) ([]services.TheoryModuleContent, error) {
+	return services.LoadTheoryModulesByLocaleForLevel(nil, locale, difficultyLevel)
+}
+
+func (f *fakeLearnStore) LoadSubtopicsByLocaleForLevel(locale, difficultyLevel string) ([]services.TheorySubtopicContent, error) {
+	return services.LoadTheorySubtopicsByLocaleForLevel(nil, locale, difficultyLevel)
+}
+
+func (f *fakeLearnStore) ResolveLearnLevel(userID, role, queryLevel string) string {
+	if (role == "specialist" || role == "admin") && models.IsValidDifficultyLevel(queryLevel) {
+		return queryLevel
+	}
+	return models.DifficultyAdvanced
+}
+
 func (f *fakeLearnStore) GetUserPreferredLanguage(userID string) string {
 	if lang, ok := f.preferredLangs[userID]; ok {
 		return lang
@@ -217,7 +232,7 @@ func (f *fakeLearnStore) GetUserPreferredLanguage(userID string) string {
 	return "en"
 }
 
-func (f *fakeLearnStore) GetOrAssignSampleQuestions(userID, role, subTopicID, domainID string) ([]models.UserTheorySampleQuestionDetail, error) {
+func (f *fakeLearnStore) GetOrAssignSampleQuestions(userID, role, subTopicID, domainID, difficultyLevel string) ([]models.UserTheorySampleQuestionDetail, error) {
 	if role != "learner" {
 		return f.drawSamples(subTopicID, domainID, nil), nil
 	}
@@ -1028,4 +1043,42 @@ func TestLearnController_SampleQuestionTranslationsPreAndPostAttempt(t *testing.
 	if !hasPost0Exp || post0Exp == "" || hasPost1Exp {
 		t.Fatalf("expected answered sample 0 to expose th.explanation and unanswered sample 1 to omit it: 0=%+v 1=%+v", post0, post1)
 	}
+}
+
+func TestLearnController_LevelIsolationAndStaffPreview(t *testing.T) {
+	store := newFakeLearnStore()
+	lc := NewLearnControllerWithStore(store)
+
+	t.Run("staff admin can preview beginner and intermediate tracks via ?level= (returns 0 unseeded subtopics)", func(t *testing.T) {
+		r := setupLearnRouter(lc, "admin-1", "admin")
+		for _, lvl := range []string{"beginner", "intermediate"} {
+			w := httptest.NewRecorder()
+			req, _ := http.NewRequest("GET", "/api/learn/domains?level="+lvl, nil)
+			r.ServeHTTP(w, req)
+			if w.Code != http.StatusOK {
+				t.Fatalf("expected 200 OK for %s, got %d: %s", lvl, w.Code, w.Body.String())
+			}
+			var resp dto.LearnDomainsResponse
+			_ = json.Unmarshal(w.Body.Bytes(), &resp)
+			if resp.TotalSubtopics != 0 || len(resp.Domains) != 0 {
+				t.Fatalf("expected 0 unseeded %s modules/subtopics, got domains=%d totalSubtopics=%d", lvl, len(resp.Domains), resp.TotalSubtopics)
+			}
+		}
+	})
+
+	t.Run("learner ignores ?level=beginner and receives their assigned advanced track (28 subtopics)", func(t *testing.T) {
+		r := setupLearnRouter(lc, "learner-1", "learner")
+		store.profiles["learner-1"] = []models.UserSkillProfile{{UserID: "learner-1", DomainID: "domain1", ProficiencyScore: 50}}
+		w := httptest.NewRecorder()
+		req, _ := http.NewRequest("GET", "/api/learn/domains?level=beginner", nil)
+		r.ServeHTTP(w, req)
+		if w.Code != http.StatusOK {
+			t.Fatalf("expected 200 OK, got %d: %s", w.Code, w.Body.String())
+		}
+		var resp dto.LearnDomainsResponse
+		_ = json.Unmarshal(w.Body.Bytes(), &resp)
+		if resp.TotalSubtopics != 28 || len(resp.Domains) != 5 {
+			t.Fatalf("expected 5 advanced domains and 28 subtopics, got domains=%d totalSubtopics=%d", len(resp.Domains), resp.TotalSubtopics)
+		}
+	})
 }

@@ -210,33 +210,45 @@ func IsTheoryGateSatisfied(completedDomains []string) bool {
 	return len(seen) == len(OrderedTheoryDomains)
 }
 
-// LoadTheoryModules returns all five ordered Theory Modules, preferring seeded
-// rows in rag_documents when complete and falling back to the embedded/local
-// theory Markdown files.
+// LoadTheoryModules returns all five ordered Theory Modules for the advanced track,
+// preferring seeded rows in rag_documents when complete and falling back to FS.
 func LoadTheoryModules(db *gorm.DB) ([]TheoryModuleContent, error) {
+	return LoadTheoryModulesForLevel(db, models.DifficultyAdvanced)
+}
+
+// LoadTheoryModulesForLevel returns ordered Theory Modules scoped to difficultyLevel.
+func LoadTheoryModulesForLevel(db *gorm.DB, difficultyLevel string) ([]TheoryModuleContent, error) {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	if db != nil {
 		var docs []models.RagDocument
-		if err := db.Where("domain_id IN ? AND title LIKE 'Domain %'", []string{
+		if err := db.Where("domain_id IN ? AND difficulty_level = ? AND title LIKE 'Domain %'", []string{
 			"domain1", "domain2", "domain3", "domain4", "domain5",
-		}).Find(&docs).Error; err == nil && len(docs) >= len(OrderedTheoryDomains) {
+		}, level).Find(&docs).Error; err == nil && len(docs) > 0 {
 			byDomain := make(map[string]models.RagDocument, len(docs))
 			for _, d := range docs {
 				if strings.TrimSpace(d.Content) != "" {
 					byDomain[d.DomainID] = d
 				}
 			}
-			if len(byDomain) == len(OrderedTheoryDomains) {
-				out := make([]TheoryModuleContent, 0, len(OrderedTheoryDomains))
+			if level != models.DifficultyAdvanced || len(byDomain) == len(OrderedTheoryDomains) {
+				out := make([]TheoryModuleContent, 0, len(byDomain))
 				for _, spec := range OrderedTheoryDomains {
-					doc := byDomain[spec.DomainID]
+					doc, ok := byDomain[spec.DomainID]
+					if !ok {
+						continue
+					}
 					sourceURL := doc.SourceURL
 					if !strings.HasPrefix(sourceURL, "https://") {
 						sourceURL = spec.SourceURL
 					}
+					title := doc.Title
+					if strings.TrimSpace(title) == "" {
+						title = spec.Title
+					}
 					out = append(out, TheoryModuleContent{
 						DomainID:   spec.DomainID,
 						DomainName: spec.DomainName,
-						Title:      spec.Title,
+						Title:      title,
 						Content:    strings.ReplaceAll(doc.Content, "\r\n", "\n"),
 						SourceURL:  sourceURL,
 					})
@@ -246,6 +258,9 @@ func LoadTheoryModules(db *gorm.DB) ([]TheoryModuleContent, error) {
 		}
 	}
 
+	if level != models.DifficultyAdvanced {
+		return []TheoryModuleContent{}, nil
+	}
 	return loadTheoryModulesFromFS()
 }
 
@@ -415,12 +430,55 @@ func MissingSubtopicsForDomain(domainID string, completedSubtopics []string) []s
 	return missing
 }
 
-// LoadTheorySubtopics returns all 28 ordered Sub-topics, preferring seeded rows
-// in theory_subtopics when complete and falling back to embedded/local Markdown files.
+// CountRequiredSubtopicsForLevel returns the number of required theory sub-topics
+// for difficultyLevel from PostgreSQL, falling back to len(OrderedTheorySubtopics)
+// for advanced when DB is nil or unseeded.
+func CountRequiredSubtopicsForLevel(db *gorm.DB, difficultyLevel string) int {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
+	if db != nil {
+		var count int64
+		if err := db.Model(&models.TheorySubtopic{}).
+			Where("difficulty_level = ?", level).
+			Count(&count).Error; err == nil && count > 0 {
+			return int(count)
+		}
+	}
+	if level == models.DifficultyAdvanced {
+		return len(OrderedTheorySubtopics)
+	}
+	return 0
+}
+
+// LoadTheorySubtopics returns all 28 ordered Sub-topics for the advanced track.
 func LoadTheorySubtopics(db *gorm.DB) ([]TheorySubtopicContent, error) {
+	return LoadTheorySubtopicsForLevel(db, models.DifficultyAdvanced)
+}
+
+// LoadTheorySubtopicsForLevel returns ordered Sub-topics scoped to difficultyLevel.
+func LoadTheorySubtopicsForLevel(db *gorm.DB, difficultyLevel string) ([]TheorySubtopicContent, error) {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	if db != nil {
 		var rows []models.TheorySubtopic
-		if err := db.Find(&rows).Error; err == nil && len(rows) >= len(OrderedTheorySubtopics) {
+		if err := db.Where("difficulty_level = ?", level).
+			Order("domain_id ASC, order_index ASC, sub_topic_id ASC").
+			Find(&rows).Error; err == nil && len(rows) > 0 {
+			if level != models.DifficultyAdvanced {
+				out := make([]TheorySubtopicContent, 0, len(rows))
+				for _, r := range rows {
+					if strings.TrimSpace(r.Content) == "" {
+						continue
+					}
+					out = append(out, TheorySubtopicContent{
+						SubTopicID: r.SubTopicID,
+						DomainID:   r.DomainID,
+						OrderIndex: r.OrderIndex,
+						Title:      r.Title,
+						Content:    strings.ReplaceAll(r.Content, "\r\n", "\n"),
+						SourceURL:  r.SourceURL,
+					})
+				}
+				return out, nil
+			}
 			byID := make(map[string]models.TheorySubtopic, len(rows))
 			for _, r := range rows {
 				if strings.TrimSpace(r.Content) != "" {
@@ -449,6 +507,9 @@ func LoadTheorySubtopics(db *gorm.DB) ([]TheorySubtopicContent, error) {
 		}
 	}
 
+	if level != models.DifficultyAdvanced {
+		return []TheorySubtopicContent{}, nil
+	}
 	return loadTheorySubtopicsFromFS()
 }
 
@@ -675,10 +736,14 @@ func loadTheoryTranslationsByType(db *gorm.DB, entityType, locale string) map[st
 	return out
 }
 
-// LoadTheoryModulesByLocale returns the 5 Domain Overviews localized to locale ("en" or "th"),
-// preferring theory_translations in DB, then embedded/local theory/<locale>/, then canonical EN.
+// LoadTheoryModulesByLocale returns the 5 Domain Overviews localized to locale ("en" or "th").
 func LoadTheoryModulesByLocale(db *gorm.DB, locale string) ([]TheoryModuleContent, error) {
-	modules, err := LoadTheoryModules(db)
+	return LoadTheoryModulesByLocaleForLevel(db, locale, models.DifficultyAdvanced)
+}
+
+// LoadTheoryModulesByLocaleForLevel returns Domain Overviews for difficultyLevel localized to locale.
+func LoadTheoryModulesByLocaleForLevel(db *gorm.DB, locale, difficultyLevel string) ([]TheoryModuleContent, error) {
+	modules, err := LoadTheoryModulesForLevel(db, difficultyLevel)
 	if err != nil {
 		return nil, err
 	}
@@ -717,10 +782,14 @@ func LoadTheoryModulesByLocale(db *gorm.DB, locale string) ([]TheoryModuleConten
 	return modules, nil
 }
 
-// LoadTheorySubtopicsByLocale returns all 28 Sub-topics localized to locale ("en" or "th"),
-// preferring theory_translations in DB, then embedded/local theory/<locale>/, then canonical EN.
+// LoadTheorySubtopicsByLocale returns all 28 Sub-topics localized to locale ("en" or "th").
 func LoadTheorySubtopicsByLocale(db *gorm.DB, locale string) ([]TheorySubtopicContent, error) {
-	subtopics, err := LoadTheorySubtopics(db)
+	return LoadTheorySubtopicsByLocaleForLevel(db, locale, models.DifficultyAdvanced)
+}
+
+// LoadTheorySubtopicsByLocaleForLevel returns Sub-topics for difficultyLevel localized to locale.
+func LoadTheorySubtopicsByLocaleForLevel(db *gorm.DB, locale, difficultyLevel string) ([]TheorySubtopicContent, error) {
+	subtopics, err := LoadTheorySubtopicsForLevel(db, difficultyLevel)
 	if err != nil {
 		return nil, err
 	}

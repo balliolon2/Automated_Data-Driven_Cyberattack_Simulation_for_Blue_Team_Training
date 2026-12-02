@@ -29,6 +29,7 @@ type fakeExamStore struct {
 	userMaxCap        map[string]int
 	unconfiguredUsers map[string]bool
 	userLockedAt      map[string]time.Time
+	userLevels        map[string]string
 	nextSessCounter   int
 }
 
@@ -43,6 +44,7 @@ func newFakeExamStore() *fakeExamStore {
 		userMaxCap:        make(map[string]int),
 		unconfiguredUsers: make(map[string]bool),
 		userLockedAt:      make(map[string]time.Time),
+		userLevels:        make(map[string]string),
 	}
 }
 
@@ -117,10 +119,14 @@ func (f *fakeExamStore) GetUserTrainingSetup(userID string) (*string, error) {
 		return nil, nil
 	}
 	lvl := models.DifficultyAdvanced
+	if custom, ok := f.userLevels[userID]; ok && custom != "" {
+		lvl = custom
+	}
 	return &lvl, nil
 }
 
-func (f *fakeExamStore) SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool) ([]models.Question, error) {
+func (f *fakeExamStore) SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool, difficultyLevel string) ([]models.Question, error) {
+	targetLevel := models.NormalizeDifficultyLevel(&difficultyLevel)
 	excluded := make(map[string]bool)
 	if excludePreAndLearn {
 		for _, s := range f.sessions {
@@ -141,7 +147,11 @@ func (f *fakeExamStore) SelectQuestionsByDomains(userID string, domainCounts map
 		needed := domainCounts[dom]
 		taken := 0
 		for _, q := range f.questions {
-			if q.DomainID == dom && q.IsActive && !excluded[q.QuestionID] {
+			qLvl := q.DifficultyLevel
+			if qLvl == "" {
+				qLvl = models.DifficultyAdvanced
+			}
+			if q.DomainID == dom && qLvl == targetLevel && q.IsActive && !excluded[q.QuestionID] {
 				selected = append(selected, q)
 				taken++
 				if taken >= needed {
@@ -1257,5 +1267,105 @@ func TestExamController_PreTestSetupGateAndAtomicLock(t *testing.T) {
 			t.Fatalf("expected StartPreTest to atomically record training_config_locked_at")
 		}
 	})
+}
+
+func TestExamController_LevelScopedQuestionSelectionAndPostTestStamp(t *testing.T) {
+	t.Setenv("JWT_SECRET", "exam-test-secret")
+	t.Setenv("BYPASS_POST_TEST_THRESHOLD", "true")
+
+	store := newFakeExamStore()
+	// Seed 100% distinct pools for beginner vs advanced
+	for dom, cnt := range map[string]int{"domain1": 8, "domain2": 14, "domain3": 10, "domain4": 16, "domain5": 12} {
+		for i := 0; i < cnt; i++ {
+			begID := "beg-" + dom + "-" + string(rune('a'+i))
+			store.questions[begID] = models.Question{
+				QuestionID: begID, DomainID: dom, Type: "multiple_choice",
+				QuestionText: "Beginner Q " + begID, Options: map[string]string{"A": "A"},
+				CorrectAnswer: "A", DifficultyLevel: models.DifficultyBeginner, IsActive: true,
+			}
+			intID := "int-" + dom + "-" + string(rune('a'+i))
+			store.questions[intID] = models.Question{
+				QuestionID: intID, DomainID: dom, Type: "multiple_choice",
+				QuestionText: "Intermediate Q " + intID, Options: map[string]string{"A": "A"},
+				CorrectAnswer: "A", DifficultyLevel: models.DifficultyIntermediate, IsActive: true,
+			}
+			advID := "adv-" + dom + "-" + string(rune('a'+i))
+			store.questions[advID] = models.Question{
+				QuestionID: advID, DomainID: dom, Type: "multiple_choice",
+				QuestionText: "Advanced Q " + advID, Options: map[string]string{"A": "A"},
+				CorrectAnswer: "A", DifficultyLevel: models.DifficultyAdvanced, IsActive: true,
+			}
+		}
+	}
+
+	uid := "u-beginner-1"
+	store.userLevels[uid] = models.DifficultyBeginner
+	ec := NewExamControllerWithStore(store)
+	r := makeExamRouter(ec)
+
+	// 1. Pre-Test only selects beginner questions
+	wPre := doJSONReq(t, r, http.MethodPost, "/api/exams/pre-test", nil, map[string]string{
+		"Authorization": "Bearer " + signExamJWT(t, uid),
+	})
+	if wPre.Code != http.StatusCreated {
+		t.Fatalf("expected 201 Pre-Test, got %d: %s", wPre.Code, wPre.Body.String())
+	}
+	var preResp struct {
+		Session   models.ExamSession `json:"session"`
+		Questions []QuestionResponse `json:"questions"`
+	}
+	_ = json.Unmarshal(wPre.Body.Bytes(), &preResp)
+	for _, q := range preResp.Questions {
+		if len(q.QuestionID) < 4 || q.QuestionID[:4] != "beg-" {
+			t.Fatalf("expected beginner question only, got %q", q.QuestionID)
+		}
+	}
+
+	// Mark Pre-Test completed so Post-Test can start
+	store.sessions[preResp.Session.SessionID].Status = "completed"
+
+	// 2. Post-Test only selects beginner questions and stamps DifficultyLevel
+	wPost := doJSONReq(t, r, http.MethodPost, "/api/exams/post-test", nil, map[string]string{
+		"Authorization": "Bearer " + signExamJWT(t, uid),
+	})
+	if wPost.Code != http.StatusCreated {
+		t.Fatalf("expected 201 Post-Test, got %d: %s", wPost.Code, wPost.Body.String())
+	}
+	var postResp struct {
+		Session   models.ExamSession `json:"session"`
+		Questions []QuestionResponse `json:"questions"`
+	}
+	_ = json.Unmarshal(wPost.Body.Bytes(), &postResp)
+	if postResp.Session.DifficultyLevel != models.DifficultyBeginner {
+		t.Fatalf("expected Post-Test DifficultyLevel='beginner', got %q", postResp.Session.DifficultyLevel)
+	}
+	for _, q := range postResp.Questions {
+		if len(q.QuestionID) < 4 || q.QuestionID[:4] != "beg-" {
+			t.Fatalf("expected beginner question on Post-Test, got %q", q.QuestionID)
+		}
+	}
+
+	// 3. Intermediate user only selects intermediate questions
+	uidInt := "u-intermediate-1"
+	store.userLevels[uidInt] = models.DifficultyIntermediate
+	wInt := doJSONReq(t, r, http.MethodPost, "/api/exams/pre-test", nil, map[string]string{
+		"Authorization": "Bearer " + signExamJWT(t, uidInt),
+	})
+	if wInt.Code != http.StatusCreated {
+		t.Fatalf("expected 201 Intermediate Pre-Test, got %d: %s", wInt.Code, wInt.Body.String())
+	}
+	var intResp struct {
+		Session   models.ExamSession `json:"session"`
+		Questions []QuestionResponse `json:"questions"`
+	}
+	_ = json.Unmarshal(wInt.Body.Bytes(), &intResp)
+	if intResp.Session.DifficultyLevel != models.DifficultyIntermediate {
+		t.Fatalf("expected Intermediate DifficultyLevel, got %q", intResp.Session.DifficultyLevel)
+	}
+	for _, q := range intResp.Questions {
+		if len(q.QuestionID) < 4 || q.QuestionID[:4] != "int-" {
+			t.Fatalf("expected intermediate question only, got %q", q.QuestionID)
+		}
+	}
 }
 

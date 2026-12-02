@@ -386,7 +386,7 @@ func TestSanitizeScenario_SanitizesTranslationsWithoutLeaks(t *testing.T) {
 }
 
 func TestEvaluateStage2TheoryGate_IncludesCanonicalCode(t *testing.T) {
-	gateErr := evaluateStage2TheoryGate("", "learner", func() ([]string, []string) {
+	gateErr := evaluateStage2TheoryGate("", "learner", 12, func() ([]string, []string) {
 		return []string{}, []string{"domain1"}
 	})
 	if gateErr == nil {
@@ -397,6 +397,9 @@ func TestEvaluateStage2TheoryGate_IncludesCanonicalCode(t *testing.T) {
 	}
 	if gateErr.Params["completed_count"] != 1 || gateErr.Params["total_domains"] != 5 {
 		t.Fatalf("unexpected Params: %+v", gateErr.Params)
+	}
+	if gateErr.TotalSubtopics == nil || *gateErr.TotalSubtopics != 12 {
+		t.Fatalf("expected dynamic TotalSubtopics=12, got %v", gateErr.TotalSubtopics)
 	}
 }
 
