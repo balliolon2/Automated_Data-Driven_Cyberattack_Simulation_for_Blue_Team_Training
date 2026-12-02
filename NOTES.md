@@ -621,6 +621,35 @@
     - Runs autonomously with zero blocking human checkpoints, verified by Go tests/build, Swagger sync, and frontend Vitest (`proficiencyHistory`, `typography`, `i18n`) + `npm run build`.
     - See `workflows/proficiency_history_and_deltas.md`.
 
+## Canonical Terms (Issue #107: Multi-Level Training Track Setup & Admin Bounds)
+
+- **Training Difficulty Level (`difficulty_level`)**: PostgreSQL enum (`beginner`, `intermediate`, `advanced`) tagging `users.training_level`, content tables (`questions`, `theory_subtopics`, `rag_documents`, `scenarios`), and session tables (`exam_sessions`, `simulation_sessions`) across the unified 5-domain architecture.
+- **Training Track Setup Gate (`TrainingTrackSetupGate`)**: Pre-Test onboarding screen on `/pre-test` (`ExamPage.tsx`, `mode="pre"`) where unconfigured learners (`training_level IS NULL`) select their Training Level and `selected_max_scenarios` (`5 / 10 / 15` presets or custom `[min, max]`) via `PUT /api/training/config` before starting Pre-Test.
+- **Dynamic Level Availability (`available_levels`)**: Runtime check in `GET /api/training/config` verifying whether each `difficulty_level` has enough active questions to form a 30-question Pre-Test (`4/7/5/8/6`); unseeded levels (`beginner`, `intermediate` prior to `#108`) render with a disabled `"Coming Soon"` badge and reject `PUT /api/training/config` with `409 TRAINING_LEVEL_UNAVAILABLE`, unlocking automatically once `#108` seeds them.
+- **Training Config Lock (`training_config_locked_at`)**: Immutable timestamp set atomically on `users` when `StartPreTest` creates a Pre-Test session, causing subsequent `PUT /api/training/config` calls to return `409 TRAINING_CONFIG_LOCKED` and preserving the learner's locked `selected_max_scenarios` even if an Admin later narrows cohort bounds.
+- **Training Settings Singleton (`training_settings`)**: Typed 1-row (`id = 1`) admin-configurable table storing `default_max_scenarios` (default `10`), `min_allowed_scenarios` (default `3`), `max_allowed_scenarios` (default `15`), `default_training_level`, `updated_by`, and `updated_at`, managed via `/admin/training-config`.
+
+## Settled Decisions (Issue #107: Training Track Schema, Setup Gate & Admin Bounds — `/loop-me` Q1–Q12)
+
+80. **Schema, One-Time Existing-User Migration & Preserved Sub-Topic PK (`Q3, Q5, Q7`)**:
+    - Adds enum `difficulty_level` (`'beginner'`, `'intermediate'`, `'advanced'`), nullable `users.training_level`, `users.selected_max_scenarios INT NOT NULL DEFAULT 10`, `users.training_config_locked_at TIMESTAMP`, `difficulty_level NOT NULL DEFAULT 'advanced'` across `questions`, `theory_subtopics`, `rag_documents`, `scenarios`, `exam_sessions`, and `simulation_sessions`, and typed singleton table `training_settings`.
+    - Preserves `theory_subtopics.sub_topic_id VARCHAR(16) PRIMARY KEY` unchanged (adding `difficulty_level` + composite index so `#109` can use prefixed IDs like `beg-1.1`/`int-1.1` with zero breaking FK changes).
+    - One-time migration backfills all pre-existing users to `training_level = 'advanced'`, preserves prior `simulation_sessions.max_scenarios` where present, backfills `training_config_locked_at = MIN(pre-test started_at)` only for users who already started a Pre-Test (leaving existing users without a Pre-Test unlocked/editable), while newly registered users start with `training_level = NULL`.
+
+81. **Strict Pre-Test Gate, Dynamic Availability, Single Cap Seam & Level-Aware Queries (`Q1, Q2, Q3, Q10, Q11`)**:
+    - `POST /api/exams/pre-test` strictly returns `409 TRAINING_CONFIG_REQUIRED` when `users.training_level IS NULL`, and atomically stamps `training_config_locked_at` + `exam_sessions.difficulty_level` on creation.
+    - `GET /api/training/config` computes `available_levels` dynamically from DB question pool readiness (`4/7/5/8/6`); `PUT /api/training/config` returns `409 TRAINING_CONFIG_LOCKED` after Pre-Test starts and `409 TRAINING_LEVEL_UNAVAILABLE` for unseeded tracks.
+    - Updates `services.DefaultMaxScenarios` and `.env.example` / `docker-compose.yml` `MAX_SCENARIOS_CAP` from `15` to `10`; consolidates all cap lookups (including `StartPostTest`, `SubmitScenario`, `resolveResearchPostTestStatus`, `GetResearchSummary`) onto `services.ResolveUserMaxScenarios(db, userID)` with precedence: locked learner `selected_max_scenarios` (never retroactively shrunk) → Admin DB `training_settings.default_max_scenarios` → env `MAX_SCENARIOS_CAP` → `10`.
+    - Scopes Exam question selection, Learn theory/subtopics/sample questions (with optional `?level=` preview for `specialist`/`admin`), dynamic Stage 2 Theory Gate count (`COUNT(*)` on `theory_subtopics` for the learner's level rather than hardcoded `28`), and Simulation static scenario fallback by `difficulty_level`.
+    - Admin endpoints `GET/PUT /api/admin/training-config` enforce `1 <= min <= default <= max <= 50` (`400 INVALID_TRAINING_BOUNDS`) and return `updated_at` + `updated_by_nickname`.
+
+82. **2-Step Setup Gate UX, Profile/Evaluation Badges, Admin 5th Tab & Autonomous Delivery (`Q4, Q6, Q8, Q9, Q12`)**:
+    - `ExamPage.tsx` (`mode="pre"`) implements a 2-step flow: unconfigured learners see `TrainingTrackSetupGate` (`Save & Continue` via `PUT /api/training/config`) → Pre-Test Intro with summary + `"Edit Selection"` (while `!locked`) + `"Start Pre-Test"`; presets `[5, 10, 15]` outside Admin `[min, max]` are disabled, and `default_max_scenarios` is prefilled with a `"Default"` badge.
+    - Exposes `training_level`, `selected_max_scenarios`, `training_config_locked` on `GET /api/user/profile` (and `training_level` on `GET /api/simulation/status` + `GET /api/analytics/research-summary`); displays `TrainingLevelBadge` + `selected_max_scenarios` on `ProfilePage.tsx` (linking to `/pre-test` if unconfigured/unlocked) and `EvaluationPage.tsx`.
+    - Adds dedicated 5th Admin Portal tab **Training Config** (`/admin/training-config`) in `AdminPortalTabs.tsx` with live preset preview and audit footer.
+    - Runs autonomously with zero blocking mid-flight checkpoints, verified by Go tests/build, Swagger sync, Frontend Vitest (`i18n`, `typography`) + build, and updated `scripts/test_integration.py`.
+    - See `workflows/training_track_setup_and_bounds.md`.
+
 ## Proposed / Deferred Loops (Updated)
 
 - **Training Level-Up / Multi-Run Loop (Issue #111, blocked by `#102`, `#106`)**: Once Multi-Level Training Tracks (`Beginner` / `Intermediate` / `Advanced`, `#106`–`#110`) are shipped, upgrade `PreTestLevelUpCallout` so learners who pass Pre-Test `>= 70%` across all 5 domains on `beginner` or `intermediate` can opt in to promote to the next training level (`beginner → intermediate → advanced`) and start a fresh level-scoped run while preserving prior run history.
