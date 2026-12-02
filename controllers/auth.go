@@ -47,6 +47,7 @@ type AuthStore interface {
 	FindUserByNickname(nickname string) (*models.User, error)
 	FindUserByID(userID string) (*models.User, error)
 	CreateUser(user *models.User) error
+	GetDefaultMaxScenarios() int
 	UpdateLastLogin(userID string, t time.Time) error
 	GetLatestApplicationByUserID(userID string) (*models.SpecialistApplication, error)
 	IsNicknameTakenByOther(nickname, excludeUserID string) (bool, error)
@@ -87,6 +88,11 @@ func (s *gormAuthStore) FindUserByID(userID string) (*models.User, error) {
 
 func (s *gormAuthStore) CreateUser(user *models.User) error {
 	return s.DB.Create(user).Error
+}
+
+func (s *gormAuthStore) GetDefaultMaxScenarios() int {
+	settings, _ := services.GetTrainingSettings(s.DB)
+	return settings.DefaultMaxScenarios
 }
 
 func (s *gormAuthStore) UpdateLastLogin(userID string, t time.Time) error {
@@ -359,6 +365,7 @@ func (ac *AuthController) Register(c *gin.Context) {
 	}
 
 	user := prep.User
+	user.SelectedMaxScenarios = store.GetDefaultMaxScenarios()
 	if err := store.CreateUser(&user); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not create user: " + err.Error(), "code": "INTERNAL_SERVER_ERROR"})
 		return

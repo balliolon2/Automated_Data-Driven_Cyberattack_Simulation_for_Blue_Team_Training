@@ -9,6 +9,7 @@ CREATE TYPE scenario_status AS ENUM ('draft', 'active', 'archived');
 CREATE TYPE session_status AS ENUM ('in_progress', 'completed', 'abandoned');
 CREATE TYPE action_type AS ENUM ('view_log', 'triage_alert', 'query_rag', 'escalate', 'respond', 'help_click', 'submit_decision', 'select_evidence');
 CREATE TYPE feedback_source AS ENUM ('rag', 'rule_based', 'expert');
+CREATE TYPE difficulty_level AS ENUM ('beginner', 'intermediate', 'advanced');
 
 -- 1.3 Add core tables
 CREATE TABLE users (
@@ -19,6 +20,9 @@ CREATE TABLE users (
   role role DEFAULT 'learner',
   current_tier INT DEFAULT 1,
   preferred_language VARCHAR(10) NOT NULL DEFAULT 'en',
+  training_level difficulty_level,
+  selected_max_scenarios INT NOT NULL DEFAULT 10,
+  training_config_locked_at TIMESTAMP,
   email_verified BOOLEAN NOT NULL DEFAULT false,
   email_verified_at TIMESTAMPTZ,
   verification_token_hash VARCHAR(64),
@@ -74,16 +78,19 @@ CREATE TABLE questions (
   explanation TEXT,
   translations JSONB NOT NULL DEFAULT '{}'::jsonb,
   difficulty INT DEFAULT 3,
+  difficulty_level difficulty_level NOT NULL DEFAULT 'advanced',
   mitre_ref VARCHAR REFERENCES mitre_techniques(technique_id),
   is_active BOOLEAN DEFAULT true,
   created_at TIMESTAMP DEFAULT now()
 );
 CREATE INDEX idx_questions_domain_subtopic ON questions(domain_id, sub_topic_id) WHERE is_active = true;
+CREATE INDEX idx_questions_level_domain ON questions(difficulty_level, domain_id) WHERE is_active = true;
 
 CREATE TABLE exam_sessions (
   session_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID REFERENCES users(user_id),
   exam_type test_type NOT NULL,
+  difficulty_level difficulty_level NOT NULL DEFAULT 'advanced',
   status session_status DEFAULT 'in_progress',
   score FLOAT,
   total_questions INT NOT NULL DEFAULT 30,
@@ -92,6 +99,7 @@ CREATE TABLE exam_sessions (
   completed_at TIMESTAMP,
   time_spent_seconds INT
 );
+CREATE INDEX idx_exam_sessions_user_level ON exam_sessions(user_id, difficulty_level, exam_type);
 
 CREATE TABLE exam_session_questions (
   session_id UUID REFERENCES exam_sessions(session_id),
@@ -110,6 +118,7 @@ CREATE TABLE scenarios (
   mitre_technique VARCHAR REFERENCES mitre_techniques(technique_id),
   domain_id VARCHAR REFERENCES security_domains(domain_id),
   difficulty INT DEFAULT 3,
+  difficulty_level difficulty_level NOT NULL DEFAULT 'advanced',
   initial_logs JSONB NOT NULL,
   playbook_steps JSONB,
   expected_outcomes JSONB,
@@ -120,11 +129,13 @@ CREATE TABLE scenarios (
   created_at TIMESTAMP DEFAULT now(),
   updated_at TIMESTAMP
 );
+CREATE INDEX idx_scenarios_level_domain ON scenarios(difficulty_level, domain_id, status);
 
 CREATE TABLE simulation_sessions (
   session_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID REFERENCES users(user_id),
   scenario_id UUID REFERENCES scenarios(scenario_id),
+  difficulty_level difficulty_level NOT NULL DEFAULT 'advanced',
   status session_status DEFAULT 'in_progress',
   completion_reason VARCHAR,
   failure_class VARCHAR,
@@ -144,6 +155,7 @@ CREATE TABLE simulation_sessions (
   completed_at TIMESTAMP,
   total_actions INT DEFAULT 0
 );
+CREATE INDEX idx_simulation_sessions_user_level ON simulation_sessions(user_id, difficulty_level, status);
 
 CREATE TABLE scenario_snapshots (
   snapshot_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -183,12 +195,14 @@ CREATE TABLE rag_documents (
   title VARCHAR NOT NULL,
   content TEXT NOT NULL,
   domain_id VARCHAR REFERENCES security_domains(domain_id),
+  difficulty_level difficulty_level NOT NULL DEFAULT 'advanced',
   embedding vector(768),
   source_url VARCHAR,
   mitre_ref VARCHAR REFERENCES mitre_techniques(technique_id),
   updated_at TIMESTAMP DEFAULT now()
 );
 CREATE INDEX idx_rag_docs_embedding ON rag_documents USING hnsw (embedding vector_cosine_ops);
+CREATE INDEX idx_rag_documents_level_domain ON rag_documents(difficulty_level, domain_id);
 
 CREATE TABLE feedback_logs (
   feedback_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -239,6 +253,7 @@ CREATE INDEX idx_user_theory_progress_user ON user_theory_progress(user_id);
 CREATE TABLE theory_subtopics (
   sub_topic_id VARCHAR(16) PRIMARY KEY,
   domain_id VARCHAR REFERENCES security_domains(domain_id) ON DELETE CASCADE NOT NULL,
+  difficulty_level difficulty_level NOT NULL DEFAULT 'advanced',
   order_index INT NOT NULL,
   title VARCHAR(255) NOT NULL,
   content TEXT NOT NULL,
@@ -246,6 +261,25 @@ CREATE TABLE theory_subtopics (
   updated_at TIMESTAMP DEFAULT now()
 );
 CREATE INDEX idx_theory_subtopics_domain ON theory_subtopics(domain_id, order_index);
+CREATE INDEX idx_theory_subtopics_level_domain ON theory_subtopics(difficulty_level, domain_id, order_index);
+
+CREATE TABLE training_settings (
+  id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  default_max_scenarios INT NOT NULL DEFAULT 10 CHECK (default_max_scenarios BETWEEN 1 AND 50),
+  min_allowed_scenarios INT NOT NULL DEFAULT 3 CHECK (min_allowed_scenarios BETWEEN 1 AND 50),
+  max_allowed_scenarios INT NOT NULL DEFAULT 15 CHECK (max_allowed_scenarios BETWEEN 1 AND 50),
+  default_training_level difficulty_level,
+  updated_by UUID REFERENCES users(user_id) ON DELETE SET NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT chk_training_settings_bounds CHECK (
+    min_allowed_scenarios <= default_max_scenarios
+    AND default_max_scenarios <= max_allowed_scenarios
+  )
+);
+
+INSERT INTO training_settings (id, default_max_scenarios, min_allowed_scenarios, max_allowed_scenarios)
+VALUES (1, 10, 3, 15)
+ON CONFLICT (id) DO NOTHING;
 
 CREATE TABLE theory_translations (
   entity_type VARCHAR(16) NOT NULL CHECK (entity_type IN ('domain_overview', 'subtopic')),

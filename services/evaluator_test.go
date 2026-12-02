@@ -679,13 +679,13 @@ func TestCalculateUpdatedProficiency(t *testing.T) {
 }
 
 func TestResolveMaxScenariosCap(t *testing.T) {
-	t.Run("defaults to 15 when unset", func(t *testing.T) {
+	t.Run("defaults to 10 when unset", func(t *testing.T) {
 		t.Setenv("MAX_SCENARIOS_CAP", "")
-		if got := ResolveMaxScenariosCap(); got != 15 {
-			t.Fatalf("expected 15, got %d", got)
+		if got := ResolveMaxScenariosCap(); got != 10 {
+			t.Fatalf("expected 10, got %d", got)
 		}
-		if DefaultMaxScenarios != 15 || MaxScenarios != 15 {
-			t.Fatalf("expected DefaultMaxScenarios and MaxScenarios == 15, got %d / %d", DefaultMaxScenarios, MaxScenarios)
+		if DefaultMaxScenarios != 10 || MaxScenarios != 10 {
+			t.Fatalf("expected DefaultMaxScenarios and MaxScenarios == 10, got %d / %d", DefaultMaxScenarios, MaxScenarios)
 		}
 	})
 
@@ -706,11 +706,11 @@ func TestResolveMaxScenariosCap(t *testing.T) {
 		}
 	})
 
-	t.Run("rejects invalid or out-of-range values with default 15", func(t *testing.T) {
+	t.Run("rejects invalid or out-of-range values with default 10", func(t *testing.T) {
 		for _, raw := range []string{"0", "-5", "51", "abc"} {
 			t.Setenv("MAX_SCENARIOS_CAP", raw)
-			if got := ResolveMaxScenariosCap(); got != 15 {
-				t.Fatalf("MAX_SCENARIOS_CAP=%q -> expected fallback 15, got %d", raw, got)
+			if got := ResolveMaxScenariosCap(); got != 10 {
+				t.Fatalf("MAX_SCENARIOS_CAP=%q -> expected fallback 10, got %d", raw, got)
 			}
 		}
 	})

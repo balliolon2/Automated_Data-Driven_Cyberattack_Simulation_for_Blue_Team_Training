@@ -3,17 +3,17 @@ package services
 import "testing"
 
 func TestResolveEffectiveMaxScenarios(t *testing.T) {
-	t.Run("defaults to 15 when MAX_SCENARIOS_CAP is unset", func(t *testing.T) {
+	t.Run("defaults to 10 when MAX_SCENARIOS_CAP is unset", func(t *testing.T) {
 		t.Setenv("MAX_SCENARIOS_CAP", "")
-		if got := ResolveEffectiveMaxScenarios(); got != 15 {
-			t.Fatalf("ResolveEffectiveMaxScenarios() = %d, want 15", got)
+		if got := ResolveEffectiveMaxScenarios(); got != 10 {
+			t.Fatalf("ResolveEffectiveMaxScenarios() = %d, want 10", got)
 		}
 	})
 
 	t.Run("honors valid MAX_SCENARIOS_CAP override", func(t *testing.T) {
-		t.Setenv("MAX_SCENARIOS_CAP", "10")
-		if got := ResolveEffectiveMaxScenarios(); got != 10 {
-			t.Fatalf("ResolveEffectiveMaxScenarios() = %d, want 10", got)
+		t.Setenv("MAX_SCENARIOS_CAP", "15")
+		if got := ResolveEffectiveMaxScenarios(); got != 15 {
+			t.Fatalf("ResolveEffectiveMaxScenarios() = %d, want 15", got)
 		}
 	})
 }

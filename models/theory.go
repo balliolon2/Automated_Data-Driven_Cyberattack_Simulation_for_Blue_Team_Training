@@ -5,11 +5,12 @@ import "time"
 // RagDocument maps to the rag_documents table in init.sql and stores
 // domain theory curriculum documents alongside RAG reference content.
 type RagDocument struct {
-	DocID     string    `gorm:"type:uuid;primaryKey;default:gen_random_uuid()" json:"doc_id"`
-	Title     string    `gorm:"type:varchar;not null" json:"title"`
-	Content   string    `gorm:"type:text;not null" json:"content"`
-	DomainID  string    `gorm:"type:varchar" json:"domain_id"`
-	SourceURL string    `gorm:"type:varchar" json:"source_url"`
+	DocID           string    `gorm:"type:uuid;primaryKey;default:gen_random_uuid()" json:"doc_id"`
+	Title           string    `gorm:"type:varchar;not null" json:"title"`
+	Content         string    `gorm:"type:text;not null" json:"content"`
+	DomainID        string    `gorm:"type:varchar" json:"domain_id"`
+	DifficultyLevel string    `gorm:"type:difficulty_level;not null;default:'advanced'" json:"difficulty_level"`
+	SourceURL       string    `gorm:"type:varchar" json:"source_url"`
 	MitreRef  *string   `gorm:"type:varchar" json:"mitre_ref"`
 	UpdatedAt time.Time `gorm:"default:now()" json:"updated_at"`
 }
@@ -32,9 +33,10 @@ func (UserTheoryProgress) TableName() string {
 // TheorySubtopic stores one CompTIA Security+ (SY0-701) objective sub-topic
 // seeded from theory/domain{1..5}/*.md into PostgreSQL.
 type TheorySubtopic struct {
-	SubTopicID string    `gorm:"type:varchar(16);primaryKey" json:"sub_topic_id"`
-	DomainID   string    `gorm:"type:varchar;not null" json:"domain_id"`
-	OrderIndex int       `gorm:"not null" json:"order_index"`
+	SubTopicID      string    `gorm:"type:varchar(16);primaryKey" json:"sub_topic_id"`
+	DomainID        string    `gorm:"type:varchar;not null" json:"domain_id"`
+	DifficultyLevel string    `gorm:"type:difficulty_level;not null;default:'advanced'" json:"difficulty_level"`
+	OrderIndex      int       `gorm:"not null" json:"order_index"`
 	Title      string    `gorm:"type:varchar(255);not null" json:"title"`
 	Content    string    `gorm:"type:text;not null" json:"content"`
 	SourceURL  string    `gorm:"type:text" json:"source_url"`

@@ -285,6 +285,72 @@ func RunMigrations(db *gorm.DB) error {
 		)`,
 		`CREATE INDEX IF NOT EXISTS idx_user_proficiency_history_user_step ON user_proficiency_history(user_id, step_index, domain_id)`,
 		`CREATE INDEX IF NOT EXISTS idx_user_proficiency_history_session ON user_proficiency_history(session_id)`,
+		`DO $$ BEGIN
+			IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'difficulty_level') THEN
+				CREATE TYPE difficulty_level AS ENUM ('beginner', 'intermediate', 'advanced');
+			END IF;
+		END $$`,
+		`ALTER TABLE users ADD COLUMN IF NOT EXISTS selected_max_scenarios INT NOT NULL DEFAULT 10`,
+		`ALTER TABLE users ADD COLUMN IF NOT EXISTS training_config_locked_at TIMESTAMP`,
+		`DO $$ BEGIN
+			IF NOT EXISTS (
+				SELECT 1 FROM information_schema.columns
+				WHERE table_name = 'users' AND column_name = 'training_level'
+			) THEN
+				ALTER TABLE users ADD COLUMN training_level difficulty_level;
+
+				-- One-time backfill for pre-existing users: migrate to 'advanced',
+				-- preserve prior simulation max_scenarios where present, and lock
+				-- only users who have already started/completed a Pre-Test.
+				UPDATE users SET training_level = 'advanced' WHERE training_level IS NULL;
+
+				UPDATE users u
+				SET selected_max_scenarios = s.max_scenarios
+				FROM (
+					SELECT DISTINCT ON (user_id) user_id, max_scenarios
+					FROM simulation_sessions
+					WHERE max_scenarios > 0
+					ORDER BY user_id, started_at DESC
+				) s
+				WHERE u.user_id = s.user_id;
+
+				UPDATE users u
+				SET training_config_locked_at = p.first_started_at
+				FROM (
+					SELECT user_id, MIN(started_at) AS first_started_at
+					FROM exam_sessions
+					WHERE exam_type = 'pre'
+					GROUP BY user_id
+				) p
+				WHERE u.user_id = p.user_id AND u.training_config_locked_at IS NULL;
+			END IF;
+		END $$`,
+		`ALTER TABLE questions ADD COLUMN IF NOT EXISTS difficulty_level difficulty_level NOT NULL DEFAULT 'advanced'`,
+		`CREATE INDEX IF NOT EXISTS idx_questions_level_domain ON questions(difficulty_level, domain_id) WHERE is_active = true`,
+		`ALTER TABLE theory_subtopics ADD COLUMN IF NOT EXISTS difficulty_level difficulty_level NOT NULL DEFAULT 'advanced'`,
+		`CREATE INDEX IF NOT EXISTS idx_theory_subtopics_level_domain ON theory_subtopics(difficulty_level, domain_id, order_index)`,
+		`ALTER TABLE rag_documents ADD COLUMN IF NOT EXISTS difficulty_level difficulty_level NOT NULL DEFAULT 'advanced'`,
+		`CREATE INDEX IF NOT EXISTS idx_rag_documents_level_domain ON rag_documents(difficulty_level, domain_id)`,
+		`ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS difficulty_level difficulty_level NOT NULL DEFAULT 'advanced'`,
+		`CREATE INDEX IF NOT EXISTS idx_scenarios_level_domain ON scenarios(difficulty_level, domain_id, status)`,
+		`ALTER TABLE exam_sessions ADD COLUMN IF NOT EXISTS difficulty_level difficulty_level NOT NULL DEFAULT 'advanced'`,
+		`CREATE INDEX IF NOT EXISTS idx_exam_sessions_user_level ON exam_sessions(user_id, difficulty_level, exam_type)`,
+		`ALTER TABLE simulation_sessions ADD COLUMN IF NOT EXISTS difficulty_level difficulty_level NOT NULL DEFAULT 'advanced'`,
+		`CREATE INDEX IF NOT EXISTS idx_simulation_sessions_user_level ON simulation_sessions(user_id, difficulty_level, status)`,
+		`CREATE TABLE IF NOT EXISTS training_settings (
+			id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+			default_max_scenarios INT NOT NULL DEFAULT 10 CHECK (default_max_scenarios BETWEEN 1 AND 50),
+			min_allowed_scenarios INT NOT NULL DEFAULT 3 CHECK (min_allowed_scenarios BETWEEN 1 AND 50),
+			max_allowed_scenarios INT NOT NULL DEFAULT 15 CHECK (max_allowed_scenarios BETWEEN 1 AND 50),
+			default_training_level difficulty_level,
+			updated_by UUID REFERENCES users(user_id) ON DELETE SET NULL,
+			updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			CONSTRAINT chk_training_settings_bounds CHECK (
+				min_allowed_scenarios <= default_max_scenarios
+				AND default_max_scenarios <= max_allowed_scenarios
+			)
+		)`,
+		`INSERT INTO training_settings (id, default_max_scenarios, min_allowed_scenarios, max_allowed_scenarios) VALUES (1, 10, 3, 15) ON CONFLICT (id) DO NOTHING`,
 	}
 
 	for _, stmt := range ddl {

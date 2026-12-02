@@ -26,6 +26,7 @@ type fakeExamStore struct {
 	profiles        map[string][]models.UserSkillProfile
 	learnSeen       map[string]map[string]bool
 	completedSims   map[string]int64
+	userMaxCap      map[string]int
 	nextSessCounter int
 }
 
@@ -37,6 +38,7 @@ func newFakeExamStore() *fakeExamStore {
 		profiles:      make(map[string][]models.UserSkillProfile),
 		learnSeen:     make(map[string]map[string]bool),
 		completedSims: make(map[string]int64),
+		userMaxCap:    make(map[string]int),
 	}
 }
 
@@ -97,6 +99,13 @@ func (f *fakeExamStore) GetUserSkillProfiles(userID string) ([]models.UserSkillP
 
 func (f *fakeExamStore) CountCompletedSimulations(userID string) (int64, error) {
 	return f.completedSims[userID], nil
+}
+
+func (f *fakeExamStore) ResolveUserMaxScenarios(userID string) int {
+	if capVal, ok := f.userMaxCap[userID]; ok && capVal > 0 {
+		return capVal
+	}
+	return services.ResolveMaxScenariosCap()
 }
 
 func (f *fakeExamStore) SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool) ([]models.Question, error) {
@@ -1151,6 +1160,34 @@ func TestExamController_PostTestMaxScenariosCapAndUnlockReason(t *testing.T) {
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
 		if resp.Session.PostTestUnlockReason != nil {
 			t.Fatalf("expected nil post_test_unlock_reason on env bypass, got %v", *resp.Session.PostTestUnlockReason)
+		}
+	})
+
+	t.Run("per-learner selected_max_scenarios unlocks post-test at learner cap 5 even when env cap is 15", func(t *testing.T) {
+		store := newFakeExamStore()
+		store.seedExamPool("learnercap", map[string]int{"domain1": 8, "domain2": 14, "domain3": 10, "domain4": 16, "domain5": 12})
+		uid := "u-custom-cap-5"
+		store.sessions["pre-done"] = &models.ExamSession{
+			SessionID: "pre-done", UserID: uid, ExamType: "pre", Status: "completed", TotalQuestions: 30,
+		}
+		store.profiles[uid] = failingProfiles(uid)
+		store.completedSims[uid] = 5
+		store.userMaxCap[uid] = 5
+
+		ec := NewExamControllerWithStore(store)
+		r := makeExamRouter(ec)
+		w := doJSONReq(t, r, http.MethodPost, "/api/exams/post-test", nil, map[string]string{
+			"Authorization": "Bearer " + signExamJWT(t, uid),
+		})
+		if w.Code != http.StatusCreated {
+			t.Fatalf("expected 201 Created at per-learner cap 5, got %d: %s", w.Code, w.Body.String())
+		}
+		var resp struct {
+			Session models.ExamSession `json:"session"`
+		}
+		_ = json.Unmarshal(w.Body.Bytes(), &resp)
+		if resp.Session.PostTestUnlockReason == nil || *resp.Session.PostTestUnlockReason != services.PostTestUnlockReasonMaxScenariosReached {
+			t.Fatalf("expected max_scenarios_reached at per-learner cap 5, got %v", resp.Session.PostTestUnlockReason)
 		}
 	})
 }

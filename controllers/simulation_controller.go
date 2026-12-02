@@ -494,6 +494,11 @@ func writeSimError(c *gin.Context, status int, code string, msg string) {
 	})
 }
 
+func (sc *SimulationController) userMaxScenarios(userID any) int {
+	userIDStr, _ := userID.(string)
+	return services.ResolveUserMaxScenarios(sc.DB, userIDStr)
+}
+
 func buildSimulationStatusResponse(
 	profiles []models.UserSkillProfile,
 	completedCount int,
@@ -501,9 +506,26 @@ func buildSimulationStatusResponse(
 	completedTheoryDomains []string,
 	completedSubtopics []string,
 ) SimulationStatusResponse {
+	return buildSimulationStatusResponseWithCap(
+		profiles,
+		completedCount,
+		theoryCompleted,
+		completedTheoryDomains,
+		completedSubtopics,
+		services.ResolveEffectiveMaxScenarios(),
+	)
+}
+
+func buildSimulationStatusResponseWithCap(
+	profiles []models.UserSkillProfile,
+	completedCount int,
+	theoryCompleted bool,
+	completedTheoryDomains []string,
+	completedSubtopics []string,
+	maxScenarios int,
+) SimulationStatusResponse {
 	gateThreshold := examGateThreshold()
 	displayThreshold := examDisplayThreshold()
-	maxScenarios := services.ResolveEffectiveMaxScenarios()
 
 	elig := services.EvaluatePostTestEligibility(
 		profiles,
@@ -628,6 +650,8 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 		return
 	}
 
+	maxScenarios := sc.userMaxScenarios(userID)
+
 	// Get all user skill profiles
 	var profiles []models.UserSkillProfile
 	sc.DB.Where("user_id = ?", userID).Find(&profiles)
@@ -638,7 +662,7 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 			"code":                    "SIM_NO_SKILL_PROFILE",
 			"needs_training":          true,
 			"completed_scenarios":     0,
-			"max_scenarios":           services.ResolveEffectiveMaxScenarios(),
+			"max_scenarios":           maxScenarios,
 			"post_test_eligible":      false,
 			"post_test_unlock_reason": "",
 		})
@@ -649,12 +673,13 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 
 	completedTheoryDomains, completedSubtopics, theoryCompleted, _ := sc.getUserTheoryProgressSummary(userID)
 
-	c.JSON(http.StatusOK, buildSimulationStatusResponse(
+	c.JSON(http.StatusOK, buildSimulationStatusResponseWithCap(
 		profiles,
 		completedCount,
 		theoryCompleted,
 		completedTheoryDomains,
 		completedSubtopics,
+		maxScenarios,
 	))
 }
 
@@ -760,7 +785,7 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 		}
 		sc.prepareSessionScenarioResponse(c, &scenario, fromSnapshot)
 		completedCount := sc.countCompletedScenarios(userID)
-		maxScenarios := services.ResolveEffectiveMaxScenarios()
+		maxScenarios := sc.userMaxScenarios(userID)
 		c.JSON(http.StatusOK, buildActiveSimulationPayload(
 			"",
 			activeSession,
@@ -796,7 +821,7 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 	}
 
 	completedCount := sc.countCompletedScenarios(userID)
-	maxScenarios := services.ResolveEffectiveMaxScenarios()
+	maxScenarios := sc.userMaxScenarios(userID)
 	// Check max cap
 	if completedCount >= maxScenarios {
 		c.JSON(http.StatusOK, gin.H{
@@ -1017,7 +1042,7 @@ func (sc *SimulationController) GetActiveSession(c *gin.Context) {
 	}
 
 	completedCount := sc.countCompletedScenarios(userID)
-	maxScenarios := services.ResolveEffectiveMaxScenarios()
+	maxScenarios := sc.userMaxScenarios(userID)
 
 	// First, check for an in-progress session
 	var activeSession models.SimulationSession
@@ -1495,7 +1520,7 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 	// Add current session (which is about to be saved as completed)
 	totalCompletedCount++
 
-	maxScenarios := services.ResolveMaxScenariosCap()
+	maxScenarios := sc.userMaxScenarios(userID)
 	elig := services.EvaluatePostTestEligibility(
 		allProfiles,
 		int(totalCompletedCount),
@@ -1615,7 +1640,7 @@ func (sc *SimulationController) GetResult(c *gin.Context) {
 	}
 
 	completedCount, orderNumber := sc.resolveScenarioOrderNumber(userID, session.SessionID)
-	maxScenarios := services.ResolveEffectiveMaxScenarios()
+	maxScenarios := sc.userMaxScenarios(userID)
 
 	c.JSON(http.StatusOK, buildSimulationResultPayload(
 		session,
@@ -1830,10 +1855,26 @@ func resolveResearchPostTestStatus(
 	hasPost bool,
 	postExam models.ExamSession,
 ) (allPassed bool, eligibleForPost bool, unlockReason string) {
+	return resolveResearchPostTestStatusWithCap(
+		profiles,
+		completedScenarios,
+		hasPost,
+		postExam,
+		services.ResolveMaxScenariosCap(),
+	)
+}
+
+func resolveResearchPostTestStatusWithCap(
+	profiles []models.UserSkillProfile,
+	completedScenarios int,
+	hasPost bool,
+	postExam models.ExamSession,
+	maxScenarios int,
+) (allPassed bool, eligibleForPost bool, unlockReason string) {
 	elig := services.EvaluatePostTestEligibility(
 		profiles,
 		completedScenarios,
-		services.ResolveMaxScenariosCap(),
+		maxScenarios,
 		services.MinScenarios,
 		examGateThreshold(),
 		false,
@@ -1890,11 +1931,13 @@ func (sc *SimulationController) GetResearchSummary(c *gin.Context) {
 	var completedSessions []models.SimulationSession
 	sc.DB.Where("user_id = ? AND status = 'completed'", userID).Find(&completedSessions)
 
-	allPassed, eligibleForPost, unlockReason := resolveResearchPostTestStatus(
+	maxScenarios := sc.userMaxScenarios(userID)
+	allPassed, eligibleForPost, unlockReason := resolveResearchPostTestStatusWithCap(
 		profiles,
 		len(completedSessions),
 		hasPost,
 		postExam,
+		maxScenarios,
 	)
 	displayThreshold := examDisplayThreshold()
 
@@ -1964,7 +2007,7 @@ func (sc *SimulationController) GetResearchSummary(c *gin.Context) {
 		CompletedTheoryDomains:   completedTheoryDomains,
 		TheoryCompletedAt:        theoryCompletedAt,
 		CompletedScenarios:       len(completedSessions),
-		MaxScenarios:             services.ResolveMaxScenariosCap(),
+		MaxScenarios:             maxScenarios,
 		TotalActions:             totalActions,
 		TotalElapsedSec:          totalSimElapsed,
 		AverageProficiency:       avgProficiency,

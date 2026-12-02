@@ -13,17 +13,19 @@ type Question struct {
 	Options       any       `gorm:"type:jsonb;serializer:json" json:"options"`
 	CorrectAnswer string    `gorm:"type:varchar;not null" json:"correct_answer"`
 	Explanation   string    `gorm:"type:text" json:"explanation"`
-	Translations  any       `gorm:"type:jsonb;serializer:json;not null;default:'{}'" json:"translations,omitempty"`
-	Difficulty    int       `gorm:"default:3" json:"difficulty"`
-	MitreRef      *string   `gorm:"type:varchar" json:"mitre_ref"`
-	IsActive      bool      `gorm:"default:true" json:"is_active"`
-	CreatedAt     time.Time `gorm:"default:now()" json:"created_at"`
+	Translations    any       `gorm:"type:jsonb;serializer:json;not null;default:'{}'" json:"translations,omitempty"`
+	Difficulty      int       `gorm:"default:3" json:"difficulty"`
+	DifficultyLevel string    `gorm:"type:difficulty_level;not null;default:'advanced'" json:"difficulty_level"`
+	MitreRef        *string   `gorm:"type:varchar" json:"mitre_ref"`
+	IsActive        bool      `gorm:"default:true" json:"is_active"`
+	CreatedAt       time.Time `gorm:"default:now()" json:"created_at"`
 }
 
 type ExamSession struct {
 	SessionID            string     `gorm:"type:uuid;primaryKey;default:gen_random_uuid()" json:"session_id"`
 	UserID               string     `gorm:"type:uuid;not null" json:"user_id"`
 	ExamType             string     `gorm:"type:test_type;not null" json:"exam_type"`
+	DifficultyLevel      string     `gorm:"type:difficulty_level;not null;default:'advanced'" json:"difficulty_level"`
 	Status               string     `gorm:"type:session_status;default:'in_progress'" json:"status"`
 	Score                *float64   `json:"score"`
 	TotalQuestions       int        `gorm:"default:30" json:"total_questions"`

@@ -11,6 +11,7 @@ type Scenario struct {
 	MitreTechnique   *string    `gorm:"type:varchar" json:"mitre_technique"`
 	DomainID         string     `gorm:"type:varchar" json:"domain_id"`
 	Difficulty       int        `gorm:"default:3" json:"difficulty"`
+	DifficultyLevel  string     `gorm:"type:difficulty_level;not null;default:'advanced'" json:"difficulty_level"`
 	InitialLogs      any        `gorm:"type:jsonb;serializer:json;not null" json:"initial_logs"`
 	PlaybookSteps    any        `gorm:"type:jsonb;serializer:json" json:"playbook_steps"`
 	ExpectedOutcomes any        `gorm:"type:jsonb;serializer:json" json:"expected_outcomes"`
@@ -26,6 +27,7 @@ type SimulationSession struct {
 	SessionID          string     `gorm:"type:uuid;primaryKey;default:gen_random_uuid()" json:"session_id"`
 	UserID             string     `gorm:"type:uuid;not null" json:"user_id"`
 	ScenarioID         string     `gorm:"type:uuid;not null" json:"scenario_id"`
+	DifficultyLevel    string     `gorm:"type:difficulty_level;not null;default:'advanced'" json:"difficulty_level"`
 	Status             string     `gorm:"type:session_status;default:'in_progress'" json:"status"`
 	CompletionReason   string     `gorm:"type:varchar" json:"completion_reason"`
 	FailureClass       string     `gorm:"type:varchar" json:"failure_class"`

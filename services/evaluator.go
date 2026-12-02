@@ -15,7 +15,7 @@ import (
 // Configuration constants for scoring
 const (
 	ProficiencyThreshold = 70.0 // Uniform threshold across all domains
-	DefaultMaxScenarios  = 15   // Default maximum scenarios per Scenario Loop
+	DefaultMaxScenarios  = 10   // Default maximum scenarios per Scenario Loop
 	MaxScenarios         = DefaultMaxScenarios
 	MinScenarios         = 1    // Minimum scenarios before allowing completion
 	WeightOld            = 0.7  // 1 - alpha: Weight for existing proficiency score (0.70)
@@ -109,7 +109,7 @@ func EvaluatePostTestEligibility(
 }
 
 // ResolveMaxScenariosCap returns the configured scenario cap from MAX_SCENARIOS_CAP,
-// accepting values in [1, 50] and defaulting to DefaultMaxScenarios (15) when unset,
+// accepting values in [1, 50] and defaulting to DefaultMaxScenarios (10) when unset,
 // non-integer, or out of range.
 func ResolveMaxScenariosCap() int {
 	raw := strings.TrimSpace(os.Getenv("MAX_SCENARIOS_CAP"))

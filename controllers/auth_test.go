@@ -13,6 +13,7 @@ import (
 
 	"cybersim/middlewares"
 	"cybersim/models"
+	"cybersim/services"
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
@@ -98,6 +99,10 @@ func (f *fakeAuthStore) CreateUser(user *models.User) error {
 	copyUser := *user
 	f.usersByID[user.UserID] = &copyUser
 	return nil
+}
+
+func (f *fakeAuthStore) GetDefaultMaxScenarios() int {
+	return services.ResolveMaxScenariosCap()
 }
 
 func (f *fakeAuthStore) UpdateLastLogin(userID string, t time.Time) error {
@@ -742,4 +747,37 @@ func TestAuthController_ExpiredTokenAndEnvBypass(t *testing.T) {
 			t.Fatalf("expected 500 for nil auth store, got %d", w.Code)
 		}
 	})
+}
+
+func TestRegisterInitializesTrainingDefaults(t *testing.T) {
+	t.Setenv("JWT_SECRET", "auth-test-secret")
+	t.Setenv("REQUIRE_EMAIL_VERIFICATION", "false")
+	t.Setenv("MAX_SCENARIOS_CAP", "12")
+
+	store := newFakeAuthStore()
+	ac := NewAuthControllerWithStore(store)
+	r := makeAuthRouter(ac)
+
+	w := doJSONReq(t, r, http.MethodPost, "/api/register", map[string]any{
+		"email":    "newlearner@soc.local",
+		"password": "Password123!",
+		"nickname": "newlearner",
+	}, nil)
+	if w.Code != http.StatusCreated {
+		t.Fatalf("expected 201 Created, got %d: %s", w.Code, w.Body.String())
+	}
+
+	u, err := store.FindUserByEmail("newlearner@soc.local")
+	if err != nil {
+		t.Fatalf("expected user in store, got %v", err)
+	}
+	if u.TrainingLevel != nil {
+		t.Fatalf("expected TrainingLevel=nil for newly registered user, got %v", *u.TrainingLevel)
+	}
+	if u.TrainingConfigLockedAt != nil {
+		t.Fatalf("expected TrainingConfigLockedAt=nil for newly registered user, got %v", *u.TrainingConfigLockedAt)
+	}
+	if u.SelectedMaxScenarios != 12 {
+		t.Fatalf("expected SelectedMaxScenarios=12 from default, got %d", u.SelectedMaxScenarios)
+	}
 }

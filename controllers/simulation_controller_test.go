@@ -663,6 +663,17 @@ func TestBuildSimulationStatusResponse_PostTestEligibilityAndReason(t *testing.T
 			t.Fatalf("expected max_scenarios_reached unlock at custom cap 10, got %+v", resp)
 		}
 	})
+
+	t.Run("honors per-learner maxScenarios override in buildSimulationStatusResponseWithCap", func(t *testing.T) {
+		t.Setenv("MAX_SCENARIOS_CAP", "15")
+		resp := buildSimulationStatusResponseWithCap(failing, 5, true, []string{"domain1", "domain2", "domain3", "domain4", "domain5"}, nil, 5)
+		if resp.MaxScenarios != 5 || resp.CompletedScenarios != 5 {
+			t.Fatalf("expected 5/5, got %d/%d", resp.CompletedScenarios, resp.MaxScenarios)
+		}
+		if !resp.PostTestEligible || resp.PostTestUnlockReason != services.PostTestUnlockReasonMaxScenariosReached {
+			t.Fatalf("expected max_scenarios_reached unlock at per-learner cap 5, got %+v", resp)
+		}
+	})
 }
 
 func TestResolveResearchPostTestStatus(t *testing.T) {

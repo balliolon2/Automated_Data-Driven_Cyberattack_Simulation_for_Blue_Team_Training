@@ -57,6 +57,7 @@ type ExamStore interface {
 	HasCompletedPreTest(userID string) (bool, error)
 	GetUserSkillProfiles(userID string) ([]models.UserSkillProfile, error)
 	CountCompletedSimulations(userID string) (int64, error)
+	ResolveUserMaxScenarios(userID string) int
 	SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool) ([]models.Question, error)
 	CreateExamSession(session *models.ExamSession, questions []models.Question) error
 	GetSessionQuestions(sessionID string) ([]QuestionResponse, error)
@@ -102,6 +103,10 @@ func (s *gormExamStore) GetUserSkillProfiles(userID string) ([]models.UserSkillP
 		return nil, err
 	}
 	return profiles, nil
+}
+
+func (s *gormExamStore) ResolveUserMaxScenarios(userID string) int {
+	return services.ResolveUserMaxScenarios(s.DB, userID)
 }
 
 func (s *gormExamStore) CountCompletedSimulations(userID string) (int64, error) {
@@ -645,7 +650,7 @@ func (ec *ExamController) StartPostTest(c *gin.Context) {
 		return
 	}
 
-	maxScenarios := services.ResolveMaxScenariosCap()
+	maxScenarios := ec.store.ResolveUserMaxScenarios(userIDStr)
 	elig := services.EvaluatePostTestEligibility(
 		profiles,
 		int(completedSims),
