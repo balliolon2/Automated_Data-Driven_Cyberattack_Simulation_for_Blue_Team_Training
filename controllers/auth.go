@@ -629,14 +629,17 @@ func (ac *AuthController) GetProfile(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, dto.UserProfileResponse{
-		UserID:            user.UserID,
-		Email:             user.Email,
-		Nickname:          user.Nickname,
-		Role:              user.Role,
-		CurrentTier:       user.CurrentTier,
-		PreferredLanguage: normalizeUserLanguage(user.PreferredLanguage),
-		EmailVerified:     user.EmailVerified,
-		LatestApplication: appDTO,
+		UserID:               user.UserID,
+		Email:                user.Email,
+		Nickname:             user.Nickname,
+		Role:                 user.Role,
+		CurrentTier:          user.CurrentTier,
+		PreferredLanguage:    normalizeUserLanguage(user.PreferredLanguage),
+		TrainingLevel:        user.TrainingLevel,
+		SelectedMaxScenarios: user.SelectedMaxScenarios,
+		TrainingConfigLocked: user.TrainingConfigLockedAt != nil,
+		EmailVerified:        user.EmailVerified,
+		LatestApplication:    appDTO,
 	})
 }
 

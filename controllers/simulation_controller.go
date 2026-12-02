@@ -499,6 +499,12 @@ func (sc *SimulationController) userMaxScenarios(userID any) int {
 	return services.ResolveUserMaxScenarios(sc.DB, userIDStr)
 }
 
+func (sc *SimulationController) userTrainingLevel(userID any) string {
+	userIDStr, _ := userID.(string)
+	lvl, _, _, _, _ := services.ResolveUserTrainingLevel(sc.DB, userIDStr)
+	return lvl
+}
+
 func buildSimulationStatusResponse(
 	profiles []models.UserSkillProfile,
 	completedCount int,
@@ -651,6 +657,7 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 	}
 
 	maxScenarios := sc.userMaxScenarios(userID)
+	trainingLevel := sc.userTrainingLevel(userID)
 
 	// Get all user skill profiles
 	var profiles []models.UserSkillProfile
@@ -663,6 +670,7 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 			"needs_training":          true,
 			"completed_scenarios":     0,
 			"max_scenarios":           maxScenarios,
+			"training_level":          trainingLevel,
 			"post_test_eligible":      false,
 			"post_test_unlock_reason": "",
 		})
@@ -673,14 +681,16 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 
 	completedTheoryDomains, completedSubtopics, theoryCompleted, _ := sc.getUserTheoryProgressSummary(userID)
 
-	c.JSON(http.StatusOK, buildSimulationStatusResponseWithCap(
+	statusResp := buildSimulationStatusResponseWithCap(
 		profiles,
 		completedCount,
 		theoryCompleted,
 		completedTheoryDomains,
 		completedSubtopics,
 		maxScenarios,
-	))
+	)
+	statusResp.TrainingLevel = trainingLevel
+	c.JSON(http.StatusOK, statusResp)
 }
 
 func (sc *SimulationController) attemptDynamicScenarioGeneration(
@@ -2008,6 +2018,8 @@ func (sc *SimulationController) GetResearchSummary(c *gin.Context) {
 		TheoryCompletedAt:        theoryCompletedAt,
 		CompletedScenarios:       len(completedSessions),
 		MaxScenarios:             maxScenarios,
+		SelectedMaxScenarios:     maxScenarios,
+		TrainingLevel:            sc.userTrainingLevel(userID),
 		TotalActions:             totalActions,
 		TotalElapsedSec:          totalSimElapsed,
 		AverageProficiency:       avgProficiency,

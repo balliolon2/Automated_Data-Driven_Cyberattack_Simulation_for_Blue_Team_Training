@@ -9,14 +9,17 @@ import (
 	"cybersim/dto"
 	"cybersim/middlewares"
 	"cybersim/models"
+	"cybersim/services"
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
 )
 
 type fakeTrainingStore struct {
-	settings      models.TrainingSettings
-	nicknamesByID map[string]string
+	settings        models.TrainingSettings
+	nicknamesByID   map[string]string
+	users           map[string]*models.User
+	availableLevels []services.LevelAvailability
 }
 
 func newFakeTrainingStore() *fakeTrainingStore {
@@ -52,6 +55,38 @@ func (f *fakeTrainingStore) SaveAdminTrainingSettings(minAllowed, defaultMax, ma
 	f.settings.UpdatedAt = now
 	return &f.settings, f.nicknamesByID[adminUserID], nil
 }
+
+func (f *fakeTrainingStore) GetLearnerTrainingState(userID string) (*models.User, bool, error) {
+	u, ok := f.users[userID]
+	if !ok {
+		return nil, false, gormErrNotFound()
+	}
+	c := *u
+	return &c, u.TrainingConfigLockedAt != nil, nil
+}
+
+func (f *fakeTrainingStore) SaveLearnerTrainingConfig(userID, level string, selectedMax int) error {
+	u, ok := f.users[userID]
+	if !ok {
+		return gormErrNotFound()
+	}
+	lvl := level
+	u.TrainingLevel = &lvl
+	u.SelectedMaxScenarios = selectedMax
+	return nil
+}
+
+func (f *fakeTrainingStore) GetAvailableLevels() ([]services.LevelAvailability, error) {
+	return f.availableLevels, nil
+}
+
+func gormErrNotFound() error {
+	return &notFoundErr{}
+}
+
+type notFoundErr struct{}
+
+func (e *notFoundErr) Error() string { return "record not found" }
 
 func signTrainingRoleJWT(t *testing.T, userID, role, nickname string) string {
 	t.Helper()
@@ -165,3 +200,139 @@ func TestAdminTrainingConfigEndpoints(t *testing.T) {
 		}
 	})
 }
+
+func makeLearnerTrainingRouter(tc *TrainingController) *gin.Engine {
+	gin.SetMode(gin.TestMode)
+	r := gin.New()
+	grp := r.Group("/api/training", middlewares.AuthMiddleware())
+	grp.GET("/config", tc.GetLearnerTrainingConfig)
+	grp.PUT("/config", tc.UpdateLearnerTrainingConfig)
+	return r
+}
+
+func TestLearnerTrainingConfigEndpoints(t *testing.T) {
+	t.Setenv("JWT_SECRET", "training-test-secret")
+
+	newStoreWithUsers := func() *fakeTrainingStore {
+		s := newFakeTrainingStore()
+		s.users = map[string]*models.User{
+			"u-new": {
+				UserID:               "u-new",
+				TrainingLevel:        nil,
+				SelectedMaxScenarios: 10,
+			},
+			"u-locked": {
+				UserID:                 "u-locked",
+				TrainingLevel:          strPtr("advanced"),
+				SelectedMaxScenarios:   10,
+				TrainingConfigLockedAt: timePtr(time.Date(2026, 12, 1, 9, 0, 0, 0, time.UTC)),
+			},
+		}
+		s.availableLevels = []services.LevelAvailability{
+			{Level: "beginner", Selectable: false, QuestionCount: 0, Reason: "coming_soon"},
+			{Level: "intermediate", Selectable: false, QuestionCount: 0, Reason: "coming_soon"},
+			{Level: "advanced", Selectable: true, QuestionCount: 540},
+		}
+		return s
+	}
+
+	t.Run("GET /api/training/config returns unconfigured learner with presets and available_levels", func(t *testing.T) {
+		store := newStoreWithUsers()
+		r := makeLearnerTrainingRouter(NewTrainingControllerWithStore(nil, store))
+
+		w := doJSONReq(t, r, http.MethodGet, "/api/training/config", nil, map[string]string{
+			"Authorization": "Bearer " + signTrainingRoleJWT(t, "u-new", "learner", "newbie"),
+		})
+		if w.Code != http.StatusOK {
+			t.Fatalf("expected 200 OK, got %d: %s", w.Code, w.Body.String())
+		}
+		var resp dto.LearnerTrainingConfigResponse
+		if err := json.Unmarshal(w.Body.Bytes(), &resp); err != nil {
+			t.Fatalf("unmarshal: %v", err)
+		}
+		if resp.Configured || resp.Locked || resp.TrainingLevel != nil {
+			t.Fatalf("expected unconfigured unlocked state, got %+v", resp)
+		}
+		if resp.SelectedMaxScenarios != 10 || len(resp.Presets) != 3 || len(resp.AvailableLevels) != 3 {
+			t.Fatalf("unexpected presets/levels: %+v", resp)
+		}
+	})
+
+	t.Run("PUT /api/training/config rejects unseeded level with 409 TRAINING_LEVEL_UNAVAILABLE", func(t *testing.T) {
+		store := newStoreWithUsers()
+		r := makeLearnerTrainingRouter(NewTrainingControllerWithStore(nil, store))
+
+		w := doJSONReq(t, r, http.MethodPut, "/api/training/config", map[string]any{
+			"training_level":         "beginner",
+			"selected_max_scenarios": 10,
+		}, map[string]string{
+			"Authorization": "Bearer " + signTrainingRoleJWT(t, "u-new", "learner", "newbie"),
+		})
+		if w.Code != http.StatusConflict {
+			t.Fatalf("expected 409 Conflict, got %d: %s", w.Code, w.Body.String())
+		}
+		var errResp dto.ErrorResponse
+		_ = json.Unmarshal(w.Body.Bytes(), &errResp)
+		if errResp.Code != "TRAINING_LEVEL_UNAVAILABLE" {
+			t.Fatalf("expected code=TRAINING_LEVEL_UNAVAILABLE, got %q", errResp.Code)
+		}
+	})
+
+	t.Run("PUT /api/training/config rejects out-of-bounds max scenarios with 400 INVALID_MAX_SCENARIOS", func(t *testing.T) {
+		store := newStoreWithUsers()
+		r := makeLearnerTrainingRouter(NewTrainingControllerWithStore(nil, store))
+
+		w := doJSONReq(t, r, http.MethodPut, "/api/training/config", map[string]any{
+			"training_level":         "advanced",
+			"selected_max_scenarios": 20,
+		}, map[string]string{
+			"Authorization": "Bearer " + signTrainingRoleJWT(t, "u-new", "learner", "newbie"),
+		})
+		if w.Code != http.StatusBadRequest {
+			t.Fatalf("expected 400 Bad Request, got %d: %s", w.Code, w.Body.String())
+		}
+		var errResp dto.ErrorResponse
+		_ = json.Unmarshal(w.Body.Bytes(), &errResp)
+		if errResp.Code != "INVALID_MAX_SCENARIOS" {
+			t.Fatalf("expected code=INVALID_MAX_SCENARIOS, got %q", errResp.Code)
+		}
+	})
+
+	t.Run("PUT /api/training/config saves valid config and rejects locked user with 409 TRAINING_CONFIG_LOCKED", func(t *testing.T) {
+		store := newStoreWithUsers()
+		r := makeLearnerTrainingRouter(NewTrainingControllerWithStore(nil, store))
+
+		w := doJSONReq(t, r, http.MethodPut, "/api/training/config", map[string]any{
+			"training_level":         "advanced",
+			"selected_max_scenarios": 5,
+		}, map[string]string{
+			"Authorization": "Bearer " + signTrainingRoleJWT(t, "u-new", "learner", "newbie"),
+		})
+		if w.Code != http.StatusOK {
+			t.Fatalf("expected 200 OK, got %d: %s", w.Code, w.Body.String())
+		}
+		var resp dto.LearnerTrainingConfigResponse
+		_ = json.Unmarshal(w.Body.Bytes(), &resp)
+		if !resp.Configured || resp.TrainingLevel == nil || *resp.TrainingLevel != "advanced" || resp.SelectedMaxScenarios != 5 {
+			t.Fatalf("unexpected saved config: %+v", resp)
+		}
+
+		wLocked := doJSONReq(t, r, http.MethodPut, "/api/training/config", map[string]any{
+			"training_level":         "advanced",
+			"selected_max_scenarios": 10,
+		}, map[string]string{
+			"Authorization": "Bearer " + signTrainingRoleJWT(t, "u-locked", "learner", "locked"),
+		})
+		if wLocked.Code != http.StatusConflict {
+			t.Fatalf("expected 409 Conflict for locked user, got %d: %s", wLocked.Code, wLocked.Body.String())
+		}
+		var errResp dto.ErrorResponse
+		_ = json.Unmarshal(wLocked.Body.Bytes(), &errResp)
+		if errResp.Code != "TRAINING_CONFIG_LOCKED" {
+			t.Fatalf("expected code=TRAINING_CONFIG_LOCKED, got %q", errResp.Code)
+		}
+	})
+}
+
+func strPtr(s string) *string { return &s }
+func timePtr(t time.Time) *time.Time { return &t }

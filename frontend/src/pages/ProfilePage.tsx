@@ -6,6 +6,8 @@ import {
 } from "lucide-react";
 import axios from "axios";
 import QuestionnairePromptBanner from "../components/QuestionnairePromptBanner";
+import TrainingLevelBadge from "../components/TrainingLevelBadge";
+import type { TrainingDifficultyLevel } from "../lib/trainingConfig";
 import type { QuestionnaireStatusResponse } from "../lib/questionnaire";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError } from "../i18n/format.ts";
@@ -37,6 +39,9 @@ interface UserProfile {
   role: "learner" | "specialist" | "admin";
   current_tier: number;
   preferred_language?: Locale;
+  training_level?: TrainingDifficultyLevel | null;
+  selected_max_scenarios?: number;
+  training_config_locked?: boolean;
   email_verified?: boolean;
   latest_application?: SpecialistApplication;
 }
@@ -300,6 +305,30 @@ export default function ProfilePage() {
             <p className="text-sm text-graphite-400 mt-1.5">
               {t("profile.competencePrefix")} <span className="text-white font-semibold">{t("profile.tierBadge", { tier: profile.current_tier })}</span>
             </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2.5">
+              <TrainingLevelBadge level={profile.training_level} />
+              {typeof profile.selected_max_scenarios === "number" && (
+                <span className="px-2.5 py-1 rounded-md text-xs font-mono bg-graphite-950 border border-graphite-800 text-graphite-200">
+                  {t("training.profile.maxScenariosBadge", {
+                    count: profile.selected_max_scenarios,
+                  })}
+                </span>
+              )}
+              {profile.training_config_locked ? (
+                <span className="text-xs font-mono text-graphite-400">
+                  {t("training.profile.lockedStatus")}
+                </span>
+              ) : (
+                <Link
+                  to="/pre-test"
+                  className="text-xs font-mono text-emerald-400 hover:text-emerald-300 underline decoration-dotted"
+                >
+                  {profile.training_level
+                    ? t("training.profile.editBeforePreTest")
+                    : t("training.profile.configureLink")}
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </div>

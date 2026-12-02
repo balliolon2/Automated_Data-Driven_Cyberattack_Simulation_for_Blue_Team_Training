@@ -2493,6 +2493,116 @@ const docTemplate = `{
                 }
             }
         },
+        "/training/config": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Returns the authenticated learner's active training level, selected max scenarios, lock status, admin bounds/presets, and dynamically computed level availability.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Training"
+                ],
+                "summary": "Get learner training track configuration",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.LearnerTrainingConfigResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            },
+            "put": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Sets the learner's training_level and selected_max_scenarios prior to starting Pre-Test. Rejects with 409 TRAINING_CONFIG_LOCKED once Pre-Test begins.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Training"
+                ],
+                "summary": "Update learner training track configuration",
+                "parameters": [
+                    {
+                        "description": "Learner training track selection",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.UpdateLearnerTrainingConfigRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.LearnerTrainingConfigResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/user/language": {
             "put": {
                 "security": [
@@ -4165,6 +4275,59 @@ const docTemplate = `{
                 }
             }
         },
+        "dto.LearnerTrainingConfigResponse": {
+            "type": "object",
+            "properties": {
+                "available_levels": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.LevelAvailabilityDTO"
+                    }
+                },
+                "configured": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "default_max_scenarios": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "default_training_level": {
+                    "type": "string",
+                    "example": "advanced"
+                },
+                "locked": {
+                    "type": "boolean",
+                    "example": false
+                },
+                "locked_at": {
+                    "type": "string",
+                    "example": "2026-12-02T09:05:00Z"
+                },
+                "max_allowed_scenarios": {
+                    "type": "integer",
+                    "example": 15
+                },
+                "min_allowed_scenarios": {
+                    "type": "integer",
+                    "example": 3
+                },
+                "presets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.TrainingPresetDTO"
+                    }
+                },
+                "selected_max_scenarios": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "training_level": {
+                    "type": "string",
+                    "example": "advanced"
+                }
+            }
+        },
         "dto.LearningGainStatisticsDTO": {
             "type": "object",
             "properties": {
@@ -4182,6 +4345,27 @@ const docTemplate = `{
                 },
                 "wilcoxon": {
                     "$ref": "#/definitions/dto.WilcoxonTestDTO"
+                }
+            }
+        },
+        "dto.LevelAvailabilityDTO": {
+            "type": "object",
+            "properties": {
+                "level": {
+                    "type": "string",
+                    "example": "advanced"
+                },
+                "question_count": {
+                    "type": "integer",
+                    "example": 540
+                },
+                "reason": {
+                    "type": "string",
+                    "example": "coming_soon"
+                },
+                "selectable": {
+                    "type": "boolean",
+                    "example": true
                 }
             }
         },
@@ -5356,7 +5540,7 @@ const docTemplate = `{
                 },
                 "max_scenarios": {
                     "type": "integer",
-                    "example": 15
+                    "example": 10
                 },
                 "nasa_tlx_overall": {
                     "type": "number",
@@ -5390,6 +5574,10 @@ const docTemplate = `{
                     "type": "string",
                     "example": "rubric-v2-evidence-click"
                 },
+                "selected_max_scenarios": {
+                    "type": "integer",
+                    "example": 10
+                },
                 "theory_completed": {
                     "type": "boolean",
                     "example": true
@@ -5404,6 +5592,10 @@ const docTemplate = `{
                 "total_elapsed_sec": {
                     "type": "integer",
                     "example": 720
+                },
+                "training_level": {
+                    "type": "string",
+                    "example": "advanced"
                 }
             }
         },
@@ -5635,7 +5827,7 @@ const docTemplate = `{
                 },
                 "max_scenarios": {
                     "type": "integer",
-                    "example": 15
+                    "example": 10
                 },
                 "needs_training": {
                     "type": "boolean",
@@ -5656,6 +5848,10 @@ const docTemplate = `{
                 "total_subtopics": {
                     "type": "integer",
                     "example": 28
+                },
+                "training_level": {
+                    "type": "string",
+                    "example": "advanced"
                 }
             }
         },
@@ -6202,6 +6398,27 @@ const docTemplate = `{
                 }
             }
         },
+        "dto.TrainingPresetDTO": {
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "is_default": {
+                    "type": "boolean",
+                    "example": true
+                },
+                "label_key": {
+                    "type": "string",
+                    "example": "standard"
+                },
+                "value": {
+                    "type": "integer",
+                    "example": 10
+                }
+            }
+        },
         "dto.UpdateAdminTrainingConfigRequest": {
             "type": "object",
             "properties": {
@@ -6245,6 +6462,23 @@ const docTemplate = `{
                 "preferred_language": {
                     "type": "string",
                     "example": "th"
+                }
+            }
+        },
+        "dto.UpdateLearnerTrainingConfigRequest": {
+            "type": "object",
+            "required": [
+                "selected_max_scenarios",
+                "training_level"
+            ],
+            "properties": {
+                "selected_max_scenarios": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "training_level": {
+                    "type": "string",
+                    "example": "advanced"
                 }
             }
         },

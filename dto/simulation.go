@@ -16,7 +16,8 @@ type SimulationStatusResponse struct {
 	NeedsTraining          bool              `json:"needs_training" example:"true"`
 	Domains                []DomainStatusDTO `json:"domains,omitempty"`
 	CompletedScenarios     int               `json:"completed_scenarios" example:"2"`
-	MaxScenarios           int               `json:"max_scenarios" example:"15"`
+	MaxScenarios           int               `json:"max_scenarios" example:"10"`
+	TrainingLevel          string            `json:"training_level,omitempty" example:"advanced"`
 	AllDomainsPassed       bool              `json:"all_domains_passed" example:"false"`
 	PostTestEligible       bool              `json:"post_test_eligible" example:"false"`
 	PostTestUnlockReason   string            `json:"post_test_unlock_reason" example:"all_domains_passed"`
@@ -168,7 +169,9 @@ type ResearchSummaryResponse struct {
 	CompletedTheoryDomains []string                   `json:"completed_theory_domains"`
 	TheoryCompletedAt      *time.Time                 `json:"theory_completed_at,omitempty"`
 	CompletedScenarios     int                        `json:"completed_scenarios" example:"3"`
-	MaxScenarios           int                        `json:"max_scenarios" example:"15"`
+	MaxScenarios           int                        `json:"max_scenarios" example:"10"`
+	SelectedMaxScenarios   int                        `json:"selected_max_scenarios,omitempty" example:"10"`
+	TrainingLevel          string                     `json:"training_level,omitempty" example:"advanced"`
 	TotalActions           int                        `json:"total_actions" example:"18"`
 	TotalElapsedSec        int                        `json:"total_elapsed_sec" example:"720"`
 	AverageProficiency     float64                    `json:"average_proficiency" example:"78.5"`

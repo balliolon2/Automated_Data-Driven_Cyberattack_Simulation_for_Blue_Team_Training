@@ -67,8 +67,11 @@ type UserProfileResponse struct {
 	Nickname          string                    `json:"nickname"`
 	Role              string                    `json:"role"`
 	CurrentTier       int                       `json:"current_tier"`
-	PreferredLanguage string                    `json:"preferred_language" example:"en"`
-	EmailVerified     bool                      `json:"email_verified" example:"true"`
+	PreferredLanguage    string                    `json:"preferred_language" example:"en"`
+	TrainingLevel        *string                   `json:"training_level" example:"advanced"`
+	SelectedMaxScenarios int                       `json:"selected_max_scenarios" example:"10"`
+	TrainingConfigLocked bool                      `json:"training_config_locked" example:"false"`
+	EmailVerified        bool                      `json:"email_verified" example:"true"`
 	LatestApplication *SpecialistApplicationDTO `json:"latest_application,omitempty"`
 }
 

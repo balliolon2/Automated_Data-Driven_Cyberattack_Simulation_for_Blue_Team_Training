@@ -25,20 +25,24 @@ type fakeExamStore struct {
 	questions       map[string]models.Question
 	profiles        map[string][]models.UserSkillProfile
 	learnSeen       map[string]map[string]bool
-	completedSims   map[string]int64
-	userMaxCap      map[string]int
-	nextSessCounter int
+	completedSims     map[string]int64
+	userMaxCap        map[string]int
+	unconfiguredUsers map[string]bool
+	userLockedAt      map[string]time.Time
+	nextSessCounter   int
 }
 
 func newFakeExamStore() *fakeExamStore {
 	return &fakeExamStore{
-		sessions:      make(map[string]*models.ExamSession),
-		sessionQs:     make(map[string][]models.ExamSessionQuestion),
-		questions:     make(map[string]models.Question),
-		profiles:      make(map[string][]models.UserSkillProfile),
-		learnSeen:     make(map[string]map[string]bool),
-		completedSims: make(map[string]int64),
-		userMaxCap:    make(map[string]int),
+		sessions:          make(map[string]*models.ExamSession),
+		sessionQs:         make(map[string][]models.ExamSessionQuestion),
+		questions:         make(map[string]models.Question),
+		profiles:          make(map[string][]models.UserSkillProfile),
+		learnSeen:         make(map[string]map[string]bool),
+		completedSims:     make(map[string]int64),
+		userMaxCap:        make(map[string]int),
+		unconfiguredUsers: make(map[string]bool),
+		userLockedAt:      make(map[string]time.Time),
 	}
 }
 
@@ -108,6 +112,14 @@ func (f *fakeExamStore) ResolveUserMaxScenarios(userID string) int {
 	return services.ResolveMaxScenariosCap()
 }
 
+func (f *fakeExamStore) GetUserTrainingSetup(userID string) (*string, error) {
+	if f.unconfiguredUsers[userID] {
+		return nil, nil
+	}
+	lvl := models.DifficultyAdvanced
+	return &lvl, nil
+}
+
 func (f *fakeExamStore) SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool) ([]models.Question, error) {
 	excluded := make(map[string]bool)
 	if excludePreAndLearn {
@@ -157,6 +169,11 @@ func (f *fakeExamStore) CreateExamSession(session *models.ExamSession, questions
 		})
 	}
 	f.sessionQs[session.SessionID] = esqs
+	if session.ExamType == "pre" {
+		if _, exists := f.userLockedAt[session.UserID]; !exists {
+			f.userLockedAt[session.UserID] = session.StartedAt
+		}
+	}
 	return nil
 }
 
@@ -1188,6 +1205,56 @@ func TestExamController_PostTestMaxScenariosCapAndUnlockReason(t *testing.T) {
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
 		if resp.Session.PostTestUnlockReason == nil || *resp.Session.PostTestUnlockReason != services.PostTestUnlockReasonMaxScenariosReached {
 			t.Fatalf("expected max_scenarios_reached at per-learner cap 5, got %v", resp.Session.PostTestUnlockReason)
+		}
+	})
+}
+
+func TestExamController_PreTestSetupGateAndAtomicLock(t *testing.T) {
+	t.Setenv("JWT_SECRET", "exam-test-secret")
+
+	t.Run("unconfigured user calling StartPreTest receives 409 TRAINING_CONFIG_REQUIRED", func(t *testing.T) {
+		store := newFakeExamStore()
+		store.seedExamPool("gate", map[string]int{"domain1": 4, "domain2": 7, "domain3": 5, "domain4": 8, "domain5": 6})
+		uid := "u-unconfigured"
+		store.unconfiguredUsers[uid] = true
+
+		ec := NewExamControllerWithStore(store)
+		r := makeExamRouter(ec)
+		w := doJSONReq(t, r, http.MethodPost, "/api/exams/pre-test", nil, map[string]string{
+			"Authorization": "Bearer " + signExamJWT(t, uid),
+		})
+		if w.Code != http.StatusConflict {
+			t.Fatalf("expected 409 Conflict, got %d: %s", w.Code, w.Body.String())
+		}
+		var errResp dto.ErrorResponse
+		_ = json.Unmarshal(w.Body.Bytes(), &errResp)
+		if errResp.Code != "TRAINING_CONFIG_REQUIRED" {
+			t.Fatalf("expected code=TRAINING_CONFIG_REQUIRED, got %q", errResp.Code)
+		}
+	})
+
+	t.Run("configured user starting Pre-Test locks training config and stamps difficulty_level", func(t *testing.T) {
+		store := newFakeExamStore()
+		store.seedExamPool("locked", map[string]int{"domain1": 4, "domain2": 7, "domain3": 5, "domain4": 8, "domain5": 6})
+		uid := "u-configured"
+
+		ec := NewExamControllerWithStore(store)
+		r := makeExamRouter(ec)
+		w := doJSONReq(t, r, http.MethodPost, "/api/exams/pre-test", nil, map[string]string{
+			"Authorization": "Bearer " + signExamJWT(t, uid),
+		})
+		if w.Code != http.StatusCreated {
+			t.Fatalf("expected 201 Created, got %d: %s", w.Code, w.Body.String())
+		}
+		var resp struct {
+			Session models.ExamSession `json:"session"`
+		}
+		_ = json.Unmarshal(w.Body.Bytes(), &resp)
+		if resp.Session.DifficultyLevel != models.DifficultyAdvanced {
+			t.Fatalf("expected DifficultyLevel='advanced', got %q", resp.Session.DifficultyLevel)
+		}
+		if _, locked := store.userLockedAt[uid]; !locked {
+			t.Fatalf("expected StartPreTest to atomically record training_config_locked_at")
 		}
 	})
 }

@@ -7,6 +7,7 @@ import ProficiencyHistoryChart from "../components/ProficiencyHistoryChart";
 import PreTestLevelUpCallout from "../components/PreTestLevelUpCallout";
 import QuestionnairePromptBanner from "../components/QuestionnairePromptBanner";
 import ScenarioProgress from "../components/ScenarioProgress";
+import TrainingLevelBadge from "../components/TrainingLevelBadge";
 import type { ProficiencyHistoryResponse, ProficiencyHistoryStep } from "../lib/proficiencyHistory";
 import type { QuestionnaireStatusResponse } from "../lib/questionnaire";
 import { useI18n } from "../i18n/index.tsx";
@@ -186,6 +187,9 @@ export default function EvaluationPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-fade-in">
       <div className="text-center space-y-2">
+        <div className="flex justify-center">
+          <TrainingLevelBadge level={statusPayload.training_level} />
+        </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">{t("evaluation.title")}</h1>
         <p className="text-sm text-graphite-400 font-mono">{t("evaluation.subtitle")}</p>
       </div>

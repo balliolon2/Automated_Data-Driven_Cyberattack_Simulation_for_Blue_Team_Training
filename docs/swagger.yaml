@@ -1103,6 +1103,44 @@ definitions:
         example: 28
         type: integer
     type: object
+  dto.LearnerTrainingConfigResponse:
+    properties:
+      available_levels:
+        items:
+          $ref: '#/definitions/dto.LevelAvailabilityDTO'
+        type: array
+      configured:
+        example: true
+        type: boolean
+      default_max_scenarios:
+        example: 10
+        type: integer
+      default_training_level:
+        example: advanced
+        type: string
+      locked:
+        example: false
+        type: boolean
+      locked_at:
+        example: "2026-12-02T09:05:00Z"
+        type: string
+      max_allowed_scenarios:
+        example: 15
+        type: integer
+      min_allowed_scenarios:
+        example: 3
+        type: integer
+      presets:
+        items:
+          $ref: '#/definitions/dto.TrainingPresetDTO'
+        type: array
+      selected_max_scenarios:
+        example: 10
+        type: integer
+      training_level:
+        example: advanced
+        type: string
+    type: object
   dto.LearningGainStatisticsDTO:
     properties:
       difference:
@@ -1115,6 +1153,21 @@ definitions:
         $ref: '#/definitions/dto.DescriptiveStatDTO'
       wilcoxon:
         $ref: '#/definitions/dto.WilcoxonTestDTO'
+    type: object
+  dto.LevelAvailabilityDTO:
+    properties:
+      level:
+        example: advanced
+        type: string
+      question_count:
+        example: 540
+        type: integer
+      reason:
+        example: coming_soon
+        type: string
+      selectable:
+        example: true
+        type: boolean
     type: object
   dto.LogQueryRequest:
     properties:
@@ -1953,7 +2006,7 @@ definitions:
       learn_subtopic_telemetry:
         $ref: '#/definitions/dto.LearnSubtopicTelemetryDTO'
       max_scenarios:
-        example: 15
+        example: 10
         type: integer
       nasa_tlx_overall:
         example: 34.17
@@ -1979,6 +2032,9 @@ definitions:
       rubric_version:
         example: rubric-v2-evidence-click
         type: string
+      selected_max_scenarios:
+        example: 10
+        type: integer
       theory_completed:
         example: true
         type: boolean
@@ -1990,6 +2046,9 @@ definitions:
       total_elapsed_sec:
         example: 720
         type: integer
+      training_level:
+        example: advanced
+        type: string
     type: object
   dto.ResendVerificationRequest:
     properties:
@@ -2157,7 +2216,7 @@ definitions:
         example: No skill profile found. Please complete the pre-test first.
         type: string
       max_scenarios:
-        example: 15
+        example: 10
         type: integer
       needs_training:
         example: true
@@ -2174,6 +2233,9 @@ definitions:
       total_subtopics:
         example: 28
         type: integer
+      training_level:
+        example: advanced
+        type: string
     type: object
   dto.SpearmanCorrelationDTO:
     properties:
@@ -2554,6 +2616,21 @@ definitions:
         example: Compare and contrast various types of security controls
         type: string
     type: object
+  dto.TrainingPresetDTO:
+    properties:
+      enabled:
+        example: true
+        type: boolean
+      is_default:
+        example: true
+        type: boolean
+      label_key:
+        example: standard
+        type: string
+      value:
+        example: 10
+        type: integer
+    type: object
   dto.UpdateAdminTrainingConfigRequest:
     properties:
       default_max_scenarios:
@@ -2585,6 +2662,18 @@ definitions:
       preferred_language:
         example: th
         type: string
+    type: object
+  dto.UpdateLearnerTrainingConfigRequest:
+    properties:
+      selected_max_scenarios:
+        example: 10
+        type: integer
+      training_level:
+        example: advanced
+        type: string
+    required:
+    - selected_max_scenarios
+    - training_level
     type: object
   dto.VerifyEmailRequest:
     properties:
@@ -4380,6 +4469,80 @@ paths:
       summary: Get specialist submission detail
       tags:
       - Specialist
+  /training/config:
+    get:
+      description: Returns the authenticated learner's active training level, selected
+        max scenarios, lock status, admin bounds/presets, and dynamically computed
+        level availability.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.LearnerTrainingConfigResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get learner training track configuration
+      tags:
+      - Training
+    put:
+      consumes:
+      - application/json
+      description: Sets the learner's training_level and selected_max_scenarios prior
+        to starting Pre-Test. Rejects with 409 TRAINING_CONFIG_LOCKED once Pre-Test
+        begins.
+      parameters:
+      - description: Learner training track selection
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateLearnerTrainingConfigRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.LearnerTrainingConfigResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update learner training track configuration
+      tags:
+      - Training
   /user/language:
     put:
       consumes:

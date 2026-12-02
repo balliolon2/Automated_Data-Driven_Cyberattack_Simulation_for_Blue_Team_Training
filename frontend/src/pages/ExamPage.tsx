@@ -3,6 +3,9 @@ import { Clock, Flag, ChevronLeft, ChevronRight, CheckCircle2, Sparkles, X } fro
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import QuestionTranslationToggle from "../components/QuestionTranslationToggle";
+import TrainingLevelBadge from "../components/TrainingLevelBadge";
+import TrainingTrackSetupGate from "../components/TrainingTrackSetupGate";
+import type { LearnerTrainingConfig } from "../lib/trainingConfig";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError } from "../i18n/format.ts";
 import { EXAM_MAX_DURATION_SECONDS, getSortedOptionEntries } from "../lib/examReview";
@@ -42,6 +45,8 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
   const [autoSubmitting, setAutoSubmitting] = useState(false);
   const [showOriginalEn, setShowOriginalEn] = useState(false);
   const [warmupDismissed, setWarmupDismissed] = useState(false);
+  const [trainingConfig, setTrainingConfig] = useState<LearnerTrainingConfig | null>(null);
+  const [isEditingConfig, setIsEditingConfig] = useState(false);
   const navigate = useNavigate();
 
   const goToQuestion = useCallback((nextIdx: number) => {
@@ -91,6 +96,19 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
           setSession(null);
           setQuestions([]);
           setAnswers({});
+          if (mode === "pre") {
+            try {
+              const cfgRes = await axios.get<LearnerTrainingConfig>("/api/training/config", {
+                headers: { Authorization: `Bearer ${token}` },
+              });
+              if (!cancelled) {
+                setTrainingConfig(cfgRes.data);
+                setIsEditingConfig(false);
+              }
+            } catch (cfgErr) {
+              console.error("Failed to load training config:", cfgErr);
+            }
+          }
         }
       } catch (err) {
         console.error("Failed to load exam session:", err);
@@ -232,6 +250,23 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
       setCurrentQuestionIdx(0);
       setTimeLeft(EXAM_DURATION_SECONDS);
     } catch (err: unknown) {
+      if (
+        mode === "pre" &&
+        axios.isAxiosError(err) &&
+        err.response?.data?.code === "TRAINING_CONFIG_REQUIRED"
+      ) {
+        try {
+          const token = localStorage.getItem("token");
+          const cfgRes = await axios.get<LearnerTrainingConfig>("/api/training/config", {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          setTrainingConfig(cfgRes.data);
+          setIsEditingConfig(false);
+        } catch {
+          alert(resolveApiError(err, t, t("exam.startFailed")));
+        }
+        return;
+      }
       console.error("Failed to start exam:", err);
       alert(resolveApiError(err, t, t("exam.startFailed")));
     } finally {
@@ -244,11 +279,60 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
   }
 
   if (!questions.length) {
+    if (
+      mode === "pre" &&
+      trainingConfig &&
+      (!trainingConfig.configured || isEditingConfig)
+    ) {
+      return (
+        <div className="space-y-4">
+          <TrainingTrackSetupGate
+            config={trainingConfig}
+            isEditingExisting={trainingConfig.configured && isEditingConfig}
+            onSaved={(updated) => {
+              setTrainingConfig(updated);
+              setIsEditingConfig(false);
+            }}
+            onCancelEdit={() => setIsEditingConfig(false)}
+          />
+          <div className="text-center">
+            <button
+              onClick={() => navigate("/")}
+              className="mt-2 text-sm text-graphite-400 hover:text-white transition-colors underline decoration-dotted cursor-pointer"
+            >
+              {t("exam.backToDashboard")}
+            </button>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="max-w-xl mx-auto mt-12 bg-graphite-900 p-8 rounded-lg border border-graphite-800 text-center space-y-6 animate-slide-up">
         {mode === "pre" ? (
           <>
             <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{t("exam.preTest.title")}</h2>
+            {trainingConfig && (
+              <div className="rounded-lg border border-graphite-800 bg-graphite-950 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-left">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <TrainingLevelBadge level={trainingConfig.training_level} />
+                  <span className="text-sm font-mono text-graphite-200">
+                    {t("training.setupGate.selectedCapSummary", {
+                      count: trainingConfig.selected_max_scenarios,
+                    })}
+                  </span>
+                </div>
+                {!trainingConfig.locked && (
+                  <button
+                    type="button"
+                    onClick={() => setIsEditingConfig(true)}
+                    className="text-xs font-mono text-emerald-400 hover:text-emerald-300 underline decoration-dotted cursor-pointer"
+                  >
+                    {t("training.setupGate.editSelection")}
+                  </button>
+                )}
+              </div>
+            )}
             <p className="text-graphite-300 font-normal text-base leading-relaxed">
               {t("exam.preTest.descBeforeCount")}
               <strong className="text-white">{t("exam.preTest.questionCountText")}</strong>

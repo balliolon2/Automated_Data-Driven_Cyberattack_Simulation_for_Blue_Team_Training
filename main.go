@@ -178,6 +178,13 @@ func main() {
 			userGroup.PUT("/language", authController.UpdateLanguage)
 		}
 
+		// Protected learner training track configuration routes
+		trainingGroup := api.Group("/training", middlewares.AuthMiddleware())
+		{
+			trainingGroup.GET("/config", trainingController.GetLearnerTrainingConfig)
+			trainingGroup.PUT("/config", trainingController.UpdateLearnerTrainingConfig)
+		}
+
 		// Protected specialist application routes
 		specialist := api.Group("/specialist", middlewares.AuthMiddleware())
 		{

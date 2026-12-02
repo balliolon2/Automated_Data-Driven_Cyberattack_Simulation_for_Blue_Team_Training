@@ -19,6 +19,9 @@ import (
 type TrainingConfigStore interface {
 	GetAdminTrainingSettings() (*models.TrainingSettings, string, error)
 	SaveAdminTrainingSettings(minAllowed, defaultMax, maxAllowed int, defaultLevel *string, adminUserID string, now time.Time) (*models.TrainingSettings, string, error)
+	GetLearnerTrainingState(userID string) (*models.User, bool, error)
+	SaveLearnerTrainingConfig(userID, level string, selectedMax int) error
+	GetAvailableLevels() ([]services.LevelAvailability, error)
 }
 
 type gormTrainingConfigStore struct {
@@ -80,6 +83,37 @@ func (s *gormTrainingConfigStore) SaveAdminTrainingSettings(
 	return &record, s.lookupNickname(record.UpdatedBy), nil
 }
 
+func (s *gormTrainingConfigStore) GetLearnerTrainingState(userID string) (*models.User, bool, error) {
+	var user models.User
+	if err := s.DB.Select("user_id, training_level, selected_max_scenarios, training_config_locked_at").
+		Where("user_id = ?", userID).First(&user).Error; err != nil {
+		return nil, false, err
+	}
+	hasPreTest := user.TrainingConfigLockedAt != nil
+	if !hasPreTest {
+		var preCount int64
+		if err := s.DB.Model(&models.ExamSession{}).
+			Where("user_id = ? AND exam_type = 'pre'", userID).
+			Count(&preCount).Error; err == nil && preCount > 0 {
+			hasPreTest = true
+		}
+	}
+	return &user, hasPreTest, nil
+}
+
+func (s *gormTrainingConfigStore) SaveLearnerTrainingConfig(userID, level string, selectedMax int) error {
+	return s.DB.Model(&models.User{}).
+		Where("user_id = ?", userID).
+		Updates(map[string]any{
+			"training_level":         level,
+			"selected_max_scenarios": selectedMax,
+		}).Error
+}
+
+func (s *gormTrainingConfigStore) GetAvailableLevels() ([]services.LevelAvailability, error) {
+	return services.ComputeAvailableLevels(s.DB)
+}
+
 type TrainingController struct {
 	DB    *gorm.DB
 	store TrainingConfigStore
@@ -136,6 +170,24 @@ func (tc *TrainingController) requireStore(c *gin.Context) (TrainingConfigStore,
 		return nil, false
 	}
 	return store, true
+}
+
+func (tc *TrainingController) requireLearnerStore(c *gin.Context) (string, TrainingConfigStore, bool) {
+	userID, exists := c.Get("user_id")
+	if !exists {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Unauthorized", "code": "AUTH_UNAUTHORIZED"})
+		return "", nil, false
+	}
+	userIDStr, ok := userID.(string)
+	if !ok || strings.TrimSpace(userIDStr) == "" {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "Unauthorized", "code": "AUTH_UNAUTHORIZED"})
+		return "", nil, false
+	}
+	store, ok := tc.requireStore(c)
+	if !ok {
+		return "", nil, false
+	}
+	return userIDStr, store, true
 }
 // @Summary Get admin training configuration bounds
 // @Description Returns platform-wide default max scenarios, allowed [min, max] bounds, optional default training level, and last update audit metadata.
@@ -214,4 +266,203 @@ func (tc *TrainingController) UpdateAdminTrainingConfig(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, toAdminTrainingConfigDTO(saved, nickname))
+}
+
+func buildLearnerTrainingPresets(settings *models.TrainingSettings) []dto.TrainingPresetDTO {
+	presetSpecs := []struct {
+		value    int
+		labelKey string
+	}{
+		{5, "quick"},
+		{10, "standard"},
+		{15, "intensive"},
+	}
+	presets := make([]dto.TrainingPresetDTO, 0, len(presetSpecs))
+	for _, spec := range presetSpecs {
+		presets = append(presets, dto.TrainingPresetDTO{
+			Value:     spec.value,
+			LabelKey:  spec.labelKey,
+			Enabled:   spec.value >= settings.MinAllowedScenarios && spec.value <= settings.MaxAllowedScenarios,
+			IsDefault: spec.value == settings.DefaultMaxScenarios,
+		})
+	}
+	return presets
+}
+
+func buildLearnerTrainingConfigResponse(
+	user *models.User,
+	locked bool,
+	settings *models.TrainingSettings,
+	levels []services.LevelAvailability,
+) dto.LearnerTrainingConfigResponse {
+	configured := user.TrainingLevel != nil && strings.TrimSpace(*user.TrainingLevel) != ""
+	selectedMax := services.ResolveMaxScenariosFromState(user, *settings, services.ResolveMaxScenariosCap())
+
+	var lockedAtStr *string
+	if user.TrainingConfigLockedAt != nil && !user.TrainingConfigLockedAt.IsZero() {
+		formatted := user.TrainingConfigLockedAt.UTC().Format(time.RFC3339)
+		lockedAtStr = &formatted
+	}
+
+	availDTOs := make([]dto.LevelAvailabilityDTO, 0, len(levels))
+	for _, lvl := range levels {
+		availDTOs = append(availDTOs, dto.LevelAvailabilityDTO{
+			Level:         lvl.Level,
+			Selectable:    lvl.Selectable,
+			QuestionCount: lvl.QuestionCount,
+			Reason:        lvl.Reason,
+		})
+	}
+
+	return dto.LearnerTrainingConfigResponse{
+		TrainingLevel:        user.TrainingLevel,
+		SelectedMaxScenarios: selectedMax,
+		Configured:           configured,
+		Locked:               locked,
+		LockedAt:             lockedAtStr,
+		DefaultMaxScenarios:  settings.DefaultMaxScenarios,
+		MinAllowedScenarios:  settings.MinAllowedScenarios,
+		MaxAllowedScenarios:  settings.MaxAllowedScenarios,
+		DefaultTrainingLevel: settings.DefaultTrainingLevel,
+		Presets:              buildLearnerTrainingPresets(settings),
+		AvailableLevels:      availDTOs,
+	}
+}
+
+// GetLearnerTrainingConfig godoc
+// @Summary Get learner training track configuration
+// @Description Returns the authenticated learner's active training level, selected max scenarios, lock status, admin bounds/presets, and dynamically computed level availability.
+// @Tags Training
+// @Produce json
+// @Security BearerAuth
+// @Success 200 {object} dto.LearnerTrainingConfigResponse
+// @Failure 401 {object} dto.ErrorResponse
+// @Failure 404 {object} dto.ErrorResponse
+// @Failure 500 {object} dto.ErrorResponse
+// @Router /training/config [get]
+func (tc *TrainingController) GetLearnerTrainingConfig(c *gin.Context) {
+	userIDStr, store, ok := tc.requireLearnerStore(c)
+	if !ok {
+		return
+	}
+
+	user, locked, err := store.GetLearnerTrainingState(userIDStr)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "User not found", "code": "USER_NOT_FOUND"})
+		return
+	}
+	settings, _, err := store.GetAdminTrainingSettings()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to load training bounds", "code": "INTERNAL_SERVER_ERROR"})
+		return
+	}
+	levels, err := store.GetAvailableLevels()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to evaluate available training levels", "code": "INTERNAL_SERVER_ERROR"})
+		return
+	}
+
+	c.JSON(http.StatusOK, buildLearnerTrainingConfigResponse(user, locked, settings, levels))
+}
+
+// UpdateLearnerTrainingConfig godoc
+// @Summary Update learner training track configuration
+// @Description Sets the learner's training_level and selected_max_scenarios prior to starting Pre-Test. Rejects with 409 TRAINING_CONFIG_LOCKED once Pre-Test begins.
+// @Tags Training
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param request body dto.UpdateLearnerTrainingConfigRequest true "Learner training track selection"
+// @Success 200 {object} dto.LearnerTrainingConfigResponse
+// @Failure 400 {object} dto.ErrorResponse
+// @Failure 401 {object} dto.ErrorResponse
+// @Failure 404 {object} dto.ErrorResponse
+// @Failure 409 {object} dto.ErrorResponse
+// @Failure 500 {object} dto.ErrorResponse
+// @Router /training/config [put]
+func (tc *TrainingController) UpdateLearnerTrainingConfig(c *gin.Context) {
+	userIDStr, store, ok := tc.requireLearnerStore(c)
+	if !ok {
+		return
+	}
+
+	user, locked, err := store.GetLearnerTrainingState(userIDStr)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "User not found", "code": "USER_NOT_FOUND"})
+		return
+	}
+	if locked || user.TrainingConfigLockedAt != nil {
+		c.JSON(http.StatusConflict, gin.H{
+			"error": "Training configuration is locked once Pre-Test begins.",
+			"code":  "TRAINING_CONFIG_LOCKED",
+		})
+		return
+	}
+
+	var req dto.UpdateLearnerTrainingConfigRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Invalid training configuration payload.",
+			"code":  "AUTH_INVALID_PAYLOAD",
+		})
+		return
+	}
+
+	level := strings.TrimSpace(strings.ToLower(req.TrainingLevel))
+	if !models.IsValidDifficultyLevel(level) {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Invalid training_level. Allowed values: beginner, intermediate, advanced.",
+			"code":  "INVALID_TRAINING_LEVEL",
+		})
+		return
+	}
+
+	levels, err := store.GetAvailableLevels()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to evaluate available training levels", "code": "INTERNAL_SERVER_ERROR"})
+		return
+	}
+	selectable := false
+	for _, item := range levels {
+		if item.Level == level {
+			selectable = item.Selectable
+			break
+		}
+	}
+	if !selectable {
+		c.JSON(http.StatusConflict, gin.H{
+			"error": "Selected training level is not yet available.",
+			"code":  "TRAINING_LEVEL_UNAVAILABLE",
+		})
+		return
+	}
+
+	settings, _, err := store.GetAdminTrainingSettings()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to load training bounds", "code": "INTERNAL_SERVER_ERROR"})
+		return
+	}
+	if req.SelectedMaxScenarios < settings.MinAllowedScenarios || req.SelectedMaxScenarios > settings.MaxAllowedScenarios {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"error": "Selected max scenarios is outside allowed bounds.",
+			"code":  "INVALID_MAX_SCENARIOS",
+			"params": gin.H{
+				"min": settings.MinAllowedScenarios,
+				"max": settings.MaxAllowedScenarios,
+			},
+		})
+		return
+	}
+
+	if err := store.SaveLearnerTrainingConfig(userIDStr, level, req.SelectedMaxScenarios); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to save training configuration", "code": "INTERNAL_SERVER_ERROR"})
+		return
+	}
+
+	updatedUser, updatedLocked, err := store.GetLearnerTrainingState(userIDStr)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to reload training configuration", "code": "INTERNAL_SERVER_ERROR"})
+		return
+	}
+	c.JSON(http.StatusOK, buildLearnerTrainingConfigResponse(updatedUser, updatedLocked, settings, levels))
 }

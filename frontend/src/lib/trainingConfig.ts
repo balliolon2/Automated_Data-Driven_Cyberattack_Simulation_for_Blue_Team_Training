@@ -9,6 +9,63 @@ export interface TrainingPresetState {
   isDefault: boolean;
 }
 
+export interface TrainingPresetDTO {
+  value: number;
+  label_key: TrainingPresetKey;
+  enabled: boolean;
+  is_default: boolean;
+}
+
+export interface LevelAvailability {
+  level: TrainingDifficultyLevel;
+  selectable: boolean;
+  question_count: number;
+  reason?: string;
+}
+
+export interface LearnerTrainingConfig {
+  training_level: TrainingDifficultyLevel | null;
+  selected_max_scenarios: number;
+  configured: boolean;
+  locked: boolean;
+  locked_at?: string | null;
+  default_max_scenarios: number;
+  min_allowed_scenarios: number;
+  max_allowed_scenarios: number;
+  default_training_level?: TrainingDifficultyLevel | null;
+  presets: TrainingPresetDTO[];
+  available_levels: LevelAvailability[];
+}
+
+export function resolveInitialSetupSelection(config: LearnerTrainingConfig): {
+  level: TrainingDifficultyLevel;
+  maxScenarios: number;
+} {
+  const selectableLevels = config.available_levels
+    .filter((l) => l.selectable)
+    .map((l) => l.level);
+
+  let level: TrainingDifficultyLevel = selectableLevels[0] ?? "advanced";
+  if (config.configured && config.training_level && selectableLevels.includes(config.training_level)) {
+    level = config.training_level;
+  } else if (
+    config.default_training_level &&
+    selectableLevels.includes(config.default_training_level)
+  ) {
+    level = config.default_training_level;
+  }
+
+  const rawMax = config.configured
+    ? config.selected_max_scenarios
+    : config.default_max_scenarios;
+  const maxScenarios = Math.min(
+    config.max_allowed_scenarios,
+    Math.max(config.min_allowed_scenarios, rawMax),
+  );
+
+  return { level, maxScenarios };
+}
+
 export interface AdminTrainingConfig {
   default_max_scenarios: number;
   min_allowed_scenarios: number;

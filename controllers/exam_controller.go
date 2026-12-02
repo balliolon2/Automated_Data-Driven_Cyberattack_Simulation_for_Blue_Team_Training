@@ -58,6 +58,7 @@ type ExamStore interface {
 	GetUserSkillProfiles(userID string) ([]models.UserSkillProfile, error)
 	CountCompletedSimulations(userID string) (int64, error)
 	ResolveUserMaxScenarios(userID string) int
+	GetUserTrainingSetup(userID string) (*string, error)
 	SelectQuestionsByDomains(userID string, domainCounts map[string]int, excludePreAndLearn bool) ([]models.Question, error)
 	CreateExamSession(session *models.ExamSession, questions []models.Question) error
 	GetSessionQuestions(sessionID string) ([]QuestionResponse, error)
@@ -109,6 +110,14 @@ func (s *gormExamStore) ResolveUserMaxScenarios(userID string) int {
 	return services.ResolveUserMaxScenarios(s.DB, userID)
 }
 
+func (s *gormExamStore) GetUserTrainingSetup(userID string) (*string, error) {
+	var user models.User
+	if err := s.DB.Select("user_id, training_level").Where("user_id = ?", userID).First(&user).Error; err != nil {
+		return nil, err
+	}
+	return user.TrainingLevel, nil
+}
+
 func (s *gormExamStore) CountCompletedSimulations(userID string) (int64, error) {
 	var count int64
 	if err := s.DB.Model(&models.SimulationSession{}).
@@ -147,6 +156,13 @@ func (s *gormExamStore) CreateExamSession(session *models.ExamSession, questions
 				OrderIndex: orderIndex,
 			}
 			if err := tx.Create(&esq).Error; err != nil {
+				return err
+			}
+		}
+		if session.ExamType == "pre" {
+			if err := tx.Model(&models.User{}).
+				Where("user_id = ? AND training_config_locked_at IS NULL", session.UserID).
+				Update("training_config_locked_at", session.StartedAt).Error; err != nil {
 				return err
 			}
 		}
@@ -541,6 +557,16 @@ func (ec *ExamController) StartPreTest(c *gin.Context) {
 		return
 	}
 
+	trainingLevelPtr, err := ec.store.GetUserTrainingSetup(userIDStr)
+	if err != nil || trainingLevelPtr == nil || strings.TrimSpace(*trainingLevelPtr) == "" {
+		c.JSON(http.StatusConflict, gin.H{
+			"error": "Please select your Training Track and Max Scenarios before starting the Pre-Test.",
+			"code":  "TRAINING_CONFIG_REQUIRED",
+		})
+		return
+	}
+	trainingLevel := models.NormalizeDifficultyLevel(trainingLevelPtr)
+
 	// Query randomized questions per domain requirements
 	// Domain 1: 4, Domain 2: 7, Domain 3: 5, Domain 4: 8, Domain 5: 6
 	domains := map[string]int{
@@ -563,11 +589,12 @@ func (ec *ExamController) StartPreTest(c *gin.Context) {
 	}
 
 	session := models.ExamSession{
-		UserID:         userIDStr,
-		ExamType:       "pre",
-		Status:         "in_progress",
-		TotalQuestions: 30,
-		StartedAt:      time.Now(),
+		UserID:          userIDStr,
+		ExamType:        "pre",
+		DifficultyLevel: trainingLevel,
+		Status:          "in_progress",
+		TotalQuestions:  30,
+		StartedAt:       time.Now(),
 	}
 
 	if err := ec.store.CreateExamSession(&session, allSelectedQuestions); err != nil {

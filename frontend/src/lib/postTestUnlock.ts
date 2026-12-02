@@ -7,6 +7,7 @@ export interface SimulationStatusEligibilityInput {
   all_domains_passed?: boolean;
   completed_scenarios?: number;
   max_scenarios?: number;
+  training_level?: string | null;
   needs_training?: boolean;
   post_test_eligible?: boolean;
   post_test_unlock_reason?: string;

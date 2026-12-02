@@ -68,6 +68,27 @@ def assert_review_payload(review_data, expected_exam_type, expected_unanswered=0
         assert_bilingual_question_shape(item, f"{expected_exam_type} review #{idx}", expect_explanation=True)
 
 
+def setup_training_track(hdrs, label="test"):
+    pre_gate = requests.post(f"{BASE_URL}/exams/pre-test", headers=hdrs)
+    if pre_gate.status_code != 409 or pre_gate.json().get("code") != "TRAINING_CONFIG_REQUIRED":
+        print(f"{label}: Expected 409 TRAINING_CONFIG_REQUIRED before setup, got", pre_gate.status_code, pre_gate.text)
+        sys.exit(1)
+
+    cfg_get = requests.get(f"{BASE_URL}/training/config", headers=hdrs)
+    if cfg_get.status_code != 200:
+        print(f"{label}: GET /training/config failed", cfg_get.status_code, cfg_get.text)
+        sys.exit(1)
+
+    cfg_put = requests.put(
+        f"{BASE_URL}/training/config",
+        headers=hdrs,
+        json={"training_level": "advanced", "selected_max_scenarios": 10},
+    )
+    if cfg_put.status_code != 200:
+        print(f"{label}: PUT /training/config failed", cfg_put.status_code, cfg_put.text)
+        sys.exit(1)
+
+
 def verify_partial_exam_finalize():
     suffix = uuid.uuid4().hex[:8]
     email = f"partial_{suffix}@example.com"
@@ -79,6 +100,8 @@ def verify_partial_exam_finalize():
         sys.exit(1)
     tok = requests.post(f"{BASE_URL}/login", json={"email": email, "password": password}).json().get("token")
     hdrs = {"Authorization": f"Bearer {tok}"}
+
+    setup_training_track(hdrs, "Partial test")
 
     pre_res = requests.post(f"{BASE_URL}/exams/pre-test", headers=hdrs)
     if pre_res.status_code != 201:
@@ -296,6 +319,10 @@ def run_tests():
     headers = {"Authorization": f"Bearer {token}"}
     print("Login successful, token retrieved")
 
+    # 2b. Verify Training Track Setup Gate & Lock Enforcement (#107)
+    print("Verifying Training Track Setup Gate...")
+    setup_training_track(headers, "Main flow")
+
     # 3. Start Pre-Test
     print("Starting Pre-Test...")
     pre_res = requests.post(f"{BASE_URL}/exams/pre-test", headers=headers)
@@ -303,6 +330,15 @@ def run_tests():
         print("Failed to start Pre-Test (Note: DB must have questions populated for this to work)", pre_res.status_code)
         print("If you haven't populated the database yet, run parse_exams.py and load_exams_to_db.py")
         sys.exit(0) # Don't exit with error, as it might just be unpopulated DB
+
+    locked_put = requests.put(
+        f"{BASE_URL}/training/config",
+        headers=headers,
+        json={"training_level": "advanced", "selected_max_scenarios": 5},
+    )
+    if locked_put.status_code != 409 or locked_put.json().get("code") != "TRAINING_CONFIG_LOCKED":
+        print("Expected 409 TRAINING_CONFIG_LOCKED after Pre-Test started, got", locked_put.status_code, locked_put.text)
+        sys.exit(1)
         
     pre_data = pre_res.json()
     session_id = pre_data["session"]["session_id"]
