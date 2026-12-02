@@ -269,6 +269,75 @@
                 }
             }
         },
+        "/admin/learners/{id}/history": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Read-only dossier for Admins and Advisors including profile/track config, Pre/Post exam comparison, current 5-domain proficiency, full proficiency timeline, and chronological completed scenario history.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Get individual learner historical dossier",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Learner User UUID",
+                        "name": "id",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.AdminLearnerHistoryResponseDTO"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
         "/admin/nfr/export": {
             "get": {
                 "security": [
@@ -2956,6 +3025,29 @@
                 }
             }
         },
+        "dto.AdminLearnerCurrentDomainDTO": {
+            "type": "object",
+            "properties": {
+                "domain_id": {
+                    "type": "string"
+                },
+                "domain_name": {
+                    "type": "string"
+                },
+                "passed": {
+                    "type": "boolean"
+                },
+                "proficiency_score": {
+                    "type": "number"
+                },
+                "scenarios_completed": {
+                    "type": "integer"
+                },
+                "threshold": {
+                    "type": "number"
+                }
+            }
+        },
         "dto.AdminLearnerDomainScoresDTO": {
             "type": "object",
             "properties": {
@@ -2973,6 +3065,131 @@
                 },
                 "domain5": {
                     "type": "number"
+                }
+            }
+        },
+        "dto.AdminLearnerDossierHeaderDTO": {
+            "type": "object",
+            "properties": {
+                "completed_scenarios": {
+                    "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "current_stage": {
+                    "type": "string"
+                },
+                "difficulty_level": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "email_verified": {
+                    "type": "boolean"
+                },
+                "last_login": {
+                    "type": "string"
+                },
+                "nickname": {
+                    "type": "string"
+                },
+                "participant_code": {
+                    "type": "string"
+                },
+                "post_test_unlock_reason": {
+                    "type": "string"
+                },
+                "questionnaire_submitted": {
+                    "type": "boolean"
+                },
+                "selected_max_scenarios": {
+                    "type": "integer"
+                },
+                "total_simulation_elapsed_sec": {
+                    "type": "integer"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.AdminLearnerExamSummaryDTO": {
+            "type": "object",
+            "properties": {
+                "completed_at": {
+                    "type": "string"
+                },
+                "correct_count": {
+                    "type": "integer"
+                },
+                "domain_scores": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.DomainScoreDTO"
+                    }
+                },
+                "score": {
+                    "type": "number"
+                },
+                "session_id": {
+                    "type": "string"
+                },
+                "time_spent_seconds": {
+                    "type": "integer"
+                },
+                "total_questions": {
+                    "type": "integer"
+                },
+                "unlock_reason": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.AdminLearnerExamsBundleDTO": {
+            "type": "object",
+            "properties": {
+                "domain_deltas": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.ExamDomainDeltaDTO"
+                    }
+                },
+                "learning_gain": {
+                    "type": "number"
+                },
+                "post_test": {
+                    "$ref": "#/definitions/dto.AdminLearnerExamSummaryDTO"
+                },
+                "pre_test": {
+                    "$ref": "#/definitions/dto.AdminLearnerExamSummaryDTO"
+                }
+            }
+        },
+        "dto.AdminLearnerHistoryResponseDTO": {
+            "type": "object",
+            "properties": {
+                "current_proficiency": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.AdminLearnerCurrentDomainDTO"
+                    }
+                },
+                "exams": {
+                    "$ref": "#/definitions/dto.AdminLearnerExamsBundleDTO"
+                },
+                "learner": {
+                    "$ref": "#/definitions/dto.AdminLearnerDossierHeaderDTO"
+                },
+                "proficiency_history": {
+                    "$ref": "#/definitions/dto.ProficiencyHistoryResponse"
+                },
+                "scenario_history": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.AdminLearnerScenarioItemDTO"
+                    }
                 }
             }
         },
@@ -3051,6 +3268,59 @@
                     "type": "integer"
                 },
                 "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.AdminLearnerScenarioItemDTO": {
+            "type": "object",
+            "properties": {
+                "completed_at": {
+                    "type": "string"
+                },
+                "completion_reason": {
+                    "type": "string"
+                },
+                "difficulty_level": {
+                    "type": "string"
+                },
+                "domain_id": {
+                    "type": "string"
+                },
+                "domain_name": {
+                    "type": "string"
+                },
+                "elapsed_seconds": {
+                    "type": "integer"
+                },
+                "expected_is_true_positive": {
+                    "type": "boolean"
+                },
+                "final_score": {
+                    "type": "number"
+                },
+                "scenario_id": {
+                    "type": "string"
+                },
+                "scenario_title": {
+                    "type": "string"
+                },
+                "scenario_title_th": {
+                    "type": "string"
+                },
+                "session_id": {
+                    "type": "string"
+                },
+                "step_index": {
+                    "type": "integer"
+                },
+                "total_actions": {
+                    "type": "integer"
+                },
+                "tp_fp_correct": {
+                    "type": "boolean"
+                },
+                "tp_fp_verdict": {
                     "type": "string"
                 }
             }

@@ -1,8 +1,10 @@
 package controllers
 
 import (
+	"errors"
 	"math"
 	"net/http"
+	"regexp"
 	"strings"
 
 	"cybersim/dto"
@@ -13,9 +15,16 @@ import (
 	"gorm.io/gorm"
 )
 
+var uuidRegex = regexp.MustCompile(`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$`)
+
+// ErrAdminLearnerNotFound is returned when a target learner ID does not exist,
+// is inactive, or does not hold role='learner'.
+var ErrAdminLearnerNotFound = errors.New("learner not found")
+
 // AdminLearnerStore abstracts read-only learner cohort queries for testability.
 type AdminLearnerStore interface {
 	ListActiveLearnerRows() ([]dto.AdminLearnerRowDTO, error)
+	GetLearnerHistory(userID string) (*dto.AdminLearnerHistoryResponseDTO, error)
 }
 
 type gormAdminLearnerStore struct {
@@ -380,4 +389,296 @@ func (alc *AdminLearnerController) ListLearners(c *gin.Context) {
 		},
 		Items: pagedItems,
 	})
+}
+
+// GetLearnerHistory returns the full read-only dossier for a single active learner.
+// @Summary Get individual learner historical dossier
+// @Description Read-only dossier for Admins and Advisors including profile/track config, Pre/Post exam comparison, current 5-domain proficiency, full proficiency timeline, and chronological completed scenario history.
+// @Tags Admin
+// @Produce json
+// @Security BearerAuth
+// @Param id path string true "Learner User UUID"
+// @Success 200 {object} dto.AdminLearnerHistoryResponseDTO
+// @Failure 400 {object} map[string]interface{}
+// @Failure 401 {object} map[string]interface{}
+// @Failure 403 {object} map[string]interface{}
+// @Failure 404 {object} map[string]interface{}
+// @Failure 500 {object} map[string]interface{}
+// @Router /admin/learners/{id}/history [get]
+func (alc *AdminLearnerController) GetLearnerHistory(c *gin.Context) {
+	userID := strings.TrimSpace(c.Param("id"))
+	if !uuidRegex.MatchString(userID) {
+		respondAPIError(c, http.StatusBadRequest, "VALIDATION_ERROR", "Invalid learner user ID format")
+		return
+	}
+
+	store := alc.effectiveStore()
+	if store == nil {
+		respondAPIError(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Learner store is not configured")
+		return
+	}
+
+	dossier, err := store.GetLearnerHistory(userID)
+	if err != nil {
+		if errors.Is(err, ErrAdminLearnerNotFound) {
+			respondAPIError(c, http.StatusNotFound, "NOT_FOUND", "Learner not found")
+			return
+		}
+		respondAPIError(c, http.StatusInternalServerError, "INTERNAL_ERROR", "Failed to load learner history")
+		return
+	}
+
+	c.JSON(http.StatusOK, dossier)
+}
+
+func (s *gormAdminLearnerStore) GetLearnerHistory(userID string) (*dto.AdminLearnerHistoryResponseDTO, error) {
+	var user models.User
+	if err := s.DB.Where("user_id = ? AND role = ? AND is_active = ?", userID, "learner", true).First(&user).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			return nil, ErrAdminLearnerNotFound
+		}
+		return nil, err
+	}
+
+	settings, err := services.GetTrainingSettings(s.DB)
+	if err != nil {
+		return nil, err
+	}
+	envCap := services.ResolveMaxScenariosCap()
+
+	var examSessions []models.ExamSession
+	if err := s.DB.Where("user_id = ?", userID).Order("started_at DESC, session_id ASC").Find(&examSessions).Error; err != nil {
+		return nil, err
+	}
+
+	var latestPre, latestPost *models.ExamSession
+	var anyPreLevel, postUnlockReason *string
+	for i := range examSessions {
+		ex := &examSessions[i]
+		switch ex.ExamType {
+		case "pre":
+			if anyPreLevel == nil && strings.TrimSpace(ex.DifficultyLevel) != "" {
+				lvl := ex.DifficultyLevel
+				anyPreLevel = &lvl
+			}
+			if ex.Status == "completed" && isNewerExamSession(ex, latestPre) {
+				latestPre = ex
+			}
+		case "post":
+			if postUnlockReason == nil && ex.PostTestUnlockReason != nil && strings.TrimSpace(*ex.PostTestUnlockReason) != "" {
+				r := *ex.PostTestUnlockReason
+				postUnlockReason = &r
+			}
+			if ex.Status == "completed" && isNewerExamSession(ex, latestPost) {
+				latestPost = ex
+			}
+		}
+	}
+
+	var difficultyLevel *string
+	if user.TrainingLevel != nil && strings.TrimSpace(*user.TrainingLevel) != "" {
+		lvl := *user.TrainingLevel
+		difficultyLevel = &lvl
+	} else if anyPreLevel != nil {
+		difficultyLevel = anyPreLevel
+	}
+
+	var simSessions []models.SimulationSession
+	if err := s.DB.
+		Where("user_id = ?", userID).
+		Order("COALESCE(completed_at, started_at) ASC, started_at ASC, session_id ASC").
+		Find(&simSessions).Error; err != nil {
+		return nil, err
+	}
+
+	hasAnySim := len(simSessions) > 0
+	completedSims := make([]models.SimulationSession, 0, len(simSessions))
+	totalElapsed := 0
+	scenarioIDSet := make(map[string]bool)
+	scenarioIDs := make([]string, 0)
+	for _, ss := range simSessions {
+		if ss.Status == "completed" {
+			completedSims = append(completedSims, ss)
+			totalElapsed += ss.ElapsedSeconds
+			if !scenarioIDSet[ss.ScenarioID] {
+				scenarioIDSet[ss.ScenarioID] = true
+				scenarioIDs = append(scenarioIDs, ss.ScenarioID)
+			}
+		}
+	}
+
+	var evalCount int64
+	if err := s.DB.Model(&models.EvaluationMetric{}).Where("user_id = ?", userID).Count(&evalCount).Error; err != nil {
+		return nil, err
+	}
+	questionnaireSubmitted := evalCount > 0
+
+	var preReview, postReview *services.ExamReviewData
+	var preSummary, postSummary *dto.AdminLearnerExamSummaryDTO
+	if latestPre != nil {
+		preReview, preSummary, err = s.loadExamSummary(latestPre)
+		if err != nil {
+			return nil, err
+		}
+	}
+	if latestPost != nil {
+		postReview, postSummary, err = s.loadExamSummary(latestPost)
+		if err != nil {
+			return nil, err
+		}
+		if postSummary != nil && postSummary.UnlockReason == nil {
+			postSummary.UnlockReason = postUnlockReason
+		}
+	}
+
+	examsBundle := dto.AdminLearnerExamsBundleDTO{
+		PreTest:      preSummary,
+		PostTest:     postSummary,
+		DomainDeltas: []dto.ExamDomainDeltaDTO{},
+	}
+	if preSummary != nil && postSummary != nil {
+		gain := services.RoundExamScore(postSummary.Score - preSummary.Score)
+		examsBundle.LearningGain = &gain
+		if comp := services.BuildPreComparison(
+			latestPre.SessionID,
+			latestPre.Score,
+			latestPre.TotalQuestions,
+			preReview,
+			latestPost.Score,
+			latestPost.TotalQuestions,
+			postReview,
+		); comp != nil && comp.DomainDeltas != nil {
+			examsBundle.DomainDeltas = comp.DomainDeltas
+		}
+	}
+
+	var skillProfiles []models.UserSkillProfile
+	if err := s.DB.Where("user_id = ?", userID).Find(&skillProfiles).Error; err != nil {
+		return nil, err
+	}
+	profByDomain := make(map[string]models.UserSkillProfile, len(skillProfiles))
+	for _, sp := range skillProfiles {
+		profByDomain[sp.DomainID] = sp
+	}
+	currentProficiency := make([]dto.AdminLearnerCurrentDomainDTO, 0, len(services.OrderedTheoryDomains))
+	for _, spec := range services.OrderedTheoryDomains {
+		sp, ok := profByDomain[spec.DomainID]
+		if !ok {
+			continue
+		}
+		score := services.RoundExamScore(sp.ProficiencyScore)
+		currentProficiency = append(currentProficiency, dto.AdminLearnerCurrentDomainDTO{
+			DomainID:           spec.DomainID,
+			DomainName:         spec.DomainName,
+			ProficiencyScore:   score,
+			Threshold:          services.ProficiencyThreshold,
+			Passed:             score >= services.ProficiencyThreshold,
+			ScenariosCompleted: sp.ScenariosCompleted,
+		})
+	}
+
+	profHistory, err := services.GetUserProficiencyHistory(s.DB, userID)
+	if err != nil {
+		return nil, err
+	}
+	if profHistory == nil {
+		profHistory = &dto.ProficiencyHistoryResponse{
+			UserID:    userID,
+			Threshold: services.ProficiencyThreshold,
+			Steps:     []dto.ProficiencyHistoryStepDTO{},
+		}
+	}
+
+	scenarioByID := make(map[string]models.Scenario, len(scenarioIDs))
+	if len(scenarioIDs) > 0 {
+		var scenarios []models.Scenario
+		if err := s.DB.Where("scenario_id IN ?", scenarioIDs).Find(&scenarios).Error; err != nil {
+			return nil, err
+		}
+		for _, sc := range scenarios {
+			scenarioByID[sc.ScenarioID] = sc
+		}
+	}
+
+	domainNameByID := make(map[string]string, len(services.OrderedTheoryDomains))
+	for _, spec := range services.OrderedTheoryDomains {
+		domainNameByID[spec.DomainID] = spec.DomainName
+	}
+
+	scenarioHistory := make([]dto.AdminLearnerScenarioItemDTO, 0, len(completedSims))
+	for idx, ss := range completedSims {
+		sc := scenarioByID[ss.ScenarioID]
+		tpFpCorrect, tpFpVerdict := services.ParseScenarioTPFPVerdict(ss.SkillGap, sc.IsTruePositive)
+		var finalScore *float64
+		if ss.FinalScore != nil {
+			v := services.RoundExamScore(*ss.FinalScore)
+			finalScore = &v
+		}
+		scenarioHistory = append(scenarioHistory, dto.AdminLearnerScenarioItemDTO{
+			StepIndex:              idx + 1,
+			SessionID:              ss.SessionID,
+			ScenarioID:             ss.ScenarioID,
+			ScenarioTitle:          sc.Title,
+			ScenarioTitleTH:        services.ExtractScenarioThaiTitle(sc.Translations),
+			DomainID:               sc.DomainID,
+			DomainName:             domainNameByID[sc.DomainID],
+			DifficultyLevel:        ss.DifficultyLevel,
+			FinalScore:             finalScore,
+			TpFpCorrect:            tpFpCorrect,
+			ExpectedIsTruePositive: sc.IsTruePositive,
+			TpFpVerdict:            tpFpVerdict,
+			TotalActions:           ss.TotalActions,
+			ElapsedSeconds:         ss.ElapsedSeconds,
+			CompletionReason:       ss.CompletionReason,
+			CompletedAt:            ss.CompletedAt,
+		})
+	}
+
+	return &dto.AdminLearnerHistoryResponseDTO{
+		Learner: dto.AdminLearnerDossierHeaderDTO{
+			UserID:                    user.UserID,
+			ParticipantCode:           services.PseudonymizedParticipantCode(user.UserID),
+			Nickname:                  user.Nickname,
+			Email:                     user.Email,
+			EmailVerified:             user.EmailVerified,
+			CreatedAt:                 user.CreatedAt,
+			LastLogin:                 user.LastLogin,
+			DifficultyLevel:           difficultyLevel,
+			SelectedMaxScenarios:      services.ResolveMaxScenariosFromState(&user, settings, envCap),
+			CompletedScenarios:        len(completedSims),
+			CurrentStage:              services.DeriveLearnerStage(questionnaireSubmitted, latestPost != nil, hasAnySim, latestPre != nil),
+			PostTestUnlockReason:      postUnlockReason,
+			QuestionnaireSubmitted:    questionnaireSubmitted,
+			TotalSimulationElapsedSec: totalElapsed,
+		},
+		Exams:              examsBundle,
+		CurrentProficiency: currentProficiency,
+		ProficiencyHistory: *profHistory,
+		ScenarioHistory:    scenarioHistory,
+	}, nil
+}
+
+func (s *gormAdminLearnerStore) loadExamSummary(ex *models.ExamSession) (*services.ExamReviewData, *dto.AdminLearnerExamSummaryDTO, error) {
+	var rows []dto.DetailedExamResultDTO
+	if err := s.DB.Table("exam_session_questions esq").
+		Select("esq.question_id, esq.order_index, q.domain_id, q.sub_topic_id, q.type, q.question_text, q.options, esq.user_answer, q.correct_answer, COALESCE(esq.is_correct, false) AS is_correct, q.explanation, q.mitre_ref").
+		Joins("JOIN questions q ON q.question_id = esq.question_id").
+		Where("esq.session_id = ?", ex.SessionID).
+		Order("esq.order_index ASC").
+		Scan(&rows).Error; err != nil {
+		return nil, nil, err
+	}
+
+	review := services.SummarizeExamResults(rows, services.ProficiencyThreshold)
+	score := services.ComputeSessionScore(ex.Score, review.CorrectCount, ex.TotalQuestions)
+	return review, &dto.AdminLearnerExamSummaryDTO{
+		SessionID:        ex.SessionID,
+		Score:            score,
+		CorrectCount:     review.CorrectCount,
+		TotalQuestions:   ex.TotalQuestions,
+		TimeSpentSeconds: ex.TimeSpentSeconds,
+		CompletedAt:      ex.CompletedAt,
+		UnlockReason:     ex.PostTestUnlockReason,
+		DomainScores:     review.DomainScores,
+	}, nil
 }

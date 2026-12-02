@@ -156,3 +156,75 @@ func TestComputeAdminLearnerSummary(t *testing.T) {
 		t.Fatalf("expected nil avg learning gain and 0 avg scenarios for empty filter, got %+v", emptySummary)
 	}
 }
+
+func TestParseScenarioTPFPVerdict(t *testing.T) {
+	cases := []struct {
+		name        string
+		skillGap    any
+		expectedTP  bool
+		wantCorrect *bool
+		wantVerdict string
+	}{
+		{
+			name:        "correct true positive",
+			skillGap:    map[string]any{"tp_fp_correct": true},
+			expectedTP:  true,
+			wantCorrect: boolPtr(true),
+			wantVerdict: "correct_tp",
+		},
+		{
+			name:        "correct false positive",
+			skillGap:    `{"tp_fp_correct": true}`,
+			expectedTP:  false,
+			wantCorrect: boolPtr(true),
+			wantVerdict: "correct_fp",
+		},
+		{
+			name:        "incorrect expected true positive",
+			skillGap:    map[string]any{"tp_fp_correct": false},
+			expectedTP:  true,
+			wantCorrect: boolPtr(false),
+			wantVerdict: "incorrect_expected_tp",
+		},
+		{
+			name:        "incorrect expected false positive",
+			skillGap:    map[string]any{"tp_fp_correct": false},
+			expectedTP:  false,
+			wantCorrect: boolPtr(false),
+			wantVerdict: "incorrect_expected_fp",
+		},
+		{
+			name:        "missing legacy field falls back to nil and empty",
+			skillGap:    map[string]any{"total_score": 80},
+			expectedTP:  true,
+			wantCorrect: nil,
+			wantVerdict: "",
+		},
+		{
+			name:        "nil skill gap falls back cleanly",
+			skillGap:    nil,
+			expectedTP:  false,
+			wantCorrect: nil,
+			wantVerdict: "",
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			gotCorrect, gotVerdict := ParseScenarioTPFPVerdict(tc.skillGap, tc.expectedTP)
+			if tc.wantCorrect == nil && gotCorrect != nil {
+				t.Fatalf("gotCorrect = %v, want nil", *gotCorrect)
+			}
+			if tc.wantCorrect != nil && (gotCorrect == nil || *gotCorrect != *tc.wantCorrect) {
+				t.Fatalf("gotCorrect = %v, want %v", gotCorrect, *tc.wantCorrect)
+			}
+			if gotVerdict != tc.wantVerdict {
+				t.Fatalf("gotVerdict = %q, want %q", gotVerdict, tc.wantVerdict)
+			}
+		})
+	}
+}
+
+func boolPtr(v bool) *bool {
+	return &v
+}

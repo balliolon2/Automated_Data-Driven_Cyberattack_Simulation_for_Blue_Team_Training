@@ -1,6 +1,7 @@
 package services
 
 import (
+	"encoding/json"
 	"fmt"
 	"sort"
 	"strconv"
@@ -365,4 +366,58 @@ func ComputeAdminLearnerSummary(allRows, filteredRows []dto.AdminLearnerRowDTO) 
 	}
 	summary.AvgCompletedScenarios = RoundExamScore(float64(completedSum) / float64(len(filteredRows)))
 	return summary
+}
+
+// ParseScenarioTPFPVerdict extracts tp_fp_correct from simulation_sessions.skill_gap
+// and maps it against scenarios.is_true_positive into a canonical verdict key.
+func ParseScenarioTPFPVerdict(skillGap any, expectedIsTruePositive bool) (*bool, string) {
+	if skillGap == nil {
+		return nil, ""
+	}
+	var payload struct {
+		TpFpCorrect *bool `json:"tp_fp_correct"`
+	}
+	switch v := skillGap.(type) {
+	case string:
+		if strings.TrimSpace(v) == "" {
+			return nil, ""
+		}
+		if err := json.Unmarshal([]byte(v), &payload); err != nil {
+			return nil, ""
+		}
+	case []byte:
+		if len(v) == 0 {
+			return nil, ""
+		}
+		if err := json.Unmarshal(v, &payload); err != nil {
+			return nil, ""
+		}
+	default:
+		b, err := json.Marshal(v)
+		if err != nil {
+			return nil, ""
+		}
+		if err := json.Unmarshal(b, &payload); err != nil {
+			return nil, ""
+		}
+	}
+
+	if payload.TpFpCorrect == nil {
+		return nil, ""
+	}
+	if *payload.TpFpCorrect {
+		if expectedIsTruePositive {
+			return payload.TpFpCorrect, "correct_tp"
+		}
+		return payload.TpFpCorrect, "correct_fp"
+	}
+	if expectedIsTruePositive {
+		return payload.TpFpCorrect, "incorrect_expected_tp"
+	}
+	return payload.TpFpCorrect, "incorrect_expected_fp"
+}
+
+// ExtractScenarioThaiTitle returns the Thai title from scenario translations JSONB.
+func ExtractScenarioThaiTitle(translations any) string {
+	return extractThaiTitle(translations)
 }

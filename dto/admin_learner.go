@@ -58,3 +58,80 @@ type AdminLearnersResponseDTO struct {
 	Pagination AdminLearnerPaginationDTO `json:"pagination"`
 	Items      []AdminLearnerRowDTO      `json:"items"`
 }
+
+// AdminLearnerDossierHeaderDTO describes the learner profile & track summary in /history.
+type AdminLearnerDossierHeaderDTO struct {
+	UserID                    string     `json:"user_id"`
+	ParticipantCode           string     `json:"participant_code"`
+	Nickname                  string     `json:"nickname"`
+	Email                     string     `json:"email"`
+	EmailVerified             bool       `json:"email_verified"`
+	CreatedAt                 time.Time  `json:"created_at"`
+	LastLogin                 *time.Time `json:"last_login"`
+	DifficultyLevel           *string    `json:"difficulty_level"`
+	SelectedMaxScenarios      int        `json:"selected_max_scenarios"`
+	CompletedScenarios        int        `json:"completed_scenarios"`
+	CurrentStage              string     `json:"current_stage"`
+	PostTestUnlockReason      *string    `json:"post_test_unlock_reason"`
+	QuestionnaireSubmitted    bool       `json:"questionnaire_submitted"`
+	TotalSimulationElapsedSec int        `json:"total_simulation_elapsed_sec"`
+}
+
+// AdminLearnerExamSummaryDTO summarizes a completed Pre-Test or Post-Test session.
+type AdminLearnerExamSummaryDTO struct {
+	SessionID        string           `json:"session_id"`
+	Score            float64          `json:"score"`
+	CorrectCount     int64            `json:"correct_count"`
+	TotalQuestions   int              `json:"total_questions"`
+	TimeSpentSeconds *int             `json:"time_spent_seconds"`
+	CompletedAt      *time.Time       `json:"completed_at"`
+	UnlockReason     *string          `json:"unlock_reason,omitempty"`
+	DomainScores     []DomainScoreDTO `json:"domain_scores"`
+}
+
+// AdminLearnerExamsBundleDTO groups Pre-Test, Post-Test, Learning Gain, and domain deltas.
+type AdminLearnerExamsBundleDTO struct {
+	PreTest      *AdminLearnerExamSummaryDTO `json:"pre_test"`
+	PostTest     *AdminLearnerExamSummaryDTO `json:"post_test"`
+	LearningGain *float64                    `json:"learning_gain"`
+	DomainDeltas []ExamDomainDeltaDTO        `json:"domain_deltas"`
+}
+
+// AdminLearnerCurrentDomainDTO represents one domain row in current_proficiency.
+type AdminLearnerCurrentDomainDTO struct {
+	DomainID           string  `json:"domain_id"`
+	DomainName         string  `json:"domain_name"`
+	ProficiencyScore   float64 `json:"proficiency_score"`
+	Threshold          float64 `json:"threshold"`
+	Passed             bool    `json:"passed"`
+	ScenariosCompleted int     `json:"scenarios_completed"`
+}
+
+// AdminLearnerScenarioItemDTO represents one completed simulation session (S1..SN).
+type AdminLearnerScenarioItemDTO struct {
+	StepIndex              int        `json:"step_index"`
+	SessionID              string     `json:"session_id"`
+	ScenarioID             string     `json:"scenario_id"`
+	ScenarioTitle          string     `json:"scenario_title"`
+	ScenarioTitleTH        string     `json:"scenario_title_th,omitempty"`
+	DomainID               string     `json:"domain_id"`
+	DomainName             string     `json:"domain_name"`
+	DifficultyLevel        string     `json:"difficulty_level"`
+	FinalScore             *float64   `json:"final_score"`
+	TpFpCorrect            *bool      `json:"tp_fp_correct"`
+	ExpectedIsTruePositive bool       `json:"expected_is_true_positive"`
+	TpFpVerdict            string     `json:"tp_fp_verdict"`
+	TotalActions           int        `json:"total_actions"`
+	ElapsedSeconds         int        `json:"elapsed_seconds"`
+	CompletionReason       string     `json:"completion_reason"`
+	CompletedAt            *time.Time `json:"completed_at"`
+}
+
+// AdminLearnerHistoryResponseDTO is the read-only dossier payload for GET /api/admin/learners/:id/history.
+type AdminLearnerHistoryResponseDTO struct {
+	Learner            AdminLearnerDossierHeaderDTO   `json:"learner"`
+	Exams              AdminLearnerExamsBundleDTO     `json:"exams"`
+	CurrentProficiency []AdminLearnerCurrentDomainDTO `json:"current_proficiency"`
+	ProficiencyHistory ProficiencyHistoryResponse     `json:"proficiency_history"`
+	ScenarioHistory    []AdminLearnerScenarioItemDTO  `json:"scenario_history"`
+}

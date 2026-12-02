@@ -141,3 +141,94 @@ export function buildAdminLearnersQueryParams(state: AdminLearnersFilterState): 
   if (state.pageSize !== 20) params.set("page_size", String(state.pageSize));
   return params;
 }
+
+export interface AdminLearnerDomainScoreItem {
+  domain_id: string;
+  domain_name: string;
+  total_count: number;
+  correct_count: number;
+  incorrect: number;
+  unanswered: number;
+  percentage: number;
+  threshold: number;
+  passed: boolean;
+}
+
+export interface AdminLearnerExamSummary {
+  session_id: string;
+  score: number;
+  correct_count: number;
+  total_questions: number;
+  time_spent_seconds: number | null;
+  completed_at: string | null;
+  unlock_reason?: string | null;
+  domain_scores: AdminLearnerDomainScoreItem[];
+}
+
+export interface AdminLearnerDomainDelta {
+  domain_id: string;
+  domain_name: string;
+  pre_percentage: number;
+  post_percentage: number;
+  delta: number;
+}
+
+export interface AdminLearnerCurrentDomain {
+  domain_id: string;
+  domain_name: string;
+  proficiency_score: number;
+  threshold: number;
+  passed: boolean;
+  scenarios_completed: number;
+}
+
+export interface AdminLearnerScenarioItem {
+  step_index: number;
+  session_id: string;
+  scenario_id: string;
+  scenario_title: string;
+  scenario_title_th?: string;
+  domain_id: string;
+  domain_name: string;
+  difficulty_level: LearnerDifficultyLevel | string;
+  final_score: number | null;
+  tp_fp_correct: boolean | null;
+  expected_is_true_positive: boolean;
+  tp_fp_verdict: string;
+  total_actions: number;
+  elapsed_seconds: number;
+  completion_reason: string;
+  completed_at: string | null;
+}
+
+export interface AdminLearnerHistoryResponse {
+  learner: {
+    user_id: string;
+    participant_code: string;
+    nickname: string;
+    email: string;
+    email_verified: boolean;
+    created_at: string;
+    last_login: string | null;
+    difficulty_level: LearnerDifficultyLevel | null;
+    selected_max_scenarios: number;
+    completed_scenarios: number;
+    current_stage: LearnerStage;
+    post_test_unlock_reason: string | null;
+    questionnaire_submitted: boolean;
+    total_simulation_elapsed_sec: number;
+  };
+  exams: {
+    pre_test: AdminLearnerExamSummary | null;
+    post_test: AdminLearnerExamSummary | null;
+    learning_gain: number | null;
+    domain_deltas: AdminLearnerDomainDelta[];
+  };
+  current_proficiency: AdminLearnerCurrentDomain[];
+  proficiency_history: {
+    user_id: string;
+    threshold: number;
+    steps: import("./proficiencyHistory").ProficiencyHistoryStep[];
+  };
+  scenario_history: AdminLearnerScenarioItem[];
+}

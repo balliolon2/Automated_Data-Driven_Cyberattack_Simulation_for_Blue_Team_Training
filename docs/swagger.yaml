@@ -94,6 +94,21 @@ definitions:
           $ref: '#/definitions/dto.AdminMeanSDDTO'
         type: array
     type: object
+  dto.AdminLearnerCurrentDomainDTO:
+    properties:
+      domain_id:
+        type: string
+      domain_name:
+        type: string
+      passed:
+        type: boolean
+      proficiency_score:
+        type: number
+      scenarios_completed:
+        type: integer
+      threshold:
+        type: number
+    type: object
   dto.AdminLearnerDomainScoresDTO:
     properties:
       domain1:
@@ -106,6 +121,88 @@ definitions:
         type: number
       domain5:
         type: number
+    type: object
+  dto.AdminLearnerDossierHeaderDTO:
+    properties:
+      completed_scenarios:
+        type: integer
+      created_at:
+        type: string
+      current_stage:
+        type: string
+      difficulty_level:
+        type: string
+      email:
+        type: string
+      email_verified:
+        type: boolean
+      last_login:
+        type: string
+      nickname:
+        type: string
+      participant_code:
+        type: string
+      post_test_unlock_reason:
+        type: string
+      questionnaire_submitted:
+        type: boolean
+      selected_max_scenarios:
+        type: integer
+      total_simulation_elapsed_sec:
+        type: integer
+      user_id:
+        type: string
+    type: object
+  dto.AdminLearnerExamSummaryDTO:
+    properties:
+      completed_at:
+        type: string
+      correct_count:
+        type: integer
+      domain_scores:
+        items:
+          $ref: '#/definitions/dto.DomainScoreDTO'
+        type: array
+      score:
+        type: number
+      session_id:
+        type: string
+      time_spent_seconds:
+        type: integer
+      total_questions:
+        type: integer
+      unlock_reason:
+        type: string
+    type: object
+  dto.AdminLearnerExamsBundleDTO:
+    properties:
+      domain_deltas:
+        items:
+          $ref: '#/definitions/dto.ExamDomainDeltaDTO'
+        type: array
+      learning_gain:
+        type: number
+      post_test:
+        $ref: '#/definitions/dto.AdminLearnerExamSummaryDTO'
+      pre_test:
+        $ref: '#/definitions/dto.AdminLearnerExamSummaryDTO'
+    type: object
+  dto.AdminLearnerHistoryResponseDTO:
+    properties:
+      current_proficiency:
+        items:
+          $ref: '#/definitions/dto.AdminLearnerCurrentDomainDTO'
+        type: array
+      exams:
+        $ref: '#/definitions/dto.AdminLearnerExamsBundleDTO'
+      learner:
+        $ref: '#/definitions/dto.AdminLearnerDossierHeaderDTO'
+      proficiency_history:
+        $ref: '#/definitions/dto.ProficiencyHistoryResponse'
+      scenario_history:
+        items:
+          $ref: '#/definitions/dto.AdminLearnerScenarioItemDTO'
+        type: array
     type: object
   dto.AdminLearnerPaginationDTO:
     properties:
@@ -157,6 +254,41 @@ definitions:
       total_simulation_elapsed_sec:
         type: integer
       user_id:
+        type: string
+    type: object
+  dto.AdminLearnerScenarioItemDTO:
+    properties:
+      completed_at:
+        type: string
+      completion_reason:
+        type: string
+      difficulty_level:
+        type: string
+      domain_id:
+        type: string
+      domain_name:
+        type: string
+      elapsed_seconds:
+        type: integer
+      expected_is_true_positive:
+        type: boolean
+      final_score:
+        type: number
+      scenario_id:
+        type: string
+      scenario_title:
+        type: string
+      scenario_title_th:
+        type: string
+      session_id:
+        type: string
+      step_index:
+        type: integer
+      total_actions:
+        type: integer
+      tp_fp_correct:
+        type: boolean
+      tp_fp_verdict:
         type: string
     type: object
   dto.AdminLearnerSummaryDTO:
@@ -3091,6 +3223,54 @@ paths:
       security:
       - BearerAuth: []
       summary: List active learners with progress summary and KPIs
+      tags:
+      - Admin
+  /admin/learners/{id}/history:
+    get:
+      description: Read-only dossier for Admins and Advisors including profile/track
+        config, Pre/Post exam comparison, current 5-domain proficiency, full proficiency
+        timeline, and chronological completed scenario history.
+      parameters:
+      - description: Learner User UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AdminLearnerHistoryResponseDTO'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Get individual learner historical dossier
       tags:
       - Admin
   /admin/nfr/export:

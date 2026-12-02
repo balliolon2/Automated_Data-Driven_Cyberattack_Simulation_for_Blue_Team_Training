@@ -15,13 +15,23 @@ import (
 )
 
 type fakeAdminLearnerStore struct {
-	rows []dto.AdminLearnerRowDTO
+	rows      []dto.AdminLearnerRowDTO
+	histories map[string]*dto.AdminLearnerHistoryResponseDTO
 }
 
 func (f *fakeAdminLearnerStore) ListActiveLearnerRows() ([]dto.AdminLearnerRowDTO, error) {
 	out := make([]dto.AdminLearnerRowDTO, len(f.rows))
 	copy(out, f.rows)
 	return out, nil
+}
+
+func (f *fakeAdminLearnerStore) GetLearnerHistory(userID string) (*dto.AdminLearnerHistoryResponseDTO, error) {
+	if f.histories != nil {
+		if h, ok := f.histories[userID]; ok {
+			return h, nil
+		}
+	}
+	return nil, ErrAdminLearnerNotFound
 }
 
 func setupAdminLearnerRouter(store AdminLearnerStore, role string) *gin.Engine {
@@ -41,6 +51,7 @@ func setupAdminLearnerRouter(store AdminLearnerStore, role string) *gin.Engine {
 	}
 	admin.Use(middlewares.RequireAdmin())
 	admin.GET("/learners", ctrl.ListLearners)
+	admin.GET("/learners/:id/history", ctrl.GetLearnerHistory)
 	return r
 }
 
@@ -206,6 +217,105 @@ func TestAdminLearnerController_ListLearners_FilterSortPaginateAndSummary(t *tes
 		}
 		if item.PostTestScore != nil || item.LearningGain != nil {
 			t.Fatalf("expected nil post_test_score and learning_gain, got %v / %v", item.PostTestScore, item.LearningGain)
+		}
+	})
+}
+
+func TestAdminLearnerController_GetLearnerHistory(t *testing.T) {
+	t0 := time.Date(2026, 12, 1, 9, 0, 0, 0, time.UTC)
+	adv := models.DifficultyAdvanced
+	validID := "11111111-1111-1111-1111-111111111111"
+	missingID := "99999999-9999-9999-9999-999999999999"
+
+	store := &fakeAdminLearnerStore{
+		histories: map[string]*dto.AdminLearnerHistoryResponseDTO{
+			validID: {
+				Learner: dto.AdminLearnerDossierHeaderDTO{
+					UserID:               validID,
+					ParticipantCode:      "P-11111111",
+					Nickname:             "alice",
+					Email:                "alice@ku.th",
+					EmailVerified:        true,
+					CreatedAt:            t0,
+					DifficultyLevel:      &adv,
+					SelectedMaxScenarios: 10,
+					CompletedScenarios:   0,
+					CurrentStage:         "not_started",
+				},
+				Exams: dto.AdminLearnerExamsBundleDTO{
+					DomainDeltas: []dto.ExamDomainDeltaDTO{},
+				},
+				CurrentProficiency: []dto.AdminLearnerCurrentDomainDTO{},
+				ProficiencyHistory: dto.ProficiencyHistoryResponse{
+					UserID:    validID,
+					Threshold: 70,
+					Steps:     []dto.ProficiencyHistoryStepDTO{},
+				},
+				ScenarioHistory: []dto.AdminLearnerScenarioItemDTO{},
+			},
+		},
+	}
+
+	t.Run("non-admin receives 403 AUTH_FORBIDDEN", func(t *testing.T) {
+		r := setupAdminLearnerRouter(store, "learner")
+		req := httptest.NewRequest(http.MethodGet, "/api/admin/learners/"+validID+"/history", nil)
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+
+		if w.Code != http.StatusForbidden {
+			t.Fatalf("status = %d, want 403", w.Code)
+		}
+	})
+
+	r := setupAdminLearnerRouter(store, "admin")
+
+	t.Run("malformed UUID returns 400 VALIDATION_ERROR", func(t *testing.T) {
+		req := httptest.NewRequest(http.MethodGet, "/api/admin/learners/not-a-uuid/history", nil)
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+
+		if w.Code != http.StatusBadRequest {
+			t.Fatalf("status = %d, want 400", w.Code)
+		}
+		var body map[string]any
+		_ = json.Unmarshal(w.Body.Bytes(), &body)
+		if body["code"] != "VALIDATION_ERROR" {
+			t.Fatalf("code = %v, want VALIDATION_ERROR", body["code"])
+		}
+	})
+
+	t.Run("missing or non-learner returns 404 NOT_FOUND", func(t *testing.T) {
+		req := httptest.NewRequest(http.MethodGet, "/api/admin/learners/"+missingID+"/history", nil)
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+
+		if w.Code != http.StatusNotFound {
+			t.Fatalf("status = %d, want 404", w.Code)
+		}
+		var body map[string]any
+		_ = json.Unmarshal(w.Body.Bytes(), &body)
+		if body["code"] != "NOT_FOUND" {
+			t.Fatalf("code = %v, want NOT_FOUND", body["code"])
+		}
+	})
+
+	t.Run("returns 200 OK with clean empty-state dossier for not_started learner", func(t *testing.T) {
+		req := httptest.NewRequest(http.MethodGet, "/api/admin/learners/"+validID+"/history", nil)
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+
+		if w.Code != http.StatusOK {
+			t.Fatalf("status = %d, want 200; body=%s", w.Code, w.Body.String())
+		}
+		var resp dto.AdminLearnerHistoryResponseDTO
+		if err := json.Unmarshal(w.Body.Bytes(), &resp); err != nil {
+			t.Fatalf("unmarshal: %v", err)
+		}
+		if resp.Learner.Nickname != "alice" || resp.Learner.CurrentStage != "not_started" {
+			t.Fatalf("unexpected learner header: %+v", resp.Learner)
+		}
+		if len(resp.ProficiencyHistory.Steps) != 0 || len(resp.ScenarioHistory) != 0 {
+			t.Fatalf("expected empty history/scenarios for not_started learner")
 		}
 	})
 }
