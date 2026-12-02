@@ -117,6 +117,10 @@ func main() {
 		log.Printf("Migration warning: %v", err)
 	}
 
+	if err := services.BackfillProficiencyHistory(db); err != nil {
+		log.Printf("Proficiency history backfill warning: %v", err)
+	}
+
 	// Archive legacy False Positive Scenarios that do not satisfy the evidence
 	// contract. Seed-authored static Scenarios and completed Simulation Sessions
 	// are never modified.
