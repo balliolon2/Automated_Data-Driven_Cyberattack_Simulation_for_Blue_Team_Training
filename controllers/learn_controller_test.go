@@ -1064,7 +1064,7 @@ func TestLearnController_LevelIsolationAndStaffPreview(t *testing.T) {
 	store := newFakeLearnStore()
 	lc := NewLearnControllerWithStore(store)
 
-	t.Run("staff admin can preview beginner and intermediate tracks via ?level= (returns 0 unseeded subtopics)", func(t *testing.T) {
+	t.Run("staff admin can preview beginner and intermediate tracks via ?level=", func(t *testing.T) {
 		r := setupLearnRouter(lc, "admin-1", "admin")
 		for _, lvl := range []string{"beginner", "intermediate"} {
 			w := httptest.NewRecorder()
@@ -1075,8 +1075,8 @@ func TestLearnController_LevelIsolationAndStaffPreview(t *testing.T) {
 			}
 			var resp dto.LearnDomainsResponse
 			_ = json.Unmarshal(w.Body.Bytes(), &resp)
-			if resp.TotalSubtopics != 0 || len(resp.Domains) != 0 {
-				t.Fatalf("expected 0 unseeded %s modules/subtopics, got domains=%d totalSubtopics=%d", lvl, len(resp.Domains), resp.TotalSubtopics)
+			if resp.TrainingLevel != lvl || len(resp.Domains) < 1 || resp.TotalSubtopics < 2 {
+				t.Fatalf("expected %s preview with Domain 1 pilot (>=1 domain, >=2 subtopics), got level=%q domains=%d totalSubtopics=%d", lvl, resp.TrainingLevel, len(resp.Domains), resp.TotalSubtopics)
 			}
 		}
 	})

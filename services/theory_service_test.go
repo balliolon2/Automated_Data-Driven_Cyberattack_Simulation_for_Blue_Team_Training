@@ -354,7 +354,7 @@ func TestMultiLevelTheoryEmbeddedFSFallback_ENAndTH(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadTheorySubtopicsByLocaleForLevel(beginner, th) failed: %v", err)
 	}
-	if len(begSubsTH) != 1 || begSubsTH[0].SubTopicID != "b1.1" || !containsThaiScript(begSubsTH[0].Content) {
+	if len(begSubsTH) < 1 || begSubsTH[0].SubTopicID != "b1.1" || !containsThaiScript(begSubsTH[0].Content) {
 		t.Fatalf("unexpected beginner TH subtopics: %+v", begSubsTH)
 	}
 

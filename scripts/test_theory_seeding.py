@@ -186,6 +186,54 @@ SigninLogs | where Message == "ภาษาไทย"
         errs_kql = load_theory_to_db.validate_thai_subtopic_content("1.1", "Example", en_sample, thai_in_kql)
         self.assertTrue(any("code block" in e.lower() for e in errs_kql))
 
+    def test_beginner_and_intermediate_validators_and_allowlist(self):
+        beg_doc = """# Domain 1: Everyday Security Basics
+## 1. Core Concepts
+Use strong passwords and MFA ([CISA](https://www.cisa.gov/secure-our-world/turn-mfa)).
+## 2. Spotting Red Flags
+Watch out for urgent login prompts.
+## 3. Real Threat vs. False Alarm
+Compare suspicious texts with official apps.
+## 4. Key Takeaways & References
+- [CISA](https://www.cisa.gov/secure-our-world/turn-mfa)
+"""
+        self.assertEqual(
+            [],
+            load_theory_to_db.validate_theory_content("domain1", "Domain 1", beg_doc, difficulty_level="beginner"),
+        )
+        self.assertEqual(
+            [],
+            load_theory_to_db.validate_domain_essential_length("domain1", beg_doc, locale="en", difficulty_level="beginner"),
+        )
+        oversized_beg = "word " * (load_theory_to_db.BEGINNER_MAX_ESSENTIAL_EN_WORDS + 1)
+        self.assertTrue(
+            load_theory_to_db.validate_domain_essential_length("domain1", oversized_beg, locale="en", difficulty_level="beginner")
+        )
+
+        # Intermediate requires KQL + True Positive / False Positive
+        int_missing_kql = beg_doc.replace("cisa.gov/secure-our-world/turn-mfa", "owasp.org/Top10/")
+        int_errs = load_theory_to_db.validate_theory_content("domain1", "Domain 1", int_missing_kql, difficulty_level="intermediate")
+        self.assertTrue(any("kql" in e.lower() for e in int_errs))
+
+        # Hostname allowlist check
+        bad_host_doc = beg_doc.replace("https://www.cisa.gov/secure-our-world/turn-mfa", "https://evil.example.com/phish")
+        url_errs = load_theory_to_db.validate_level_citations("domain1", bad_host_doc, "beginner")
+        self.assertTrue(any("evil.example.com" in e for e in url_errs))
+
+    def test_domain1_pilot_beginner_and_intermediate_pass_validation(self):
+        repo_theory_dir = os.path.join(SCRIPT_DIR, "..", "theory")
+        for level in ("beginner", "intermediate"):
+            mods, subs, trs = load_theory_to_db.load_and_validate_level_curriculum(
+                repo_theory_dir, level, require_all=False, require_pilot=True
+            )
+            self.assertEqual([m["domain_id"] for m in mods], ["domain1"])
+            self.assertEqual(len(subs), 2)
+            self.assertEqual(mods[0]["difficulty_level"], level)
+            self.assertTrue(all(s["difficulty_level"] == level for s in subs))
+            domain_trs = [t for t in trs if t["entity_type"] == "domain_overview"]
+            self.assertEqual(len(domain_trs), 1)
+            self.assertEqual(domain_trs[0]["entity_id"], f"{level}:domain1")
+
 
 if __name__ == "__main__":
     unittest.main()
