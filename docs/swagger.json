@@ -160,6 +160,115 @@
                 }
             }
         },
+        "/admin/learners": {
+            "get": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Read-only cohort overview for Admins and Advisors covering active learners, track config, Pre/Post scores, Learning Gain, 5-domain proficiency, and filtered KPI summary.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "List active learners with progress summary and KPIs",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Case-insensitive search by nickname or email",
+                        "name": "search",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by difficulty level (beginner | intermediate | advanced)",
+                        "name": "level",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Filter by stage (not_started | pre_test_done | training | post_test_done | questionnaire_done)",
+                        "name": "stage",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Minimum selected_max_scenarios",
+                        "name": "min_scenarios",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Maximum selected_max_scenarios",
+                        "name": "max_scenarios",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Sort column (default created_at)",
+                        "name": "sort_by",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "description": "Sort direction: asc | desc (default desc)",
+                        "name": "sort_dir",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page number (default 1)",
+                        "name": "page",
+                        "in": "query"
+                    },
+                    {
+                        "type": "integer",
+                        "description": "Page size 1..100 (default 20)",
+                        "name": "page_size",
+                        "in": "query"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.AdminLearnersResponseDTO"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "403": {
+                        "description": "Forbidden",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    }
+                }
+            }
+        },
         "/admin/nfr/export": {
             "get": {
                 "security": [
@@ -2844,6 +2953,142 @@
                     "items": {
                         "$ref": "#/definitions/dto.AdminMeanSDDTO"
                     }
+                }
+            }
+        },
+        "dto.AdminLearnerDomainScoresDTO": {
+            "type": "object",
+            "properties": {
+                "domain1": {
+                    "type": "number"
+                },
+                "domain2": {
+                    "type": "number"
+                },
+                "domain3": {
+                    "type": "number"
+                },
+                "domain4": {
+                    "type": "number"
+                },
+                "domain5": {
+                    "type": "number"
+                }
+            }
+        },
+        "dto.AdminLearnerPaginationDTO": {
+            "type": "object",
+            "properties": {
+                "page": {
+                    "type": "integer"
+                },
+                "page_size": {
+                    "type": "integer"
+                },
+                "total_items": {
+                    "type": "integer"
+                },
+                "total_pages": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.AdminLearnerRowDTO": {
+            "type": "object",
+            "properties": {
+                "average_proficiency": {
+                    "type": "number"
+                },
+                "completed_scenarios": {
+                    "type": "integer"
+                },
+                "created_at": {
+                    "type": "string"
+                },
+                "current_stage": {
+                    "type": "string"
+                },
+                "difficulty_level": {
+                    "type": "string"
+                },
+                "domain_scores": {
+                    "$ref": "#/definitions/dto.AdminLearnerDomainScoresDTO"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "email_verified": {
+                    "type": "boolean"
+                },
+                "last_login": {
+                    "type": "string"
+                },
+                "learning_gain": {
+                    "type": "number"
+                },
+                "nickname": {
+                    "type": "string"
+                },
+                "participant_code": {
+                    "type": "string"
+                },
+                "post_test_score": {
+                    "type": "number"
+                },
+                "post_test_unlock_reason": {
+                    "type": "string"
+                },
+                "pre_test_score": {
+                    "type": "number"
+                },
+                "questionnaire_submitted": {
+                    "type": "boolean"
+                },
+                "selected_max_scenarios": {
+                    "type": "integer"
+                },
+                "total_simulation_elapsed_sec": {
+                    "type": "integer"
+                },
+                "user_id": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.AdminLearnerSummaryDTO": {
+            "type": "object",
+            "properties": {
+                "avg_completed_scenarios": {
+                    "type": "number"
+                },
+                "avg_learning_gain": {
+                    "type": "number"
+                },
+                "filtered_count": {
+                    "type": "integer"
+                },
+                "learning_gain_sample_size": {
+                    "type": "integer"
+                },
+                "total_learners": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.AdminLearnersResponseDTO": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.AdminLearnerRowDTO"
+                    }
+                },
+                "pagination": {
+                    "$ref": "#/definitions/dto.AdminLearnerPaginationDTO"
+                },
+                "summary": {
+                    "$ref": "#/definitions/dto.AdminLearnerSummaryDTO"
                 }
             }
         },
@@ -6462,7 +6707,6 @@
         "dto.UpdateLearnerTrainingConfigRequest": {
             "type": "object",
             "required": [
-                "selected_max_scenarios",
                 "training_level"
             ],
             "properties": {

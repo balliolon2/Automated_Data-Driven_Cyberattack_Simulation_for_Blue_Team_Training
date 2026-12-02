@@ -650,6 +650,33 @@
     - Runs autonomously with zero blocking mid-flight checkpoints, verified by Go tests/build, Swagger sync, Frontend Vitest (`i18n`, `typography`) + build, and updated `scripts/test_integration.py`.
     - See `workflows/training_track_setup_and_bounds.md`.
 
+## Canonical Terms (Issue #105: Admin Learner History & Progress Inspector)
+
+- **Learner Inspector (`/admin/learners`)**: Strictly read-only 6th Admin Portal tab (placed 2nd after `Specialists`) allowing advisors/instructors to search, filter, sort, and inspect active learners (`role = 'learner' AND is_active = true`, including unverified accounts with an `Unverified` badge).
+- **Learner Stage (`current_stage`)**: Deterministic 5-stage progression milestone derived in descending priority: `questionnaire_done` (`evaluation_metrics` exists) → `post_test_done` (completed Post-Test) → `training` (at least 1 `simulation_sessions` row) → `pre_test_done` (completed Pre-Test, 0 scenarios) → `not_started`.
+- **Learner Dossier (`/admin/learners/:id`)**: Dedicated full-width read-only route opened on learner row click, displaying profile & track config, Pre vs Post exam breakdown & Learning Gain ($\Delta$), current 5-domain `DomainBreakdown` (without learner Study links), shared `ProficiencyHistoryChart` (`services.GetUserProficiencyHistory`), and chronological completed Scenario History (`S1..SN`) with TP/FP verdict accuracy.
+- **Research Learner Export (`GET /api/admin/learners/export?format=csv|json`)**: Unpaginated, filter-respecting 31-column dataset (`learner_progress_YYYYMMDD.csv|json`) pseudonymized via `participant_code` (`P-XXXXXXXX`) + `nickname` (omitting `email` PII for PDPA/IRB safety), with UTF-8 BOM + CSV formula neutralization and `""`/`null` (never `0`) for uncompleted exams/proficiency.
+
+## Settled Decisions (Issue #105: Admin Learner History & Progress Inspector — `/loop-me` Q1–Q12)
+
+83. **Zero-DDL Learner Scope, Stage Precedence & Source-of-Truth Mapping (`Q1, Q2, Q4, Q9`)**:
+    - Zero database schema migrations required; all data is read from existing tables (`users`, `exam_sessions`, `exam_session_questions`, `user_skill_profiles`, `user_proficiency_history`, `simulation_sessions`, `scenarios`, `evaluation_metrics`).
+    - Scopes strictly to `role = 'learner' AND is_active = true` (includes both verified and unverified learners with an `Unverified` badge; excludes `admin` and `specialist`).
+    - Maps `difficulty_level` from `users.training_level` (fallback to latest Pre-Test `exam_sessions.difficulty_level`, else `null`), `selected_max_scenarios` from `services.ResolveMaxScenariosFromState`, and `post_test_unlock_reason` strictly from persisted Post-Test `exam_sessions.post_test_unlock_reason` (`null` until Post-Test starts).
+    - Separates `null` (not yet taken) from `0` (scored 0%) across Pre/Post/Gain/Domain scores, computes Pre/Post per-domain scores via `services.SummarizeExamResults` / `BuildPreComparison`, and sums `total_simulation_elapsed_sec` over `completed` `simulation_sessions` only.
+
+84. **Filtering, `NULLS LAST` Sorting, Backend KPIs & Pseudonymized Export (`Q3, Q6, Q8, Q10`)**:
+    - `min_scenarios` / `max_scenarios` filters on `selected_max_scenarios`; invalid enum/sort/range params return `400 VALIDATION_ERROR`; all nullable sort columns use `NULLS LAST` in both `asc` and `desc`.
+    - `GET /api/admin/learners` returns a backend-computed `summary` object (`total_learners`, `filtered_count`, `avg_learning_gain` over non-null gains + `learning_gain_sample_size`, `avg_completed_scenarios`) across the full filtered set (independent of pagination).
+    - Admin UI displays and searches `email` + `nickname`, while `GET /api/admin/learners/export` omits `email` PII and exports 31 flat pseudonymized columns (`participant_code`, `nickname`, track/stage/unlock/questionnaire flags, Pre/Post/Gain/Avg/Elapsed, `pre_domain1..5`, `current_domain1..5`, `post_domain1..5`, `created_at`, `last_login`) with UTF-8 BOM and `services.NeutralizeCSVFormula`.
+
+85. **Dedicated Dossier Route, TP/FP Verdict Parsing, Tab Placement & Read-Only Guardrails (`Q5, Q7, Q11, Q12`)**:
+    - Adds `Learners` tab (icon `Users`) as the 2nd tab in `AdminPortalTabs.tsx` right after `Specialists`, highlighted for both `/admin/learners` and `/admin/learners/:id`.
+    - Clicking a row navigates to dedicated route `/admin/learners/:id` (preserving filter query string for Back navigation); invalid UUID returns `400`, missing/non-learner/inactive returns `404`; `not_started` learners render clean empty states without broken charts.
+    - Scenario History displays `completed` sessions only in chronological order (`completed_at ASC`, `S1..SN` matching `ProficiencyHistoryChart`) with TP/FP verdicts parsed from `skill_gap.tp_fp_correct` + `scenarios.is_true_positive` (`Correct/Incorrect (TP/FP)`, fallback `—`).
+    - Strictly read-only (zero mutation endpoints or UI controls), omits `studyDomainHref` on `DomainBreakdown`, preserves `/admin/evaluations/statistics` pseudonymization, and runs autonomously through Go tests/build, Swagger sync, and frontend Vitest + build.
+    - See `workflows/admin_learner_inspector.md`.
+
 ## Proposed / Deferred Loops (Updated)
 
 - **Training Level-Up / Multi-Run Loop (Issue #111, blocked by `#102`, `#106`)**: Once Multi-Level Training Tracks (`Beginner` / `Intermediate` / `Advanced`, `#106`–`#110`) are shipped, upgrade `PreTestLevelUpCallout` so learners who pass Pre-Test `>= 70%` across all 5 domains on `beginner` or `intermediate` can opt in to promote to the next training level (`beginner → intermediate → advanced`) and start a fresh level-scoped run while preserving prior run history.

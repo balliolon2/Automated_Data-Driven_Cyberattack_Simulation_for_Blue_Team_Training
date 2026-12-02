@@ -1,0 +1,158 @@
+package services
+
+import (
+	"testing"
+	"time"
+
+	"cybersim/dto"
+)
+
+func f64Ptr(v float64) *float64 {
+	return &v
+}
+
+func TestDeriveLearnerStage(t *testing.T) {
+	cases := []struct {
+		name                   string
+		questionnaireSubmitted bool
+		hasCompletedPostTest   bool
+		hasAnySimulation       bool
+		hasCompletedPreTest    bool
+		want                   string
+	}{
+		{
+			name:                   "questionnaire_done wins over everything",
+			questionnaireSubmitted: true,
+			hasCompletedPostTest:   true,
+			hasAnySimulation:       true,
+			hasCompletedPreTest:    true,
+			want:                   "questionnaire_done",
+		},
+		{
+			name:                 "post_test_done when no questionnaire yet",
+			hasCompletedPostTest: true,
+			hasAnySimulation:     true,
+			hasCompletedPreTest:  true,
+			want:                 "post_test_done",
+		},
+		{
+			name:                "training when at least one simulation exists",
+			hasAnySimulation:    true,
+			hasCompletedPreTest: true,
+			want:                "training",
+		},
+		{
+			name:                "pre_test_done when pre completed and 0 simulations",
+			hasCompletedPreTest: true,
+			want:                "pre_test_done",
+		},
+		{
+			name: "not_started when nothing completed",
+			want: "not_started",
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := DeriveLearnerStage(
+				tc.questionnaireSubmitted,
+				tc.hasCompletedPostTest,
+				tc.hasAnySimulation,
+				tc.hasCompletedPreTest,
+			)
+			if got != tc.want {
+				t.Fatalf("DeriveLearnerStage() = %q, want %q", got, tc.want)
+			}
+		})
+	}
+}
+
+func TestParseAdminLearnersQuery(t *testing.T) {
+	t.Run("defaults", func(t *testing.T) {
+		q, err := ParseAdminLearnersQuery(AdminLearnersQueryInput{})
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if q.SortBy != "created_at" || q.SortDir != "desc" || q.Page != 1 || q.PageSize != 20 {
+			t.Fatalf("unexpected defaults: %+v", q)
+		}
+	})
+
+	t.Run("rejects invalid enum and inverted scenario range", func(t *testing.T) {
+		invalidInputs := []AdminLearnersQueryInput{
+			{Level: "expert"},
+			{Stage: "unknown"},
+			{SortBy: "password_hash"},
+			{SortDir: "sideways"},
+			{MinScenarios: "12", MaxScenarios: "5"},
+			{MinScenarios: "-1"},
+			{MinScenarios: "abc"},
+		}
+		for _, in := range invalidInputs {
+			if _, err := ParseAdminLearnersQuery(in); err == nil {
+				t.Fatalf("expected validation error for input %+v", in)
+			}
+		}
+	})
+
+	t.Run("clamps page_size to 1..100 and page >= 1", func(t *testing.T) {
+		q, err := ParseAdminLearnersQuery(AdminLearnersQueryInput{
+			Page:     "0",
+			PageSize: "500",
+		})
+		if err != nil {
+			t.Fatalf("unexpected error: %v", err)
+		}
+		if q.Page != 1 || q.PageSize != 100 {
+			t.Fatalf("got page=%d page_size=%d, want 1 and 100", q.Page, q.PageSize)
+		}
+	})
+}
+
+func TestSortAdminLearnerRows_NullsAlwaysLast(t *testing.T) {
+	t0 := time.Date(2026, 12, 1, 10, 0, 0, 0, time.UTC)
+	t1 := t0.Add(time.Hour)
+	t2 := t0.Add(2 * time.Hour)
+
+	rows := []dto.AdminLearnerRowDTO{
+		{UserID: "u-nil", Nickname: "nil_gain", CreatedAt: t2, LearningGain: nil},
+		{UserID: "u-low", Nickname: "low_gain", CreatedAt: t0, LearningGain: f64Ptr(5.0)},
+		{UserID: "u-high", Nickname: "high_gain", CreatedAt: t1, LearningGain: f64Ptr(25.5)},
+	}
+
+	SortAdminLearnerRows(rows, "learning_gain", "asc")
+	if rows[0].UserID != "u-low" || rows[1].UserID != "u-high" || rows[2].UserID != "u-nil" {
+		t.Fatalf("asc order wrong (null must be last): %v, %v, %v", rows[0].UserID, rows[1].UserID, rows[2].UserID)
+	}
+
+	SortAdminLearnerRows(rows, "learning_gain", "desc")
+	if rows[0].UserID != "u-high" || rows[1].UserID != "u-low" || rows[2].UserID != "u-nil" {
+		t.Fatalf("desc order wrong (null must be last): %v, %v, %v", rows[0].UserID, rows[1].UserID, rows[2].UserID)
+	}
+}
+
+func TestComputeAdminLearnerSummary(t *testing.T) {
+	all := []dto.AdminLearnerRowDTO{
+		{UserID: "1", CompletedScenarios: 10, LearningGain: f64Ptr(20.0)},
+		{UserID: "2", CompletedScenarios: 4, LearningGain: f64Ptr(10.0)},
+		{UserID: "3", CompletedScenarios: 2, LearningGain: nil},
+		{UserID: "4", CompletedScenarios: 0, LearningGain: nil},
+	}
+	filtered := all[:3]
+
+	summary := ComputeAdminLearnerSummary(all, filtered)
+	if summary.TotalLearners != 4 || summary.FilteredCount != 3 {
+		t.Fatalf("counts mismatch: %+v", summary)
+	}
+	if summary.LearningGainSampleSize != 2 || summary.AvgLearningGain == nil || *summary.AvgLearningGain != 15.0 {
+		t.Fatalf("avg learning gain mismatch: %+v", summary)
+	}
+	if summary.AvgCompletedScenarios != 5.33 {
+		t.Fatalf("avg completed scenarios = %v, want 5.33", summary.AvgCompletedScenarios)
+	}
+
+	emptySummary := ComputeAdminLearnerSummary(all, nil)
+	if emptySummary.AvgLearningGain != nil || emptySummary.AvgCompletedScenarios != 0 {
+		t.Fatalf("expected nil avg learning gain and 0 avg scenarios for empty filter, got %+v", emptySummary)
+	}
+}

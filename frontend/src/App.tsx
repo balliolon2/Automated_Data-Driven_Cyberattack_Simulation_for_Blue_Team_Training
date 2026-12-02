@@ -7,6 +7,7 @@ import RegisterPage from "./pages/RegisterPage"
 import VerifyEmailPage from "./pages/VerifyEmailPage"
 import ProfilePage from "./pages/ProfilePage"
 import AdminSpecialistsPage from "./pages/AdminSpecialistsPage"
+import AdminLearnersPage from "./pages/AdminLearnersPage"
 import AdminEvaluationsPage from "./pages/AdminEvaluationsPage"
 import AdminStatisticsPage from "./pages/AdminStatisticsPage"
 import AdminNfrPage from "./pages/AdminNfrPage"
@@ -37,6 +38,7 @@ function App() {
             <Route path="verify-email" element={<VerifyEmailPage />} />
             <Route path="profile" element={<ProfilePage />} />
             <Route path="admin/specialists" element={<AdminSpecialistsPage />} />
+            <Route path="admin/learners" element={<AdminLearnersPage />} />
             <Route path="admin/evaluations" element={<AdminEvaluationsPage />} />
             <Route path="admin/evaluations/statistics" element={<AdminStatisticsPage />} />
             <Route path="admin/nfr" element={<AdminNfrPage />} />

@@ -94,6 +94,95 @@ definitions:
           $ref: '#/definitions/dto.AdminMeanSDDTO'
         type: array
     type: object
+  dto.AdminLearnerDomainScoresDTO:
+    properties:
+      domain1:
+        type: number
+      domain2:
+        type: number
+      domain3:
+        type: number
+      domain4:
+        type: number
+      domain5:
+        type: number
+    type: object
+  dto.AdminLearnerPaginationDTO:
+    properties:
+      page:
+        type: integer
+      page_size:
+        type: integer
+      total_items:
+        type: integer
+      total_pages:
+        type: integer
+    type: object
+  dto.AdminLearnerRowDTO:
+    properties:
+      average_proficiency:
+        type: number
+      completed_scenarios:
+        type: integer
+      created_at:
+        type: string
+      current_stage:
+        type: string
+      difficulty_level:
+        type: string
+      domain_scores:
+        $ref: '#/definitions/dto.AdminLearnerDomainScoresDTO'
+      email:
+        type: string
+      email_verified:
+        type: boolean
+      last_login:
+        type: string
+      learning_gain:
+        type: number
+      nickname:
+        type: string
+      participant_code:
+        type: string
+      post_test_score:
+        type: number
+      post_test_unlock_reason:
+        type: string
+      pre_test_score:
+        type: number
+      questionnaire_submitted:
+        type: boolean
+      selected_max_scenarios:
+        type: integer
+      total_simulation_elapsed_sec:
+        type: integer
+      user_id:
+        type: string
+    type: object
+  dto.AdminLearnerSummaryDTO:
+    properties:
+      avg_completed_scenarios:
+        type: number
+      avg_learning_gain:
+        type: number
+      filtered_count:
+        type: integer
+      learning_gain_sample_size:
+        type: integer
+      total_learners:
+        type: integer
+    type: object
+  dto.AdminLearnersResponseDTO:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/dto.AdminLearnerRowDTO'
+        type: array
+      pagination:
+        $ref: '#/definitions/dto.AdminLearnerPaginationDTO'
+      summary:
+        $ref: '#/definitions/dto.AdminLearnerSummaryDTO'
+    type: object
   dto.AdminLearningGainSummaryDTO:
     properties:
       improvement_mean:
@@ -2672,7 +2761,6 @@ definitions:
         example: advanced
         type: string
     required:
-    - selected_max_scenarios
     - training_level
     type: object
   dto.VerifyEmailRequest:
@@ -2928,6 +3016,81 @@ paths:
       security:
       - BearerAuth: []
       summary: Get paper-ready statistical analysis report (Admin only)
+      tags:
+      - Admin
+  /admin/learners:
+    get:
+      description: Read-only cohort overview for Admins and Advisors covering active
+        learners, track config, Pre/Post scores, Learning Gain, 5-domain proficiency,
+        and filtered KPI summary.
+      parameters:
+      - description: Case-insensitive search by nickname or email
+        in: query
+        name: search
+        type: string
+      - description: Filter by difficulty level (beginner | intermediate | advanced)
+        in: query
+        name: level
+        type: string
+      - description: Filter by stage (not_started | pre_test_done | training | post_test_done
+          | questionnaire_done)
+        in: query
+        name: stage
+        type: string
+      - description: Minimum selected_max_scenarios
+        in: query
+        name: min_scenarios
+        type: integer
+      - description: Maximum selected_max_scenarios
+        in: query
+        name: max_scenarios
+        type: integer
+      - description: Sort column (default created_at)
+        in: query
+        name: sort_by
+        type: string
+      - description: 'Sort direction: asc | desc (default desc)'
+        in: query
+        name: sort_dir
+        type: string
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Page size 1..100 (default 20)
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AdminLearnersResponseDTO'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List active learners with progress summary and KPIs
       tags:
       - Admin
   /admin/nfr/export:
