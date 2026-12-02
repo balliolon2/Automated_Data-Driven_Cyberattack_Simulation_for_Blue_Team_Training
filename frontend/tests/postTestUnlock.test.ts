@@ -73,6 +73,15 @@ test("resolvePostTestEligibility falls back cleanly when legacy status omits pos
   });
   assert.equal(legacyEarlyPass.eligible, false);
   assert.equal(legacyEarlyPass.unlockReason, "");
+
+  const omittedMax = resolvePostTestEligibility({
+    all_domains_passed: false,
+    completed_scenarios: 15,
+    needs_training: true,
+  });
+  assert.equal(omittedMax.eligible, false);
+  assert.equal(omittedMax.unlockedByCap, false);
+  assert.equal(omittedMax.unlockReason, "");
 });
 
 test("resolveStartPostTestErrorAction distinguishes EXAM_SESSION_ACTIVE from unexpected failures", () => {

@@ -35,7 +35,12 @@ export function resolvePostTestEligibility(
 ): ResolvedPostTestEligibility {
   const allPassed = Boolean(status.all_domains_passed);
   const completed = status.completed_scenarios ?? 0;
-  const maxScenarios = status.max_scenarios ?? 15;
+  const maxScenarios =
+    typeof status.max_scenarios === "number" &&
+    Number.isFinite(status.max_scenarios) &&
+    status.max_scenarios > 0
+      ? status.max_scenarios
+      : 0;
   const capReached = maxScenarios > 0 && completed >= maxScenarios;
 
   const eligible =

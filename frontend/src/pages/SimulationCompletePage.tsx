@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { AlertTriangle, Award, ChevronRight, Loader2 } from "lucide-react";
 import DomainBreakdown from "../components/DomainBreakdown";
+import ScenarioProgress from "../components/ScenarioProgress";
 import { useI18n } from "../i18n";
 import { resolveApiError } from "../i18n/format";
 import {
@@ -103,7 +104,7 @@ export default function SimulationCompletePage() {
   }
 
   const completedScenarios = statusPayload.completed_scenarios ?? 0;
-  const maxScenarios = statusPayload.max_scenarios ?? 15;
+  const maxScenarios = statusPayload.max_scenarios ?? null;
   const eligibility = resolvePostTestEligibility(statusPayload);
   const postTestEligible = eligibility.eligible;
   const unlockedByMastery = eligibility.unlockedByMastery;
@@ -128,7 +129,7 @@ export default function SimulationCompletePage() {
             : unlockedByCap
             ? t("simComplete.descCapUnlocked", {
                 completed: completedScenarios,
-                max: maxScenarios,
+                max: maxScenarios ?? "—",
               })
             : t("simComplete.descIncomplete")}
         </p>
@@ -142,28 +143,35 @@ export default function SimulationCompletePage() {
               {t("simComplete.metricsTitle")}
             </h3>
             
-            <div className="space-y-3 font-mono text-sm">
-              <div className="flex justify-between py-1.5 border-b border-graphite-800/60">
-                <span className="text-graphite-400">{t("simComplete.scenariosCompleted")}</span>
-                <span className="text-white font-semibold">
-                  {completedScenarios} / {maxScenarios}
-                </span>
+            <div className="space-y-4">
+              <div className="pb-2 border-b border-graphite-800/60">
+                <ScenarioProgress
+                  variant="card"
+                  mode="completed"
+                  completedScenarios={completedScenarios}
+                  maxScenarios={maxScenarios}
+                  postTestEligible={postTestEligible}
+                  unlockedByMastery={unlockedByMastery}
+                  unlockedByCap={unlockedByCap}
+                />
               </div>
-              <div className="flex justify-between py-1.5 border-b border-graphite-800/60">
-                <span className="text-graphite-400">{t("simComplete.averageProficiency")}</span>
-                <span className="text-emerald-400 font-semibold">
-                  {(domainProficiencies.reduce((acc, d) => acc + d.proficiency_score, 0) / Math.max(1, domainProficiencies.length)).toFixed(1)}%
-                </span>
-              </div>
-              <div className="flex justify-between py-1.5 border-b border-graphite-800/60">
-                <span className="text-graphite-400">{t("simComplete.statusLabel")}</span>
-                <span className={postTestEligible ? "text-emerald-400 font-semibold" : "text-amber-400 font-semibold"}>
-                  {unlockedByMastery
-                    ? t("simComplete.readyForExam")
-                    : unlockedByCap
-                    ? t("simComplete.capUnlockedStatus")
-                    : t("simComplete.trainingInProgress")}
-                </span>
+              <div className="space-y-3 font-mono text-sm">
+                <div className="flex justify-between py-1.5 border-b border-graphite-800/60">
+                  <span className="text-graphite-400">{t("simComplete.averageProficiency")}</span>
+                  <span className="text-emerald-400 font-semibold">
+                    {(domainProficiencies.reduce((acc, d) => acc + d.proficiency_score, 0) / Math.max(1, domainProficiencies.length)).toFixed(1)}%
+                  </span>
+                </div>
+                <div className="flex justify-between py-1.5 border-b border-graphite-800/60">
+                  <span className="text-graphite-400">{t("simComplete.statusLabel")}</span>
+                  <span className={postTestEligible ? "text-emerald-400 font-semibold" : "text-amber-400 font-semibold"}>
+                    {unlockedByMastery
+                      ? t("simComplete.readyForExam")
+                      : unlockedByCap
+                      ? t("simComplete.capUnlockedStatus")
+                      : t("simComplete.trainingInProgress")}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -181,7 +189,7 @@ export default function SimulationCompletePage() {
                   <div className="p-3.5 rounded border border-emerald-500/30 bg-emerald-950/20 text-emerald-200 text-xs sm:text-sm leading-relaxed">
                     {t("simComplete.capReachedNotice", {
                       completed: completedScenarios,
-                      max: maxScenarios,
+                      max: maxScenarios ?? "—",
                     })}
                   </div>
                 )}
@@ -220,7 +228,7 @@ export default function SimulationCompletePage() {
                   {t("simComplete.continueSimulation")}
                 </button>
                 <div className="p-3.5 rounded border border-amber-900/50 bg-amber-950/20 text-amber-300/90 text-xs sm:text-sm leading-relaxed">
-                  {t("simComplete.postTestLockedNotice", { max: maxScenarios })}
+                  {t("simComplete.postTestLockedNotice", { max: maxScenarios ?? "—" })}
                 </div>
                 <button
                   disabled

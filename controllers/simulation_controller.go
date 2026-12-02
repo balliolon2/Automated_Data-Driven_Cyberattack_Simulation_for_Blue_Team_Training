@@ -632,23 +632,21 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 			"error":                   "No skill profile found. Please complete the pre-test first.",
 			"code":                    "SIM_NO_SKILL_PROFILE",
 			"needs_training":          true,
+			"completed_scenarios":     0,
+			"max_scenarios":           services.ResolveEffectiveMaxScenarios(),
 			"post_test_eligible":      false,
 			"post_test_unlock_reason": "",
 		})
 		return
 	}
 
-	// Count completed scenarios
-	var completedCount int64
-	sc.DB.Model(&models.SimulationSession{}).
-		Where("user_id = ? AND status = 'completed'", userID).
-		Count(&completedCount)
+	completedCount := sc.countCompletedScenarios(userID)
 
 	completedTheoryDomains, completedSubtopics, theoryCompleted, _ := sc.getUserTheoryProgressSummary(userID)
 
 	c.JSON(http.StatusOK, buildSimulationStatusResponse(
 		profiles,
-		int(completedCount),
+		completedCount,
 		theoryCompleted,
 		completedTheoryDomains,
 		completedSubtopics,

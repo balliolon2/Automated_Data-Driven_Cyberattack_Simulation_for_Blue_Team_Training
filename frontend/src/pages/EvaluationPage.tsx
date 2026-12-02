@@ -5,6 +5,7 @@ import { AlertTriangle, BookOpen, CheckCircle, ShieldAlert, Award, PlayCircle, L
 import DomainBreakdown from "../components/DomainBreakdown";
 import PreTestLevelUpCallout from "../components/PreTestLevelUpCallout";
 import QuestionnairePromptBanner from "../components/QuestionnairePromptBanner";
+import ScenarioProgress from "../components/ScenarioProgress";
 import type { QuestionnaireStatusResponse } from "../lib/questionnaire";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError } from "../i18n/format.ts";
@@ -153,7 +154,7 @@ export default function EvaluationPage() {
     : undefined;
   const preToPostDelta = examHistory?.latest_pre_to_post_delta ?? null;
   const completedScenarios = statusPayload.completed_scenarios ?? 0;
-  const maxScenarios = statusPayload.max_scenarios ?? 15;
+  const maxScenarios = statusPayload.max_scenarios ?? null;
   const eligibility = resolvePostTestEligibility({
     ...statusPayload,
     all_domains_passed:
@@ -190,6 +191,17 @@ export default function EvaluationPage() {
               ? t("evaluation.domainsBelowThreshold", { count: failedDomains.length })
               : t("evaluation.allDomainsPassed")}
           </p>
+          <div className="w-full border-t border-graphite-800/80 pt-4 text-left">
+            <ScenarioProgress
+              variant="card"
+              mode="completed"
+              completedScenarios={completedScenarios}
+              maxScenarios={maxScenarios}
+              postTestEligible={eligibility.eligible}
+              unlockedByMastery={eligibility.unlockedByMastery}
+              unlockedByCap={eligibility.unlockedByCap}
+            />
+          </div>
         </div>
 
         {/* Right Side: Detailed Breakdown List */}
@@ -219,7 +231,7 @@ export default function EvaluationPage() {
                   <strong className="text-white">{t("evaluation.capUnlockedLabel")}</strong>{" "}
                   {t("evaluation.capUnlockedNotice", {
                     completed: completedScenarios,
-                    max: maxScenarios,
+                    max: maxScenarios ?? "—",
                   })}
                 </span>
               </li>
@@ -303,10 +315,9 @@ export default function EvaluationPage() {
                 className="px-5 py-2.5 bg-white text-black font-semibold text-sm rounded-md hover:bg-white/90 transition-all duration-200 flex items-center gap-2 cursor-pointer"
               >
                 <PlayCircle className="w-4 h-4" />
-                {t("evaluation.startRecommendedScenarios", {
-                  completed: completedScenarios,
-                  max: maxScenarios,
-                })}
+                {completedScenarios > 0
+                  ? t("evaluation.continueRecommendedScenarios")
+                  : t("evaluation.startRecommendedScenarios")}
               </button>
             )
           ) : ctaMode === "start_post_test" ? (
