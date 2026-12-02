@@ -89,6 +89,10 @@ jobs:
           python scripts/load_theory_to_db.py --validate-only --require-all-th
           python scripts/test_theory_seeding.py
 
+      - name: Multi-Level Cited Question Banks Gate (Issue #108)
+        run: |
+          python scripts/validate_question_banks.py
+
   integration-test:
     name: Database & Exam Test Harness
     needs: lint-and-audit

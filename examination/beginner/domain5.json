@@ -1,0 +1,992 @@
+[
+  {
+    "source_question_key": "beginner:domain5:001",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "A caller claiming to be a scholarship officer asks you to add their personal chat account and send clear photos of both sides of your national ID card, including the laser code on the back, to receive a grant today. What is the safest response?",
+    "options": {
+      "A": "Refuse to send any ID photos over personal chat and verify the scholarship directly through your school's official office or published phone number.",
+      "B": "Send only the back of the national ID card so they can verify the laser code without seeing your photo.",
+      "C": "Send both sides of the ID card immediately so you do not miss the scholarship deadline.",
+      "D": "Ask the caller to send a selfie first, and then share your national ID card if they look trustworthy."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Official agencies and schools do not collect sensitive national ID photos and laser codes through personal chat accounts; verifying through an independent official contact prevents identity theft. Option B is incorrect because the laser code on the back of a national ID card is sensitive verification data that scammers misuse to open accounts or bypass identity checks. Option C is incorrect because urgency is a classic social engineering tactic designed to rush victims into handing over personal documents. Option D is incorrect because scammers easily use stolen photos or fake profiles to appear trustworthy.",
+    "translations": {
+      "th": {
+        "question_text": "มีคนโทรมาอ้างว่าเป็นเจ้าหน้าที่ทุนการศึกษา ขอให้คุณแอดแชทส่วนตัวแล้วส่งรูปบัตรประชาชนทั้งด้านหน้าและด้านหลัง รวมถึงรหัสหลังบัตร (Laser Code) เพื่อรับเงินทุนวันนี้ วิธีตอบสนองที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "ปฏิเสธการส่งรูปบัตรประชาชนผ่านแชทส่วนตัว และตรวจสอบข้อมูลทุนผ่านสำนักงานหรือเบอร์โทรศัพท์ทางการของโรงเรียนโดยตรง",
+          "B": "ส่งเฉพาะรูปด้านหลังบัตรประชาชนเพื่อให้ตรวจสอบรหัสหลังบัตรโดยไม่เห็นรูปหน้าของเรา",
+          "C": "รีบส่งรูปบัตรประชาชนทั้งสองด้านทันทีเพื่อไม่ให้พลาดกำหนดรับทุน",
+          "D": "ขอให้ผู้โทรส่งรูปเซลฟี่มาก่อน หากดูน่าเชื่อถือจึงค่อยส่งรูปบัตรประชาชนให้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. หน่วยงานและโรงเรียนจะไม่ขอรูปบัตรประชาชนหรือรหัสหลังบัตรผ่านแชทส่วนตัว การตรวจสอบผ่านช่องทางทางการโดยตรงช่วยป้องกันการสวมรอยขโมยตัวตน (Identity Theft) ตัวเลือก B ไม่ถูกต้อง เพราะรหัสหลังบัตรประชาชนเป็นข้อมูลยืนยันตัวตนที่สำคัญซึ่งมิจฉาชีพนำไปใช้เปิดบัญชีหรือทำธุรกรรมแอบอ้างได้ ตัวเลือก C ไม่ถูกต้อง เพราะการเร่งเวลาเป็นกลลวงทางจิตวิทยา (Social Engineering) ที่ใช้กดดันให้เหยื่อรีบส่งข้อมูล ตัวเลือก D ไม่ถูกต้อง เพราะมิจฉาชีพสามารถใช้รูปถ่ายของคนอื่นหรือโปรไฟล์ปลอมเพื่อสร้างความน่าเชื่อถือได้ง่าย"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:002",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Overview",
+    "source_url": "https://www.cisa.gov/secure-our-world",
+    "question_text": "Before boarding an international flight, a student wants to post a photo of their airline boarding pass on social media. Why should they avoid sharing this photo?",
+    "options": {
+      "A": "Airlines automatically cancel tickets whenever a boarding pass is photographed.",
+      "B": "The barcode and booking reference can expose personal travel details and let strangers access or modify the flight reservation.",
+      "C": "Posting a boarding pass uses too much mobile data at the airport.",
+      "D": "Airport Wi-Fi blocks all social media uploads that contain barcodes."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. A boarding pass barcode and booking code (PNR) contain personal information such as full name, frequent-flyer number, and itinerary, which attackers can decode to view or tamper with the booking. Option A is incorrect because airlines do not automatically cancel tickets just for taking a photo. Option C is incorrect because mobile data usage is not the privacy risk here. Option D is incorrect because airport Wi-Fi does not filter social media photos for barcodes.",
+    "translations": {
+      "th": {
+        "question_text": "ก่อนขึ้นเครื่องบินไปต่างประเทศ นักเรียนคนหนึ่งอยากถ่ายรูปบอร์ดดิ้งพาส (Boarding Pass) โพสต์ลงโซเชียลมีเดีย เหตุใดจึงควรหลีกเลี่ยงการโพสต์รูปนี้?",
+        "options": {
+          "A": "สายการบินจะยกเลิกตั๋วโดยอัตโนมัติทุกครั้งที่มีการถ่ายรูปบอร์ดดิ้งพาส",
+          "B": "บาร์โค้ดและรหัสการจอง (Booking Reference) อาจเปิดเผยข้อมูลส่วนตัวและทำให้คนแปลกหน้าเข้าถึงหรือแก้ไขการจองเที่ยวบินได้",
+          "C": "การโพสต์รูปบอร์ดดิ้งพาสทำให้เปลืองอินเทอร์เน็ตมือถือมากเกินไปที่สนามบิน",
+          "D": "Wi-Fi ของสนามบินจะบล็อกการอัปโหลดรูปภาพที่มีบาร์โค้ดทั้งหมด"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. บาร์โค้ดและรหัสการจองบนบอร์ดดิ้งพาสมีข้อมูลส่วนบุคคล เช่น ชื่อ-นามสกุล และรายละเอียดเที่ยวบิน ซึ่งผู้ไม่หวังดีสามารถสแกนเพื่อดึงข้อมูลหรือเข้าไปเปลี่ยนแปลงการจองได้ ตัวเลือก A ไม่ถูกต้อง เพราะสายการบินไม่ได้ยกเลิกตั๋วอัตโนมัติเมื่อถ่ายรูป ตัวเลือก C ไม่ถูกต้อง เพราะประเด็นสำคัญคือความเสี่ยงด้านความเป็นส่วนตัวไม่ใช่ปริมาณอินเทอร์เน็ต ตัวเลือก D ไม่ถูกต้อง เพราะ Wi-Fi สนามบินไม่ได้กรองหรือบล็อกรูปบาร์โค้ด"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:003",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber",
+    "question_text": "You install a free calculator app on your phone, and upon opening it, it asks for permission to read your SMS messages, access your contact list, and record audio. What is the best action to take?",
+    "options": {
+      "A": "Grant all permissions so the app opens faster without showing pop-ups.",
+      "B": "Allow SMS access only, since calculators sometimes send text notifications.",
+      "C": "Deny the unnecessary permissions and uninstall the app, choosing a reputable alternative instead.",
+      "D": "Restart your phone and tap Allow all permissions after the reboot."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. A basic calculator has no legitimate reason to access SMS, contacts, or the microphone; excessive permission requests are a major red flag for spyware or data harvesting, so denying them and uninstalling the app protects your privacy. Option A is incorrect because blindly granting permissions exposes private messages and contacts. Option B is incorrect because reading SMS could let a malicious app steal banking OTP codes. Option D is incorrect because rebooting does not make an untrustworthy app safe to grant permissions to.",
+    "translations": {
+      "th": {
+        "question_text": "คุณติดตั้งแอปเครื่องคิดเลขฟรีลงบนมือถือ แต่เมื่อเปิดใช้งาน แอปกลับขอสิทธิ์อ่านข้อความ SMS เข้าถึงรายชื่อผู้ติดต่อ และบันทึกเสียงไมโครโฟน คุณควรทำอย่างไรจึงจะดีที่สุด?",
+        "options": {
+          "A": "กดอนุญาตสิทธิ์ทั้งหมดเพื่อให้แอปเปิดใช้งานได้เร็วขึ้นโดยไม่มีหน้าต่างเด้งเตือน",
+          "B": "อนุญาตเฉพาะสิทธิ์อ่าน SMS เพราะแอปเครื่องคิดเลขอาจต้องส่งข้อความแจ้งเตือน",
+          "C": "ปฏิเสธสิทธิ์ที่ไม่จำเป็นทั้งหมดและถอนการติดตั้งแอปนั้น แล้วเลือกใช้แอปที่น่าเชื่อถือแทน",
+          "D": "รีสตาร์ตมือถือหนึ่งครั้งแล้วค่อยกดอนุญาตสิทธิ์ทั้งหมดหลังเปิดเครื่องใหม่"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. แอปเครื่องคิดเลขทั่วไปไม่มีความจำเป็นต้องเข้าถึง SMS รายชื่อผู้ติดต่อ หรือไมโครโฟน การขอสิทธิ์เกินจำเป็นเป็นสัญญาณเตือนของแอปเก็บข้อมูลหรือสปายแวร์ จึงควรปฏิเสธและถอนการติดตั้ง ตัวเลือก A ไม่ถูกต้อง เพราะการกดอนุญาตทั้งหมดจะเปิดเผยข้อความส่วนตัวและรายชื่อผู้ติดต่อ ตัวเลือก B ไม่ถูกต้อง เพราะสิทธิ์อ่าน SMS อาจทำให้แอปอันตรายแอบขโมยรหัส OTP จากธนาคารได้ ตัวเลือก D ไม่ถูกต้อง เพราะการรีสตาร์ตไม่ได้ทำให้แอปที่ไม่น่าเชื่อถือปลอดภัยขึ้น"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:004",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "Under personal data protection principles such as Thailand's PDPA, why should you read the consent notice before entering an online lucky draw that asks for your phone number, home address, and birthdate?",
+    "options": {
+      "A": "Because consent notices are only used to speed up website loading times.",
+      "B": "Because checking the consent box automatically guarantees you will win a prize.",
+      "C": "Because personal data laws only apply to bank account numbers, not phone numbers or addresses.",
+      "D": "To understand how your personal data will be used or shared with third parties, and to decide whether you want to opt out of marketing or skip the form."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Personal data protection principles give individuals the right to know why their data is collected, who it may be shared with, and how to refuse unnecessary marketing or withhold consent. Option A is incorrect because consent notices explain privacy rights and data use, not site performance. Option B is incorrect because granting consent does not guarantee winning anything. Option C is incorrect because names, phone numbers, home addresses, and birthdates are all personal data protected under PDPA.",
+    "translations": {
+      "th": {
+        "question_text": "ตามหลักการคุ้มครองข้อมูลส่วนบุคคล เช่น พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล (PDPA) ของไทย เหตุใดคุณจึงควรอ่านข้อความขอความยินยอม (Consent Notice) ก่อนกรอกเบอร์โทร ที่อยู่บ้าน และวันเกิดเพื่อร่วมกิจกรรมชิงโชคออนไลน์?",
+        "options": {
+          "A": "เพราะข้อความขอความยินยอมมีไว้ช่วยให้เว็บไซต์โหลดเร็วขึ้นเท่านั้น",
+          "B": "เพราะการกดยินยอมจะช่วยรับประกันว่าคุณจะได้รับรางวัลแน่นอน",
+          "C": "เพราะกฎหมายคุ้มครองข้อมูลส่วนบุคคลคุ้มครองเฉพาะเลขบัญชีธนาคาร ไม่รวมเบอร์โทรหรือที่อยู่",
+          "D": "เพื่อให้รู้ว่าข้อมูลส่วนตัวของคุณจะถูกนำไปใช้อย่างไรหรือส่งต่อให้บุคคลภายนอกหรือไม่ และตัดสินใจปฏิเสธการตลาดหรือไม่กรอกฟอร์มได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. หลักการของ PDPA ให้สิทธิเจ้าของข้อมูลรับทราบวัตถุประสงค์การเก็บข้อมูล การส่งต่อให้บุคคลที่สาม และสามารถเลือกไม่ยินยอมรับข่าวสารการตลาดหรือเลือกไม่ให้ข้อมูลได้ ตัวเลือก A ไม่ถูกต้อง เพราะข้อความขอความยินยอมเกี่ยวข้องกับสิทธิความเป็นส่วนตัว ไม่ใช่ความเร็วเว็บ ตัวเลือก B ไม่ถูกต้อง เพราะการกดยินยอมไม่ได้รับประกันว่าจะถูกรางวัล ตัวเลือก C ไม่ถูกต้อง เพราะชื่อ เบอร์โทร ที่อยู่ และวันเกิดล้วนเป็นข้อมูลส่วนบุคคลที่ได้รับความคุ้มครองตาม PDPA"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:005",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Cyber Essentials",
+    "source_url": "https://www.cisa.gov/resources-tools/resources/cyber-essentials",
+    "question_text": "Your school's Acceptable Use Policy (AUP) forbids installing unapproved software or using free proxy tools to bypass web filters on school computers. What is the main reason for this policy?",
+    "options": {
+      "A": "To protect the school network and all students' data from malware, unsafe websites, and unauthorized monitoring.",
+      "B": "To stop students from saving homework files to their own folders.",
+      "C": "To make sure school computers run slower during exams.",
+      "D": "To replace the need for antivirus software and software updates."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. An Acceptable Use Policy defines safe rules for shared devices and networks so unapproved software or untrusted proxies do not introduce malware or intercept school traffic. Option B is incorrect because an AUP supports safe academic work rather than blocking homework storage. Option C is incorrect because security policies are meant to protect systems, not slow them down. Option D is incorrect because policies work alongside technical safeguards like antivirus and updates, not instead of them.",
+    "translations": {
+      "th": {
+        "question_text": "นโยบายการใช้งานที่เหมาะสม (Acceptable Use Policy หรือ AUP) ของโรงเรียนห้ามติดตั้งโปรแกรมที่ไม่ได้รับอนุญาต หรือใช้เครื่องมือ Proxy ฟรีเพื่อข้ามระบบกรองเว็บไซต์บนคอมพิวเตอร์โรงเรียน เหตุผลหลักของนโยบายนี้คืออะไร?",
+        "options": {
+          "A": "เพื่อปกป้องเครือข่ายโรงเรียนและข้อมูลของนักเรียนทุกคนจากมัลแวร์ เว็บไซต์อันตราย และการแอบดักจับข้อมูล",
+          "B": "เพื่อป้องกันไม่ให้นักเรียนบันทึกไฟล์การบ้านลงในโฟลเดอร์ของตนเอง",
+          "C": "เพื่อให้คอมพิวเตอร์โรงเรียนทำงานช้าลงในช่วงสอบ",
+          "D": "เพื่อใช้แทนโปรแกรมแอนติไวรัสและการอัปเดตซอฟต์แวร์ทั้งหมด"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. นโยบาย AUP กำหนดกติกาการใช้งานอุปกรณ์และเครือข่ายส่วนกลางอย่างปลอดภัย เพื่อไม่ให้โปรแกรมไม่น่าเชื่อถือหรือ Proxy ฟรีนำมัลแวร์เข้ามาหรือแอบดักข้อมูลในเครือข่าย ตัวเลือก B ไม่ถูกต้อง เพราะ AUP มีไว้ช่วยให้การเรียนปลอดภัย ไม่ได้ห้ามเก็บไฟล์การบ้าน ตัวเลือก C ไม่ถูกต้อง เพราะนโยบายความปลอดภัยไม่ได้มีไว้ทำให้เครื่องช้า ตัวเลือก D ไม่ถูกต้อง เพราะนโยบายต้องใช้ควบคู่กับเครื่องมือทางเทคนิคอย่างแอนติไวรัสและการอัปเดต ไม่ใช่ใช้แทนกัน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:006",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber",
+    "question_text": "You plan to sell your old smartphone to a secondhand shop. Which steps should you complete before handing over the device?",
+    "options": {
+      "A": "Delete your photo gallery manually and leave your cloud account signed in so the buyer can test the app store.",
+      "B": "Back up your data, sign out of all cloud and banking accounts, remove the SIM and memory cards, and perform a full factory reset.",
+      "C": "Turn off the screen lock PIN and uninstall only your messaging apps.",
+      "D": "Let the battery drain completely so the buyer cannot view your old files."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Backing up first, signing out of cloud/banking accounts (including Find My Device locks), removing SIM/SD cards, and running a full factory reset ensures the buyer cannot access your personal data or accounts. Option A is incorrect because manual deletion leaves behind cached data, apps, and active cloud access. Option C is incorrect because removing the PIN while leaving accounts signed in exposes everything else on the phone. Option D is incorrect because recharging the phone immediately restores access to all stored data.",
+    "translations": {
+      "th": {
+        "question_text": "คุณวางแผนจะขายสมาร์ตโฟนเครื่องเก่าให้ร้านมือสอง คุณควรทำขั้นตอนใดให้ครบถ้วนก่อนส่งมอบเครื่อง?",
+        "options": {
+          "A": "ลบรูปในแกลเลอรีด้วยตนเอง แล้วเปิดบัญชีคลาวด์ค้างไว้เพื่อให้ผู้ซื้อลองเข้า App Store ได้",
+          "B": "สำรองข้อมูลที่จำเป็น ออกจากระบบบัญชีคลาวด์และแอปธนาคารทั้งหมด ถอดซิมการ์ดและเมมโมรีการ์ดออก แล้วรีเซ็ตเครื่องเป็นค่าเริ่มต้นจากโรงงาน (Factory Reset)",
+          "C": "ปิดรหัสล็อกหน้าจอและลบเฉพาะแอปแชทออกก็พอ",
+          "D": "ปล่อยให้แบตเตอรี่หมดเกลี้ยงเพื่อให้ผู้ซื้อเปิดดูไฟล์เก่าไม่ได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การสำรองข้อมูล ออกจากระบบทุกบัญชี ถอดซิมและการ์ดความจำ แล้วทำ Factory Reset จะช่วยล้างข้อมูลส่วนบุคคลและป้องกันไม่ให้ผู้ซื้อเข้าถึงบัญชีของคุณได้ ตัวเลือก A ไม่ถูกต้อง เพราะการลบทีละรูปยังเหลือข้อมูลแคช แอป และบัญชีที่ล็อกอินค้างอยู่ ตัวเลือก C ไม่ถูกต้อง เพราะการปิดรหัสล็อกหน้าจอโดยไม่ล้างเครื่องจะเปิดเผยข้อมูลอื่นๆ ทั้งหมด ตัวเลือก D ไม่ถูกต้อง เพราะเมื่อชาร์จแบตใหม่ข้อมูลทั้งหมดก็ยังอยู่เหมือนเดิม"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:007",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "A student realizes they accidentally transferred money to an online shopping scammer and sees a social media ad offering a paid 'cyber recovery agent' who promises to get the money back within an hour. What should the student do?",
+    "options": {
+      "A": "Pay the recovery agent a small upfront fee so they can hack the scammer's account.",
+      "B": "Delete all chat logs and transfer slips so no one finds out about the mistake.",
+      "C": "Save all evidence (chat logs, transfer slips, account numbers), call the bank's official fraud hotline immediately, and report the case to official authorities such as the cyber police or ThaiCERT/NCSA channels.",
+      "D": "Post the student's own bank account number publicly online to warn other shoppers."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Preserving evidence, immediately alerting the bank's official fraud hotline to freeze the recipient account, and filing an official report with authorities is the legitimate recovery path; 'recovery agents' on social media are secondary scams. Option A is incorrect because paid online recovery agents are almost always follow-up scams targeting victims a second time. Option B is incorrect because deleting chat logs and slips destroys the evidence needed by banks and police. Option D is incorrect because publishing your own banking details publicly creates additional privacy and fraud risks.",
+    "translations": {
+      "th": {
+        "question_text": "นักเรียนเพิ่งรู้ตัวว่าเผลอโอนเงินให้มิจฉาชีพร้านค้าออนไลน์ และเห็นโฆษณาบนโซเชียลอ้างว่าเป็น 'ตัวแทนกู้เงินคืน' ที่รับจ้างตามเงินคืนภายใน 1 ชั่วโมงหากจ่ายค่าดำเนินการ นักเรียนควรทำอย่างไร?",
+        "options": {
+          "A": "โอนค่าดำเนินการเล็กน้อยให้ตัวแทนกู้เงินคืนเพื่อให้เขาแฮกบัญชีมิจฉาชีพ",
+          "B": "ลบประวัติแชทและสลิปโอนเงินทั้งหมดเพื่อไม่ให้ใครรู้ว่าเราพลาด",
+          "C": "เก็บหลักฐานทั้งหมด (แชท สลิป เลขบัญชีคนร้าย) รีบโทรแจ้งสายด่วนแจ้งเหตุของธนาคารทันที และแจ้งความผ่านช่องทางทางการ เช่น ตำรวจไซเบอร์ หรือช่องทางแจ้งเหตุของ ThaiCERT/NCSA",
+          "D": "โพสต์เลขบัญชีธนาคารของตนเองลงสาธารณะเพื่อเตือนภัยผู้ซื้อรายอื่น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การเก็บหลักฐานครบถ้วน รีบติดต่อสายด่วนธนาคารเพื่ออายัดบัญชีปลายทาง และแจ้งเหตุกับหน่วยงานทางการคือวิธีที่ถูกต้อง ส่วนโฆษณารับจ้างตามเงินคืนมักเป็นมิจฉาชีพซ้ำซ้อน ตัวเลือก A ไม่ถูกต้อง เพราะตัวแทนรับจ้างกู้เงินบนโซเชียลมักหลอกเอาเงินเหยื่อซ้ำอีกครั้ง ตัวเลือก B ไม่ถูกต้อง เพราะการลบแชทและสลิปจะทำลายหลักฐานสำคัญในการดำเนินคดี ตัวเลือก D ไม่ถูกต้อง เพราะการเปิดเผยข้อมูลบัญชีของตนเองต่อสาธารณะเพิ่มความเสี่ยงด้านความเป็นส่วนตัวและการถูกหลอกลวง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:008",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Overview",
+    "source_url": "https://www.cisa.gov/secure-our-world",
+    "question_text": "Which social media privacy adjustment best reduces the risk of strangers tracking a high school student's daily routine and home address?",
+    "options": {
+      "A": "Keep the profile set to Public so anyone can message you quickly.",
+      "B": "Add your home address and daily class schedule to your profile bio.",
+      "C": "Accept all follow requests from unknown accounts to grow your follower count.",
+      "D": "Set personal posts to Friends/Approved Followers only, disable automatic location tagging, and review who can view your profile details."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Limiting posts to approved friends, disabling geotagging, and restricting profile visibility prevent strangers from piecing together your home location and daily habits. Option A is incorrect because a public profile makes personal photos and updates accessible to anyone online. Option B is incorrect because posting your address and schedule directly endangers physical safety. Option C is incorrect because accepting strangers bypasses privacy controls meant to limit who sees your posts.",
+    "translations": {
+      "th": {
+        "question_text": "การตั้งค่าความเป็นส่วนตัวบนโซเชียลมีเดียข้อใดช่วยลดความเสี่ยงไม่ให้คนแปลกหน้าติดตามกิจวัตรประจำวันและที่อยู่บ้านของนักเรียนได้ดีที่สุด?",
+        "options": {
+          "A": "เปิดโปรไฟล์เป็นสาธารณะ (Public) เพื่อให้ทุกคนส่งข้อความหาได้สะดวก",
+          "B": "ใส่ที่อยู่บ้านและตารางเรียนประจำวันไว้ในหน้าประวัติโปรไฟล์",
+          "C": "กดรับคำขอติดตามจากบัญชีที่ไม่รู้จักทั้งหมดเพื่อเพิ่มยอดผู้ติดตาม",
+          "D": "ตั้งค่าโพสต์ส่วนตัวให้เห็นเฉพาะเพื่อนหรือผู้ติดตามที่อนุมัติ ปิดการแท็กตำแหน่งอัตโนมัติ (Location Tagging) และตรวจสอบว่าใครเห็นข้อมูลโปรไฟล์ได้บ้าง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การจำกัดผู้เห็นโพสต์เฉพาะคนที่รู้จัก ปิดการระบุพิกัดอัตโนมัติ และตรวจสอบสิทธิ์การมองเห็นโปรไฟล์ ช่วยป้องกันไม่ให้คนแปลกหน้าปะติดปะต่อที่อยู่และกิจวัตรประจำวันได้ ตัวเลือก A ไม่ถูกต้อง เพราะการเปิดสาธารณะทำให้ใครก็ได้เข้าถึงรูปและข้อมูลส่วนตัว ตัวเลือก B ไม่ถูกต้อง เพราะการเปิดเผยที่อยู่และตารางเรียนเสี่ยงต่อความปลอดภัยทางกายภาพ ตัวเลือก C ไม่ถูกต้อง เพราะการรับคนแปลกหน้าเข้ามาทำให้การตั้งค่าความเป็นส่วนตัวหมดความหมาย"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:009",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "A student wants a paid video-editing program for a school project and finds a website offering a free 'cracked' version if they disable their antivirus during installation. Why should the student avoid this download?",
+    "options": {
+      "A": "Pirated software violates copyright law and frequently hides malware such as password stealers or ransomware, especially when instructions tell you to disable antivirus.",
+      "B": "Cracked software always deletes the computer's operating system immediately upon download.",
+      "C": "Free open-source editors are illegal to use for school assignments.",
+      "D": "Disabling antivirus during installation makes the video export slower."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Using cracked software infringes copyright and is one of the most common ways attackers distribute info-stealers and ransomware; telling users to disable antivirus is a clear warning sign of hidden malware. Option B is incorrect because malware typically runs silently to steal passwords or encrypt files rather than immediately deleting the OS. Option C is incorrect because legitimate free and open-source software is completely legal and safe when downloaded from official sources. Option D is incorrect because the real danger of disabling antivirus is exposing the device to infection, not export speed.",
+    "translations": {
+      "th": {
+        "question_text": "นักเรียนอยากใช้โปรแกรมตัดต่อวิดีโอแบบเสียเงินสำหรับทำโครงงาน และเจอเว็บไซต์แจกไฟล์ 'แคร็ก' (Cracked) ฟรีโดยมีเงื่อนไขให้ปิดโปรแกรมแอนติไวรัสก่อนติดตั้ง เหตุใดจึงควรหลีกเลี่ยงการดาวน์โหลดนี้?",
+        "options": {
+          "A": "ซอฟต์แวร์ละเมิดลิขสิทธิ์ผิดกฎหมายและมักแฝงมัลแวร์ เช่น ตัวขโมยรหัสผ่านหรือแรนซัมแวร์ โดยเฉพาะเมื่อมีคำสั่งให้ปิดแอนติไวรัส",
+          "B": "โปรแกรมแคร็กจะลบระบบปฏิบัติการของคอมพิวเตอร์ทิ้งทันทีที่ดาวน์โหลดเสร็จเสมอ",
+          "C": "โปรแกรมตัดต่อแบบโอเพนซอร์สฟรีถือว่าผิดกฎหมายหากนำมาใช้ทำโครงงานโรงเรียน",
+          "D": "การปิดแอนติไวรัสระหว่างติดตั้งจะทำให้การเรนเดอร์วิดีโอช้าลง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การใช้โปรแกรมแคร็กเป็นการละเมิดลิขสิทธิ์และเป็นช่องทางยอดนิยมที่คนร้ายใช้แฝงมัลแวร์ขโมยข้อมูลหรือเรียกค่าไถ่ โดยเฉพาะเมื่อหลอกให้ผู้ใช้ปิดแอนติไวรัส ตัวเลือก B ไม่ถูกต้อง เพราะมัลแวร์มักแอบทำงานเงียบๆ เพื่อขโมยรหัสผ่านหรือล็อกไฟล์มากกว่าจะลบระบบปฏิบัติการทันที ตัวเลือก C ไม่ถูกต้อง เพราะซอฟต์แวร์ฟรีหรือโอเพนซอร์สจากแหล่งทางการใช้งานได้ถูกกฎหมาย ตัวเลือก D ไม่ถูกต้อง เพราะความเสี่ยงที่แท้จริงคือการติดมัลแวร์ ไม่ใช่ความเร็วในการส่งออกวิดีโอ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:010",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "While selling a secondhand textbook online, a 'buyer' says they sent payment by mistake to a business account and asks you to read out the 6-digit OTP code that just arrived on your phone so they can cancel the transfer. What should you do?",
+    "options": {
+      "A": "Read out the OTP quickly so the buyer gets their money back.",
+      "B": "Never share the OTP code; end the conversation because an OTP is meant only for you to authorize your own account actions.",
+      "C": "Share only the first three digits of the OTP to prove you are honest.",
+      "D": "Send a screenshot of the SMS message instead of typing the digits."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. One-time passwords (OTPs) authorize sensitive actions like password resets or money transfers; scammers trigger an OTP on your account and trick you into reading it back to hijack your account or funds. Option A is incorrect because giving away the OTP completes the attacker's unauthorized action. Option C is incorrect because partial codes should still never be disclosed and engage the scammer further. Option D is incorrect because a screenshot reveals the entire OTP just like typing it.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะที่คุณกำลังขายหนังสือเรียนมือสองออนไลน์ 'ผู้ซื้อ' อ้างว่าโอนเงินผิดไปเข้าบัญชีธุรกิจ และขอให้คุณอ่านรหัส OTP 6 หลักที่เพิ่งส่งเข้ามือถือของคุณเพื่อใช้ยกเลิกรายการ คุณควรทำอย่างไร?",
+        "options": {
+          "A": "รีบอ่านรหัส OTP ให้ผู้ซื้อเพื่อให้เขาได้เงินคืน",
+          "B": "ห้ามบอกรหัส OTP เด็ดขาด และยุติการสนทนา เพราะรหัส OTP มีไว้ให้เจ้าของบัญชียืนยันการทำรายการด้วยตนเองเท่านั้น",
+          "C": "บอกเฉพาะตัวเลข 3 หลักแรกเพื่อยืนยันความบริสุทธิ์ใจ",
+          "D": "ส่งภาพแคปหน้าจอข้อความ SMS แทนการพิมพ์ตัวเลข"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. รหัส OTP ใช้ยืนยันธุรกรรมสำคัญ เช่น การโอนเงินหรือเปลี่ยนรหัสผ่าน มิจฉาชีพมักกดทำรายการแล้วหลอกให้เหยื่อบอกรหัสเพื่อยึดบัญชีหรือดูดเงิน ตัวเลือก A ไม่ถูกต้อง เพราะการบอกรหัส OTP จะทำให้คนร้ายทำรายการสำเร็จทันที ตัวเลือก C ไม่ถูกต้อง เพราะไม่ควรเปิดเผยรหัสแม้แต่บางส่วนและไม่ควรโต้ตอบกับมิจฉาชีพ ตัวเลือก D ไม่ถูกต้อง เพราะภาพแคปหน้าจอก็เปิดเผยรหัส OTP ทั้งหมดเช่นเดียวกับการพิมพ์"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:011",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Overview",
+    "source_url": "https://www.cisa.gov/secure-our-world",
+    "question_text": "You receive a sudden message from an account using your homeroom teacher's profile photo asking you to buy digital gift cards urgently for a school guest and send the redemption codes right away. What is the safest step?",
+    "options": {
+      "A": "Buy the gift cards right away because the message uses your teacher's real name and photo.",
+      "B": "Reply to the same chat asking 'Are you really my teacher?' and trust their answer.",
+      "C": "Do not buy the gift cards; verify the request using a separate trusted channel, such as speaking to the teacher in person or calling the school's official phone number.",
+      "D": "Ask your classmates to split the cost of the gift cards so no one loses too much money."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Attackers often hijack or impersonate authority figures' accounts to demand untraceable gift cards; verifying out-of-band through an official school channel or in person confirms whether the request is real. Option A is incorrect because profile photos and display names are easily copied by impersonators. Option B is incorrect because an attacker controlling the chat will simply reply 'Yes.' Option D is incorrect because involving classmates only spreads the financial loss to more victims.",
+    "translations": {
+      "th": {
+        "question_text": "คุณได้รับข้อความด่วนจากบัญชีที่ใช้รูปโปรไฟล์ของครูประจำชั้น ขอให้ช่วยซื้อบัตรของขวัญดิจิทัล (Gift Card) ให้แขกของโรงเรียนและส่งรหัสบัตรให้ทันที ขั้นตอนใดปลอดภัยที่สุด?",
+        "options": {
+          "A": "รีบซื้อบัตรของขวัญให้ทันทีเพราะบัญชีนั้นใช้ชื่อและรูปจริงของครู",
+          "B": "พิมพ์ถามกลับในแชทเดิมว่า 'ใช่ครูตัวจริงไหมครับ/คะ' แล้วเชื่อตามคำตอบที่ได้",
+          "C": "ไม่ซื้อบัตรของขวัญ และตรวจสอบคำขอผ่านช่องทางอื่นที่เชื่อถือได้ เช่น เดินไปถามครูด้วยตนเองหรือโทรหาเบอร์ทางการของโรงเรียน",
+          "D": "ชวนเพื่อนในห้องช่วยกันหารค่าบัตรของขวัญเพื่อไม่ให้ใครเสียเงินมากเกินไป"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. คนร้ายมักสวมรอยหรือแฮกบัญชีผู้มีอำนาจเพื่อหลอกให้ซื้อบัตรของขวัญที่ติดตามเงินคืนยาก การตรวจสอบผ่านช่องทางอื่นที่เชื่อถือได้ (Out-of-Band Verification) จะช่วยยืนยันความจริงได้ ตัวเลือก A ไม่ถูกต้อง เพราะชื่อและรูปโปรไฟล์ถูกคัดลอกไปสร้างบัญชีปลอมได้ง่าย ตัวเลือก B ไม่ถูกต้อง เพราะหากคนร้ายคุมบัญชีอยู่ก็ย่อมตอบยืนยันว่าเป็นตัวจริง ตัวเลือก D ไม่ถูกต้อง เพราะจะยิ่งทำให้เพื่อนร่วมห้องตกเป็นเหยื่อเสียเงินเพิ่มขึ้น"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:012",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber",
+    "question_text": "When signing up for a casual gaming forum, the registration form has only username, email, and password marked as required, while home address, phone number, and national ID are optional. Which privacy habit should you follow?",
+    "options": {
+      "A": "Fill in every optional field so the website knows you are a real person.",
+      "B": "Enter your parents' phone number and home address instead of your own.",
+      "C": "Use the exact same password as your email account so registration is faster.",
+      "D": "Practice data minimization by providing only the required fields and leaving unnecessary personal details blank."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Data minimization means sharing only the minimum personal information necessary for a service, which reduces the harm if that website is ever breached or sells user data. Option A is incorrect because filling optional sensitive fields unnecessarily increases your exposure in a data breach. Option B is incorrect because exposing your parents' personal details puts their privacy at risk too. Option C is incorrect because reusing your email password lets attackers take over both accounts if the forum is breached.",
+    "translations": {
+      "th": {
+        "question_text": "เมื่อสมัครสมาชิกเว็บบอร์ดเกมทั่วไป ฟอร์มระบุว่าบังคับกรอกเฉพาะชื่อผู้ใช้ อีเมล และรหัสผ่าน ส่วนที่อยู่บ้าน เบอร์โทร และเลขบัตรประชาชนเป็นช่องไม่บังคับ คุณควรปฏิบัติตามนิสัยด้านความเป็นส่วนตัวข้อใด?",
+        "options": {
+          "A": "กรอกข้อมูลทุกช่องที่ไม่บังคับด้วย เพื่อให้เว็บไซต์รู้ว่าเราเป็นคนจริง",
+          "B": "กรอกเบอร์โทรและที่อยู่บ้านของผู้ปกครองแทนข้อมูลของตนเอง",
+          "C": "ใช้รหัสผ่านเดียวกับบัญชีอีเมลเพื่อให้สมัครได้เร็วขึ้น",
+          "D": "ปฏิบัติตามหลักการให้ข้อมูลเท่าที่จำเป็น (Data Minimization) โดยกรอกเฉพาะช่องที่จำเป็นและเว้นข้อมูลส่วนตัวที่ไม่จำเป็นไว้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. หลักการ Data Minimization คือการให้ข้อมูลส่วนบุคคลเท่าที่จำเป็นต่อการใช้งาน เพื่อลดความเสียหายหากเว็บไซต์ถูกแฮกหรือข้อมูลรั่วไหลในอนาคต ตัวเลือก A ไม่ถูกต้อง เพราะการกรอกข้อมูลอ่อนไหวเพิ่มเติมโดยไม่จำเป็นจะเพิ่มความเสี่ยงเมื่อข้อมูลรั่วไหล ตัวเลือก B ไม่ถูกต้อง เพราะเป็นการนำข้อมูลส่วนตัวของผู้ปกครองไปเสี่ยงแทน ตัวเลือก C ไม่ถูกต้อง เพราะการใช้รหัสผ่านซ้ำกับอีเมลทำให้เสี่ยงถูกยึดทั้งสองบัญชีหากเว็บบอร์ดถูกเจาะระบบ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:013",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "After a school sports day, you took a group photo showing classmates wearing their school uniforms and name tags. What is good digital citizenship before posting the photo publicly?",
+    "options": {
+      "A": "Ask your classmates for permission first and avoid tagging their full names or showing identifying details if anyone prefers privacy.",
+      "B": "Post the photo publicly right away and tell friends they can ask you to delete it next month.",
+      "C": "Tag everyone's full real name, classroom number, and school name in the public caption.",
+      "D": "Upload the photo only if you apply a brightness filter, because filters protect privacy."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Respecting others' privacy by asking consent before sharing their photos and avoiding unnecessary identifying tags is a core part of digital citizenship and personal data respect. Option B is incorrect because once a photo is posted publicly, others can download or reshare it before it is deleted. Option C is incorrect because combining photos with full names, classroom numbers, and school names makes students easy for strangers to locate. Option D is incorrect because visual filters do not hide faces, name tags, or identifying context.",
+    "translations": {
+      "th": {
+        "question_text": "หลังงานกีฬาสีโรงเรียน คุณถ่ายรูปหมู่กับเพื่อนๆ ที่ใส่ชุดนักเรียนและเห็นป้ายชื่อชัดเจน หลักการเป็นพลเมืองดิจิทัลที่ดี (Digital Citizenship) ก่อนโพสต์รูปลงสาธารณะคือข้อใด?",
+        "options": {
+          "A": "ขออนุญาตเพื่อนในรูปก่อนโพสต์ และหลีกเลี่ยงการแท็กชื่อจริงหรือเปิดเผยข้อมูลระบุตัวตนหากมีเพื่อนไม่สะดวกใจ",
+          "B": "โพสต์ลงสาธารณะไปก่อน แล้วค่อยบอกเพื่อนว่ามาขอให้ลบทีหลังได้ในเดือนหน้า",
+          "C": "แท็กชื่อ-นามสกุลจริง เลขห้องเรียน และชื่อโรงเรียนของทุกคนไว้ในแคปชันสาธารณะ",
+          "D": "อัปโหลดได้เลยหากใส่ฟิลเตอร์ปรับแสงสว่าง เพราะฟิลเตอร์ช่วยปกป้องความเป็นส่วนตัวได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การเคารพสิทธิความเป็นส่วนตัวของผู้อื่นด้วยการขอความยินยอมก่อนโพสต์และไม่เปิดเผยข้อมูลระบุตัวตนเกินจำเป็น เป็นพื้นฐานสำคัญของพลเมืองดิจิทัลที่ดี ตัวเลือก B ไม่ถูกต้อง เพราะเมื่อโพสต์ลงสาธารณะแล้ว ผู้อื่นอาจบันทึกหรือแชร์ต่อก่อนที่คุณจะลบ ตัวเลือก C ไม่ถูกต้อง เพราะการใส่ชื่อจริง ห้องเรียน และชื่อโรงเรียนพร้อมรูปถ่ายทำให้คนแปลกหน้าระบุตัวตนและสถานที่ได้ง่าย ตัวเลือก D ไม่ถูกต้อง เพราะฟิลเตอร์ปรับสีไม่ได้ช่วยปกปิดใบหน้าหรือข้อมูลป้ายชื่อ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:014",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Overview",
+    "source_url": "https://www.cisa.gov/secure-our-world",
+    "question_text": "Scammers increasingly use AI voice cloning to mimic a family member's voice in urgent phone calls asking for money. Which family security habit best helps defend against this scam?",
+    "options": {
+      "A": "Always transfer money immediately whenever the caller sounds stressed or crying.",
+      "B": "Agree in advance on a secret family safe word and a rule to hang up and call the family member back on their saved phone number before sending money.",
+      "C": "Share your family's daily routine publicly so everyone knows where each person is.",
+      "D": "Disable caller ID on all family phones so unknown numbers cannot be seen."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. A pre-agreed family safe word combined with hanging up and calling back on a trusted saved number defeats AI voice-cloning and caller-ID spoofing scams. Option A is incorrect because scammers deliberately create panic to stop victims from verifying the call. Option C is incorrect because public routines actually give scammers more details to make their story sound convincing. Option D is incorrect because disabling caller ID does not stop voice-cloning calls and removes helpful call information.",
+    "translations": {
+      "th": {
+        "question_text": "ปัจจุบันมิจฉาชีพใช้เทคโนโลยี AI เลียนเสียง (Voice Cloning) ของคนในครอบครัวแล้วโทรมาขอให้โอนเงินด่วน นิสัยด้านความปลอดภัยในครอบครัวข้อใดช่วยป้องกันกลลวงนี้ได้ดีที่สุด?",
+        "options": {
+          "A": "รีบโอนเงินทันทีทุกครั้งที่ปลายสายฟังดูตื่นตระหนกหรือร้องไห้",
+          "B": "ตกลงรหัสลับประจำครอบครัว (Family Safe Word) ไว้ล่วงหน้า และตั้งกฎให้วางสายแล้วโทรกลับไปที่เบอร์จริงที่บันทึกไว้ก่อนโอนเงินเสมอ",
+          "C": "โพสต์ตารางกิจวัตรของคนในครอบครัวลงสาธารณะเพื่อให้ทุกคนรู้ว่าใครอยู่ที่ไหน",
+          "D": "ปิดการแสดงเบอร์โทรเข้า (Caller ID) ในมือถือทุกคนเพื่อไม่ให้เห็นเบอร์แปลก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การมีรหัสลับประจำครอบครัวและการวางสายเพื่อโทรกลับเบอร์จริงที่บันทึกไว้ ช่วยพิสูจน์ตัวตนและป้องกันการหลอกลวงด้วยเสียง AI ปลอมได้ดีที่สุด ตัวเลือก A ไม่ถูกต้อง เพราะมิจฉาชีพจงใจสร้างความตื่นตระหนกเพื่อไม่ให้เหยื่อมีเวลาตรวจสอบ ตัวเลือก C ไม่ถูกต้อง เพราะการเปิดเผยตารางชีวิตต่อสาธารณะยิ่งช่วยให้คนร้ายแต่งเรื่องได้แนบเนียนขึ้น ตัวเลือก D ไม่ถูกต้อง เพราะการปิด Caller ID ไม่ได้ช่วยป้องกันสายหลอกลวง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:015",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber",
+    "question_text": "You are working on a group assignment in the school library and need to step away to the restroom for five minutes. What is the best physical security habit?",
+    "options": {
+      "A": "Leave the laptop unlocked with your email open so you can resume faster.",
+      "B": "Write your laptop password on a sticky note under the keyboard in case a teammate needs it.",
+      "C": "Lock the screen before stepping away and keep sensitive documents or student ID cards out of sight.",
+      "D": "Turn down the screen brightness to minimum without locking the device."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Locking your screen whenever you step away and practicing a clean-desk habit prevents passersby from reading private messages, modifying files, or photographing sensitive documents. Option A is incorrect because an unlocked device allows anyone nearby to access your accounts in seconds. Option B is incorrect because sticky notes with passwords defeat the purpose of authentication. Option D is incorrect because dimming the screen does not lock the session; anyone can press a key to brighten it.",
+    "translations": {
+      "th": {
+        "question_text": "คุณกำลังทำงานกลุ่มในห้องสมุดโรงเรียนและต้องลุกไปเข้าห้องน้ำประมาณ 5 นาที นิสัยความปลอดภัยทางกายภาพข้อใดเหมาะสมที่สุด?",
+        "options": {
+          "A": "เปิดหน้าจอโน้ตบุ๊กและอีเมลค้างไว้โดยไม่ล็อก เพื่อให้กลับมาทำต่อได้เร็วขึ้น",
+          "B": "จดรหัสผ่านโน้ตบุ๊กใส่กระดาษโพสต์อิตแปะใต้คีย์บอร์ดเผื่อเพื่อนร่วมกลุ่มต้องใช้",
+          "C": "ล็อกหน้าจอก่อนลุกออกไปเสมอ และเก็บเอกสารสำคัญหรือบัตรนักเรียนให้มิดชิด",
+          "D": "ลดความสว่างหน้าจอลงให้ต่ำสุดโดยไม่ต้องล็อกเครื่อง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การล็อกหน้าจอทุกครั้งที่ลุกจากโต๊ะและเก็บเอกสารสำคัญให้เรียบร้อย (Clean Desk Habit) ช่วยป้องกันคนเดินผ่านแอบอ่านอีเมล แก้ไขไฟล์ หรือถ่ายรูปข้อมูลส่วนตัว ตัวเลือก A ไม่ถูกต้อง เพราะการเปิดเครื่องทิ้งไว้ทำให้คนอื่นเข้าถึงบัญชีได้ในไม่กี่วินาที ตัวเลือก B ไม่ถูกต้อง เพราะการจดรหัสผ่านไว้ใกล้เครื่องทำให้ระบบยืนยันตัวตนหมดประโยชน์ ตัวเลือก D ไม่ถูกต้อง เพราะการลดความสว่างไม่ได้ล็อกระบบ ใครก็สามารถกดปุ่มเพิ่มแสงกลับมาได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:016",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "You legitimately need to submit a photocopy of your national ID card to apply for a summer internship. How should you mark the copy to reduce the risk of misuse?",
+    "options": {
+      "A": "Leave the photocopy completely unmarked so the company can reuse it for any other paperwork later.",
+      "B": "Photocopy both the front and back of the card and write your bank PIN at the bottom.",
+      "C": "Send an unmarked photo of the ID card to a public group chat so HR can download it easily.",
+      "D": "Draw two diagonal lines across the copy without covering your face, write the specific purpose and date (for example, 'For internship application only'), sign it, and mask unnecessary sensitive fields."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Crossing out a photocopy with diagonal lines, stating the exact purpose and date, signing it, and masking unneeded sensitive fields (such as religion or blood type if not required) makes it much harder for someone to reuse the copy for unauthorized loans or SIM registrations. Option A is incorrect because an unmarked copy can be easily repurposed for identity fraud. Option B is incorrect because you should never write a bank PIN on an ID copy or expose the back laser code unnecessarily. Option C is incorrect because posting an ID photo in a public chat exposes your personal data to everyone.",
+    "translations": {
+      "th": {
+        "question_text": "คุณมีความจำเป็นต้องยื่นสำเนาบัตรประชาชนเพื่อสมัครฝึกงานช่วงปิดเทอมอย่างถูกต้อง คุณควรขีดคร่อมและจัดการสำเนาบัตรอย่างไรเพื่อลดความเสี่ยงในการถูกนำไปใช้แอบอ้าง?",
+        "options": {
+          "A": "ส่งสำเนาเปล่าโดยไม่เขียนอะไรเลยเพื่อให้บริษัทนำไปใช้กับเอกสารอื่นได้สะดวก",
+          "B": "ถ่ายสำเนาทั้งด้านหน้าและด้านหลังบัตร พร้อมเขียนรหัส PIN ธนาคารไว้ด้านล่าง",
+          "C": "ส่งรูปถ่ายบัตรประชาชนแบบไม่ขีดคร่อมเข้ากลุ่มแชทสาธารณะเพื่อให้ฝ่ายบุคคลดาวน์โหลดได้ง่าย",
+          "D": "ขีดเส้นคร่อมสองเส้นโดยไม่ทับใบหน้า เขียนระบุวัตถุประสงค์และวันที่ชัดเจน (เช่น 'ใช้สำหรับสมัครฝึกงานเท่านั้น') เซ็นรับรองสำเนา และขีดทับข้อมูลอ่อนไหวที่ไม่จำเป็น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การขีดคร่อมระบุวัตถุประสงค์และวันที่ เซ็นชื่อกำกับ และปกปิดข้อมูลอ่อนไหวที่ไม่จำเป็น (เช่น ศาสนา หรือหมู่เลือดหากไม่ใช้) ช่วยป้องกันไม่ให้ผู้อื่นนำสำเนาไปแอบอ้างเปิดบัญชีหรือลงทะเบียนซิม ตัวเลือก A ไม่ถูกต้อง เพราะสำเนาที่ไม่มีข้อความกำกับเสี่ยงถูกนำไปใช้สวมรอยได้ง่าย ตัวเลือก B ไม่ถูกต้อง เพราะห้ามเขียนรหัส PIN ลงบนเอกสารและไม่ควรถ่ายรหัสหลังบัตรโดยไม่จำเป็น ตัวเลือก C ไม่ถูกต้อง เพราะการส่งรูปบัตรในกลุ่มสาธารณะเป็นการเปิดเผยข้อมูลส่วนบุคคลให้ผู้อื่นเห็นทั้งหมด"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:017",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Cyber Essentials",
+    "source_url": "https://www.cisa.gov/resources-tools/resources/cyber-essentials",
+    "question_text": "While researching for a class report on a school computer, you accidentally click a suspicious pop-up and a strange file downloads automatically. What should you do next?",
+    "options": {
+      "A": "Do not open the downloaded file; report it immediately to your teacher or school IT staff so they can inspect and clean the computer.",
+      "B": "Close the browser, say nothing so you will not get in trouble, and let the next student use the computer.",
+      "C": "Double-click the downloaded file to see whether it is dangerous before telling anyone.",
+      "D": "Copy the downloaded file onto your personal USB drive to inspect it at home."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Prompt, honest reporting is a key part of a healthy security culture; leaving the file unopened and alerting school IT immediately stops potential malware from affecting other students. Option B is incorrect because hiding the incident leaves the next user and the school network exposed. Option C is incorrect because opening an untrusted file can trigger malware execution. Option D is incorrect because copying the file to a personal USB risks spreading malware to your home computer.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะค้นหาข้อมูลทำรายงานบนคอมพิวเตอร์โรงเรียน คุณเผลอกดป๊อปอัปต้องสงสัยจนมีไฟล์แปลกปลอมดาวน์โหลดลงมาอัตโนมัติ คุณควรทำอย่างไรต่อ?",
+        "options": {
+          "A": "ไม่เปิดไฟล์ที่ดาวน์โหลดมา และรีบแจ้งครูหรือฝ่ายไอทีของโรงเรียนทันทีเพื่อตรวจสอบและจัดการเครื่อง",
+          "B": "ปิดเบราว์เซอร์แล้วทำเฉยไม่บอกใครเพราะกลัวโดนดุ แล้วปล่อยให้นักเรียนคนถัดไปมาใช้ต่อ",
+          "C": "ดับเบิลคลิกเปิดไฟล์นั้นดูก่อนว่าเป็นไวรัสหรือไม่แล้วค่อยแจ้งครู",
+          "D": "คัดลอกไฟล์นั้นใส่แฟลชไดรฟ์ส่วนตัวเพื่อนำไปเปิดตรวจสอบที่บ้าน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การรีบแจ้งเหตุอย่างตรงไปตรงมาเป็นวัฒนธรรมความปลอดภัยที่ดี การไม่เปิดไฟล์และแจ้งฝ่ายไอทีทันทีช่วยป้องกันไม่ให้มัลแวร์ลุกลามไปยังนักเรียนคนอื่น ตัวเลือก B ไม่ถูกต้อง เพราะการปกปิดเหตุการณ์จะทิ้งความเสี่ยงไว้ให้ผู้ใช้คนถัดไปและเครือข่ายโรงเรียน ตัวเลือก C ไม่ถูกต้อง เพราะการเปิดไฟล์ต้องสงสัยอาจทำให้มัลแวร์เริ่มทำงานทันที ตัวเลือก D ไม่ถูกต้อง เพราะการคัดลอกใส่แฟลชไดรฟ์ส่วนตัวเสี่ยงนำมัลแวร์กลับไปติดเครื่องที่บ้าน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:018",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "Over the past two years, you used 'Sign in with Google' to try dozens of personality quizzes and mini-games that you no longer use. What is a good periodic account privacy practice?",
+    "options": {
+      "A": "Leave all old connected apps active because they stop accessing data automatically after one week.",
+      "B": "Review your account's third-party app connections regularly and revoke access for any apps or sites you no longer use.",
+      "C": "Delete your entire Google account every month and create a new one.",
+      "D": "Turn off two-step verification so old apps do not send login alerts."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Auditing connected third-party apps and revoking unused permissions follows the principle of least privilege and prevents old or compromised apps from continuing to read your account data. Option A is incorrect because OAuth/third-party tokens often remain valid until you explicitly revoke them. Option C is incorrect because deleting your entire account every month is impractical when you can simply revoke individual app permissions. Option D is incorrect because disabling two-step verification weakens your overall account security.",
+    "translations": {
+      "th": {
+        "question_text": "ตลอดสองปีที่ผ่านมา คุณเคยกด 'เข้าสู่ระบบด้วย Google' (Sign in with Google) เพื่อเล่นแบบทดสอบทายใจและมินิเกมหลายสิบเว็บที่ตอนนี้เลิกเล่นไปแล้ว แนวทางดูแลความเป็นส่วนตัวของบัญชีเป็นประจำข้อใดเหมาะสม?",
+        "options": {
+          "A": "ปล่อยแอปที่เชื่อมต่อไว้ทั้งหมดเหมือนเดิม เพราะแอปจะหมดสิทธิ์เข้าถึงข้อมูลเองหลังผ่านไป 1 สัปดาห์",
+          "B": "เข้าไปตรวจสอบรายการแอปบุคคลที่สามที่เชื่อมต่อกับบัญชีเป็นระยะ และยกเลิกสิทธิ์ (Revoke Access) ของแอปหรือเว็บที่เลิกใช้งานแล้ว",
+          "C": "ลบบัญชี Google ทิ้งทั้งบัญชีทุกเดือนแล้วสมัครใหม่",
+          "D": "ปิดการยืนยันตัวตนสองชั้นเพื่อไม่ให้แอปเก่าส่งข้อความแจ้งเตือนการเข้าสู่ระบบ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การตรวจสอบและถอนสิทธิ์แอปบุคคลที่สามที่ไม่ได้ใช้งานแล้วสอดคล้องกับหลักการให้สิทธิ์เท่าที่จำเป็น (Least Privilege) และช่วยป้องกันไม่ให้แอปเก่าที่อาจถูกแฮกเข้ามาดึงข้อมูลบัญชีเราได้ ตัวเลือก A ไม่ถูกต้อง เพราะสิทธิ์การเชื่อมต่อแอปมักยังคงอยู่จนกว่าผู้ใช้จะกดยกเลิกเอง ตัวเลือก C ไม่ถูกต้อง เพราะไม่จำเป็นต้องลบบัญชีทั้งหมด เพียงถอนสิทธิ์แอปที่ไม่ใช้ก็เพียงพอ ตัวเลือก D ไม่ถูกต้อง เพราะการปิดการยืนยันตัวตนสองชั้นจะลดความปลอดภัยของบัญชีลงอย่างมาก"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:019",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "Your whole family is traveling to another province for a five-day holiday. What is the safest habit regarding posting vacation photos and location check-ins on public social media?",
+    "options": {
+      "A": "Post real-time check-ins every hour and mention that nobody is staying at your house.",
+      "B": "Share a live video showing your house keys and front door lock before leaving.",
+      "C": "Wait until your family returns home before posting public travel photos so strangers do not know your house is empty.",
+      "D": "Tag your home address on every beach photo so friends know where you live."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Delaying public travel posts until after returning home avoids broadcasting to strangers or burglars that your home is currently unoccupied. Option A is incorrect because real-time check-ins announcing an empty home invite physical break-ins. Option B is incorrect because showing keys and locks on live video exposes home security details. Option D is incorrect because tagging your home address publicly adds unnecessary physical privacy risks.",
+    "translations": {
+      "th": {
+        "question_text": "ครอบครัวของคุณเดินทางไปเที่ยวต่างจังหวัดทั้งบ้านเป็นเวลา 5 วัน นิสัยที่ปลอดภัยที่สุดในการโพสต์รูปเที่ยวและเช็กอินสถานที่บนโซเชียลมีเดียสาธารณะคือข้อใด?",
+        "options": {
+          "A": "โพสต์เช็กอินแบบเรียลไทม์ทุกชั่วโมงพร้อมระบุว่าไม่มีใครอยู่ที่บ้านเลย",
+          "B": "ไลฟ์สดโชว์กุญแจบ้านและกลอนประตูหน้าบ้านก่อนออกเดินทาง",
+          "C": "รอจนกว่าครอบครัวจะเดินทางกลับถึงบ้านก่อนแล้วค่อยโพสต์รูปท่องเที่ยวลงสาธารณะ เพื่อไม่ให้คนแปลกหน้ารู้ว่าบ้านไม่มีคนอยู่",
+          "D": "แท็กที่อยู่บ้านไว้ในทุกรูปที่ไปทะเลเพื่อให้เพื่อนรู้ว่าบ้านอยู่แถวไหน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การรอให้กลับถึงบ้านก่อนแล้วค่อยโพสต์รูปสาธารณะช่วยป้องกันไม่ให้มิจฉาชีพหรือผู้ไม่หวังดีรู้ว่าบ้านกำลังว่างไม่มีคนเฝ้า ตัวเลือก A ไม่ถูกต้อง เพราะการเช็กอินเรียลไทม์และบอกว่าไม่มีคนอยู่บ้านเพิ่มความเสี่ยงต่อการถูกโจรกรรม ตัวเลือก B ไม่ถูกต้อง เพราะการโชว์กุญแจและระบบล็อกบ้านเป็นการเปิดเผยข้อมูลความปลอดภัยของบ้าน ตัวเลือก D ไม่ถูกต้อง เพราะการแท็กที่อยู่บ้านลงสาธารณะทำให้คนแปลกหน้าทราบพิกัดบ้านโดยไม่จำเป็น"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:020",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Cyber Essentials",
+    "source_url": "https://www.cisa.gov/resources-tools/resources/cyber-essentials",
+    "question_text": "Your school allows students to bring their own laptops or tablets for club management under a Bring Your Own Device (BYOD) policy. If you store the student club's member phone list on your personal tablet, which practice aligns with responsible BYOD security?",
+    "options": {
+      "A": "Turn off the tablet's passcode so any club member can pick it up and edit the list.",
+      "B": "Upload the member phone list to a public website so it is easy to find via search engines.",
+      "C": "Skip operating system updates on the tablet because BYOD devices do not need security patches.",
+      "D": "Keep a strong screen lock and up-to-date software on your tablet, and store the member list only in an access-controlled school folder rather than an unprotected public folder."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Responsible BYOD usage requires protecting personal devices with screen locks and updates while keeping other students' personal data in authorized, access-controlled storage. Option A is incorrect because removing the passcode leaves club members' contact details exposed if the tablet is lost or stolen. Option B is incorrect because publishing classmates' phone numbers on a public website violates their privacy. Option C is incorrect because personal devices used for school tasks still require security updates to prevent compromise.",
+    "translations": {
+      "th": {
+        "question_text": "โรงเรียนอนุญาตให้นักเรียนนำโน้ตบุ๊กหรือแท็บเล็ตส่วนตัวมาใช้ทำงานชมรมได้ภายใต้นโยบาย BYOD (Bring Your Own Device) หากคุณต้องเก็บรายชื่อและเบอร์โทรสมาชิกชมรมไว้บนแท็บเล็ตส่วนตัว ข้อใดสอดคล้องกับแนวทางความปลอดภัย BYOD ที่รับผิดชอบ?",
+        "options": {
+          "A": "ปิดรหัสผ่านล็อกหน้าจอแท็บเล็ตเพื่อให้สมาชิกชมรมคนไหนก็หยิบไปแก้ไขรายชื่อได้",
+          "B": "อัปโหลดรายชื่อและเบอร์โทรสมาชิกขึ้นเว็บไซต์สาธารณะเพื่อให้ค้นหาจาก Google ได้ง่าย",
+          "C": "ไม่ต้องอัปเดตระบบปฏิบัติการของแท็บเล็ตเพราะอุปกรณ์ส่วนตัวไม่จำเป็นต้องอัปเดตความปลอดภัย",
+          "D": "ตั้งรหัสล็อกหน้าจอที่รัดกุม อัปเดตซอฟต์แวร์ให้เป็นปัจจุบันเสมอ และเก็บรายชื่อสมาชิกไว้ในโฟลเดอร์ของโรงเรียนที่จำกัดสิทธิ์การเข้าถึงแทนโฟลเดอร์สาธารณะ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การใช้งาน BYOD อย่างปลอดภัยต้องดูแลอุปกรณ์ส่วนตัวให้มีการล็อกหน้าจอและอัปเดตซอฟต์แวร์อยู่เสมอ รวมถึงเก็บข้อมูลส่วนตัวของผู้อื่นไว้ในพื้นที่ที่จำกัดสิทธิ์การเข้าถึง ตัวเลือก A ไม่ถูกต้อง เพราะการปิดรหัสล็อกหน้าจอจะทำให้ข้อมูลสมาชิกชมรมรั่วไหลหากแท็บเล็ตหาย ตัวเลือก B ไม่ถูกต้อง เพราะการเผยแพร่เบอร์โทรเพื่อนบนเว็บสาธารณะเป็นการละเมิดความเป็นส่วนตัว ตัวเลือก C ไม่ถูกต้อง เพราะอุปกรณ์ส่วนตัวที่ใช้ทำงานโรงเรียนยังคงต้องอัปเดตเพื่ออุดช่องโหว่"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:021",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber",
+    "question_text": "You created a cloud spreadsheet containing student names, email addresses, and parent contact numbers for a school field trip. Which sharing permission is safest when sharing it only with your two teachers?",
+    "options": {
+      "A": "Restricted to specific invited email addresses (the two teachers only), with editing rights granted only if they need to make changes.",
+      "B": "Anyone with the link can edit, so the teachers do not need to sign in.",
+      "C": "Public on the web so anyone searching for the school name can view the list.",
+      "D": "Share it with the entire school mailing list and ask people not to open it."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Restricting access to the specific email addresses of the two teachers enforces least privilege and protects student and parent contact information from unauthorized viewing or tampering. Option B is incorrect because anyone who receives or guesses the link could view or alter the private list. Option C is incorrect because making the spreadsheet public exposes student and parent personal data to the entire internet. Option D is incorrect because relying on people 'not to open' an overshared file is not a valid access control.",
+    "translations": {
+      "th": {
+        "question_text": "คุณสร้างไฟล์ตารางออนไลน์ (Cloud Spreadsheet) ที่มีรายชื่อนักเรียน อีเมล และเบอร์โทรผู้ปกครองสำหรับทริปทัศนศึกษาของโรงเรียน การตั้งค่าสิทธิ์การแชร์แบบใดปลอดภัยที่สุดเมื่อต้องการส่งให้ครูเพียง 2 ท่านเท่านั้น?",
+        "options": {
+          "A": "จำกัดสิทธิ์เฉพาะอีเมลที่เชิญ (Restricted) ให้เข้าถึงได้เฉพาะครู 2 ท่าน และให้สิทธิ์แก้ไขเฉพาะเมื่อจำเป็น",
+          "B": "ตั้งค่าเป็น 'ทุกคนที่มีลิงก์สามารถแก้ไขได้' เพื่อให้ครูไม่ต้องล็อกอิน",
+          "C": "เปิดเป็นสาธารณะบนเว็บเพื่อให้ใครก็ตามที่ค้นหาชื่อโรงเรียนเปิดดูได้",
+          "D": "แชร์ให้รายชื่ออีเมลทั้งโรงเรียนแล้วพิมพ์ข้อความขอความร่วมมือว่าห้ามเปิดดู"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การจำกัดสิทธิ์ให้เฉพาะอีเมลของครูที่เกี่ยวข้องเป็นไปตามหลักการให้สิทธิ์เท่าที่จำเป็น (Least Privilege) ช่วยคุ้มครองข้อมูลนักเรียนและผู้ปกครองไม่ให้รั่วไหลหรือถูกแก้ไขโดยไม่ได้รับอนุญาต ตัวเลือก B ไม่ถูกต้อง เพราะหากลิงก์หลุดออกไปใครก็สามารถดูหรือแก้ข้อมูลได้ ตัวเลือก C ไม่ถูกต้อง เพราะการเปิดสาธารณะทำให้ข้อมูลส่วนตัวหลุดออกสู่โลกอินเทอร์เน็ต ตัวเลือก D ไม่ถูกต้อง เพราะการขอร้องไม่ให้คนเปิดดูไม่สามารถใช้แทนการควบคุมสิทธิ์การเข้าถึงได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:022",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "When visiting an unfamiliar online news website, a cookie consent banner pops up with options for 'Accept All', 'Reject Non-Essential Cookies', and 'Manage Preferences'. What does choosing 'Reject Non-Essential Cookies' do?",
+    "options": {
+      "A": "It permanently blocks the website from ever loading on your browser.",
+      "B": "It allows only strictly necessary cookies for basic site functions while limiting optional tracking and targeted advertising cookies.",
+      "C": "It deletes all your saved bookmarks and school documents.",
+      "D": "It installs an antivirus program on your phone automatically."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Rejecting non-essential cookies keeps only essential technical cookies needed for the site to work while reducing cross-site tracking and targeted advertising profiling. Option A is incorrect because websites still load normally using strictly necessary cookies. Option C is incorrect because cookie preferences never delete bookmarks or local documents. Option D is incorrect because cookie banners only control browser tracking settings, not antivirus installation.",
+    "translations": {
+      "th": {
+        "question_text": "เมื่อเข้าชมเว็บไซต์ข่าวที่ไม่คุ้นเคย มีแถบแจ้งเตือนคุกกี้ (Cookie Consent Banner) เด้งขึ้นมาให้เลือก 'ยอมรับทั้งหมด' (Accept All), 'ปฏิเสธคุกกี้ที่ไม่จำเป็น' (Reject Non-Essential Cookies) และ 'ตั้งค่าคุกกี้' การเลือก 'ปฏิเสธคุกกี้ที่ไม่จำเป็น' มีผลอย่างไร?",
+        "options": {
+          "A": "ทำให้เบราว์เซอร์บล็อกเว็บไซต์นั้นไม่ให้เปิดได้อีกเลยตลอดไป",
+          "B": "อนุญาตเฉพาะคุกกี้ที่จำเป็นต่อการทำงานพื้นฐานของเว็บ และจำกัดคุกกี้สำหรับติดตามพฤติกรรมหรือยิงโฆษณา",
+          "C": "ลบบุ๊กมาร์กและไฟล์เอกสารการเรียนทั้งหมดในเครื่องของคุณ",
+          "D": "ติดตั้งโปรแกรมแอนติไวรัสลงบนมือถือของคุณโดยอัตโนมัติ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การปฏิเสธคุกกี้ที่ไม่จำเป็นจะคงไว้เฉพาะคุกกี้พื้นฐานที่ช่วยให้เว็บไซต์ทำงานได้ตามปกติ พร้อมลดการติดตามพฤติกรรมข้ามเว็บไซต์และการเก็บข้อมูลเพื่อยิงโฆษณา ตัวเลือก A ไม่ถูกต้อง เพราะเว็บไซต์ยังคงโหลดใช้งานได้ตามปกติ ตัวเลือก C ไม่ถูกต้อง เพราะการตั้งค่าคุกกี้ไม่ได้ลบไฟล์หรือบุ๊กมาร์กในเครื่อง ตัวเลือก D ไม่ถูกต้อง เพราะแถบคุกกี้ควบคุมเฉพาะการเก็บข้อมูลในเบราว์เซอร์ ไม่ได้ติดตั้งแอนติไวรัส"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:023",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Overview",
+    "source_url": "https://www.cisa.gov/secure-our-world",
+    "question_text": "A classmate is receiving repeated hostile messages and edited embarrassing photos from an anonymous account on a social media platform. What is the most constructive and safe response?",
+    "options": {
+      "A": "Reply with harsher insults so the anonymous account gets scared and stops.",
+      "B": "Share the classmate's personal phone number publicly to prove they have nothing to hide.",
+      "C": "Do not engage with the harasser; save screenshots as evidence, block and report the account on the platform, and inform a trusted adult, teacher, or school counselor.",
+      "D": "Delete the classmate's account immediately without saving any evidence or telling anyone."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Documenting evidence with screenshots, blocking and reporting the abusive account, and involving a trusted adult or school authority addresses cyberbullying safely without escalating conflict. Option A is incorrect because retaliating escalates harassment and can create a harmful digital footprint for the victim too. Option B is incorrect because sharing a phone number publicly invites even more harassment (doxxing). Option D is incorrect because deleting everything without saving evidence makes it harder for schools or platforms to take action.",
+    "translations": {
+      "th": {
+        "question_text": "เพื่อนร่วมชั้นของคุณถูกบัญชีนิรนามส่งข้อความคุกคามและตัดต่อรูปภาพให้อับอายซ้ำๆ บนโซเชียลมีเดีย วิธีรับมือที่สร้างสรรค์และปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "พิมพ์ด่าโต้ตอบให้แรงกว่าเดิมเพื่อให้อีกฝ่ายกลัวและหยุดไปเอง",
+          "B": "โพสต์เบอร์โทรส่วนตัวของเพื่อนลงสาธารณะเพื่อแสดงว่าไม่มีอะไรต้องปิดบัง",
+          "C": "ไม่โต้ตอบกับผู้คุกคาม เก็บภาพหน้าจอไว้เป็นหลักฐาน กดบล็อกและรายงานบัญชีนั้นต่อแพลตฟอร์ม พร้อมแจ้งผู้ใหญ่ที่ไว้ใจ ครู หรืออาจารย์แนะแนว",
+          "D": "ลบบัญชีโซเชียลของเพื่อนทิ้งทันทีโดยไม่เก็บหลักฐานและไม่บอกใคร"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การไม่โต้ตอบ เก็บหลักฐานหน้าจอ กดบล็อกและรายงานบัญชีผู้ก่อกวน พร้อมขอความช่วยเหลือจากผู้ใหญ่หรือครู เป็นวิธีรับมือการกลั่นแกล้งทางไซเบอร์ (Cyberbullying) ที่ปลอดภัยและได้ผลที่สุด ตัวเลือก A ไม่ถูกต้อง เพราะการด่าโต้ตอบจะยิ่งทำให้สถานการณ์บานปลายและทิ้งร่องรอยดิจิทัลที่ไม่ดี ตัวเลือก B ไม่ถูกต้อง เพราะการเปิดเผยเบอร์โทรสาธารณะจะยิ่งเพิ่มความเสี่ยงในการถูกคุกคาม ตัวเลือก D ไม่ถูกต้อง เพราะการลบทิ้งโดยไม่เก็บหลักฐานจะทำให้โรงเรียนหรือแพลตฟอร์มตรวจสอบเอาผิดได้ยาก"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:024",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "To make sure important school projects and family photos are not permanently lost if a laptop is stolen or hit by ransomware, why is keeping at least one offline backup copy recommended?",
+    "options": {
+      "A": "Because offline external drives automatically prevent phishing emails from arriving.",
+      "B": "Because cloud storage providers forbid students from saving school files.",
+      "C": "Because offline backups make the laptop's Wi-Fi connection faster.",
+      "D": "Because a disconnected backup cannot be encrypted by ransomware on the laptop and remains recoverable even if the device or online account is compromised."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Keeping an offline (disconnected) backup protects your copies from ransomware that encrypts attached drives and synced folders, ensuring you can recover data cleanly after loss or compromise. Option A is incorrect because backups aid recovery; they do not block phishing emails. Option B is incorrect because cloud storage is widely used for school files alongside offline backups. Option C is incorrect because an offline backup has no effect on Wi-Fi speed.",
+    "translations": {
+      "th": {
+        "question_text": "เพื่อป้องกันไม่ให้ไฟล์โครงงานโรงเรียนและรูปภาพครอบครัวหายไปอย่างถาวรหากโน้ตบุ๊กถูกขโมยหรือติดแรนซัมแวร์ (Ransomware) เหตุใดจึงแนะนำให้เก็บสำเนาข้อมูลแบบออฟไลน์ (Offline Backup) ไว้อย่างน้อย 1 ชุด?",
+        "options": {
+          "A": "เพราะฮาร์ดดิสก์ภายนอกแบบออฟไลน์ช่วยบล็อกอีเมลฟิชชิงไม่ให้เข้าเครื่องโดยอัตโนมัติ",
+          "B": "เพราะผู้ให้บริการคลาวด์ห้ามนักเรียนบันทึกไฟล์การเรียน",
+          "C": "เพราะการสำรองข้อมูลแบบออฟไลน์ช่วยให้สัญญาณ Wi-Fi ของโน้ตบุ๊กเร็วขึ้น",
+          "D": "เพราะข้อมูลสำรองที่ไม่ได้เชื่อมต่อไว้จะไม่ถูกแรนซัมแวร์บนโน้ตบุ๊กเข้ารหัสไปด้วย และยังกู้คืนได้แม้เครื่องหายหรือบัญชีออนไลน์ถูกแฮก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. ข้อมูลสำรองแบบออฟไลน์ที่ถอดสายเชื่อมต่อออกแล้วจะไม่ถูกแรนซัมแวร์เข้ารหัสตามไปด้วย ทำให้สามารถกู้คืนข้อมูลสำคัญกลับมาได้แม้เครื่องพัง สูญหาย หรือบัญชีออนไลน์มีปัญหา ตัวเลือก A ไม่ถูกต้อง เพราะการสำรองข้อมูลช่วยด้านการกู้คืนไม่ได้ช่วยบล็อกอีเมลฟิชชิง ตัวเลือก B ไม่ถูกต้อง เพราะคลาวด์สามารถใช้เก็บไฟล์การเรียนควบคู่กับแบ็กอัปออฟไลน์ได้ ตัวเลือก C ไม่ถูกต้อง เพราะการสำรองข้อมูลออฟไลน์ไม่เกี่ยวกับความเร็ว Wi-Fi"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:025",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "You need to print a homework PDF at a public print shop computer. Which set of precautions best protects your accounts and personal files?",
+    "options": {
+      "A": "Avoid logging into banking or main accounts, use a temporary file-transfer method or private browsing, sign out completely, and delete your downloaded PDF from the shop computer before leaving.",
+      "B": "Log into your main email and click 'Keep me signed in' so it is convenient if you return next week.",
+      "C": "Leave the PDF on the desktop because the print shop deletes all files every five minutes.",
+      "D": "Save your email password in the shop browser so you do not mistype it."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. On shared public computers, minimizing sensitive logins, signing out completely, and deleting local copies of your files prevents the next customer or shop staff from accessing your accounts or documents. Option B is incorrect because staying signed in gives the next user full access to your email. Option C is incorrect because you cannot assume public shops automatically wipe desktop files promptly. Option D is incorrect because saving passwords in a public browser hands your credentials to anyone who uses that machine.",
+    "translations": {
+      "th": {
+        "question_text": "คุณต้องไปสั่งพิมพ์ไฟล์การบ้าน PDF ที่คอมพิวเตอร์สาธารณะของร้านรับถ่ายเอกสาร ข้อปฏิบัติชุดใดช่วยปกป้องบัญชีและไฟล์ส่วนตัวของคุณได้ดีที่สุด?",
+        "options": {
+          "A": "หลีกเลี่ยงการล็อกอินบัญชีธนาคารหรือบัญชีหลัก ใช้ช่องทางส่งไฟล์ชั่วคราวหรือโหมดส่วนตัว ออกจากระบบให้เรียบร้อย และลบไฟล์ PDF ที่ดาวน์โหลดไว้ออกจากเครื่องร้านก่อนกลับ",
+          "B": "ล็อกอินอีเมลหลักแล้วติ๊ก 'จดจำการเข้าสู่ระบบ' เพื่อให้สะดวกเมื่อกลับมาใช้สัปดาห์หน้า",
+          "C": "ทิ้งไฟล์ PDF ไว้บนหน้าจอเดสก์ท็อปเพราะร้านพิมพ์เอกสารจะลบไฟล์ทุก 5 นาทีอยู่แล้ว",
+          "D": "บันทึกรหัสผ่านอีเมลไว้ในเบราว์เซอร์ของร้านเพื่อจะได้ไม่ต้องพิมพ์ผิด"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. บนเครื่องคอมพิวเตอร์สาธารณะควรหลีกเลี่ยงการล็อกอินบัญชีสำคัญ ออกจากระบบทุกครั้ง และลบไฟล์ที่ดาวน์โหลดไว้เพื่อไม่ให้ลูกค้าคนถัดไปเข้าถึงบัญชีหรือเอกสารส่วนตัวได้ ตัวเลือก B ไม่ถูกต้อง เพราะการล็อกอินค้างไว้ทำให้ผู้ใช้คนถัดไปเข้าอีเมลเราได้ทันที ตัวเลือก C ไม่ถูกต้อง เพราะไม่ควรคาดเดาเองว่าร้านจะลบไฟล์ให้ทันที ตัวเลือก D ไม่ถูกต้อง เพราะการบันทึกรหัสผ่านบนเครื่องสาธารณะจะเปิดเผยรหัสผ่านให้คนอื่นใช้งานได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:026",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA #StopRansomware Guide",
+    "source_url": "https://www.cisa.gov/stopransomware",
+    "question_text": "A social media message offers students easy part-time income just for receiving money into their personal bank account and forwarding it to other accounts, or letting someone 'rent' their bank account for a monthly fee. Why must you refuse this offer?",
+    "options": {
+      "A": "Because students are not allowed to have personal bank accounts.",
+      "B": "Because it is a money-mule scam used to launder stolen funds, which exposes you to serious criminal liability and frozen bank accounts.",
+      "C": "Because bank transfers take more than 30 days to complete.",
+      "D": "Because you only get paid if you share your social media password too."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Letting strangers use your bank account or forwarding unknown transfers turns you into a 'money mule,' which is a criminal offense that leads to account freezes and legal prosecution. Option A is incorrect because students can legally hold personal bank accounts for legitimate use. Option C is incorrect because the danger is criminal money laundering, not transfer speed. Option D is incorrect because no legitimate job asks you to rent out your bank account or share passwords.",
+    "translations": {
+      "th": {
+        "question_text": "มีข้อความบนโซเชียลชวนนักเรียนทำงานพาร์ตไทม์รายได้ดี เพียงแค่รับโอนเงินเข้าบัญชีธนาคารส่วนตัวแล้วโอนต่อไปยังบัญชีอื่น หรือรับจ้างเปิดบัญชีให้คนอื่นเช่าใช้งานรายเดือน เหตุใดคุณจึงต้องปฏิเสธข้อเสนอนี้เด็ดขาด?",
+        "options": {
+          "A": "เพราะนักเรียนไม่ได้รับอนุญาตให้มีบัญชีธนาคารส่วนตัว",
+          "B": "เพราะเป็นการหลอกให้เป็น 'บัญชีม้า' (Money Mule) เพื่อฟอกเงินจากการกระทำผิด ซึ่งมีความผิดทางกฎหมายร้ายแรงและถูกอายัดบัญชีธนาคารได้",
+          "C": "เพราะการโอนเงินผ่านธนาคารต้องใช้เวลานานกว่า 30 วัน",
+          "D": "เพราะจะได้ค่าจ้างก็ต่อเมื่อยอมให้รหัสผ่านโซเชียลมีเดียด้วยเท่านั้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การรับจ้างเปิดบัญชีหรือรับโอนเงินผ่านบัญชีให้คนแปลกหน้าคือการเป็นบัญชีม้า (Money Mule) เพื่อรับเงินจากอาชญากรรมไซเบอร์ ซึ่งมีความผิดทางอาญาและทำให้บัญชีธนาคารถูกอายัด ตัวเลือก A ไม่ถูกต้อง เพราะนักเรียนสามารถมีบัญชีธนาคารเพื่อใช้งานส่วนตัวที่ถูกกฎหมายได้ ตัวเลือก C ไม่ถูกต้อง เพราะประเด็นอันตรายคือความผิดทางกฎหมาย ไม่ใช่ระยะเวลาโอนเงิน ตัวเลือก D ไม่ถูกต้อง เพราะไม่มีงานที่ถูกกฎหมายใดขอเช่าบัญชีธนาคารหรือขอรหัสผ่านส่วนตัว"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:027",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber",
+    "question_text": "Four family members share one desktop computer at home for schoolwork, online banking, and shopping. What is the best way to keep each person's browser passwords, history, and files separate and private?",
+    "options": {
+      "A": "Have everyone use one shared administrator account with no password.",
+      "B": "Write everyone's login passwords in a shared text file on the desktop.",
+      "C": "Create a separate password-protected user account on the computer for each family member (using standard non-admin accounts for daily use).",
+      "D": "Clear the browser cache once a year while sharing the same desktop profile."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Separate password-protected user accounts isolate each person's files, browser sessions, and saved passwords, while using standard (non-admin) accounts reduces accidental malware installation. Option A is incorrect because a single passwordless admin account gives everyone access to each other's banking sessions and lets malware make system-wide changes. Option B is incorrect because storing plaintext passwords on the desktop exposes every family account. Option D is incorrect because clearing cache once a year does not isolate active logins or private files between users.",
+    "translations": {
+      "th": {
+        "question_text": "สมาชิกในครอบครัว 4 คนใช้คอมพิวเตอร์ตั้งโต๊ะเครื่องเดียวกันที่บ้านสำหรับการเรียน ทำธุรกรรมธนาคาร และซื้อของออนไลน์ วิธีใดดีที่สุดในการแยกไฟล์ ประวัติการเข้าเว็บ และรหัสผ่านของแต่ละคนให้เป็นส่วนตัว?",
+        "options": {
+          "A": "ให้ทุกคนใช้บัญชีผู้ดูแลระบบ (Administrator) ร่วมกันอันเดียวโดยไม่ต้องตั้งรหัสผ่าน",
+          "B": "จดรหัสผ่านของทุกคนรวมไว้ในไฟล์ข้อความบนหน้าจอเดสก์ท็อป",
+          "C": "สร้างบัญชีผู้ใช้ (User Account) แยกสำหรับสมาชิกแต่ละคนพร้อมตั้งรหัสผ่าน โดยใช้บัญชีผู้ใช้ทั่วไป (Standard User) ในการใช้งานประจำวัน",
+          "D": "ล้างแคชของเบราว์เซอร์ปีละครั้งโดยยังใช้โปรไฟล์เดียวกันต่อไป"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การแยกบัญชีผู้ใช้พร้อมรหัสผ่านช่วยแยกไฟล์ส่วนตัว ประวัติเบราว์เซอร์ และรหัสผ่านของแต่ละคนออกจากกัน และการใช้บัญชีทั่วไปที่ไม่ใช่ Admin ช่วยลดความเสี่ยงจากมัลแวร์ที่แก้ไขระบบ ตัวเลือก A ไม่ถูกต้อง เพราะการใช้บัญชี Admin ร่วมกันโดยไม่ใส่รหัสผ่านทำให้ทุกคนเข้าถึงข้อมูลกันได้และเสี่ยงต่อระบบ ตัวเลือก B ไม่ถูกต้อง เพราะการจดรหัสผ่านไว้ในไฟล์ธรรมดาบนหน้าจอไม่ปลอดภัย ตัวเลือก D ไม่ถูกต้อง เพราะการล้างแคชปีละครั้งไม่ได้ช่วยแยกข้อมูลหรือสิทธิ์ระหว่างผู้ใช้"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:028",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "Someone forwards a viral message in your class group chat claiming a famous coffee chain is giving away free vouchers today if you click an unfamiliar link and forward it to 10 friends. What is the most responsible action?",
+    "options": {
+      "A": "Forward it to 10 friends immediately so everyone can claim the free voucher.",
+      "B": "Click the link and enter your phone number and birthdate to test if it works.",
+      "C": "Post the link on your public profile so more people see it.",
+      "D": "Verify the promotion on the brand's official website or verified page first, and do not forward unverified giveaway links."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Viral 'forward to 10 friends' giveaways are frequently phishing or data-harvesting scams; checking the official brand channel first stops both fraud and misinformation from spreading. Option A is incorrect because forwarding unverified scam links puts your friends at risk. Option B is incorrect because entering personal details on an unverified site hands your data to scammers. Option C is incorrect because amplifying an unverified link publicly spreads the scam further.",
+    "translations": {
+      "th": {
+        "question_text": "มีคนส่งต่อข้อความลูกโซ่ในกลุ่มแชทห้องเรียน อ้างว่าร้านกาแฟชื่อดังแจกคูปองฟรีวันนี้เพียงแค่กดลิงก์ที่ไม่คุ้นเคยแล้วส่งต่อให้เพื่อนอีก 10 คน การกระทำที่รับผิดชอบที่สุดคือข้อใด?",
+        "options": {
+          "A": "รีบส่งต่อให้เพื่อน 10 คนทันทีเพื่อให้ทุกคนได้คูปองฟรี",
+          "B": "กดลิงก์แล้วกรอกเบอร์โทรกับวันเกิดเพื่อลองดูว่าได้คูปองจริงไหม",
+          "C": "นำลิงก์ไปโพสต์บนหน้าโปรไฟล์สาธารณะเพื่อให้คนเห็นเยอะๆ",
+          "D": "ตรวจสอบโปรโมชันจากเว็บไซต์ทางการหรือเพจที่มีเครื่องหมายยืนยันของแบรนด์ก่อน และไม่ส่งต่อลิงก์แจกของที่ยังไม่ได้ตรวจสอบ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. ข้อความแจกของฟรีที่บังคับให้ส่งต่อให้เพื่อนมักเป็นลิงก์ฟิชชิงหรือเว็บเก็บข้อมูลส่วนตัว การตรวจสอบจากช่องทางทางการของแบรนด์ก่อนและไม่ส่งต่อช่วยหยุดการแพร่กระจายของลิงก์หลอกลวง ตัวเลือก A ไม่ถูกต้อง เพราะการส่งต่อลิงก์หลอกลวงจะทำให้เพื่อนเสี่ยงตกเป็นเหยื่อตามไปด้วย ตัวเลือก B ไม่ถูกต้อง เพราะการกรอกข้อมูลส่วนตัวลงในเว็บที่ไม่น่าเชื่อถือทำให้ข้อมูลรั่วไหล ตัวเลือก C ไม่ถูกต้อง เพราะการโพสต์สาธารณะยิ่งช่วยกระจายกลลวงให้กว้างขึ้น"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:029",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Overview",
+    "source_url": "https://www.cisa.gov/secure-our-world",
+    "question_text": "Your smartphone is stolen on the bus on your way home from school. After getting to a safe place, which response plan best limits the damage to your accounts and personal data?",
+    "options": {
+      "A": "Use Find My Device from another trusted device to lock or remotely erase the phone, contact your mobile carrier to suspend the SIM card, notify your bank if banking apps were installed, and change important account passwords.",
+      "B": "Wait a week to see if someone returns the phone before locking it or suspending the SIM.",
+      "C": "Do nothing because thieves can never receive SMS OTP codes from a SIM card.",
+      "D": "Post your phone's unlock PIN on social media so a good Samaritan can open your contacts and call your parents."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Remotely locking or wiping the device, suspending the SIM card (so thieves cannot move it to another phone to receive SMS OTPs), alerting banks, and changing passwords quickly contains account-takeover risks. Option B is incorrect because delaying gives thieves plenty of time to exploit the SIM or accounts. Option C is incorrect because a thief can move an unprotected SIM card into another phone to intercept SMS OTP codes. Option D is incorrect because posting your unlock PIN publicly hands full access to whoever has the phone.",
+    "translations": {
+      "th": {
+        "question_text": "มือถือของคุณถูกขโมยบนรถเมล์ระหว่างเดินทางกลับบ้านจากโรงเรียน เมื่อถึงที่ปลอดภัยแล้ว แผนการรับมือข้อใดช่วยจำกัดความเสียหายต่อบัญชีและข้อมูลส่วนตัวได้ดีที่สุด?",
+        "options": {
+          "A": "ใช้บริการค้นหาอุปกรณ์ (Find My Device) จากเครื่องอื่นที่เชื่อถือได้เพื่อล็อกหรือสั่งล้างข้อมูลระยะไกล ติดต่อเครือข่ายมือถือเพื่อระงับซิมการ์ด แจ้งธนาคารหากมีแอปธนาคาร และเปลี่ยนรหัสผ่านบัญชีสำคัญ",
+          "B": "รอสัก 1 สัปดาห์เผื่อมีคนเก็บได้นำมาคืนก่อนค่อยสั่งล็อกเครื่องหรือระงับซิม",
+          "C": "ไม่ต้องทำอะไรเพราะโจรไม่สามารถรับรหัส OTP จากซิมการ์ดได้อยู่แล้ว",
+          "D": "โพสต์รหัสปลดล็อกหน้าจอลงโซเชียลเผื่อพลเมืองดีเก็บได้จะได้เปิดดูรายชื่อแล้วโทรหาผู้ปกครอง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การสั่งล็อกหรือล้างเครื่องระยะไกล การระงับซิม (เพื่อกันโจรถอดซิมไปใส่เครื่องอื่นรับรหัส OTP) การแจ้งธนาคาร และการเปลี่ยนรหัสผ่านทันที ช่วยลดความเสี่ยงการถูกยึดบัญชีได้อย่างรวดเร็ว ตัวเลือก B ไม่ถูกต้อง เพราะการรอช้าจะเปิดโอกาสให้คนร้ายนำซิมหรือบัญชีไปใช้งานได้ ตัวเลือก C ไม่ถูกต้อง เพราะหากไม่ได้ตั้ง PIN ซิม โจรสามารถนำซิมไปใส่เครื่องอื่นเพื่อรับ SMS OTP ได้ ตัวเลือก D ไม่ถูกต้อง เพราะการโพสต์รหัสปลดล็อกจะทำให้ผู้ขโมยเข้าถึงข้อมูลในเครื่องได้ทั้งหมด"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain5:030",
+    "difficulty_level": "beginner",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "Why do schools and organizations provide ongoing cybersecurity awareness training and clear security policies even when they already have firewalls and antivirus software?",
+    "options": {
+      "A": "Because firewalls and antivirus software stop working after 30 days.",
+      "B": "Because technical tools alone cannot stop every social engineering scam or unsafe human habit, so trained people following clear policies are an essential layer of defense.",
+      "C": "Because awareness training replaces the need for passwords and software updates.",
+      "D": "Because policies are only meant for IT technicians, not students or everyday staff."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Cybersecurity depends on people, processes, and technology working together; awareness training and clear policies help everyday users recognize phishing, protect privacy, and report incidents that technical filters might miss. Option A is incorrect because firewalls and antivirus continue operating with updates, though they are not 100% foolproof on their own. Option C is incorrect because training complements technical safeguards like passwords and updates rather than replacing them. Option D is incorrect because everyday students and staff are frequent targets of scams and need clear guidance too.",
+    "translations": {
+      "th": {
+        "question_text": "เหตุใดโรงเรียนและองค์กรต่างๆ จึงจัดอบรมสร้างความตระหนักรู้ด้านความปลอดภัยไซเบอร์และกำหนดนโยบายที่ชัดเจนอย่างต่อเนื่อง แม้ว่าจะมีไฟร์วอลล์และโปรแกรมแอนติไวรัสอยู่แล้วก็ตาม?",
+        "options": {
+          "A": "เพราะไฟร์วอลล์และโปรแกรมแอนติไวรัสจะหยุดทำงานเองหลังผ่านไป 30 วัน",
+          "B": "เพราะเครื่องมือทางเทคนิคอย่างเดียวไม่สามารถป้องกันกลลวงทางจิตวิทยาหรือพฤติกรรมที่เสี่ยงได้ทั้งหมด คนที่ได้รับการอบรมและปฏิบัติตามนโยบายจึงเป็นด่านป้องกันที่สำคัญ",
+          "C": "เพราะการอบรมสามารถใช้แทนการตั้งรหัสผ่านและการอัปเดตซอฟต์แวร์ได้ทั้งหมด",
+          "D": "เพราะนโยบายความปลอดภัยมีไว้สำหรับช่างเทคนิคไอทีเท่านั้น ไม่เกี่ยวกับนักเรียนหรือพนักงานทั่วไป"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. ความปลอดภัยไซเบอร์ต้องอาศัยทั้งคน กระบวนการ และเทคโนโลยีร่วมกัน การอบรมและนโยบายที่ชัดเจนช่วยให้ผู้ใช้ทั่วไปรู้ทันฟิชชิง รักษาความเป็นส่วนตัว และแจ้งเหตุเมื่อเครื่องมือทางเทคนิคอาจกรองไม่หมด ตัวเลือก A ไม่ถูกต้อง เพราะไฟร์วอลล์และแอนติไวรัสยังคงทำงานต่อเนื่องเมื่อมีการอัปเดต ตัวเลือก C ไม่ถูกต้อง เพราะการอบรมต้องใช้ควบคู่กับมาตรการทางเทคนิคอย่างรหัสผ่านและการอัปเดต ไม่ใช่ใช้แทนกัน ตัวเลือก D ไม่ถูกต้อง เพราะนักเรียนและผู้ใช้ทั่วไปมักเป็นเป้าหมายหลักของมิจฉาชีพจึงต้องเข้าใจนโยบายด้วย"
+      }
+    }
+  }
+]

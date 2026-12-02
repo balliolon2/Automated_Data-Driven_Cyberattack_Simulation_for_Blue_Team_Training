@@ -370,6 +370,8 @@ export const th = {
     explanationTitle: "คำอธิบายเฉลย",
     studySubtopicCta: "ศึกษาหัวข้อย่อย {{id}} ใน Learning Hub",
     studyDomainFallbackCta: "ศึกษาโดเมน {{domain}} ใน Learning Hub",
+    sourceLabel: "แหล่งอ้างอิง:",
+    openSourceAria: "เปิดเว็บไซต์อ้างอิง: {{source}}",
     preCtaPrimary: "ไปยังหน้าประเมินผลและจุดอ่อน",
     preCtaSecondary: "ไปยังศูนย์รวมบทเรียน",
     postCtaPrimary: "กลับไปยังหน้าสรุปผลการประเมิน",

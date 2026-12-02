@@ -351,6 +351,8 @@ func (s *gormLearnStore) SubmitSampleQuestionAttempt(userID, role, subTopicID, q
 			CorrectAnswer:    q.CorrectAnswer,
 			Explanation:      q.Explanation,
 			Translations:     services.SanitizeQuestionTranslations(q.Translations, true),
+			SourceRef:        q.SourceRef,
+			SourceURL:        q.SourceURL,
 			AttemptedCount:   2,
 			RequiredCount:    2,
 			ReadyToComplete:  true,
@@ -412,6 +414,8 @@ func (s *gormLearnStore) SubmitSampleQuestionAttempt(userID, role, subTopicID, q
 			CorrectAnswer:    q.CorrectAnswer,
 			Explanation:      q.Explanation,
 			Translations:     services.SanitizeQuestionTranslations(q.Translations, true),
+			SourceRef:        q.SourceRef,
+			SourceURL:        q.SourceURL,
 			AttemptedCount:   attemptedCount,
 			RequiredCount:    requiredCount,
 			ReadyToComplete:  requiredCount > 0 && attemptedCount >= requiredCount,
@@ -917,6 +921,8 @@ func (lc *LearnController) GetSubTopic(c *gin.Context) {
 			exp := s.Question.Explanation
 			item.CorrectAnswer = &ans
 			item.Explanation = &exp
+			item.SourceRef = s.Question.SourceRef
+			item.SourceURL = s.Question.SourceURL
 		}
 		sampleDTOs = append(sampleDTOs, item)
 	}

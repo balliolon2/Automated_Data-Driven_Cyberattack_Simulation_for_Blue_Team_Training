@@ -1,0 +1,1322 @@
+[
+  {
+    "source_question_key": "intermediate:domain4:001",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "question_text": "Before any security incident occurs, a junior SOC team documents escalation contact lists, tests incident playbooks, and pre-stages forensic collection tools. Which phase of the incident response lifecycle does this work represent?",
+    "options": {
+      "A": "Preparation",
+      "B": "Containment",
+      "C": "Eradication",
+      "D": "Recovery"
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Preparation establishes readiness through playbooks, contacts, and tooling before incidents occur. Option B is incorrect because containment limits active spread. Option C is incorrect because eradication removes threats after detection. Option D is incorrect because recovery restores normal operations.",
+    "translations": {
+      "th": {
+        "question_text": "ก่อนเกิดเหตุการณ์ด้านความปลอดภัย ทีม SOC จัดทำรายชื่อผู้ติดต่อสำหรับ Escalation ทดสอบ Incident Playbooks และเตรียมเครื่องมือเก็บหลักฐาน Forensic ล่วงหน้า กิจกรรมนี้อยู่ในขั้นตอนใดของ Incident Response Lifecycle?",
+        "options": {
+          "A": "Preparation (การเตรียมความพร้อม)",
+          "B": "Containment (การกักกัน)",
+          "C": "Eradication (การกำจัดภัยคุกคาม)",
+          "D": "Recovery (การกู้คืนระบบ)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. ขั้นตอน Preparation คือการเตรียม Playbooks รายชื่อติดต่อ และเครื่องมือก่อนเกิดเหตุ ตัวเลือก B ไม่ถูกต้อง เพราะ Containment ใช้จำกัดการแพร่กระจายขณะเกิดเหตุ ตัวเลือก C ไม่ถูกต้อง เพราะ Eradication ใช้ลบภัยคุกคามหลังตรวจพบ ตัวเลือก D ไม่ถูกต้อง เพราะ Recovery ใช้กู้คืนระบบกลับสู่สภาพปกติ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:002",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "question_text": "A SOC analyst receives an EDR alert on a database server and correlates it with firewall logs and authentication records to confirm whether unauthorized access occurred. Which incident response phase is being performed?",
+    "options": {
+      "A": "Post-Incident Activity",
+      "B": "Detection and Analysis",
+      "C": "Eradication",
+      "D": "Recovery"
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Detection and Analysis focuses on validating alerts, correlating telemetry, and determining incident scope. Option A is incorrect because post-incident review happens after closure. Option C is incorrect because eradication removes root causes. Option D is incorrect because recovery restores services.",
+    "translations": {
+      "th": {
+        "question_text": "นักวิเคราะห์ SOC ได้รับการแจ้งเตือนจาก EDR บน Database Server จึงนำมาเชื่อมโยงกับ Firewall Logs และบันทึกการยืนยันตัวตนเพื่อยืนยันว่ามีการบุกรุกจริงหรือไม่ ขั้นตอนนี้คือส่วนใดของ Incident Response?",
+        "options": {
+          "A": "Post-Incident Activity",
+          "B": "Detection and Analysis",
+          "C": "Eradication",
+          "D": "Recovery"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Detection and Analysis มุ่งเน้นการตรวจสอบความถูกต้องของ Alert และเชื่อมโยง Telemetry เพื่อประเมินขอบเขตเหตุการณ์ ตัวเลือก A ไม่ถูกต้อง เพราะ Post-Incident ทำหลังปิดเหตุการณ์แล้ว ตัวเลือก C ไม่ถูกต้อง เพราะ Eradication คือการกำจัดสาเหตุ ตัวเลือก D ไม่ถูกต้อง เพราะ Recovery คือการกู้คืนบริการ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:003",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "question_text": "A production application server shows signs of active compromise, but abruptly shutting it down would corrupt financial transactions and destroy volatile memory. What is the most appropriate short-term containment step?",
+    "options": {
+      "A": "Leave the server fully connected until the weekend maintenance window.",
+      "B": "Delete all local application logs to free disk space.",
+      "C": "Place the server in an isolated quarantine VLAN or apply host-based network isolation while preserving state.",
+      "D": "Reinstall the operating system immediately without capturing evidence."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Network quarantine halts attacker access and lateral spread while keeping volatile state intact for analysis. Option A is incorrect because delaying containment allows further damage. Option B is incorrect because deleting logs destroys evidence. Option D is incorrect because reinstalling erases forensic artifacts.",
+    "translations": {
+      "th": {
+        "question_text": "Production Application Server มีสัญญาณว่าถูกบุกรุก แต่การปิดเครื่องทันทีอาจทำให้ธุรกรรมเสียหายและข้อมูลใน RAM หายไป มาตรการ Containment ระยะสั้นใดเหมาะสมที่สุด?",
+        "options": {
+          "A": "ปล่อยให้เซิร์ฟเวอร์เชื่อมต่อตามปกติจนกว่าจะถึงรอบบำรุงรักษาสุดสัปดาห์",
+          "B": "ลบ Application Logs บนเครื่องทั้งหมดเพื่อเพิ่มพื้นที่ดิสก์",
+          "C": "ย้ายเซิร์ฟเวอร์เข้า Quarantine VLAN หรือใช้ Host-Based Network Isolation โดยยังคงสถานะเครื่องไว้",
+          "D": "ติดตั้งระบบปฏิบัติการใหม่ทันทีโดยไม่เก็บหลักฐาน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การแยกเครือข่าย (Quarantine) ช่วยตัดการเข้าถึงของผู้โจมตีและหยุดการลุกลามโดยยังรักษาสถานะในหน่วยความจำไว้ได้ ตัวเลือก A ไม่ถูกต้อง เพราะการรอจะเปิดโอกาสให้เกิดความเสียหายเพิ่ม ตัวเลือก B ไม่ถูกต้อง เพราะการลบ Log เป็นการทำลายหลักฐาน ตัวเลือก D ไม่ถูกต้อง เพราะการลงระบบใหม่จะล้างหลักฐานทางนิติวิทยาศาสตร์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:004",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "question_text": "After isolating a compromised web server, responders remove an attacker-created admin account, patch the exploited vulnerability, and reset exposed service credentials. Which phase do these actions belong to?",
+    "options": {
+      "A": "Preparation",
+      "B": "Detection and Analysis",
+      "C": "Post-Incident Activity",
+      "D": "Eradication"
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Eradication eliminates attacker footholds, unauthorized accounts, and root-cause vulnerabilities. Option A is incorrect because preparation occurs pre-incident. Option B is incorrect because detection identifies the breach. Option C is incorrect because post-incident focuses on lessons learned.",
+    "translations": {
+      "th": {
+        "question_text": "หลังแยก Web Server ที่ถูกบุกรุกออกจากเครือข่าย ทีมตอบสนองได้ลบบัญชี Admin ที่ผู้โจมตีสร้างขึ้น อัปเดตแพตช์ช่องโหว่ และรีเซ็ต Service Credentials ที่รั่วไหล การดำเนินการนี้อยู่ในขั้นตอนใด?",
+        "options": {
+          "A": "Preparation",
+          "B": "Detection and Analysis",
+          "C": "Post-Incident Activity",
+          "D": "Eradication"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. Eradication คือการกำจัดช่องทางฝังตัว บัญชีที่ไม่ได้รับอนุญาต และต้นเหตุของช่องโหว่ออกจากระบบ ตัวเลือก A ไม่ถูกต้อง เพราะ Preparation ทำก่อนเกิดเหตุ ตัวเลือก B ไม่ถูกต้อง เพราะ Detection คือการตรวจจับและวิเคราะห์ ตัวเลือก C ไม่ถูกต้อง เพราะ Post-Incident คือการสรุปบทเรียน"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:005",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "question_text": "Once malware and persistence mechanisms have been eradicated from a file server, what should the team do during the Recovery phase?",
+    "options": {
+      "A": "Restore data from verified clean backups, validate system integrity, and monitor closely for recurrence.",
+      "B": "Disable SIEM logging temporarily to speed up server startup.",
+      "C": "Reuse the previous service passwords so automated scripts do not break.",
+      "D": "Skip vulnerability validation and return the server directly to public traffic."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Recovery restores clean operations while verifying integrity and heightening monitoring for re-compromise. Option B is incorrect because disabling logging blinds responders. Option C is incorrect because compromised passwords allow re-entry. Option D is incorrect because skipping validation risks immediate re-infection.",
+    "translations": {
+      "th": {
+        "question_text": "เมื่อกำจัดมัลแวร์และกลไก Persistence ออกจาก File Server เรียบร้อยแล้ว ทีมควรทำสิ่งใดในขั้นตอน Recovery?",
+        "options": {
+          "A": "กู้คืนข้อมูลจาก Clean Backups ที่ตรวจสอบแล้ว ยืนยันความสมบูรณ์ของระบบ และเฝ้าระวังการกลับมาซ้ำอย่างใกล้ชิด",
+          "B": "ปิดการส่ง SIEM Logging ชั่วคราวเพื่อให้เซิร์ฟเวอร์เริ่มทำงานได้เร็วขึ้น",
+          "C": "ใช้รหัสผ่าน Service เดิมต่อไปเพื่อไม่ให้สคริปต์อัตโนมัติขัดข้อง",
+          "D": "ข้ามการตรวจสอบช่องโหว่แล้วเปิดให้รับทราฟฟิกสาธารณะทันที"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. ขั้นตอน Recovery ต้องกู้คืนจากแบ็กอัปที่สะอาด ตรวจสอบความสมบูรณ์ และเพิ่มการเฝ้าระวังหลังเปิดใช้งาน ตัวเลือก B ไม่ถูกต้อง เพราะการปิด Log ทำให้มองไม่เห็นการบุกรุกซ้ำ ตัวเลือก C ไม่ถูกต้อง เพราะรหัสผ่านเดิมอาจถูกขโมยไปแล้ว ตัวเลือก D ไม่ถูกต้อง เพราะการข้ามการตรวจสอบเสี่ยงถูกโจมตีซ้ำทันที"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:006",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "question_text": "Two days after closing a phishing-driven intrusion, the SOC holds a blameless review to identify detection gaps and refine playbooks. What is the primary goal of this Post-Incident Activity?",
+    "options": {
+      "A": "Assign disciplinary blame to the employee who clicked the link.",
+      "B": "Capture lessons learned to strengthen future detection, controls, and response procedures.",
+      "C": "Delete incident tickets to keep SOC metrics looking clean.",
+      "D": "Replace all network hardware regardless of root cause."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Lessons-learned reviews turn incident findings into concrete improvements in detections, controls, and playbooks. Option A is incorrect because blame discourages honest reporting. Option C is incorrect because deleting tickets destroys audit trails. Option D is incorrect because indiscriminate hardware replacement is wasteful and ignores root cause.",
+    "translations": {
+      "th": {
+        "question_text": "สองวันหลังปิดเหตุการณ์การบุกรุกจาก Phishing ทีม SOC จัดประชุมทบทวนแบบไม่กล่าวโทษเพื่อหาช่องว่างของการตรวจจับและปรับปรุง Playbooks เป้าหมายหลักของ Post-Incident Activity นี้คืออะไร?",
+        "options": {
+          "A": "หาผู้รับผิดเพื่อลงโทษพนักงานที่เผลอกดลิงก์",
+          "B": "สรุปบทเรียน (Lessons Learned) เพื่อยกระดับการตรวจจับ มาตรการป้องกัน และขั้นตอนการรับมือในอนาคต",
+          "C": "ลบ Incident Tickets ออกเพื่อให้ตัวชี้วัดของ SOC ดูดีขึ้น",
+          "D": "เปลี่ยนฮาร์ดแวร์เครือข่ายทั้งหมดโดยไม่สนใจสาเหตุที่แท้จริง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การสรุปบทเรียนช่วยแปลงข้อมูลจากเหตุการณ์จริงให้เป็นการปรับปรุงระบบตรวจจับและ Playbooks อย่างเป็นรูปธรรม ตัวเลือก A ไม่ถูกต้อง เพราะการกล่าวโทษทำให้คนไม่กล้ารายงานเหตุ ตัวเลือก C ไม่ถูกต้อง เพราะการลบ Ticket ทำลายประวัติการตรวจสอบ ตัวเลือก D ไม่ถูกต้อง เพราะการเปลี่ยนอุปกรณ์ทั้งหมดไม่ตรงจุดและสิ้นเปลือง"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:007",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "question_text": "A SIEM alert triggers for an unexpected administrative configuration change on a core firewall at 02:00 UTC. What is the best first triage step to distinguish a True Positive from a False Positive?",
+    "options": {
+      "A": "Close the alert immediately because 02:00 UTC is a common maintenance time.",
+      "B": "Disable the firewall configuration-change rule permanently.",
+      "C": "Verify whether an approved change-management ticket exists for that exact user, time window, and firewall rule change.",
+      "D": "Reboot the firewall immediately before checking any records."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Cross-checking the alert against authorized change tickets confirms whether the activity was legitimate or unauthorized. Option A is incorrect because assuming legitimacy misses real off-hours attacks. Option B is incorrect because disabling rules creates blind spots. Option D is incorrect because rebooting disrupts services without verifying the alert.",
+    "translations": {
+      "th": {
+        "question_text": "SIEM แจ้งเตือนการเปลี่ยนแปลงค่าตั้ง Admin บน Core Firewall เวลา 02:00 UTC ขั้นตอน Triage แรกที่ดีที่สุดเพื่อแยกแยะระหว่าง True Positive และ False Positive คือข้อใด?",
+        "options": {
+          "A": "ปิด Alert ทันทีเพราะเวลา 02:00 UTC มักเป็นช่วงบำรุงรักษาระบบ",
+          "B": "ปิดกฎการแจ้งเตือนการแก้ไขค่าตั้ง Firewall ถาวร",
+          "C": "ตรวจสอบว่ามี Change-Management Ticket ที่ได้รับอนุมัติตรงกับผู้ใช้ ช่วงเวลา และกฎที่แก้ไขหรือไม่",
+          "D": "รีบูต Firewall ทันทีโดยไม่ต้องตรวจสอบบันทึกใดๆ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การเทียบกับ Change Ticket ที่อนุมัติแล้วช่วยยืนยันได้ชัดเจนว่าเป็นการทำงานที่ถูกต้องหรือการเปลี่ยนแปลงโดยไม่ได้รับอนุญาต ตัวเลือก A ไม่ถูกต้อง เพราะการเดาอาจพลาดการโจมตีนอกเวลางาน ตัวเลือก B ไม่ถูกต้อง เพราะการปิดกฎทำให้เกิดจุดบอดในการตรวจจับ ตัวเลือก D ไม่ถูกต้อง เพราะการรีบูตทำให้บริการหยุดชะงักโดยไม่จำเป็น"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:008",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "question_text": "When acquiring forensic evidence from a live compromised Linux host, why must responders follow the Order of Volatility?",
+    "options": {
+      "A": "Disk partitions are always lost faster than running memory.",
+      "B": "Archived backups expire within minutes of an incident.",
+      "C": "It eliminates the need to hash collected evidence.",
+      "D": "Highly transient artifacts such as RAM and active network sockets disappear first if not captured early."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Volatile data like memory, running processes, and open sockets vanish on reboot or state change, so it must be collected before persistent storage. Option A is incorrect because disk data is persistent. Option B is incorrect because offline backups are least volatile. Option C is incorrect because hashing is still required for integrity.",
+    "translations": {
+      "th": {
+        "question_text": "เมื่อเก็บหลักฐาน Forensic จากเครื่อง Linux ที่ยังเปิดทำงานอยู่ เหตุใดทีมตอบสนองจึงต้องปฏิบัติตามหลัก Order of Volatility?",
+        "options": {
+          "A": "ข้อมูลบน Disk Partition หายเร็วกว่าข้อมูลในหน่วยความจำเสมอ",
+          "B": "ข้อมูลสำรองแบบ Archive จะหมดอายุภายในไม่กี่นาทีหลังเกิดเหตุ",
+          "C": "ช่วยตัดขั้นตอนการสร้างค่า Hash ของหลักฐานออกไปได้",
+          "D": "ข้อมูลชั่วคราว เช่น RAM และ Active Network Sockets จะสูญหายก่อนหากไม่รีบเก็บเป็นลำดับแรก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. ข้อมูลแบบ Volatile เช่น หน่วยความจำ Process ที่รันอยู่ และ Socket จะหายไปทันทีเมื่อปิดเครื่อง จึงต้องเก็บก่อนข้อมูลบนดิสก์ ตัวเลือก A ไม่ถูกต้อง เพราะข้อมูลบนดิสก์คงอยู่ถาวรกว่า RAM ตัวเลือก B ไม่ถูกต้อง เพราะ Backup มีความผันผวนน้อยที่สุด ตัวเลือก C ไม่ถูกต้อง เพราะยังต้องทำ Hash เพื่อยืนยันความถูกต้องของหลักฐานเสมอ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:009",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "question_text": "What is the primary purpose of maintaining a Chain of Custody log with cryptographic hashes during a digital forensic investigation?",
+    "options": {
+      "A": "To prove evidence integrity and track every person who handled it from collection to presentation.",
+      "B": "To compress disk images so they fit on smaller drives.",
+      "C": "To automatically decrypt ransomware-affected files.",
+      "D": "To replace the need for written incident reports."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Chain of Custody records custody transfers while cryptographic hashes verify evidence was not altered. Option B is incorrect because hashes do not compress data. Option C is incorrect because hashes are one-way and cannot decrypt files. Option D is incorrect because incident reports remain essential.",
+    "translations": {
+      "th": {
+        "question_text": "วัตถุประสงค์หลักของการจัดทำบันทึก Chain of Custody ควบคู่กับค่า Cryptographic Hash ระหว่างการสืบสวน Digital Forensics คืออะไร?",
+        "options": {
+          "A": "เพื่อพิสูจน์ความสมบูรณ์ของหลักฐานและติดตามผู้ถือครองทุกคนตั้งแต่การเก็บจนถึงการนำเสนอ",
+          "B": "เพื่อบีบอัด Disk Image ให้มีขนาดเล็กลง",
+          "C": "เพื่อถอดรหัสไฟล์ที่ถูก Ransomware เข้ารหัสโดยอัตโนมัติ",
+          "D": "เพื่อใช้แทนการจัดทำรายงานเหตุการณ์ฉบับสมบูรณ์"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Chain of Custody บันทึกการส่งมอบหลักฐานทุกขั้นตอนและค่า Hash ใช้ยืนยันว่าหลักฐานไม่ถูกแก้ไข ตัวเลือก B ไม่ถูกต้อง เพราะ Hash ไม่ใช่การบีบอัดข้อมูล ตัวเลือก C ไม่ถูกต้อง เพราะ Hash เป็นฟังก์ชันทางเดียวไม่สามารถถอดรหัสไฟล์ได้ ตัวเลือก D ไม่ถูกต้อง เพราะยังต้องมีรายงานเหตุการณ์ตามปกติ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:010",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "question_text": "A SOC team faces two simultaneous incidents: a port scan against a public brochure site and unauthorized credential use on an internal payroll database. How should the team prioritize them?",
+    "options": {
+      "A": "Handle them strictly in the order the alerts arrived in the queue.",
+      "B": "Prioritize the payroll database incident based on higher functional impact, sensitive data exposure, and recoverability risk.",
+      "C": "Focus on the port scan first because it generated more firewall log lines.",
+      "D": "Pause both investigations until the weekly SOC meeting."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Incident prioritization weighs business impact, data sensitivity, and recovery effort rather than raw alert volume. Option A is incorrect because first-in-first-out ignores severity. Option C is incorrect because high log volume does not equal higher risk. Option D is incorrect because delaying active breaches increases damage.",
+    "translations": {
+      "th": {
+        "question_text": "ทีม SOC พบสองเหตุการณ์พร้อมกัน ได้แก่ การสแกนพอร์ตบนเว็บประชาสัมพันธ์ทั่วไป และการใช้ Credential โดยไม่ได้รับอนุญาตบนฐานข้อมูลเงินเดือนภายใน ทีมควรจัดลำดับความสำคัญอย่างไร?",
+        "options": {
+          "A": "ดำเนินการตามลำดับเวลาที่ Alert เข้ามาในคิวอย่างเคร่งครัด",
+          "B": "ให้ความสำคัญกับเหตุการณ์ฐานข้อมูลเงินเดือนก่อน เนื่องจากมีผลกระทบต่อธุรกิจ ความอ่อนไหวของข้อมูล และความเสี่ยงในการกู้คืนสูงกว่า",
+          "C": "จัดการการสแกนพอร์ตก่อนเพราะสร้างจำนวนบรรทัด Firewall Log มากกว่า",
+          "D": "ชะลอทั้งสองเหตุการณ์ไว้รอประชุม SOC ประจำสัปดาห์"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การจัดลำดับความสำคัญต้องประเมินจากผลกระทบทางธุรกิจ ความสำคัญของข้อมูล และความยากง่ายในการกู้คืน ไม่ใช่ปริมาณ Log ตัวเลือก A ไม่ถูกต้อง เพราะการทำตามลำดับคิวไม่คำนึงถึงความรุนแรง ตัวเลือก C ไม่ถูกต้อง เพราะ Log เยอะไม่ได้หมายความว่าเสี่ยงสูงกว่า ตัวเลือก D ไม่ถูกต้อง เพราะการรอจะทำให้ความเสียหายลุกลาม"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:011",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "question_text": "During an active breach where attackers may have compromised corporate email, why should the incident response team use an out-of-band communication channel?",
+    "options": {
+      "A": "To avoid keeping any record of containment decisions.",
+      "B": "To broadcast technical IOCs to all employees simultaneously.",
+      "C": "To prevent the attacker from monitoring containment plans and tipping off their defense evasion.",
+      "D": "Because corporate email cannot send plain text messages."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Out-of-band channels keep response coordination confidential so adversaries inside corporate email cannot observe and counter containment steps. Option A is incorrect because decisions still must be documented securely. Option B is incorrect because IOCs are shared on a need-to-know basis. Option D is incorrect because the issue is confidentiality, not email formatting.",
+    "translations": {
+      "th": {
+        "question_text": "ระหว่างเหตุการณ์การบุกรุกที่ผู้โจมตีอาจเข้าถึงอีเมลองค์กรได้แล้ว เหตุใดทีม Incident Response จึงควรใช้ช่องทางสื่อสารแบบ Out-of-Band?",
+        "options": {
+          "A": "เพื่อหลีกเลี่ยงการเก็บบันทึกการตัดสินใจกักกันเหตุการณ์",
+          "B": "เพื่อกระจายข้อมูล IOCs เชิงเทคนิคให้พนักงานทุกคนพร้อมกัน",
+          "C": "เพื่อป้องกันไม่ให้ผู้โจมตีแอบอ่านแผนการกักกันและไหวตัวหลบหนีหรือทำลายหลักฐาน",
+          "D": "เพราะอีเมลองค์กรไม่สามารถส่งข้อความแบบ Plain Text ได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. ช่องทาง Out-of-Band ช่วยรักษาความลับของการประสานงานเพื่อไม่ให้ผู้โจมตีที่อยู่ในระบบอีเมลรู้แผนการรับมือ ตัวเลือก A ไม่ถูกต้อง เพราะยังต้องบันทึกการตัดสินใจอย่างปลอดภัย ตัวเลือก B ไม่ถูกต้อง เพราะ IOCs ควรแชร์เฉพาะผู้ที่เกี่ยวข้อง ตัวเลือก D ไม่ถูกต้อง เพราะปัญหาอยู่ที่ความลับของข้อมูล ไม่ใช่รูปแบบข้อความ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:012",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Logging",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "question_text": "While reviewing debug logs from a login microservice, a developer notices full HTTP request bodies containing plaintext passwords and session cookies. What secure logging practice is being violated?",
+    "options": {
+      "A": "Log rotation",
+      "B": "Time synchronization",
+      "C": "Log aggregation",
+      "D": "Exclusion of sensitive credentials and secrets from logs"
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Secure logging forbids writing passwords, session tokens, or sensitive PII into logs because log files often have broader access and lower protection. Option A is incorrect because rotation manages file size. Option B is incorrect because time sync aligns timestamps. Option C is incorrect because aggregation centralizes logs.",
+    "translations": {
+      "th": {
+        "question_text": "ระหว่างตรวจสอบ Debug Logs ของ Login Microservice นักพัฒนาพบว่ามีการบันทึก HTTP Request Body ที่มีรหัสผ่านแบบ Plaintext และ Session Cookies อยู่ด้วย สิ่งนี้ละเมิดแนวปฏิบัติ Secure Logging ข้อใด?",
+        "options": {
+          "A": "การทำ Log Rotation",
+          "B": "การปรับเทียบเวลา (Time Synchronization)",
+          "C": "การรวมศูนย์ Log (Log Aggregation)",
+          "D": "การไม่บันทึกข้อมูลอ่อนไหว รหัสผ่าน และ Secret ลงใน Log"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. แนวปฏิบัติ Secure Logging ห้ามบันทึกรหัสผ่าน Session Token หรือข้อมูลอ่อนไหวลงใน Log เพราะไฟล์ Log มักมีผู้เข้าถึงได้กว้างกว่า ตัวเลือก A ไม่ถูกต้อง เพราะ Log Rotation ใช้จัดการขนาดไฟล์ ตัวเลือก B ไม่ถูกต้อง เพราะ Time Sync เกี่ยวกับเวลา ตัวเลือก C ไม่ถูกต้อง เพราะ Log Aggregation คือการส่งรวมศูนย์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:013",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Logging",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "question_text": "An application writes untrusted usernames directly into plain-text log lines without sanitization, allowing an attacker to insert carriage returns and line feeds to forge fake log entries. How should developers prevent this log injection flaw?",
+    "options": {
+      "A": "Sanitize or encode control characters such as newlines before logging, and prefer structured logging formats like JSON.",
+      "B": "Increase the log file retention period to 365 days.",
+      "C": "Disable authentication logging for external users.",
+      "D": "Store logs only on the application server's temporary directory."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Encoding or stripping newline characters and using structured JSON logging prevents user input from breaking log boundaries and forging entries. Option B is incorrect because retention does not stop injection. Option C is incorrect because disabling auth logs destroys visibility. Option D is incorrect because temporary storage loses logs.",
+    "translations": {
+      "th": {
+        "question_text": "แอปพลิเคชันนำ Username ที่ไม่ได้ตรวจสอบมาเขียนลงไฟล์ Log แบบ Plain-Text โดยตรง ทำให้ผู้โจมตีแทรกอักขระขึ้นบรรทัดใหม่เพื่อปลอมแปลงบรรทัด Log ได้ นักพัฒนาควรป้องกันช่องโหว่ Log Injection นี้อย่างไร?",
+        "options": {
+          "A": "กรองหรือเข้ารหัส Control Characters เช่น Newline ก่อนบันทึก และใช้ Structured Logging เช่น JSON",
+          "B": "ขยายระยะเวลาเก็บ Log (Retention Period) เป็น 365 วัน",
+          "C": "ปิดการบันทึก Authentication Log สำหรับผู้ใช้ภายนอก",
+          "D": "เก็บ Log ไว้เฉพาะในโฟลเดอร์ชั่วคราวของเครื่องแอปพลิเคชัน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การกรองหรือเข้ารหัสอักขระขึ้นบรรทัดใหม่ร่วมกับการใช้ Structured JSON Logging ช่วยป้องกันไม่ให้อินพุตสร้างบรรทัด Log ปลอมได้ ตัวเลือก B ไม่ถูกต้อง เพราะการเก็บนานขึ้นไม่ได้กันการแทรกข้อความ ตัวเลือก C ไม่ถูกต้อง เพราะการปิด Auth Log ทำให้มองไม่เห็นการโจมตี ตัวเลือก D ไม่ถูกต้อง เพราะโฟลเดอร์ชั่วคราวเสี่ยงข้อมูลหาย"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:014",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Logging",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "question_text": "During an investigation, firewall logs appear 14 minutes behind web server logs, making it difficult to reconstruct the attack sequence. Which operational control prevents this problem?",
+    "options": {
+      "A": "Enabling HTTP compression on the web server.",
+      "B": "Synchronizing all systems to a trusted NTP time source and logging timestamps in UTC.",
+      "C": "Changing all log levels from INFO to DEBUG.",
+      "D": "Blocking outbound ICMP echo requests."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Consistent NTP synchronization and UTC timestamps ensure accurate cross-host event correlation in a SIEM. Option A is incorrect because compression affects bandwidth, not clocks. Option C is incorrect because DEBUG increases noise without fixing clock skew. Option D is incorrect because ICMP blocking is unrelated to time sync.",
+    "translations": {
+      "th": {
+        "question_text": "ระหว่างการสืบสวน พบว่าเวลาบน Firewall Logs ช้ากว่า Web Server Logs อยู่ 14 นาที ทำให้เรียงลำดับเหตุการณ์โจมตีได้ยาก มาตรการควบคุมใดช่วยป้องกันปัญหานี้?",
+        "options": {
+          "A": "เปิดใช้งาน HTTP Compression บน Web Server",
+          "B": "ปรับเทียบเวลาทุกเครื่องกับแหล่ง NTP ที่เชื่อถือได้และบันทึก Timestamp ในมาตรฐาน UTC",
+          "C": "เปลี่ยนระดับ Log ทั้งหมดจาก INFO เป็น DEBUG",
+          "D": "บล็อก ICMP Echo Requests ขาออก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การใช้ NTP ที่เชื่อถือได้ร่วมกับเวลา UTC ทำให้สามารถเชื่อมโยงเหตุการณ์ข้ามหลายระบบใน SIEM ได้อย่างแม่นยำ ตัวเลือก A ไม่ถูกต้อง เพราะ Compression ไม่เกี่ยวกับนาฬิการะบบ ตัวเลือก C ไม่ถูกต้อง เพราะ DEBUG แค่เพิ่มปริมาณข้อมูลแต่ไม่แก้เวลาคลาดเคลื่อน ตัวเลือก D ไม่ถูกต้อง เพราะการบล็อก ICMP ไม่เกี่ยวกับการซิงก์เวลา"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:015",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Logging",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "question_text": "Why should production servers continuously forward security logs to a centralized, append-only log server or SIEM?",
+    "options": {
+      "A": "To allow local root users on compromised hosts to edit historical logs easily.",
+      "B": "To eliminate the need for endpoint authentication.",
+      "C": "To preserve tamper-resistant evidence even if an attacker clears local logs on a compromised host.",
+      "D": "To bypass network firewall rules automatically."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Centralized append-only logging protects audit trails from local log clearing by attackers who gain administrative access on a host. Option A is incorrect because logs must resist tampering. Option B is incorrect because logging does not replace authentication. Option D is incorrect because log shipping follows allowed firewall rules.",
+    "translations": {
+      "th": {
+        "question_text": "เหตุใด Production Servers จึงควรส่ง Security Logs ไปยังเซิร์ฟเวอร์รวมศูนย์แบบ Append-Only หรือ SIEM อย่างต่อเนื่อง?",
+        "options": {
+          "A": "เพื่อให้ผู้ใช้สิทธิ์ Root บนเครื่องที่ถูกยึดสามารถแก้ไข Log ย้อนหลังได้สะดวก",
+          "B": "เพื่อยกเลิกความจำเป็นในการยืนยันตัวตนบนเครื่องปลายทาง",
+          "C": "เพื่อรักษาหลักฐานที่ยากต่อการปลอมแปลง แม้ผู้โจมตีจะลบ Log บนเครื่องที่ถูกบุกรุกไปแล้ว",
+          "D": "เพื่อข้ามกฎ Firewall ของเครือข่ายโดยอัตโนมัติ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การส่ง Log รวมศูนย์แบบ Append-Only ช่วยรักษาหลักฐานไว้ได้แม้ผู้โจมตีจะลบล้างร่องรอยบนเครื่องเป้าหมาย ตัวเลือก A ไม่ถูกต้อง เพราะ Log ต้องป้องกันการแก้ไข ตัวเลือก B ไม่ถูกต้อง เพราะการเก็บ Log ไม่ได้แทนที่การยืนยันตัวตน ตัวเลือก D ไม่ถูกต้อง เพราะการส่ง Log ต้องผ่านกฎ Firewall ที่อนุญาต"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:016",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Logging",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "question_text": "A development team is migrating from free-form text log messages to structured JSON logs for a new API gateway. What is the main operational advantage for SOC analysts?",
+    "options": {
+      "A": "Structured logs automatically encrypt all network traffic.",
+      "B": "Structured logs remove the need for timestamp fields.",
+      "C": "Structured logs guarantee zero false positives in SIEM rules.",
+      "D": "Consistent key-value fields allow reliable automated parsing, filtering, and SIEM correlation."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Structured key-value schemas let SIEMs parse and correlate fields reliably without brittle regex rules. Option A is incorrect because log formatting does not encrypt transport. Option B is incorrect because timestamps remain mandatory. Option C is incorrect because rule tuning is still required to reduce false positives.",
+    "translations": {
+      "th": {
+        "question_text": "ทีมพัฒนากำลังเปลี่ยนจากการเก็บ Log แบบข้อความอิสระมาเป็น Structured JSON Logs สำหรับ API Gateway ใหม่ ข้อได้เปรียบหลักด้านปฏิบัติการสำหรับนักวิเคราะห์ SOC คืออะไร?",
+        "options": {
+          "A": "Structured Logs ช่วยเข้ารหัสทราฟฟิกเครือข่ายทั้งหมดโดยอัตโนมัติ",
+          "B": "Structured Logs ทำให้ไม่จำเป็นต้องใส่ฟิลด์ Timestamp อีกต่อไป",
+          "C": "Structured Logs รับประกันว่าจะไม่เกิด False Positives ในกฎ SIEM",
+          "D": "โครงสร้าง Key-Value ที่สม่ำเสมอช่วยให้ระบบแยกวิเคราะห์ กรอง และทำ SIEM Correlation ได้อย่างแม่นยำ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. รูปแบบ Key-Value ที่เป็นมาตรฐานช่วยให้ SIEM ดึงค่าและเชื่อมโยงเหตุการณ์ได้แม่นยำกว่าการใช้ Regex ที่เปราะบาง ตัวเลือก A ไม่ถูกต้อง เพราะรูปแบบ Log ไม่ได้เข้ารหัสเครือข่าย ตัวเลือก B ไม่ถูกต้อง เพราะยังจำเป็นต้องมี Timestamp ตัวเลือก C ไม่ถูกต้อง เพราะยังต้องปรับจูนกฎ SIEM เพื่อลด False Positives"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:017",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Logging",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "question_text": "In a distributed microservice architecture, why should every incoming request be tagged with a unique Correlation ID across all service logs?",
+    "options": {
+      "A": "To trace a single suspicious transaction end-to-end across multiple services during triage.",
+      "B": "To replace user authentication tokens between services.",
+      "C": "To hide the client's source IP address from the SOC.",
+      "D": "To reduce CPU usage in the database engine."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. A Correlation ID links related log entries across microservices so analysts can reconstruct a complete request path. Option B is incorrect because correlation IDs are not authentication credentials. Option C is incorrect because source context should remain visible to authorized analysts. Option D is incorrect because correlation IDs aid observability, not database CPU tuning.",
+    "translations": {
+      "th": {
+        "question_text": "ในสถาปัตยกรรม Microservices แบบกระจาย เหตุใดจึงควรแนบ Correlation ID เฉพาะให้กับทุกคำขอขาเข้าใน Log ของทุกบริการ?",
+        "options": {
+          "A": "เพื่อให้ติดตามธุรกรรมต้องสงสัยรายการเดียวข้ามหลายบริการได้ตั้งแต่ต้นจนจบระหว่างทำ Triage",
+          "B": "เพื่อใช้แทน Authentication Token ระหว่างบริการ",
+          "C": "เพื่อซ่อน Source IP ของผู้ใช้งานจากทีม SOC",
+          "D": "เพื่อลดการใช้งาน CPU ของ Database Engine"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Correlation ID ช่วยเชื่อมโยงบรรทัด Log ที่เกี่ยวข้องกันข้ามหลาย Microservices ทำให้ไล่เส้นทางคำขอได้ครบถ้วน ตัวเลือก B ไม่ถูกต้อง เพราะ Correlation ID ไม่ใช่สิทธิ์ยืนยันตัวตน ตัวเลือก C ไม่ถูกต้อง เพราะข้อมูลต้นทางยังจำเป็นต่อการตรวจสอบ ตัวเลือก D ไม่ถูกต้อง เพราะมีไว้เพื่อการติดตามเหตุการณ์ ไม่ใช่ลดภาระ CPU"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:018",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Logging",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "question_text": "Which set of authentication events should an enterprise web application log to support effective SOC detection?",
+    "options": {
+      "A": "Only successful logins, while omitting failed attempts to save disk space.",
+      "B": "Both failed and successful authentication events, lockouts, and privilege changes with timestamp, user ID, and source IP.",
+      "C": "Only failed logins along with the exact plaintext password submitted by the user.",
+      "D": "Only administrator logins performed during daytime hours."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Logging successes, failures, lockouts, and privilege changes with context enables detection of brute force and account takeover. Option A is incorrect because omitting failures hides brute-force attempts. Option C is incorrect because plaintext passwords must never be logged. Option D is incorrect because attacks often occur outside business hours and target standard accounts.",
+    "translations": {
+      "th": {
+        "question_text": "ชุดเหตุการณ์การยืนยันตัวตนใดที่เว็บแอปพลิเคชันระดับองค์กรควรบันทึกไว้เพื่อสนับสนุนการตรวจจับของทีม SOC อย่างมีประสิทธิภาพ?",
+        "options": {
+          "A": "บันทึกเฉพาะการล็อกอินที่สำเร็จ โดยตัดการล็อกอินที่ล้มเหลวออกเพื่อประหยัดดิสก์",
+          "B": "บันทึกทั้งการล็อกอินที่สำเร็จและล้มเหลว การล็อกบัญชี และการเปลี่ยนสิทธิ์ พร้อม Timestamp, User ID และ Source IP",
+          "C": "บันทึกเฉพาะการล็อกอินที่ล้มเหลวพร้อมรหัสผ่านแบบ Plaintext ที่ผู้ใช้กรอก",
+          "D": "บันทึกเฉพาะการล็อกอินของ Admin ในช่วงเวลากลางวันเท่านั้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การบันทึกทั้งความสำเร็จ ความล้มเหลว การล็อกบัญชี และการเปลี่ยนสิทธิ์พร้อมบริบทช่วยให้ตรวจจับ Brute-Force และ Account Takeover ได้ครบถ้วน ตัวเลือก A ไม่ถูกต้อง เพราะการไม่บันทึกความล้มเหลวจะมองไม่เห็นการสุ่มรหัสผ่าน ตัวเลือก C ไม่ถูกต้อง เพราะห้ามเก็บรหัสผ่านแบบ Plaintext ตัวเลือก D ไม่ถูกต้อง เพราะการโจมตีมักเกิดนอกเวลาและเกิดกับบัญชีทั่วไปได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:019",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Logging",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "question_text": "How should access permissions be configured on a centralized security log repository?",
+    "options": {
+      "A": "Grant all developers write and delete access so they can clean up noisy errors.",
+      "B": "Publish the log dashboard publicly so external partners can check uptime.",
+      "C": "Enforce least privilege with read-only access for analysts and strict separation of duties for log administration.",
+      "D": "Share a single generic administrator account across the entire SOC team."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Least privilege, read-only analyst access, and separated admin roles protect log confidentiality and integrity. Option A is incorrect because write/delete rights allow tampering. Option B is incorrect because public logs expose internal details. Option D is incorrect because shared accounts destroy individual accountability.",
+    "translations": {
+      "th": {
+        "question_text": "ควรกำหนดสิทธิ์การเข้าถึงคลังจัดเก็บ Security Log แบบรวมศูนย์อย่างไร?",
+        "options": {
+          "A": "ให้สิทธิ์แก้ไขและลบแก่นักพัฒนาทุกคนเพื่อให้ช่วยลบ Error ที่รบกวนได้",
+          "B": "เปิด Log Dashboard เป็นสาธารณะเพื่อให้คู่ค้าภายนอกตรวจสอบสถานะระบบได้",
+          "C": "บังคับใช้หลัก Least Privilege โดยให้นักวิเคราะห์มีสิทธิ์แบบ Read-Only และแยกหน้าที่ผู้ดูแลระบบ Log อย่างชัดเจน",
+          "D": "ใช้บัญชีผู้ดูแลระบบกลางเพียงบัญชีเดียวร่วมกันทั้งทีม SOC"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. หลัก Least Privilege สิทธิ์ Read-Only และการแยกหน้าที่ช่วยปกป้องความลับและความสมบูรณ์ของ Log ตัวเลือก A ไม่ถูกต้อง เพราะสิทธิ์ลบเปิดช่องให้ปลอมแปลงหลักฐาน ตัวเลือก B ไม่ถูกต้อง เพราะการเปิดสาธารณะทำให้ข้อมูลภายในรั่วไหล ตัวเลือก D ไม่ถูกต้อง เพราะบัญชีใช้ร่วมกันทำให้ระบุตัวผู้กระทำไม่ได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:020",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Logging",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "question_text": "An organization discovers a breach that began 60 days earlier, but its authentication logs are overwritten every 7 days. Which logging control gap prevented full root-cause analysis?",
+    "options": {
+      "A": "Insufficient TLS cipher strength",
+      "B": "Excessive password complexity",
+      "C": "Missing browser cookie flags",
+      "D": "Inadequate log retention and archival policy"
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. A 7-day retention window is too short to investigate intrusions with multi-week dwell time. Option A is incorrect because TLS protects transit, not log history. Option B is incorrect because password rules do not affect log retention. Option D directly addresses why historical logs were missing; Option C is incorrect because cookie flags protect web sessions, not audit history.",
+    "translations": {
+      "th": {
+        "question_text": "องค์กรตรวจพบการบุกรุกที่เริ่มต้นเมื่อ 60 วันก่อน แต่ Authentication Logs ถูกเขียนทับทุก 7 วัน ช่องว่างด้าน Logging ข้อใดที่ทำให้ไม่สามารถวิเคราะห์ต้นเหตุได้ครบถ้วน?",
+        "options": {
+          "A": "ความแข็งแรงของ TLS Cipher ไม่เพียงพอ",
+          "B": "ความซับซ้อนของรหัสผ่านมากเกินไป",
+          "C": "ขาดการตั้งค่า Browser Cookie Flags",
+          "D": "นโยบายการจัดเก็บและสำรอง Log (Log Retention & Archival) ไม่เพียงพอ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การเก็บ Log เพียง 7 วันสั้นเกินไปสำหรับการสืบสวนเหตุการณ์ที่มี Dwell Time นานหลายสัปดาห์ ตัวเลือก A ไม่ถูกต้อง เพราะ TLS ใช้ป้องกันการรับส่งข้อมูล ไม่ใช่ระยะเวลาเก็บ Log ตัวเลือก B ไม่ถูกต้อง เพราะกฎรหัสผ่านไม่เกี่ยวกับอายุ Log ตัวเลือก C ไม่ถูกต้อง เพราะ Cookie Flags เกี่ยวกับ Session ของเว็บ ไม่ใช่ประวัติ Audit"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:021",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Logging",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "question_text": "A SIEM dashboard suddenly receives zero log events from a critical Active Directory server for 45 minutes while the server remains online. Why should the SOC treat this as a high-priority operational alert?",
+    "options": {
+      "A": "A sudden logging drop may indicate a broken log forwarder or an attacker intentionally blinding detection.",
+      "B": "Zero log events always prove the server is completely secure.",
+      "C": "Active Directory servers stop generating logs whenever users are idle.",
+      "D": "SIEM health alerts are only relevant to network cabling teams."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Loss of telemetry creates a blind spot that could stem from service failure or deliberate defense evasion. Option B is incorrect because silence often signals broken or tampered logging. Option C is incorrect because directory servers still generate background system events. Option D is incorrect because telemetry health is a core SOC responsibility.",
+    "translations": {
+      "th": {
+        "question_text": "หน้าจอ SIEM ไม่ได้รับ Log จาก Active Directory Server สำคัญเลยเป็นเวลา 45 นาที ทั้งที่เซิร์ฟเวอร์ยังออนไลน์อยู่ เหตุใดทีม SOC จึงควรจัดเรื่องนี้เป็น Alert ความสำคัญสูง?",
+        "options": {
+          "A": "ปริมาณ Log ที่หายไปกะทันหันอาจเกิดจาก Log Forwarder ขัดข้อง หรือผู้โจมตีจงใจปิดการบันทึกเพื่อหลบเลี่ยงการตรวจจับ",
+          "B": "การไม่มี Log เลยเป็นเครื่องยืนยันเสมอว่าเซิร์ฟเวอร์ปลอดภัย 100%",
+          "C": "Active Directory Server จะหยุดสร้าง Log ทั้งหมดเมื่อไม่มีผู้ใช้ล็อกอิน",
+          "D": "การแจ้งเตือนสุขภาพของ SIEM เกี่ยวข้องกับทีมเดินสายเครือข่ายเท่านั้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การขาดหายของ Telemetry สร้างจุดบอดที่อาจเกิดจากระบบขัดข้องหรือการจงใจปิดบังร่องรอย ตัวเลือก B ไม่ถูกต้อง เพราะความเงียบมักหมายถึงระบบส่ง Log มีปัญหา ตัวเลือก C ไม่ถูกต้อง เพราะเซิร์ฟเวอร์ยังมี System Events เบื้องหลังเสมอ ตัวเลือก D ไม่ถูกต้อง เพราะความพร้อมของ Telemetry เป็นหน้าที่หลักของ SOC"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:022",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "An EDR alert shows a spreadsheet application spawning an obfuscated script interpreter to run commands on a user's workstation. Which high-level MITRE ATT&CK tactic best describes running attacker-controlled code?",
+    "options": {
+      "A": "Reconnaissance",
+      "B": "Execution",
+      "C": "Impact",
+      "D": "Resource Development"
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. The Execution tactic covers techniques that result in adversary-controlled code running on a local or remote system. Option A is incorrect because Reconnaissance gathers target information beforehand. Option C is incorrect because Impact disrupts availability or integrity. Option D is incorrect because Resource Development prepares external infrastructure.",
+    "translations": {
+      "th": {
+        "question_text": "EDR แจ้งเตือนว่าโปรแกรมสเปรดชีตเรียกเปิด Script Interpreter แบบอำพรางเพื่อรันคำสั่งบนเครื่องผู้ใช้ High-level MITRE ATT&CK Tactic ใดอธิบายการรันโค้ดที่ผู้โจมตีควบคุมได้ดีที่สุด?",
+        "options": {
+          "A": "Reconnaissance",
+          "B": "Execution",
+          "C": "Impact",
+          "D": "Resource Development"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Tactic แบบ Execution ครอบคลุมการรันโค้ดหรือคำสั่งที่ผู้โจมตีควบคุมบนระบบเป้าหมาย ตัวเลือก A ไม่ถูกต้อง เพราะ Reconnaissance คือการเก็บข้อมูลเป้าหมายล่วงหน้า ตัวเลือก C ไม่ถูกต้อง เพราะ Impact คือการสร้างความเสียหายหรือทำให้ระบบล่ม ตัวเลือก D ไม่ถูกต้อง เพราะ Resource Development คือการเตรียมโครงสร้างพื้นฐานภายนอก"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:023",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "During triage, an analyst discovers an unauthorized scheduled task configured to relaunch a suspicious binary after every system reboot. Which MITRE ATT&CK tactic does this behavior represent?",
+    "options": {
+      "A": "Discovery",
+      "B": "Collection",
+      "C": "Persistence",
+      "D": "Initial Access"
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Persistence maintains an adversary's foothold across restarts or credential changes, such as via unauthorized scheduled tasks. Option A is incorrect because Discovery maps the internal environment. Option B is incorrect because Collection gathers target data. Option D is incorrect because Initial Access describes how the attacker first entered.",
+    "translations": {
+      "th": {
+        "question_text": "ระหว่างทำ Triage นักวิเคราะห์พบ Scheduled Task ที่ไม่ได้รับอนุญาตซึ่งตั้งค่าให้รันไฟล์ต้องสงสัยซ้ำทุกครั้งหลังรีบูตเครื่อง พฤติกรรมนี้ตรงกับ MITRE ATT&CK Tactic ใด?",
+        "options": {
+          "A": "Discovery",
+          "B": "Collection",
+          "C": "Persistence",
+          "D": "Initial Access"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. Persistence คือการรักษาการฝังตัวในระบบให้อยู่รอดหลังการรีสตาร์ต เช่น การสร้าง Scheduled Task โดยไม่ได้รับอนุญาต ตัวเลือก A ไม่ถูกต้อง เพราะ Discovery คือการสำรวจระบบภายใน ตัวเลือก B ไม่ถูกต้อง เพราะ Collection คือการรวบรวมข้อมูล ตัวเลือก D ไม่ถูกต้อง เพราะ Initial Access คือช่องทางเข้าสู่ระบบครั้งแรก"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:024",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "Logs show that an attacker who compromised one workstation used stolen credentials to sign in remotely to three other internal servers. Which MITRE ATT&CK tactic describes this movement across the internal network?",
+    "options": {
+      "A": "Resource Development",
+      "B": "Initial Access",
+      "C": "Impact",
+      "D": "Lateral Movement"
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Lateral Movement encompasses techniques adversaries use to pivot from one compromised host to other internal systems. Option A is incorrect because Resource Development happens externally before entry. Option B is incorrect because Initial Access is the first entry point. Option C is incorrect because Impact targets data destruction or service disruption.",
+    "translations": {
+      "th": {
+        "question_text": "Log แสดงให้เห็นว่าผู้โจมตีที่ยึดเครื่อง Workstation หนึ่งเครื่องได้นำ Credential ที่ขโมยมาไปล็อกอินระยะไกลเข้า Internal Servers อีกสามเครื่อง MITRE ATT&CK Tactic ใดอธิบายการเคลื่อนย้ายข้ามเครือข่ายภายในนี้?",
+        "options": {
+          "A": "Resource Development",
+          "B": "Initial Access",
+          "C": "Impact",
+          "D": "Lateral Movement"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. Lateral Movement คือเทคนิคที่ผู้โจมตีใช้ขยายวงจากเครื่องที่ยึดได้ไปยังระบบภายในอื่น ตัวเลือก A ไม่ถูกต้อง เพราะ Resource Development เกิดขึ้นภายนอกก่อนบุกรุก ตัวเลือก B ไม่ถูกต้อง เพราะ Initial Access คือจุดเข้าสู่ระบบครั้งแรก ตัวเลือก C ไม่ถูกต้อง เพราะ Impact คือการทำลายข้อมูลหรือระบบ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:025",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "DNS telemetry reveals an internal host sending regular, fixed-interval queries to an unknown external domain to receive instructions. Which MITRE ATT&CK tactic is indicated?",
+    "options": {
+      "A": "Command and Control",
+      "B": "Privilege Escalation",
+      "C": "Credential Access",
+      "D": "Reconnaissance"
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Command and Control covers communication channels like periodic DNS beaconing used to control compromised hosts. Option B is incorrect because Privilege Escalation raises permissions locally. Option C is incorrect because Credential Access steals account secrets. Option D is incorrect because Reconnaissance gathers pre-attack intelligence.",
+    "translations": {
+      "th": {
+        "question_text": "ข้อมูล DNS Telemetry เผยให้เห็นเครื่องภายในส่งคำขอแบบสม่ำเสมอเป็นรอบเวลาคงที่ไปยังโดเมนภายนอกที่ไม่รู้จักเพื่อรับคำสั่ง พฤติกรรมนี้บ่งชี้ถึง MITRE ATT&CK Tactic ใด?",
+        "options": {
+          "A": "Command and Control",
+          "B": "Privilege Escalation",
+          "C": "Credential Access",
+          "D": "Reconnaissance"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Command and Control ครอบคลุมช่องทางสื่อสารเช่น DNS Beaconing ที่ใช้ควบคุมเครื่องที่ถูกยึด ตัวเลือก B ไม่ถูกต้อง เพราะ Privilege Escalation คือการยกระดับสิทธิ์ ตัวเลือก C ไม่ถูกต้อง เพราะ Credential Access คือการขโมยข้อมูลประจำตัว ตัวเลือก D ไม่ถูกต้อง เพราะ Reconnaissance คือการสืบหาข้อมูลก่อนโจมตี"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:026",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "Proxy logs show a staging server uploading a 15 GB encrypted archive to an unapproved external file-sharing site at 03:00 local time. Which MITRE ATT&CK tactic does this activity most closely represent?",
+    "options": {
+      "A": "Initial Access",
+      "B": "Exfiltration",
+      "C": "Defense Evasion",
+      "D": "Execution"
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Exfiltration involves transferring collected data out of the organization's network to an external destination. Option A is incorrect because Initial Access concerns gaining entry. Option C is incorrect because Defense Evasion focuses on avoiding detection rather than outbound data theft. Option D is incorrect because Execution refers to running code.",
+    "translations": {
+      "th": {
+        "question_text": "Proxy Logs แสดงว่าเครื่อง Staging Server อัปโหลดไฟล์บีบอัดที่เข้ารหัสขนาด 15 GB ไปยังเว็บแชร์ไฟล์ภายนอกที่ไม่ได้รับอนุญาตเวลา 03:00 น. กิจกรรมนี้ตรงกับ MITRE ATT&CK Tactic ใดมากที่สุด?",
+        "options": {
+          "A": "Initial Access",
+          "B": "Exfiltration",
+          "C": "Defense Evasion",
+          "D": "Execution"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Exfiltration คือการถ่ายโอนข้อมูลที่รวบรวมไว้ออกนอกเครือข่ายองค์กรไปยังปลายทางภายนอก ตัวเลือก A ไม่ถูกต้อง เพราะ Initial Access คือการเจาะเข้าสู่ระบบ ตัวเลือก C ไม่ถูกต้อง เพราะ Defense Evasion มุ่งเน้นการหลบเลี่ยงการตรวจจับ ตัวเลือก D ไม่ถูกต้อง เพราะ Execution คือการรันคำสั่ง"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:027",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST NICE Cybersecurity Workforce Framework",
+    "source_url": "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center",
+    "question_text": "A Tier 1 SOC analyst confirms a high-severity alert involving unauthorized privilege escalation across multiple servers. What is the analyst's appropriate next action?",
+    "options": {
+      "A": "Wait until the end of the shift to mention it informally.",
+      "B": "Reimage all affected servers immediately without documenting findings.",
+      "C": "Document initial triage evidence in the case ticket and escalate immediately to Tier 2 / Incident Response.",
+      "D": "Close the ticket as resolved once the alert stops firing."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Tier 1 analysts validate, document initial findings, and promptly escalate complex or high-severity incidents to Tier 2/IR. Option A is incorrect because delays worsen impact. Option B is incorrect because unauthorized reimaging destroys evidence. Option D is incorrect because alert silence does not mean the threat is gone.",
+    "translations": {
+      "th": {
+        "question_text": "นักวิเคราะห์ SOC Tier 1 ยืนยัน Alert ความรุนแรงสูงที่พบการยกระดับสิทธิ์โดยไม่ได้รับอนุญาตบนหลายเซิร์ฟเวอร์ ขั้นตอนถัดไปที่เหมาะสมที่สุดคือข้อใด?",
+        "options": {
+          "A": "รอจนหมดกะการทำงานแล้วค่อยแจ้งด้วยวาจา",
+          "B": "ล้างเครื่องและลงระบบใหม่ทุกเซิร์ฟเวอร์ทันทีโดยไม่บันทึกข้อมูล",
+          "C": "บันทึกหลักฐานการทำ Triage เบื้องต้นลงใน Case Ticket แล้วทำ Escalation ไปยัง Tier 2 / Incident Response ทันที",
+          "D": "ปิด Ticket ว่าแก้ไขแล้วเมื่อ Alert หยุดแจ้งเตือน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. หน้าที่ของ Tier 1 คือตรวจสอบเบื้องต้น บันทึกหลักฐาน และส่งต่อเหตุการณ์ความรุนแรงสูงให้ Tier 2/IR ทันที ตัวเลือก A ไม่ถูกต้อง เพราะความล่าช้าเพิ่มความเสียหาย ตัวเลือก B ไม่ถูกต้อง เพราะการล้างเครื่องโดยพลการทำลายหลักฐาน ตัวเลือก D ไม่ถูกต้อง เพราะ Alert เงียบไม่ได้แปลว่าภัยคุกคามหมดไป"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:028",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST NICE Cybersecurity Workforce Framework",
+    "source_url": "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center",
+    "question_text": "How does proactive Threat Hunting differ from routine SOC alert triage?",
+    "options": {
+      "A": "Threat hunting only reviews alerts after a breach is publicly reported.",
+      "B": "Threat hunting replaces the need for SIEM and EDR tools.",
+      "C": "Threat hunting only checks physical server room access logs.",
+      "D": "Threat hunting uses hypotheses and threat intelligence to proactively search telemetry for stealthy threats that evaded automated alerts."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Threat hunting proactively investigates hypotheses across telemetry to uncover threats missed by existing alert rules. Option A is incorrect because hunting is proactive, not post-disclosure. Option B is incorrect because hunting relies on SIEM/EDR telemetry. Option C is incorrect because hunting spans digital endpoint and network data.",
+    "translations": {
+      "th": {
+        "question_text": "การทำ Threat Hunting เชิงรุกแตกต่างจากการทำ SOC Alert Triage ตามปกติอย่างไร?",
+        "options": {
+          "A": "Threat Hunting จะตรวจสอบเฉพาะหลังจากมีการประกาศเหตุข้อมูลรั่วไหลต่อสาธารณะแล้วเท่านั้น",
+          "B": "Threat Hunting ช่วยยกเลิกความจำเป็นในการใช้ SIEM และ EDR",
+          "C": "Threat Hunting ตรวจสอบเฉพาะบันทึกการเข้าออกห้องเซิร์ฟเวอร์ทางกายภาพ",
+          "D": "Threat Hunting ใช้สมมติฐานและ Threat Intelligence เพื่อค้นหาภัยคุกคามที่หลบเลี่ยง Alert อัตโนมัติได้ใน Telemetry เชิงรุก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. Threat Hunting เป็นการตั้งสมมติฐานและค้นหาเชิงรุกใน Telemetry เพื่อหาภัยคุกคามที่หลุดรอดจากกฎแจ้งเตือนเดิม ตัวเลือก A ไม่ถูกต้อง เพราะทำเชิงรุกก่อนเกิดความเสียหายใหญ่ ตัวเลือก B ไม่ถูกต้อง เพราะยังต้องอาศัยข้อมูลจาก SIEM/EDR ตัวเลือก C ไม่ถูกต้อง เพราะครอบคลุมข้อมูลระบบและเครือข่ายดิจิทัล"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:029",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A SIEM correlation rule detects 400 failed SSH login attempts from one external IP address within two minutes, immediately followed by one successful login to an internal jump host. What does this pattern strongly indicate?",
+    "options": {
+      "A": "A likely successful credential brute-force or password-stuffing attack requiring immediate investigation.",
+      "B": "Normal automated NTP clock synchronization.",
+      "C": "A harmless DNS cache refresh.",
+      "D": "Routine disk defragmentation on the jump host."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. High-velocity failed logins followed by a success from the same external IP is a classic indicator of compromised credentials via brute force. Option B is incorrect because NTP does not use SSH logins. Option C is incorrect because DNS refreshes do not authenticate over SSH. Option D is incorrect because disk tasks do not generate external SSH failures.",
+    "translations": {
+      "th": {
+        "question_text": "กฎ SIEM Correlation ตรวจพบความพยายามล็อกอิน SSH ล้มเหลว 400 ครั้งจาก External IP เดียวภายใน 2 นาที ตามด้วยล็อกอินสำเร็จ 1 ครั้งเข้าสู่ Internal Jump Host รูปแบบนี้บ่งชี้ถึงอะไรอย่างชัดเจน?",
+        "options": {
+          "A": "ความเป็นไปได้สูงของการโจมตีแบบ Brute-Force หรือ Credential Stuffing ที่สำเร็จและต้องเร่งตรวจสอบทันที",
+          "B": "การปรับเทียบเวลา NTP อัตโนมัติตามปกติ",
+          "C": "การรีเฟรช DNS Cache ที่ไม่มีอันตราย",
+          "D": "การจัดการพื้นที่ดิสก์ตามรอบปกติบน Jump Host"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การล็อกอินล้มเหลวถี่ๆ ตามด้วยสำเร็จจาก IP ภายนอกเดียวกันเป็นสัญญาณชัดเจนของการเจาะรหัสผ่านสำเร็จ ตัวเลือก B ไม่ถูกต้อง เพราะ NTP ไม่ได้ล็อกอินผ่าน SSH ตัวเลือก C ไม่ถูกต้อง เพราะ DNS ไม่ได้ทำการยืนยันตัวตน SSH ตัวเลือก D ไม่ถูกต้อง เพราะงานจัดการดิสก์ไม่สร้าง SSH Failure จากภายนอก"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:030",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "Web server access logs show a sudden spike of HTTP 401, 403, and 500 responses targeting administrative endpoints from a single external IP address. What is the most likely activity occurring?",
+    "options": {
+      "A": "Scheduled search-engine indexing of public HTML pages.",
+      "B": "Automated reconnaissance, forced browsing, or exploitation attempts against restricted endpoints.",
+      "C": "Normal user password-reset emails.",
+      "D": "Successful TLS certificate renewal."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Concentrated 401/403 errors indicate unauthorized access probing, while 500 spikes often reflect malformed attack inputs triggering server errors. Option A is incorrect because benign crawlers do not hammer restricted admin endpoints into 500 errors. Option C is incorrect because password resets do not produce mass 403/500 spikes. Option D is incorrect because TLS renewals do not trigger HTTP auth failures.",
+    "translations": {
+      "th": {
+        "question_text": "Web Server Access Logs แสดงปริมาณ HTTP 401, 403 และ 500 พุ่งสูงขึ้นอย่างกะทันหันไปยังหน้า Admin Endpoints จาก External IP เดียว กิจกรรมใดมีแนวโน้มเกิดขึ้นมากที่สุด?",
+        "options": {
+          "A": "การเก็บดัชนีหน้าเว็บสาธารณะตามปกติของ Search Engine",
+          "B": "การสแกนสำรวจอัตโนมัติ การเดาเส้นทาง (Forced Browsing) หรือความพยายามโจมตีหน้าผู้ดูแลระบบ",
+          "C": "การส่งอีเมลรีเซ็ตรหัสผ่านของผู้ใช้ตามปกติ",
+          "D": "การต่ออายุใบรับรอง TLS ที่สำเร็จ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. รหัส 401/403 จำนวนมากบ่งชี้การพยายามเข้าถึงส่วนหวงห้าม ส่วน 500 มักเกิดจากอินพุตผิดรูปจากการทดสอบช่องโหว่ ตัวเลือก A ไม่ถูกต้อง เพราะ Crawler ปกติไม่ยิงใส่หน้า Admin จนเกิด 500 ตัวเลือก C ไม่ถูกต้อง เพราะการรีเซ็ตรหัสผ่านไม่สร้าง 403/500 พุ่งสูง ตัวเลือก D ไม่ถูกต้อง เพราะการต่ออายุ TLS ไม่ก่อให้เกิด HTTP Auth Error"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:031",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "After confirming a malicious file on one laptop, a SOC analyst extracts its SHA-256 hash and contacted external IP address to search across all other endpoints. What are these artifacts called?",
+    "options": {
+      "A": "Service Level Agreements (SLAs)",
+      "B": "Recovery Time Objectives (RTOs)",
+      "C": "Indicators of Compromise (IOCs)",
+      "D": "Change Advisory Board (CAB) records"
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. IOCs are forensic observables like file hashes, IPs, and domains used to scope and detect compromises across an environment. Option A is incorrect because SLAs define service commitments. Option B is incorrect because RTO measures disaster recovery duration. Option D is incorrect because CAB records track approved IT changes.",
+    "translations": {
+      "th": {
+        "question_text": "หลังยืนยันไฟล์อันตรายบนโน้ตบุ๊กหนึ่งเครื่อง นักวิเคราะห์ SOC ดึงค่า SHA-256 Hash และ External IP ที่ไฟล์ติดต่อด้วยไปค้นหาทั่วทุกเครื่องในองค์กร ข้อมูลบ่งชี้เหล่านี้เรียกว่าอะไร?",
+        "options": {
+          "A": "Service Level Agreements (SLAs)",
+          "B": "Recovery Time Objectives (RTOs)",
+          "C": "Indicators of Compromise (IOCs)",
+          "D": "Change Advisory Board (CAB) Records"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. IOCs คือร่องรอยทางเทคนิค เช่น File Hash, IP และโดเมนที่ใช้ตรวจสอบหาการบุกรุกเพิ่มเติมในระบบ ตัวเลือก A ไม่ถูกต้อง เพราะ SLA คือข้อตกลงระดับบริการ ตัวเลือก B ไม่ถูกต้อง เพราะ RTO คือเป้าหมายระยะเวลากู้คืนระบบ ตัวเลือก D ไม่ถูกต้อง เพราะ CAB Records คือบันทึกการอนุมัติการเปลี่ยนแปลง"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:032",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A SOC team is overwhelmed by thousands of repetitive false-positive alerts from an authorized nightly backup job, risking missed real attacks. What is the best way to address this alert fatigue?",
+    "options": {
+      "A": "Turn off the SIEM alerting engine during nighttime hours.",
+      "B": "Instruct analysts to auto-close all alerts from internal IPs.",
+      "C": "Delete the backup job's logs before ingestion.",
+      "D": "Tune the detection rule with a narrowly scoped, documented exception for the verified backup service account and schedule."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Scoped rule tuning eliminates known benign noise while preserving detection for unexpected or unauthorized activity. Option A is incorrect because disabling alerts creates total nighttime blindness. Option B is incorrect because internal IPs are used during lateral movement. Option C is incorrect because dropping logs removes audit visibility.",
+    "translations": {
+      "th": {
+        "question_text": "ทีม SOC เผชิญปัญหา Alert Fatigue จากการแจ้งเตือน False Positive นับพันรายการที่เกิดจากงาน Backup อัตโนมัติตอนกลางคืน ทำให้เสี่ยงพลาดการโจมตีจริง แนวทางแก้ไขที่ดีที่สุดคือข้อใด?",
+        "options": {
+          "A": "ปิดระบบแจ้งเตือนของ SIEM ในช่วงเวลากลางคืน",
+          "B": "สั่งให้นักวิเคราะห์ปิด Alert ทั้งหมดที่มาจาก Internal IP โดยอัตโนมัติ",
+          "C": "ลบ Log ของงาน Backup ทิ้งก่อนส่งเข้า SIEM",
+          "D": "ปรับจูนกฎการตรวจจับ (Rule Tuning) โดยสร้างข้อยกเว้นเฉพาะเจาะจงและมีเอกสารรับรองสำหรับ Service Account และรอบเวลาของ Backup"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การปรับจูนกฎแบบจำกัดขอบเขตช่วยลดเสียงรบกวนที่ทราบสาเหตุโดยยังคงตรวจจับพฤติกรรมผิดปกติอื่นได้ ตัวเลือก A ไม่ถูกต้อง เพราะการปิดระบบทำให้เกิดจุดบอดกลางคืน ตัวเลือก B ไม่ถูกต้อง เพราะ Lateral Movement เกิดจาก Internal IP ตัวเลือก C ไม่ถูกต้อง เพราะการทิ้ง Log ทำให้ขาดหลักฐานตรวจสอบ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:033",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "What key capability makes Endpoint Detection and Response (EDR) more effective than legacy signature-only antivirus during SOC operations?",
+    "options": {
+      "A": "Continuous behavioral telemetry, process-tree visibility, and remote host isolation capabilities.",
+      "B": "Replacing the need for network firewalls and patching.",
+      "C": "Guaranteeing that users can never receive phishing emails.",
+      "D": "Storing all user passwords in plaintext for faster triage."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. EDR monitors runtime behavior and process lineage to detect fileless or novel threats and supports rapid host containment. Option B is incorrect because EDR complements firewalls and patching. Option C is incorrect because email filtering handles phishing delivery. Option D is incorrect because storing plaintext passwords is a severe vulnerability.",
+    "translations": {
+      "th": {
+        "question_text": "ความสามารถสำคัญใดที่ทำให้ Endpoint Detection and Response (EDR) มีประสิทธิภาพเหนือกว่า Antivirus แบบพึ่งพา Signature อย่างเดียวในการปฏิบัติงานของ SOC?",
+        "options": {
+          "A": "การเก็บ Behavioral Telemetry ต่อเนื่อง การมองเห็น Process Tree และความสามารถในการแยกเครื่องจากระยะไกล (Host Isolation)",
+          "B": "สามารถใช้ทดแทน Firewall และการอัปเดตแพตช์ทั้งหมดได้",
+          "C": "รับประกันว่าผู้ใช้จะไม่ได้รับอีเมล Phishing อีกต่อไป",
+          "D": "เก็บรหัสผ่านผู้ใช้ทั้งหมดแบบ Plaintext เพื่อช่วยให้ทำ Triage เร็วขึ้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. EDR ตรวจจับพฤติกรรมและลำดับ Process แบบเรียลไทม์เพื่อรับมือภัยคุกคามใหม่พร้อมกักกันเครื่องได้ทันที ตัวเลือก B ไม่ถูกต้อง เพราะ EDR ใช้เสริมร่วมกับ Firewall และการแพตช์ ตัวเลือก C ไม่ถูกต้อง เพราะการกรองอีเมลเป็นหน้าที่ของระบบ Email Security ตัวเลือก D ไม่ถูกต้อง เพราะการเก็บรหัสผ่าน Plaintext เป็นความเสี่ยงร้ายแรง"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:034",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "Why do security operations teams prefer credentialed vulnerability scans over uncredentialed scans for internal servers?",
+    "options": {
+      "A": "Credentialed scans require zero network connectivity to the target.",
+      "B": "Credentialed scans inspect installed packages, local configurations, and missing patches directly with fewer false negatives.",
+      "C": "Credentialed scans automatically exploit vulnerabilities to prove impact.",
+      "D": "Uncredentialed scans cannot check open TCP ports."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Authenticated access lets the scanner verify local patch levels and settings accurately rather than guessing from external banners. Option A is incorrect because scans still communicate over the network. Option C is incorrect because vulnerability scanners identify flaws rather than exploiting them. Option D is incorrect because uncredentialed scans routinely check open ports.",
+    "translations": {
+      "th": {
+        "question_text": "เหตุใดทีม Security Operations จึงนิยมใช้ Credentialed Vulnerability Scans มากกว่า Uncredentialed Scans สำหรับเซิร์ฟเวอร์ภายใน?",
+        "options": {
+          "A": "Credentialed Scans ไม่จำเป็นต้องเชื่อมต่อเครือข่ายไปยังเครื่องเป้าหมายเลย",
+          "B": "Credentialed Scans ตรวจสอบแพ็กเกจที่ติดตั้ง ค่าตั้งภายใน และแพตช์ที่ขาดหายได้โดยตรง ลดโอกาสเกิด False Negatives",
+          "C": "Credentialed Scans จะโจมตีช่องโหว่โดยอัตโนมัติเพื่อพิสูจน์ผลกระทบ",
+          "D": "Uncredentialed Scans ไม่สามารถตรวจสอบ TCP Ports ที่เปิดอยู่ได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การสแกนแบบมีสิทธิ์เข้าถึงช่วยให้ตรวจสอบเวอร์ชันแพตช์และค่าตั้งภายในได้แม่นยำกว่าการเดาจากภายนอก ตัวเลือก A ไม่ถูกต้อง เพราะยังต้องเชื่อมต่อเครือข่าย ตัวเลือก C ไม่ถูกต้อง เพราะเครื่องมือสแกนช่องโหว่เน้นตรวจหา ไม่ใช่การเจาะระบบ ตัวเลือก D ไม่ถูกต้อง เพราะ Uncredentialed Scan ตรวจพอร์ตที่เปิดอยู่ได้ตามปกติ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:035",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A vendor releases an emergency security patch for an actively exploited vulnerability in an internet-facing VPN gateway. What is the most balanced operational workflow?",
+    "options": {
+      "A": "Wait for the next quarterly maintenance cycle before reviewing the advisory.",
+      "B": "Ignore the patch because the VPN uses HTTPS.",
+      "C": "Expedite emergency change approval, validate the patch in a test/staging environment, apply it promptly, and verify service health.",
+      "D": "Uninstall the VPN permanently without notifying business stakeholders."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Emergency change procedures balance urgent risk reduction with quick validation to prevent unplanned outages. Option A is incorrect because waiting months leaves an actively exploited gateway exposed. Option B is incorrect because HTTPS does not fix underlying VPN software flaws. Option D is incorrect because unilateral removal disrupts business operations.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้ผลิตออกแพตช์ความปลอดภัยฉุกเฉินสำหรับช่องโหว่ที่กำลังถูกโจมตีจริงบน VPN Gateway ที่ออกอินเทอร์เน็ต ขั้นตอนการปฏิบัติงานใดสมดุลและเหมาะสมที่สุด?",
+        "options": {
+          "A": "รอให้ถึงรอบการบำรุงรักษารายไตรมาสก่อนค่อยอ่านประกาศแจ้งเตือน",
+          "B": "ไม่ต้องสนใจแพตช์เพราะ VPN ใช้ HTTPS อยู่แล้ว",
+          "C": "ขออนุมัติ Emergency Change อย่างเร่งด่วน ทดสอบแพตช์ในสภาพแวดล้อมทดสอบ/Staging รีบติดตั้ง และตรวจสอบการทำงานหลังอัปเดต",
+          "D": "ถอดถอน VPN ออกถาวรโดยไม่ต้องแจ้งผู้เกี่ยวข้องทางธุรกิจ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. ขั้นตอน Emergency Change ช่วยเร่งอุดช่องโหว่เร่งด่วนควบคู่กับการทดสอบเพื่อลดความเสี่ยงระบบล่ม ตัวเลือก A ไม่ถูกต้อง เพราะการรอหลายเดือนเสี่ยงถูกโจมตีทันที ตัวเลือก B ไม่ถูกต้อง เพราะ HTTPS ไม่ได้แก้ช่องโหว่ของซอฟต์แวร์ VPN ตัวเลือก D ไม่ถูกต้อง เพราะการปิดระบบโดยไม่แจ้งกระทบการดำเนินธุรกิจ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:036",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "Which security operations control continuously compares critical system binaries and configuration files against a known-good cryptographic baseline to alert on unauthorized modifications?",
+    "options": {
+      "A": "Network Address Translation (NAT)",
+      "B": "Dynamic Host Configuration Protocol (DHCP)",
+      "C": "Load Balancing",
+      "D": "File Integrity Monitoring (FIM)"
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. FIM detects unauthorized changes to sensitive files by comparing current hashes against approved baselines. Option A is incorrect because NAT translates IP addresses. Option B is incorrect because DHCP assigns IP settings. Option C is incorrect because load balancers distribute traffic.",
+    "translations": {
+      "th": {
+        "question_text": "มาตรการควบคุมด้าน Security Operations ใดที่เปรียบเทียบไฟล์ระบบสำคัญและไฟล์ค่าตั้งกับค่า Baseline ทางรหัสลับอย่างต่อเนื่องเพื่อแจ้งเตือนการแก้ไขที่ไม่ได้รับอนุญาต?",
+        "options": {
+          "A": "Network Address Translation (NAT)",
+          "B": "Dynamic Host Configuration Protocol (DHCP)",
+          "C": "Load Balancing",
+          "D": "File Integrity Monitoring (FIM)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. FIM ใช้เปรียบเทียบค่า Hash ปัจจุบันของไฟล์สำคัญกับ Baseline เพื่อตรวจจับการแก้ไขโดยไม่ได้รับอนุญาต ตัวเลือก A ไม่ถูกต้อง เพราะ NAT ใช้แปลงที่อยู่ IP ตัวเลือก B ไม่ถูกต้อง เพราะ DHCP ใช้แจก IP อัตโนมัติ ตัวเลือก C ไม่ถูกต้อง เพราะ Load Balancing ใช้กระจายภาระทราฟฟิก"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:037",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "Before decommissioning SSDs from a server that stored confidential customer records, which data handling action best prevents data remanence?",
+    "options": {
+      "A": "Perform cryptographic erasure or physical destruction and record a certificate of disposal.",
+      "B": "Perform a quick format and donate the drives immediately.",
+      "C": "Delete the database folder using the standard file manager.",
+      "D": "Rename the drive partition and place it in general office recycling."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Cryptographic erasure (destroying encryption keys) or physical destruction prevents forensic recovery on SSDs, and documentation proves compliance. Option B is incorrect because quick formatting leaves underlying data recoverable. Option C is incorrect because standard deletion only unlinks file pointers. Option D is incorrect because renaming does not remove data.",
+    "translations": {
+      "th": {
+        "question_text": "ก่อนปลดระวาง SSD จากเซิร์ฟเวอร์ที่เคยเก็บข้อมูลลับของลูกค้า แนวทางจัดการข้อมูลใดช่วยป้องกันข้อมูลตกค้าง (Data Remanence) ได้ดีที่สุด?",
+        "options": {
+          "A": "ทำ Cryptographic Erasure หรือทำลายทางกายภาพ พร้อมออกเอกสารรับรองการทำลาย",
+          "B": "ทำ Quick Format แล้วนำไปบริจาคทันที",
+          "C": "ลบโฟลเดอร์ฐานข้อมูลผ่าน File Manager ตามปกติ",
+          "D": "เปลี่ยนชื่อ Partition แล้วทิ้งลงถังรีไซเคิลทั่วไปของสำนักงาน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การทำ Cryptographic Erasure หรือทำลายทางกายภาพช่วยป้องกันการกู้ข้อมูลจาก SSD และมีหลักฐานตรวจสอบได้ ตัวเลือก B ไม่ถูกต้อง เพราะ Quick Format ยังสามารถกู้ข้อมูลเดิมกลับมาได้ ตัวเลือก C ไม่ถูกต้อง เพราะการลบปกติแค่ลบตัวชี้ไฟล์ ตัวเลือก D ไม่ถูกต้อง เพราะการเปลี่ยนชื่อไม่ได้ลบข้อมูลจริง"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:038",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A university runs nightly immutable backups of its student records database. Why must operations teams still perform periodic restore tests?",
+    "options": {
+      "A": "To intentionally overwrite production data every month.",
+      "B": "To verify backup integrity, decryption keys, and actual recovery time before a real emergency occurs.",
+      "C": "Because immutable backups delete themselves if not restored weekly.",
+      "D": "To disable encryption on future backup archives."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Restore testing confirms backups are readable, uncorrupted, and meet recovery objectives under real conditions. Option A is incorrect because tests run in isolated environments, not production. Option C is incorrect because immutability prevents premature deletion. Option D is incorrect because backups should remain encrypted.",
+    "translations": {
+      "th": {
+        "question_text": "มหาวิทยาลัยสำรองข้อมูลฐานข้อมูลนักศึกษาแบบ Immutable ทุกคืน เหตุใดทีมปฏิบัติการจึงยังต้องทดสอบการกู้คืน (Restore Test) เป็นประจำ?",
+        "options": {
+          "A": "เพื่อจงใจเขียนทับข้อมูลใน Production ทุกเดือน",
+          "B": "เพื่อยืนยันความสมบูรณ์ของข้อมูลสำรอง คีย์ถอดรหัส และระยะเวลากู้คืนจริงก่อนเกิดเหตุฉุกเฉิน",
+          "C": "เพราะ Immutable Backups จะลบตัวเองหากไม่ถูกกู้คืนทุกสัปดาห์",
+          "D": "เพื่อปิดการเข้ารหัสของไฟล์สำรองข้อมูลในรอบถัดไป"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การทดสอบกู้คืนช่วยยืนยันว่าแบ็กอัปไม่เสียหาย มีคีย์ถอดรหัสพร้อม และกู้คืนได้ทันตามเป้าหมายจริง ตัวเลือก A ไม่ถูกต้อง เพราะการทดสอบต้องทำในสภาพแวดล้อมแยก ไม่ใช่ Production ตัวเลือก C ไม่ถูกต้อง เพราะ Immutable มีไว้ป้องกันการลบ ตัวเลือก D ไม่ถูกต้อง เพราะไฟล์สำรองควรเข้ารหัสไว้เสมอ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:039",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "When designing a SOAR playbook for phishing alerts, which division of automated vs. human-approved steps is safest for an intermediate SOC?",
+    "options": {
+      "A": "Automatically wipe every employee laptop that receives a suspicious email.",
+      "B": "Avoid all automation and perform every IP lookup manually.",
+      "C": "Automate low-risk enrichment (reputation lookups, ticket creation) while requiring human approval before disruptive containment on critical hosts.",
+      "D": "Allow external users to trigger firewall blocks directly via email."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Automating enrichment speeds triage safely, while human-in-the-loop approval prevents accidental outages from false positives. Option A is incorrect because auto-wiping causes severe disruption on false positives. Option B is incorrect because skipping enrichment slows response unnecessarily. Option D is incorrect because external triggers enable denial-of-service abuse.",
+    "translations": {
+      "th": {
+        "question_text": "เมื่อออกแบบ SOAR Playbook สำหรับแจ้งเตือน Phishing การแบ่งขั้นตอนระหว่างการทำงานอัตโนมัติกับการอนุมัติโดยมนุษย์แบบใดปลอดภัยที่สุดสำหรับทีม SOC?",
+        "options": {
+          "A": "สั่งล้างเครื่องพนักงานทุกคนที่ได้รับอีเมลต้องสงสัยโดยอัตโนมัติ",
+          "B": "หลีกเลี่ยงระบบอัตโนมัติทั้งหมดและค้นหาข้อมูล IP ด้วยมือทุกครั้ง",
+          "C": "ทำงาน Enrichment ที่เสี่ยงต่ำแบบอัตโนมัติ (เช่น ตรวจ Reputation และสร้าง Ticket) แต่ให้มนุษย์อนุมัติก่อนสั่ง Containment ที่กระทบระบบสำคัญ",
+          "D": "เปิดให้บุคคลภายนอกสั่งบล็อก Firewall ผ่านอีเมลได้โดยตรง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การทำ Enrichment อัตโนมัติช่วยเร่งงาน Triage โดยปลอดภัย ขณะที่การให้คนอนุมัติก่อนกักกันช่วยกันผลกระทบจาก False Positive ตัวเลือก A ไม่ถูกต้อง เพราะการล้างเครื่องอัตโนมัติอาจสร้างความเสียหายใหญ่หากผิดพลาด ตัวเลือก B ไม่ถูกต้อง เพราะทำให้ตอบสนองช้าโดยไม่จำเป็น ตัวเลือก D ไม่ถูกต้อง เพราะเสี่ยงถูกใช้โจมตีให้ระบบล่ม"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain4:040",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "During DNS log triage, a SOC analyst notices a workstation repeatedly resolving long, high-entropy subdomains under a newly registered domain. What should the analyst suspect?",
+    "options": {
+      "A": "Standard operating system time synchronization.",
+      "B": "Normal local printer discovery.",
+      "C": "Routine intranet Single Sign-On renewal.",
+      "D": "Potential DNS tunneling, command-and-control beaconing, or domain-generation activity."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. High-entropy subdomains and newly registered domains are common anomalies associated with DNS tunneling, covert C2, or automated domain generation. Option A is incorrect because NTP uses well-known time servers. Option B is incorrect because local printers do not query newly registered external domains. Option C is incorrect because intranet SSO uses internal identity domains.",
+    "translations": {
+      "th": {
+        "question_text": "ระหว่างทำ DNS Log Triage นักวิเคราะห์ SOC พบเครื่อง Workstation เรียกค้น Subdomain ที่ยาวและมีลักษณะสุ่ม (High-Entropy) ภายใต้โดเมนที่เพิ่งจดทะเบียนใหม่ซ้ำๆ นักวิเคราะห์ควรสงสัยเรื่องใด?",
+        "options": {
+          "A": "การปรับเทียบเวลาของระบบปฏิบัติการตามปกติ",
+          "B": "การค้นหาเครื่องพิมพ์ในเครือข่ายภายใน",
+          "C": "การต่ออายุ Single Sign-On ภายในองค์กรตามรอบ",
+          "D": "ความเป็นไปได้ของ DNS Tunneling, การติดต่อ Command-and-Control หรือกิจกรรมจาก Domain-Generation"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. Subdomain ที่มีลักษณะสุ่มสูงร่วมกับโดเมนเพิ่งจดทะเบียนเป็นสัญญาณผิดปกติที่พบบ่อยใน DNS Tunneling, C2 หรือ DGA ตัวเลือก A ไม่ถูกต้อง เพราะ NTP ใช้เซิร์ฟเวอร์เวลาที่รู้จักกันดี ตัวเลือก B ไม่ถูกต้อง เพราะเครื่องพิมพ์ภายในไม่ค้นหาโดเมนภายนอกใหม่ ตัวเลือก C ไม่ถูกต้อง เพราะ SSO ภายในใช้โดเมนขององค์กรเอง"
+      }
+    }
+  }
+]

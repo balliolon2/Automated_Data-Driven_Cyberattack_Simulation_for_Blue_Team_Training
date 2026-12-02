@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0",
+  "verified_at": "2026-12-02",
+  "sources": {
+    "R11": {
+      "track": "beginner",
+      "organization": "CISA",
+      "title": "CISA Secure Our World & Cyber Essentials",
+      "allowed_hostnames": ["www.cisa.gov", "cisa.gov"],
+      "urls": [
+        {
+          "ref": "[R11] CISA Secure Our World — Overview",
+          "url": "https://www.cisa.gov/secure-our-world",
+          "domains": ["domain1", "domain5"]
+        },
+        {
+          "ref": "[R11] CISA Secure Our World — Use Strong Passwords",
+          "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+          "domains": ["domain1", "domain3"]
+        },
+        {
+          "ref": "[R11] CISA Secure Our World — Turn On Multifactor Authentication",
+          "url": "https://www.cisa.gov/secure-our-world/turn-mfa",
+          "domains": ["domain1", "domain3", "domain4"]
+        },
+        {
+          "ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+          "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+          "domains": ["domain2", "domain4"]
+        },
+        {
+          "ref": "[R11] CISA Secure Our World — Update Software",
+          "url": "https://www.cisa.gov/secure-our-world/update-software",
+          "domains": ["domain2", "domain3", "domain4"]
+        },
+        {
+          "ref": "[R11] CISA Cyber Essentials",
+          "url": "https://www.cisa.gov/resources-tools/resources/cyber-essentials",
+          "domains": ["domain1", "domain3", "domain5"]
+        },
+        {
+          "ref": "[R11] CISA #StopRansomware Guide",
+          "url": "https://www.cisa.gov/stopransomware",
+          "domains": ["domain2", "domain4", "domain5"]
+        }
+      ]
+    },
+    "R12": {
+      "track": "beginner",
+      "organization": "NIST",
+      "title": "NIST Small Business Cybersecurity Corner & CSF 2.0",
+      "allowed_hostnames": ["www.nist.gov", "csrc.nist.gov"],
+      "urls": [
+        {
+          "ref": "[R12] NIST Small Business Cybersecurity Corner",
+          "url": "https://www.nist.gov/itl/smallbusinesscyber",
+          "domains": ["domain1", "domain5"]
+        },
+        {
+          "ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+          "url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+          "domains": ["domain1", "domain2", "domain3", "domain4"]
+        },
+        {
+          "ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+          "url": "https://www.nist.gov/cyberframework",
+          "domains": ["domain3", "domain4", "domain5"]
+        },
+        {
+          "ref": "[R12] NIST CSRC Computer Security Glossary",
+          "url": "https://csrc.nist.gov/glossary",
+          "domains": ["domain1", "domain2", "domain3"]
+        }
+      ]
+    },
+    "R13": {
+      "track": "beginner",
+      "organization": "NCSA Thailand / ThaiCERT",
+      "title": "NCSA Thailand & ThaiCERT Public Cyber Hygiene Resources",
+      "allowed_hostnames": ["www.ncsa.or.th", "ncsa.or.th", "www.thaicert.or.th", "thaicert.or.th"],
+      "urls": [
+        {
+          "ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+          "url": "https://www.ncsa.or.th/",
+          "domains": ["domain1", "domain2", "domain5"]
+        },
+        {
+          "ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+          "url": "https://www.thaicert.or.th/",
+          "domains": ["domain2", "domain4", "domain5"]
+        }
+      ]
+    },
+    "R14": {
+      "track": "intermediate",
+      "organization": "ISC2",
+      "title": "ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+      "allowed_hostnames": ["www.isc2.org", "isc2.org"],
+      "urls": [
+        {
+          "ref": "[R14] ISC2 Certified in Cybersecurity (CC) Certification",
+          "url": "https://www.isc2.org/certifications/cc",
+          "domains": ["domain1", "domain5"]
+        },
+        {
+          "ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+          "url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+          "domains": ["domain1", "domain2", "domain3", "domain4", "domain5"]
+        }
+      ]
+    },
+    "R15": {
+      "track": "intermediate",
+      "organization": "OWASP Foundation",
+      "title": "OWASP Top 10:2021 & OWASP Cheat Sheet Series",
+      "allowed_hostnames": ["owasp.org", "www.owasp.org", "cheatsheetseries.owasp.org"],
+      "urls": [
+        {
+          "ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+          "url": "https://owasp.org/Top10/",
+          "domains": ["domain2", "domain3"]
+        },
+        {
+          "ref": "[R15] OWASP Cheat Sheet Series — Authentication",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+          "domains": ["domain1", "domain3"]
+        },
+        {
+          "ref": "[R15] OWASP Cheat Sheet Series — SQL Injection Prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+          "domains": ["domain2", "domain3"]
+        },
+        {
+          "ref": "[R15] OWASP Cheat Sheet Series — Cross-Site Scripting (XSS) Prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+          "domains": ["domain2", "domain3"]
+        },
+        {
+          "ref": "[R15] OWASP Cheat Sheet Series — Session Management",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+          "domains": ["domain1", "domain3"]
+        },
+        {
+          "ref": "[R15] OWASP Cheat Sheet Series — Logging",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+          "domains": ["domain4"]
+        },
+        {
+          "ref": "[R15] OWASP Cheat Sheet Series — Authorization",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+          "domains": ["domain1", "domain3"]
+        },
+        {
+          "ref": "[R15] OWASP Cheat Sheet Series — CSRF Prevention",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+          "domains": ["domain2", "domain3"]
+        },
+        {
+          "ref": "[R15] OWASP Cheat Sheet Series — Cryptographic Storage",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+          "domains": ["domain1", "domain3"]
+        },
+        {
+          "ref": "[R15] OWASP Cheat Sheet Series — Transport Layer Security (TLS)",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+          "domains": ["domain1", "domain3"]
+        }
+      ]
+    },
+    "R16": {
+      "track": "intermediate",
+      "organization": "NIST CSRC / NICE / MITRE",
+      "title": "NIST CSRC SP 800-series, NICE Framework & MITRE ATT&CK Enterprise",
+      "allowed_hostnames": ["csrc.nist.gov", "www.nist.gov", "attack.mitre.org"],
+      "urls": [
+        {
+          "ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+          "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+          "domains": ["domain4", "domain5"]
+        },
+        {
+          "ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+          "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+          "domains": ["domain1", "domain3", "domain5"]
+        },
+        {
+          "ref": "[R16] NIST SP 800-207 — Zero Trust Architecture",
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+          "domains": ["domain1", "domain3"]
+        },
+        {
+          "ref": "[R16] NIST SP 800-30 Rev. 1 — Guide for Conducting Risk Assessments",
+          "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+          "domains": ["domain5"]
+        },
+        {
+          "ref": "[R16] NIST NICE Cybersecurity Workforce Framework",
+          "url": "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center",
+          "domains": ["domain4", "domain5"]
+        },
+        {
+          "ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+          "url": "https://attack.mitre.org/matrices/enterprise/",
+          "domains": ["domain2", "domain4"]
+        }
+      ]
+    }
+  }
+}

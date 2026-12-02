@@ -1,0 +1,662 @@
+[
+  {
+    "source_question_key": "intermediate:domain1:001",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A university finance system requires department heads to approve wire transfers using a cryptographic digital signature generated with their hardware-backed private key. Later, a department head claims they never authorized a specific transfer, but auditors verify the signature against the head's public key certificate. Which security property directly refutes the denial?",
+    "options": {
+      "A": "Non-repudiation",
+      "B": "Availability",
+      "C": "Data obfuscation",
+      "D": "Confidentiality"
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Non-repudiation provides cryptographic proof of origin and integrity so that a signer cannot plausibly deny having signed a transaction with their sole-possession private key. Option B is incorrect because availability ensures authorized users can access systems and data when needed, not proof of who authorized an action. Option C is incorrect because data obfuscation merely hides structure or readability and provides no verifiable identity binding. Option D is incorrect because confidentiality prevents unauthorized disclosure of information rather than proving who created or approved a record.",
+    "translations": {
+      "th": {
+        "question_text": "ระบบการเงินของมหาวิทยาลัยกำหนดให้หัวหน้าภาควิชาอนุมัติการโอนเงินด้วย Digital Signature ที่สร้างจาก Private Key บนฮาร์ดแวร์ ต่อมาหัวหน้าภาควิชาปฏิเสธว่าไม่ได้อนุมัติรายการหนึ่ง แต่ผู้ตรวจสอบสามารถยืนยันลายเซ็นด้วยใบรับรอง Public Key ของหัวหน้าภาควิชาได้ คุณสมบัติด้านความมั่นคงปลอดภัยใดที่หักล้างการปฏิเสธนี้โดยตรง?",
+        "options": {
+          "A": "Non-repudiation (การห้ามปฏิเสธความรับผิดชอบ)",
+          "B": "Availability (ความพร้อมใช้งาน)",
+          "C": "Data obfuscation (การอำพรางข้อมูล)",
+          "D": "Confidentiality (การรักษาความลับ)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Non-repudiation ให้หลักฐานเชิงรหัสลับเกี่ยวกับแหล่งที่มาและความถูกต้องของข้อมูล ทำให้ผู้ลงนามไม่สามารถปฏิเสธได้ว่าไม่ได้อนุมัติรายการด้วย Private Key ที่มีเพียงตนเท่านั้นที่ถือครอง ตัวเลือก B ไม่ถูกต้อง เพราะ Availability คือการทำให้ระบบและข้อมูลพร้อมใช้งานเมื่อผู้มีสิทธิ์ต้องการ ไม่ใช่การพิสูจน์ตัวผู้กระทำ ตัวเลือก C ไม่ถูกต้อง เพราะ Data obfuscation เป็นเพียงการทำให้ข้อมูลอ่านเข้าใจยากขึ้น ไม่ได้ผูกโยงหลักฐานตัวตนผู้ลงนาม ตัวเลือก D ไม่ถูกต้อง เพราะ Confidentiality มุ่งป้องกันการเข้าถึงข้อมูลโดยไม่ได้รับอนุญาต ไม่ใช่การพิสูจน์ผู้สร้างหรือผู้อนุมัติรายการ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:002",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Cryptographic Storage",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+    "question_text": "During a code audit of an internal SOC ticketing portal, you discover that user credentials are stored as plain SHA-256 digests without any salt. Which remediation best mitigates offline GPU password cracking and precomputed rainbow-table lookups if the database is exfiltrated?",
+    "options": {
+      "A": "Replace SHA-256 with SHA-512 while keeping the same unsalted schema to increase digest length.",
+      "B": "Store passwords using a memory-hard key derivation function such as Argon2id (or bcrypt) combined with a unique cryptographically random salt per account.",
+      "C": "Encrypt all passwords using AES-256-CBC with a single static key stored in the application environment file.",
+      "D": "Append the organization's domain name as a fixed global string to every password before hashing with SHA-256."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Argon2id (and bcrypt) are intentionally slow, memory-hard password hashing functions that throttle offline GPU cracking, while a unique per-user random salt ensures identical passwords produce different digests and defeats precomputed rainbow tables. Option A is incorrect because unsalted SHA-512 is still a fast general-purpose hash easily accelerated on GPUs and exposes identical passwords. Option C is incorrect because reversible symmetric encryption allows an attacker who compromises the static key to recover every user's plaintext password. Option D is incorrect because a single static global string still allows identical passwords to share the same hash and fails to slow down fast SHA-256 brute-forcing.",
+    "translations": {
+      "th": {
+        "question_text": "ระหว่างการตรวจสอบโค้ดของระบบ SOC Ticketing Portal ภายในองค์กร คุณพบว่ารหัสผ่านผู้ใช้ถูกเก็บเป็นค่าแฮช SHA-256 แบบไม่ใส่ Salt แนวทางแก้ไขใดที่ช่วยลดความเสี่ยงจาก Offline GPU Cracking และ Rainbow Table ได้ดีที่สุดหากฐานข้อมูลรั่วไหล?",
+        "options": {
+          "A": "เปลี่ยนจาก SHA-256 เป็น SHA-512 โดยยังคงรูปแบบไม่ใส่ Salt เพื่อเพิ่มความยาวของค่าแฮช",
+          "B": "จัดเก็บรหัสผ่านด้วย Memory-Hard Key Derivation Function เช่น Argon2id (หรือ bcrypt) ร่วมกับ Random Salt ที่ไม่ซ้ำกันสำหรับแต่ละบัญชี",
+          "C": "เข้ารหัสรหัสผ่านทั้งหมดด้วย AES-256-CBC โดยใช้คีย์คงที่เพียงชุดเดียวที่เก็บไว้ในไฟล์ Environment ของแอปพลิเคชัน",
+          "D": "ต่อชื่อโดเมนขององค์กรเป็นข้อความคงที่ไว้ท้ายรหัสผ่านทุกตัวก่อนนำไปแฮชด้วย SHA-256"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Argon2id (และ bcrypt) เป็นฟังก์ชันแฮชรหัสผ่านแบบ Memory-Hard ที่ออกแบบมาให้คำนวณช้าเพื่อต้านทาน Offline GPU Cracking และการใช้ Unique Random Salt ต่อบัญชีทำให้รหัสผ่านที่เหมือนกันได้ค่าแฮชต่างกัน ช่วยป้องกัน Rainbow Table ตัวเลือก A ไม่ถูกต้อง เพราะ SHA-512 ที่ไม่ใส่ Salt ยังคงเป็นฟังก์ชันแฮชความเร็วสูงที่ถูกเร่งความเร็วด้วย GPU ได้ง่ายและเผยให้เห็นบัญชีที่ใช้รหัสผ่านซ้ำกัน ตัวเลือก C ไม่ถูกต้อง เพราะการเข้ารหัสแบบ Symmetric สามารถถอดรหัสย้อนกลับได้ หากผู้โจมตีได้คีย์ไปจะเห็น Plaintext Password ของทุกคนทันที ตัวเลือก D ไม่ถูกต้อง เพราะการต่อข้อความคงที่ชุดเดียวกันยังคงทำให้รหัสผ่านที่เหมือนกันได้ค่าแฮชซ้ำกันและไม่ได้ชะลอความเร็วในการ Brute-Force ของ SHA-256"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:003",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Transport Layer Security (TLS)",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+    "question_text": "When a browser connects to an enterprise web application over TLS 1.3, why does the protocol use asymmetric cryptography during the handshake and symmetric cryptography (such as AES-GCM or ChaCha20-Poly1305) for the actual HTTP traffic?",
+    "options": {
+      "A": "Asymmetric algorithms cannot provide authentication, so symmetric keys are used to verify server certificates.",
+      "B": "Symmetric encryption does not require any shared secret, making it simpler to initialize over untrusted networks.",
+      "C": "Asymmetric cryptography solves secure key agreement and server authentication over untrusted networks, while symmetric cryptography encrypts bulk data much faster with lower CPU overhead.",
+      "D": "TLS 1.3 prohibits symmetric ciphers because they are vulnerable to padding oracle attacks in all modes."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Hybrid cryptography in TLS 1.3 leverages asymmetric operations (such as ECDHE and certificate signatures) to authenticate the server and establish a shared session secret, then switches to fast symmetric AEAD ciphers for high-throughput bulk data encryption. Option A is incorrect because asymmetric digital signatures in X.509 certificates are precisely what authenticate the server. Option B is incorrect because symmetric encryption requires both parties to share the same secret key beforehand, which is why the asymmetric handshake is needed. Option D is incorrect because TLS 1.3 exclusively uses symmetric AEAD ciphers (like AES-GCM and ChaCha20-Poly1305) for record protection, which are resistant to CBC padding oracle attacks.",
+    "translations": {
+      "th": {
+        "question_text": "เมื่อเบราว์เซอร์เชื่อมต่อกับเว็บแอปพลิเคชันขององค์กรผ่าน TLS 1.3 เหตุใดโปรโตคอลจึงใช้ Asymmetric Cryptography ในช่วง Handshake แล้วเปลี่ยนไปใช้ Symmetric Cryptography (เช่น AES-GCM หรือ ChaCha20-Poly1305) สำหรับการส่งข้อมูล HTTP จริง?",
+        "options": {
+          "A": "อัลกอริทึมแบบ Asymmetric ไม่สามารถยืนยันตัวตนได้ จึงต้องใช้ Symmetric Key เพื่อตรวจสอบใบรับรองของเซิร์ฟเวอร์",
+          "B": "การเข้ารหัสแบบ Symmetric ไม่จำเป็นต้องใช้คีย์ลับร่วมกัน จึงเริ่มต้นการเชื่อมต่อบนเครือข่ายที่ไม่น่าเชื่อถือได้ง่ายกว่า",
+          "C": "Asymmetric Cryptography ช่วยแก้ปัญหาการแลกเปลี่ยนคีย์อย่างปลอดภัยและการยืนยันตัวตนเซิร์ฟเวอร์บนเครือข่ายที่ไม่น่าเชื่อถือ ส่วน Symmetric Cryptography เข้ารหัสข้อมูลปริมาณมากได้เร็วกว่าและใช้ทรัพยากร CPU น้อยกว่ามาก",
+          "D": "TLS 1.3 ห้ามใช้ Symmetric Cipher เพราะทุกโหมดการทำงานมีช่องโหว่ Padding Oracle Attack"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. Hybrid Cryptography ใน TLS 1.3 ใช้ Asymmetric Cryptography (เช่น ECDHE และลายเซ็นในใบรับรอง) เพื่อยืนยันตัวตนเซิร์ฟเวอร์และตกลง Session Key ร่วมกันอย่างปลอดภัย จากนั้นจึงใช้ Symmetric AEAD Cipher ที่มีความเร็วสูงในการเข้ารหัสข้อมูลจำนวนมาก ตัวเลือก A ไม่ถูกต้อง เพราะการยืนยันตัวตนเซิร์ฟเวอร์ผ่านใบรับรอง X.509 ใช้ Digital Signature ซึ่งเป็น Asymmetric Cryptography ตัวเลือก B ไม่ถูกต้อง เพราะ Symmetric Encryption จำเป็นต้องมีคีย์ลับร่วมกันก่อน จึงต้องอาศัย Asymmetric Handshake ในการสร้างคีย์ ตัวเลือก D ไม่ถูกต้อง เพราะ TLS 1.3 ใช้ Symmetric AEAD Cipher (เช่น AES-GCM และ ChaCha20-Poly1305) สำหรับเข้ารหัสข้อมูลโดยเฉพาะ ซึ่งปลอดภัยจาก CBC Padding Oracle Attack"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:004",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-207 — Zero Trust Architecture",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "question_text": "An engineering team is migrating an internal admin dashboard from a legacy corporate VPN perimeter model to a Zero Trust Architecture (ZTA) aligned with NIST SP 800-207. Which architectural behavior best reflects a core ZTA tenet?",
+    "options": {
+      "A": "Automatically trusting any workstation whose source IP address belongs to the campus RFC 1918 subnet.",
+      "B": "Granting a 30-day persistent session token once a user passes initial VPN login so internal microservices skip authorization checks.",
+      "C": "Replacing all TLS encryption between internal services with VLAN tagging to reduce network latency.",
+      "D": "Continuously authenticating and authorizing every access request through a Policy Decision Point (PDP) and Policy Enforcement Point (PEP) using user identity, device posture, and session context."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. NIST SP 800-207 defines Zero Trust around eliminating implicit network trust: every resource request is dynamically evaluated by a PDP and enforced by a PEP based on identity, device health, and contextual signals. Option A is incorrect because trusting requests solely by internal IP subnet is the legacy perimeter model that Zero Trust explicitly rejects. Option B is incorrect because long-lived unchecked sessions violate per-session least privilege and continuous verification. Option C is incorrect because Zero Trust requires encrypting all communication regardless of network location rather than relying on VLAN isolation alone.",
+    "translations": {
+      "th": {
+        "question_text": "ทีมวิศวกรรมกำลังย้าย Internal Admin Dashboard จากโมเดล Corporate VPN แบบเดิมไปสู่ Zero Trust Architecture (ZTA) ตามแนวทาง NIST SP 800-207 พฤติกรรมเชิงสถาปัตยกรรมข้อใดสะท้อนหลักการสำคัญของ ZTA ได้ถูกต้องที่สุด?",
+        "options": {
+          "A": "เชื่อถือเครื่องลูกข่ายโดยอัตโนมัติหาก Source IP อยู่ใน Subnet RFC 1918 ของมหาวิทยาลัย",
+          "B": "ออก Session Token ที่มีอายุ 30 วันหลังผู้ใช้ล็อกอิน VPN เพื่อให้ Microservice ภายในไม่ต้องตรวจสอบสิทธิ์ซ้ำ",
+          "C": "ยกเลิกการเข้ารหัส TLS ระหว่างบริการภายในแล้วใช้ VLAN Tagging แทนเพื่อลดความหน่วงของเครือข่าย",
+          "D": "ตรวจสอบการยืนยันตัวตนและสิทธิ์การเข้าถึงทุกคำขออย่างต่อเนื่องผ่าน Policy Decision Point (PDP) และ Policy Enforcement Point (PEP) โดยพิจารณาทั้งตัวตนผู้ใช้ สถานะความปลอดภัยของอุปกรณ์ และบริบทของเซสชัน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. NIST SP 800-207 กำหนดให้ Zero Trust ยกเลิกการเชื่อถือโดยปริยายจากตำแหน่งเครือข่าย โดยทุกคำขอเข้าถึงทรัพยากรต้องถูกประเมินแบบไดนามิกผ่าน PDP และบังคับใช้ผ่าน PEP จากตัวตน สถานะอุปกรณ์ และบริบทในขณะนั้น ตัวเลือก A ไม่ถูกต้อง เพราะการเชื่อถือตาม IP ภายในคือโมเดล Perimeter แบบเดิมที่ Zero Trust ปฏิเสธ ตัวเลือก B ไม่ถูกต้อง เพราะการปล่อยให้เซสชันอายุยาวข้ามการตรวจสอบสิทธิ์ขัดกับหลักการตรวจสอบต่อเนื่องและ Least Privilege ตัวเลือก C ไม่ถูกต้อง เพราะ Zero Trust กำหนดให้เข้ารหัสการสื่อสารทุกเส้นทางไม่ว่าจะอยู่ในเครือข่ายใด แทนการพึ่งพาเพียง VLAN"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:005",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Authorization",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "question_text": "A student logs into a university grade portal and receives a valid signed JWT. By modifying the URL parameter from `/api/transcripts/1042` to `/api/transcripts/1043`, the student can view another student's academic record. Which security control failed?",
+    "options": {
+      "A": "Authorization (specifically object-level access control)",
+      "B": "Authentication (specifically credential verification)",
+      "C": "Transport encryption (specifically TLS cipher negotiation)",
+      "D": "Availability (specifically API rate limiting)"
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. The system successfully authenticated the student's identity via the valid JWT, but failed to enforce object-level authorization confirming that the authenticated user is permitted to access transcript 1043 (an IDOR/BOLA flaw). Option B is incorrect because authentication succeeded—the server knew who the logged-in student was. Option C is incorrect because TLS protects data in transit between client and server and does not enforce business-logic access rules. Option D is incorrect because rate limiting throttles request volume rather than validating whether a user owns a specific resource.",
+    "translations": {
+      "th": {
+        "question_text": "นักศึกษาล็อกอินเข้าสู่ระบบตรวจสอบผลการเรียนของมหาวิทยาลัยและได้รับ JWT ที่ลงนามอย่างถูกต้อง จากนั้นนักศึกษาแก้พารามิเตอร์ URL จาก `/api/transcripts/1042` เป็น `/api/transcripts/1043` แล้วสามารถดูข้อมูลผลการเรียนของนักศึกษาคนอื่นได้ การควบคุมด้านความมั่นคงปลอดภัยใดที่บกพร่อง?",
+        "options": {
+          "A": "Authorization (โดยเฉพาะการควบคุมสิทธิ์ระดับวัตถุหรือ Object-Level Access Control)",
+          "B": "Authentication (โดยเฉพาะการตรวจสอบรหัสผ่านเข้าสู่ระบบ)",
+          "C": "Transport encryption (โดยเฉพาะการเจรจา TLS Cipher)",
+          "D": "Availability (โดยเฉพาะการทำ API Rate Limiting)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. ระบบสามารถยืนยันตัวตน (Authentication) ของนักศึกษาได้สำเร็จจาก JWT ที่ถูกต้อง แต่ล้มเหลวในการตรวจสอบสิทธิ์ระดับวัตถุ (Object-Level Authorization) ว่าผู้ใช้รายนี้เป็นเจ้าของเอกสารหมายเลข 1043 หรือไม่ (ช่องโหว่ IDOR/BOLA) ตัวเลือก B ไม่ถูกต้อง เพราะขั้นตอน Authentication ผ่านเรียบร้อยแล้วและเซิร์ฟเวอร์ทราบตัวตนของผู้ใช้งาน ตัวเลือก C ไม่ถูกต้อง เพราะ TLS ปกป้องข้อมูลระหว่างการส่งผ่านเครือข่าย ไม่ได้ตรวจสอบสิทธิ์การเข้าถึงข้อมูลในระดับแอปพลิเคชัน ตัวเลือก D ไม่ถูกต้อง เพราะ Rate Limiting ใช้จำกัดจำนวนคำขอต่อหน่วยเวลา ไม่ได้ตรวจสอบความเป็นเจ้าของทรัพยากร"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:006",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Authorization",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "question_text": "A teaching hospital's clinical research API must permit a doctor to read patient records only when the doctor's department matches the patient's ward, the request originates from an enrolled hospital tablet, and the access occurs during the doctor's scheduled shift. Which access control model best expresses these dynamic rules without creating an unmanageable explosion of static roles?",
+    "options": {
+      "A": "Discretionary Access Control (DAC)",
+      "B": "Attribute-Based Access Control (ABAC)",
+      "C": "Static Role-Based Access Control (RBAC) with a single 'Doctor' role",
+      "D": "Security through obscurity using hidden API endpoints"
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Attribute-Based Access Control (ABAC) evaluates fine-grained policies combining subject attributes (department, shift), resource attributes (patient ward), and environmental/device attributes (enrolled tablet, time), avoiding role explosion. Option A is incorrect because DAC lets resource owners arbitrarily delegate permissions and lacks centralized context-aware policy enforcement. Option C is incorrect because a single static 'Doctor' role cannot differentiate wards, shifts, or device compliance without creating hundreds of brittle compound roles. Option D is incorrect because hiding endpoint URLs provides no real access control and fails as soon as an endpoint is discovered.",
+    "translations": {
+      "th": {
+        "question_text": "API งานวิจัยทางคลินิกของโรงพยาบาลมหาวิทยาลัยต้องอนุญาตให้แพทย์อ่านประวัติผู้ป่วยได้เฉพาะเมื่อแผนกของแพทย์ตรงกับหอผู้ป่วย คำขอส่งมาจากแท็บเล็ตที่ลงทะเบียนของโรงพยาบาล และเกิดขึ้นภายในเวรปฏิบัติงานของแพทย์เท่านั้น โมเดลการควบคุมการเข้าถึงใดที่รองรับเงื่อนไขแบบไดนามิกเหล่านี้ได้ดีที่สุดโดยไม่ทำให้เกิดจำนวน Role คงที่มากเกินควบคุม?",
+        "options": {
+          "A": "Discretionary Access Control (DAC)",
+          "B": "Attribute-Based Access Control (ABAC)",
+          "C": "Static Role-Based Access Control (RBAC) ที่มีเพียง Role 'Doctor' เดียว",
+          "D": "Security through obscurity โดยการซ่อนชื่อ API Endpoint"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Attribute-Based Access Control (ABAC) ประเมินนโยบายสิทธิ์แบบละเอียดโดยนำคุณสมบัติของผู้ใช้ (แผนก เวลาเข้าเวร) ทรัพยากร (หอผู้ป่วย) และสภาพแวดล้อม/อุปกรณ์ (แท็บเล็ตที่ลงทะเบียน) มาพิจารณาร่วมกันได้โดยไม่เกิดปัญหา Role Explosion ตัวเลือก A ไม่ถูกต้อง เพราะ DAC ให้เจ้าของข้อมูลกำหนดสิทธิ์เองได้อิสระและไม่เหมาะกับการบังคับใช้นโยบายตามบริบทจากส่วนกลาง ตัวเลือก C ไม่ถูกต้อง เพราะ RBAC แบบมี Role เดียวไม่สามารถแยกแยะหอผู้ป่วย ช่วงเวลาเวร และสถานะอุปกรณ์ได้โดยไม่สร้าง Role ผสมจำนวนมหาศาล ตัวเลือก D ไม่ถูกต้อง เพราะการซ่อน URL ไม่ใช่กลไกควบคุมสิทธิ์ที่แท้จริงและจะล้มเหลวทันทีที่ผู้โจมตีค้นพบ Endpoint"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:007",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Certification",
+    "source_url": "https://www.isc2.org/certifications/cc",
+    "question_text": "A junior SOC analyst argues that because the organization deployed a next-generation perimeter firewall, endpoint detection and response (EDR), MFA, and SIEM alerting are unnecessary overhead. Which core security principle directly refutes this reasoning?",
+    "options": {
+      "A": "Single point of failure consolidation",
+      "B": "Implicit perimeter trust",
+      "C": "Defense in depth",
+      "D": "Kerckhoffs's principle"
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Defense in depth layers independent preventive, detective, and corrective controls across network, identity, endpoint, and monitoring tiers so that if one control (such as a perimeter firewall) is bypassed, subsequent layers still block or detect the attack. Option A is incorrect because consolidating all security into a single control creates a dangerous single point of failure rather than eliminating it. Option B is incorrect because implicit perimeter trust is the outdated assumption the analyst is mistakenly relying on. Option D is incorrect because Kerckhoffs's principle states that a cryptosystem should remain secure even if everything except the key is public, which is unrelated to layered operational controls.",
+    "translations": {
+      "th": {
+        "question_text": "นักวิเคราะห์ SOC ระดับเริ่มต้นเสนอว่าเนื่องจากองค์กรติดตั้ง Next-Generation Perimeter Firewall แล้ว การมี EDR, MFA และระบบแจ้งเตือน SIEM จึงเป็นภาระเกินความจำเป็น หลักการด้านความมั่นคงปลอดภัยข้อใดที่หักล้างเหตุผลนี้โดยตรง?",
+        "options": {
+          "A": "Single point of failure consolidation",
+          "B": "Implicit perimeter trust",
+          "C": "Defense in depth",
+          "D": "Kerckhoffs's principle"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. Defense in depth คือการวางมาตรการป้องกัน ตรวจจับ และแก้ไขหลายชั้นอย่างเป็นอิสระครอบคลุมทั้งเครือข่าย ตัวตน อุปกรณ์ปลายทาง และการเฝ้าระวัง เพื่อให้หากด่านหนึ่ง (เช่น Firewall) ถูกเจาะผ่าน ยังมีชั้นอื่นช่วยสกัดกั้นหรือตรวจจับได้ ตัวเลือก A ไม่ถูกต้อง เพราะการรวมศูนย์การป้องกันไว้ที่จุดเดียวคือการสร้างจุดอ่อนหลัก (Single Point of Failure) ไม่ใช่หลักการป้องกันที่ดี ตัวเลือก B ไม่ถูกต้อง เพราะ Implicit Perimeter Trust คือสมมติฐานแบบเดิมที่นักวิเคราะห์รายนี้กำลังยึดถืออย่างผิดพลาด ตัวเลือก D ไม่ถูกต้อง เพราะ Kerckhoffs's Principle เกี่ยวข้องกับการออกแบบระบบเข้ารหัสให้ปลอดภัยแม้เปิดเผยอัลกอริทึมโดยเก็บเพียงคีย์เป็นความลับ ไม่ใช่การวางมาตรการหลายชั้น"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:008",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Cryptographic Storage",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+    "question_text": "A developer encrypts database backups using AES-256-GCM (an AEAD mode) with a single KMS key, but accidentally hardcodes a constant 96-bit nonce (`0x0000...0001`) across all encrypted records. What is the primary cryptographic consequence of this bug?",
+    "options": {
+      "A": "The ciphertext size doubles, causing PostgreSQL storage quotas to be exceeded without affecting confidentiality.",
+      "B": "AES-256-GCM automatically falls back to ECB mode, preserving message authentication tags.",
+      "C": "Decryption becomes impossible even with the correct KMS key and constant nonce.",
+      "D": "Nonce reuse under the same key exposes the XOR of plaintexts and allows an attacker to recover the GHASH authentication key and forge valid ciphertexts."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. AES-GCM is a counter-based AEAD cipher; reusing a nonce with the same key produces the same keystream (revealing the XOR of plaintexts) and catastrophically leaks the internal GHASH authentication subkey, enabling ciphertext forgery. Option A is incorrect because nonce reuse does not double ciphertext length and severely compromises both confidentiality and integrity. Option B is incorrect because AES-GCM does not fall back to ECB mode and its authentication tags are completely broken by nonce reuse. Option C is incorrect because decryption still works functionally with the same key and nonce, which is why the bug often goes unnoticed in functional testing.",
+    "translations": {
+      "th": {
+        "question_text": "นักพัฒนาเข้ารหัสไฟล์สำรองฐานข้อมูลด้วย AES-256-GCM (โหมด AEAD) โดยใช้คีย์จาก KMS ชุดเดียวกัน แต่เผลอ Hardcode ค่า 96-bit Nonce คงที่ (`0x0000...0001`) สำหรับข้อมูลทุกเรคคอร์ด ผลกระทบเชิงรหัสลับที่สำคัญที่สุดจากบั๊กนี้คือข้อใด?",
+        "options": {
+          "A": "ขนาดของ Ciphertext เพิ่มขึ้นเป็นสองเท่าจนพื้นที่จัดเก็บของ PostgreSQL เต็ม แต่ไม่กระทบต่อการรักษาความลับ",
+          "B": "AES-256-GCM จะสลับกลับไปใช้โหมด ECB โดยอัตโนมัติแต่ยังคงรักษาความถูกต้องของ Authentication Tag ไว้ได้",
+          "C": "ไม่สามารถถอดรหัสข้อมูลได้อีกแม้จะมีคีย์ KMS และค่า Nonce คงที่ที่ถูกต้อง",
+          "D": "การใช้ Nonce ซ้ำภายใต้คีย์เดิมทำให้ค่า XOR ของ Plaintext รั่วไหล และเปิดโอกาสให้ผู้โจมตีกู้คืนคีย์ GHASH เพื่อปลอมแปลง Ciphertext ที่ผ่านการตรวจสอบได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. AES-GCM เป็นการเข้ารหัสแบบ AEAD ที่ใช้หลักการ Counter Mode การใช้ Nonce ซ้ำกับคีย์เดิมจะสร้าง Keystream ซ้ำกัน (ทำให้คำนวณค่า XOR ของ Plaintext ได้) และทำให้คีย์ย่อย GHASH รั่วไหลจนผู้โจมตีสามารถปลอมแปลง Authentication Tag และ Ciphertext ได้ ตัวเลือก A ไม่ถูกต้อง เพราะการใช้ Nonce ซ้ำไม่ได้ทำให้ขนาดข้อมูลเพิ่มสองเท่า แต่ทำลายทั้ง Confidentiality และ Integrity ตัวเลือก B ไม่ถูกต้อง เพราะ AES-GCM ไม่ได้สลับไปโหมด ECB และความถูกต้องของ Tag ถูกทำลายโดยสิ้นเชิง ตัวเลือก C ไม่ถูกต้อง เพราะระบบยังถอดรหัสกลับมาใช้งานได้ตามปกติ บั๊กนี้จึงมักหลุดรอดจากการทดสอบการทำงานทั่วไป"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:009",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Transport Layer Security (TLS)",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+    "question_text": "An automated Go microservice connects to a partner REST API over HTTPS. Which combination of X.509 certificate checks must the TLS client enforce to prevent Man-in-the-Middle (MitM) impersonation?",
+    "options": {
+      "A": "Verify the certificate chain up to a trusted Root CA, validate the validity period, match the server hostname against the Subject Alternative Name (SAN), and check revocation status (e.g., OCSP/CRL).",
+      "B": "Verify only that the server presents a self-signed certificate with a 2048-bit RSA key and skip hostname verification.",
+      "C": "Check that the certificate's SHA-256 fingerprint is non-empty and disable certificate expiration checks to prevent outages.",
+      "D": "Confirm that the server responds on TCP port 443 and accepts TLS 1.3 cipher suites without validating the issuing CA."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Proper PKI validation requires chaining the leaf certificate to a trusted Root CA, checking `notBefore`/`notAfter` validity dates, verifying the target domain against the SAN extension, and checking revocation status so compromised or rogue certificates are rejected. Option B is incorrect because accepting arbitrary self-signed certificates without hostname validation allows any MitM attacker to impersonate the API. Option C is incorrect because every certificate has a non-empty fingerprint and ignoring expiration allows expired or abandoned certificates to be abused. Option D is incorrect because negotiating TLS 1.3 on port 443 without validating the CA still allows an attacker to terminate TLS with their own fraudulent certificate.",
+    "translations": {
+      "th": {
+        "question_text": "Microservice ที่เขียนด้วยภาษา Go เชื่อมต่อไปยัง Partner REST API ผ่าน HTTPS ชุดการตรวจสอบใบรับรอง X.509 ข้อใดที่ TLS Client ต้องบังคับใช้เพื่อป้องกันการสวมรอยแบบ Man-in-the-Middle (MitM)?",
+        "options": {
+          "A": "ตรวจสอบ Certificate Chain ย้อนกลับไปยัง Trusted Root CA ตรวจสอบช่วงเวลาหมดอายุ ตรวจสอบว่า Hostname ตรงกับ Subject Alternative Name (SAN) และตรวจสอบสถานะการเพิกถอน (เช่น OCSP/CRL)",
+          "B": "ตรวจสอบเพียงว่าเซิร์ฟเวอร์ส่ง Self-Signed Certificate ที่ใช้คีย์ RSA 2048-bit และข้ามการตรวจสอบ Hostname",
+          "C": "ตรวจสอบว่าค่า SHA-256 Fingerprint ของใบรับรองไม่เป็นค่าว่าง และปิดการตรวจวันหมดอายุเพื่อป้องกันระบบล่ม",
+          "D": "ยืนยันว่าเซิร์ฟเวอร์ตอบกลับผ่านพอร์ต TCP 443 และรองรับ TLS 1.3 Cipher Suite โดยไม่ต้องตรวจสอบผู้ออกใบรับรอง (CA)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การตรวจสอบ PKI ที่สมบูรณ์ต้องยืนยันสายโซ่ใบรับรองไปยัง Trusted Root CA ตรวจวันเริ่มต้นและวันหมดอายุ ตรวจสอบชื่อโดเมนปลายทางกับค่า SAN และตรวจสอบสถานะการเพิกถอน เพื่อปฏิเสธใบรับรองปลอมหรือใบรับรองที่ถูกขโมย ตัวเลือก B ไม่ถูกต้อง เพราะการยอมรับ Self-Signed Certificate ทั่วไปโดยไม่ตรวจ Hostname เปิดช่องให้ผู้โจมตีทำ MitM สวมรอยได้ทันที ตัวเลือก C ไม่ถูกต้อง เพราะใบรับรองปลอมทุกใบก็มีค่า Fingerprint ที่ไม่ว่าง และการปิดตรวจวันหมดอายุทำให้ใบรับรองเก่าที่เสี่ยงอันตรายยังถูกใช้งานได้ ตัวเลือก D ไม่ถูกต้อง เพราะการเชื่อมต่อ TLS 1.3 บนพอร์ต 443 โดยไม่ตรวจสอบ CA ยังเปิดโอกาสให้ผู้โจมตีใช้ใบรับรองของตนเองดักกลางทางได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:010",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "To reduce insider threat risk in a production CI/CD pipeline, a security architect configures branch protection so that the engineer who writes a database migration script cannot approve and merge it into the `main` branch; a second peer with reviewer privileges must approve it first. Which NIST SP 800-53 access control principle is being enforced?",
+    "options": {
+      "A": "Mandatory vacation",
+      "B": "Separation of duties",
+      "C": "Data minimization",
+      "D": "Implicit deny-by-exception"
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Separation of duties (NIST SP 800-53 AC-5) divides critical tasks—such as authoring code and approving production deployment—across multiple individuals so no single person can introduce and conceal unauthorized changes. Option A is incorrect because mandatory vacation is an administrative detective control that rotates staff away from duties temporarily to uncover ongoing fraud. Option C is incorrect because data minimization limits the collection and retention of personal data rather than splitting privileged workflows. Option D is incorrect because 'implicit deny-by-exception' is not a standard NIST principle; default-deny policies block unlisted traffic rather than splitting approval authority.",
+    "translations": {
+      "th": {
+        "question_text": "เพื่อลดความเสี่ยงจาก Insider Threat ในระบบ CI/CD ระดับ Production สถาปนิกด้านความมั่นคงปลอดภัยตั้งค่า Branch Protection ไม่ให้วิศวกรผู้เขียนสคริปต์ Database Migration สามารถกดอนุมัติและ Merge เข้า `main` Branch ได้ด้วยตนเอง แต่ต้องให้เพื่อนร่วมทีมที่มีสิทธิ์ Reviewer เป็นผู้อนุมัติก่อน หลักการควบคุมการเข้าถึงตาม NIST SP 800-53 ข้อใดกำลังถูกบังคับใช้?",
+        "options": {
+          "A": "Mandatory vacation (การบังคับลาพักร้อน)",
+          "B": "Separation of duties (การแบ่งแยกหน้าที่ความรับผิดชอบ)",
+          "C": "Data minimization (การเก็บข้อมูลเท่าที่จำเป็น)",
+          "D": "Implicit deny-by-exception"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Separation of duties (NIST SP 800-53 AC-5) แบ่งแยกงานที่มีความเสี่ยงสูง เช่น การเขียนโค้ดและการอนุมัติขึ้น Production ออกจากกันระหว่างบุคคลหลายคน เพื่อไม่ให้คนเดียวสามารถแก้ไขระบบโดยไม่ได้รับอนุญาตและปกปิดร่องรอยได้ ตัวเลือก A ไม่ถูกต้อง เพราะ Mandatory Vacation เป็นมาตรการเชิงบริหารเพื่อสลับคนทำงานชั่วคราวสำหรับตรวจจับการทุจริตระยะยาว ตัวเลือก C ไม่ถูกต้อง เพราะ Data Minimization เกี่ยวกับการจำกัดการจัดเก็บข้อมูลส่วนบุคคล ไม่ใช่การแบ่งสิทธิ์อนุมัติงาน ตัวเลือก D ไม่ถูกต้อง เพราะไม่ใช่หลักการมาตรฐานของ NIST และนโยบาย Default-Deny ใช้ปฏิเสธการเข้าถึงที่ไม่ได้ระบุไว้ ไม่ใช่การแยกอำนาจอนุมัติ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:011",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Authentication",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+    "question_text": "A web application integrates single sign-on using OpenID Connect (OIDC) and validates incoming JSON Web Tokens (JWTs). Which server-side mistake allows an attacker to forge an arbitrary administrator JWT without possessing the identity provider's private signing key?",
+    "options": {
+      "A": "Enforcing a strict 15-minute `exp` (expiration) claim on all access tokens.",
+      "B": "Validating the `iss` (issuer) and `aud` (audience) claims against an allowlist.",
+      "C": "Trusting the JWT header's `alg` field blindly and accepting `\"alg\": \"none\"` without enforcing an expected signing algorithm.",
+      "D": "Fetching the identity provider's public verification keys over HTTPS from its JWKS endpoint."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Blindly trusting the untrusted `alg` header—especially accepting `\"alg\": \"none\"`—lets an attacker strip the signature and modify payload claims (such as `role: admin`) while the server treats the unsigned token as valid. Option A is incorrect because short expiration lifetimes limit token replay windows and improve security. Option B is incorrect because validating `iss` and `aud` against an allowlist prevents cross-application token confusion attacks. Option D is incorrect because retrieving public keys from the IdP's HTTPS JWKS endpoint is the standard secure method for verifying asymmetric JWT signatures.",
+    "translations": {
+      "th": {
+        "question_text": "เว็บแอปพลิเคชันเชื่อมต่อระบบ Single Sign-On ด้วย OpenID Connect (OIDC) และตรวจสอบ JSON Web Token (JWT) ที่ส่งเข้ามา ข้อผิดพลาดฝั่งเซิร์ฟเวอร์ข้อใดที่เปิดโอกาสให้ผู้โจมตีปลอมแปลง JWT สิทธิ์ผู้ดูแลระบบได้โดยไม่ต้องมี Private Signing Key ของ Identity Provider?",
+        "options": {
+          "A": "บังคับใช้อายุการใช้งานของ Access Token (`exp`) อย่างเข้มงวดไม่เกิน 15 นาที",
+          "B": "ตรวจสอบค่า `iss` (Issuer) และ `aud` (Audience) เทียบกับรายการ Allowlist ที่กำหนดไว้",
+          "C": "เชื่อถือค่า `alg` ในส่วน Header ของ JWT โดยตรงและยอมรับ `\"alg\": \"none\"` โดยไม่บังคับใช้อัลกอริทึมการลงนามที่คาดหวัง",
+          "D": "ดึง Public Key สำหรับตรวจสอบลายเซ็นจาก JWKS Endpoint ของ Identity Provider ผ่าน HTTPS"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การเชื่อถือฟิลด์ `alg` จาก Header ที่ผู้โจมตีแก้ไขได้ โดยเฉพาะการยอมรับ `\"alg\": \"none\"` ทำให้ผู้โจมตีสามารถตัดลายเซ็นออกและแก้ไขข้อมูลใน Payload (เช่น `role: admin`) โดยที่เซิร์ฟเวอร์ยอมรับว่าเป็นโทเคนที่ถูกต้อง ตัวเลือก A ไม่ถูกต้อง เพราะการกำหนดเวลาหมดอายุสั้นช่วยลดความเสี่ยงจากการนำโทเคนกลับมาใช้ซ้ำ ตัวเลือก B ไม่ถูกต้อง เพราะการตรวจสอบ `iss` และ `aud` กับ Allowlist เป็นแนวทางที่ถูกต้องในการป้องกันการใช้โทเคนข้ามแอปพลิเคชัน ตัวเลือก D ไม่ถูกต้อง เพราะการดึง Public Key ผ่าน HTTPS จาก JWKS Endpoint เป็นวิธีมาตรฐานที่ปลอดภัยในการตรวจสอบลายเซ็น JWT"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:012",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Session Management",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+    "question_text": "A web portal assigns a session cookie to unauthenticated visitors and keeps the exact same session identifier after the user logs in, while also omitting the `HttpOnly` and `Secure` cookie flags. Which pair of defenses directly addresses both session fixation and cookie theft?",
+    "options": {
+      "A": "Encode the user's numeric database ID in Base64 as the session cookie and store it in `localStorage`.",
+      "B": "Keep the pre-login session ID for continuity, but shorten the session ID to 8 numeric digits.",
+      "C": "Transmit the session ID inside the URL query string so cookies are not used.",
+      "D": "Regenerate a new cryptographically random session ID upon authentication and set the `HttpOnly`, `Secure`, and `SameSite` cookie attributes."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Regenerating a fresh high-entropy session ID immediately after login defeats session fixation (invalidating any attacker-supplied pre-login ID), while `HttpOnly`, `Secure`, and `SameSite` protect the cookie from JavaScript XSS theft, plaintext HTTP interception, and cross-site request forgery. Option A is incorrect because predictable Base64 user IDs are trivially forgeable and `localStorage` is readable by any XSS script. Option B is incorrect because keeping the pre-login ID preserves the session fixation flaw and an 8-digit ID is easily brute-forced. Option C is incorrect because session IDs in URLs leak via browser history, proxy logs, and `Referer` headers.",
+    "translations": {
+      "th": {
+        "question_text": "เว็บพอร์ทัลกำหนด Session Cookie ให้ผู้เยี่ยมชมก่อนล็อกอินและใช้ Session Identifier เดิมต่อไปหลังผู้ใช้ล็อกอินสำเร็จ ทั้งยังไม่ตั้งค่า Flag `HttpOnly` และ `Secure` แนวทางป้องกันคู่ใดที่แก้ไขทั้งปัญหา Session Fixation และการขโมยคุกกี้ได้โดยตรง?",
+        "options": {
+          "A": "แปลงรหัสตัวเลขผู้ใช้ในฐานข้อมูลด้วย Base64 มาเป็น Session Cookie แล้วเก็บไว้ใน `localStorage`",
+          "B": "คงค่า Session ID เดิมก่อนล็อกอินไว้เพื่อความต่อเนื่อง แต่ลดความยาวให้เหลือตัวเลข 8 หลัก",
+          "C": "ส่ง Session ID ผ่าน URL Query String แทนการใช้คุกกี้",
+          "D": "สร้าง Session ID ใหม่แบบสุ่มที่มีเอนโทรปีสูงทันทีหลังการยืนยันตัวตนสำเร็จ และตั้งค่า Attribute `HttpOnly`, `Secure` และ `SameSite` ให้กับคุกกี้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การสร้าง Session ID ใหม่ที่มีความสุ่มสูงทันทีหลังล็อกอินช่วยป้องกัน Session Fixation (ทำให้รหัสเดิมที่ผู้โจมตีกำหนดไว้ใช้ไม่ได้) ขณะที่ `HttpOnly`, `Secure` และ `SameSite` ช่วยป้องกันการอ่านคุกกี้ผ่าน XSS การดักจับผ่าน HTTP ที่ไม่เข้ารหัส และ CSRF ตัวเลือก A ไม่ถูกต้อง เพราะการใช้ Base64 ของรหัสผู้ใช้เดาได้ง่ายมากและ `localStorage` ถูกอ่านได้จากสคริปต์ XSS ตัวเลือก B ไม่ถูกต้อง เพราะการคง Session ID เดิมยังเปิดช่องให้เกิด Session Fixation และเลข 8 หลักถูกสุ่มเดาได้ง่าย ตัวเลือก C ไม่ถูกต้อง เพราะ Session ID ใน URL จะรั่วไหลผ่านประวัติเบราว์เซอร์ ล็อกของพร็อกซี และ `Referer` Header"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:013",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "A payment gateway sends JSON webhook notifications to your backend along with a header `X-Payload-Hash: SHA256(body)`. Why is this insufficient to prove the webhook genuinely came from the payment gateway, and what should replace it?",
+    "options": {
+      "A": "Anyone can compute a plain SHA-256 hash of a forged payload; replace it with HMAC-SHA256 computed using a shared secret key (or an asymmetric digital signature).",
+      "B": "SHA-256 is reversible, allowing attackers to recover the secret key; replace it with CRC32.",
+      "C": "SHA-256 only works on binary files, not JSON text; replace it with Base64 encoding.",
+      "D": "Plain SHA-256 already authenticates the sender as long as the header name is kept secret."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. An unkeyed hash like SHA-256 only detects accidental corruption because any attacker can craft a fake JSON body and compute its matching SHA-256 digest; HMAC-SHA256 with a shared secret (or an asymmetric signature) provides both integrity and sender authenticity. Option B is incorrect because SHA-256 is a one-way cryptographic hash (not reversible), and CRC32 is a non-cryptographic checksum easily forged. Option C is incorrect because SHA-256 hashes arbitrary byte sequences including JSON, while Base64 is merely encoding with zero integrity or authentication guarantees. Option D is incorrect because keeping a header name secret is security through obscurity and fails as soon as traffic or code is observed.",
+    "translations": {
+      "th": {
+        "question_text": "ระบบ Payment Gateway ส่งแจ้งเตือน JSON Webhook มายัง Backend ของคุณพร้อม Header `X-Payload-Hash: SHA256(body)` เหตุใดวิธีนี้จึงไม่เพียงพอที่จะพิสูจน์ว่า Webhook ส่งมาจาก Payment Gateway จริง และควรใช้อะไรแทน?",
+        "options": {
+          "A": "ใครก็สามารถคำนวณค่า SHA-256 ของ Payload ปลอมได้ จึงควรเปลี่ยนมาใช้ HMAC-SHA256 ที่คำนวณร่วมกับ Shared Secret Key (หรือใช้ Asymmetric Digital Signature)",
+          "B": "SHA-256 สามารถถอดกลับเป็นข้อมูลเดิมได้ทำให้ผู้โจมตีรู้คีย์ลับ จึงควรเปลี่ยนมาใช้ CRC32 แทน",
+          "C": "SHA-256 ใช้ได้กับไฟล์ Binary เท่านั้น ไม่รองรับข้อความ JSON จึงควรเปลี่ยนมาใช้ Base64 Encoding",
+          "D": "SHA-256 แบบปกติยืนยันตัวตนผู้ส่งได้เพียงพออยู่แล้ว ตราบใดที่เก็บชื่อ Header เป็นความลับ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. แฮชแบบไม่มีคีย์อย่าง SHA-256 ตรวจจับได้เพียงความเสียหายโดยบังเอิญ เพราะผู้โจมตีสามารถสร้าง JSON ปลอมและคำนวณค่า SHA-256 ที่ตรงกันส่งมาเองได้ การใช้ HMAC-SHA256 ร่วมกับคีย์ลับ (หรือ Digital Signature) จึงให้ทั้ง Integrity และ Authenticity ของผู้ส่ง ตัวเลือก B ไม่ถูกต้อง เพราะ SHA-256 เป็นฟังก์ชันทางเดียวที่ไม่สามารถย้อนกลับได้ และ CRC32 เป็นเพียง Checksum ที่ปลอมแปลงได้ง่าย ตัวเลือก C ไม่ถูกต้อง เพราะ SHA-256 แฮชข้อมูลไบต์ได้ทุกชนิดรวมถึง JSON ส่วน Base64 ไม่ได้ให้การตรวจสอบความถูกต้องหรือยืนยันตัวตน ตัวเลือก D ไม่ถูกต้อง เพราะการซ่อนชื่อ Header เป็นเพียง Security through Obscurity และไม่สามารถป้องกันการปลอมแปลงได้จริง"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:014",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A software vendor wants SOC teams to verify that a downloaded agent binary has not been tampered with in transit and genuinely originated from the vendor's release pipeline. Which key operations perform the signing and verification?",
+    "options": {
+      "A": "The vendor signs the binary hash with the SOC team's public key, and the SOC team verifies it with the vendor's private key.",
+      "B": "The vendor signs the binary's cryptographic hash with the vendor's private key, and the SOC team verifies the signature using the vendor's public key.",
+      "C": "The vendor encrypts the binary with the vendor's public key, and the SOC team decrypts it with the same public key.",
+      "D": "The vendor signs the binary with an MD5 hash and shares its private key publicly on GitHub for verification."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. In asymmetric digital signatures, the publisher computes a cryptographic digest (e.g., SHA-256) of the binary and signs it with their closely guarded private key; anyone can then verify both integrity and origin using the publisher's public key. Option A is incorrect because the vendor's private key must never be distributed to customers, and signing with a recipient's public key is encryption, not signing. Option C is incorrect because data encrypted with a public key cannot be decrypted with that same public key. Option D is incorrect because MD5 is vulnerable to collisions and publishing a private key destroys trust in every signature.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้พัฒนาซอฟต์แวร์ต้องการให้ทีม SOC สามารถตรวจสอบได้ว่าไฟล์ Agent Binary ที่ดาวน์โหลดมาไม่ถูกดัดแปลงระหว่างทางและมาจาก Release Pipeline ของผู้พัฒนาจริง การลงนาม (Signing) และการตรวจสอบ (Verification) ต้องใช้คีย์คู่ใด?",
+        "options": {
+          "A": "ผู้พัฒนาลงนามค่าแฮชของ Binary ด้วย Public Key ของทีม SOC และทีม SOC ตรวจสอบด้วย Private Key ของผู้พัฒนา",
+          "B": "ผู้พัฒนาลงนามค่าแฮชเชิงรหัสลับของ Binary ด้วย Private Key ของผู้พัฒนา และทีม SOC ตรวจสอบลายเซ็นด้วย Public Key ของผู้พัฒนา",
+          "C": "ผู้พัฒนาเข้ารหัส Binary ด้วย Public Key ของผู้พัฒนา และทีม SOC ถอดรหัสด้วย Public Key ตัวเดียวกัน",
+          "D": "ผู้พัฒนาลงนาม Binary ด้วยค่าแฮช MD5 แล้วเผยแพร่ Private Key บน GitHub เพื่อให้ทุกคนตรวจสอบได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. ในระบบ Asymmetric Digital Signature ผู้เผยแพร่จะคำนวณค่าแฮชของไฟล์ (เช่น SHA-256) แล้วลงนามด้วย Private Key ที่เก็บรักษาเป็นความลับ จากนั้นทุกคนสามารถตรวจสอบความถูกต้องของไฟล์และแหล่งที่มาได้ด้วย Public Key ของผู้เผยแพร่ ตัวเลือก A ไม่ถูกต้อง เพราะห้ามแจกจ่าย Private Key ของผู้พัฒนาให้ลูกค้า และการประมวลผลด้วย Public Key ของผู้รับคือการเข้ารหัส ไม่ใช่การลงนาม ตัวเลือก C ไม่ถูกต้อง เพราะข้อมูลที่เข้ารหัสด้วย Public Key ไม่สามารถถอดรหัสด้วย Public Key ตัวเดิมได้ ตัวเลือก D ไม่ถูกต้อง เพราะ MD5 มีช่องโหว่ Collision และการเปิดเผย Private Key จะทำลายความน่าเชื่อถือของลายเซ็นทั้งหมด"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:015",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-207 — Zero Trust Architecture",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "question_text": "After an attacker compromises a single public-facing web server in a flat datacenter network, they freely scan and connect to internal payroll databases over TCP port 5432 because internal east-west traffic is unrestricted. Which Zero Trust control directly limits this lateral movement?",
+    "options": {
+      "A": "Increasing the external internet firewall bandwidth capacity.",
+      "B": "Enabling NAT on the perimeter router for outbound internet browsing.",
+      "C": "Implementing microsegmentation with default-deny east-west policies and mutual TLS (mTLS) workload authentication between services.",
+      "D": "Disabling DNS resolution on the web server while leaving all internal IP routes open."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Microsegmentation isolates individual workloads into granular security zones with default-deny east-west rules and authenticated service-to-service communication (such as mTLS), preventing a compromised web server from reaching unrelated databases. Option A is incorrect because perimeter bandwidth upgrades do not restrict internal east-west connections. Option B is incorrect because outbound NAT only translates source addresses for internet traffic and does not block internal lateral movement. Option D is incorrect because an attacker can still scan and connect directly to internal database IP addresses even without DNS.",
+    "translations": {
+      "th": {
+        "question_text": "หลังจากผู้โจมตียึดเว็บเซิร์ฟเวอร์ที่เปิดสู่สาธารณะได้หนึ่งเครื่องในเครือข่ายดาต้าเซ็นเตอร์แบบ Flat Network ผู้โจมตีสามารถสแกนและเชื่อมต่อไปยังฐานข้อมูลเงินเดือนภายในผ่านพอร์ต TCP 5432 ได้อย่างอิสระเพราะไม่มีการจำกัดทราฟฟิก East-West ภายใน มาตรการ Zero Trust ข้อใดที่จำกัดการเคลื่อนที่ข้ามระบบ (Lateral Movement) นี้โดยตรง?",
+        "options": {
+          "A": "เพิ่มแบนด์วิดท์ของ Perimeter Firewall ฝั่งอินเทอร์เน็ตภายนอก",
+          "B": "เปิดใช้งาน NAT บนเราเตอร์ขอบเครือข่ายสำหรับการออกอินเทอร์เน็ต",
+          "C": "นำ Microsegmentation มาใช้ร่วมกับนโยบาย East-West แบบ Default-Deny และการยืนยันตัวตนระหว่างบริการด้วย Mutual TLS (mTLS)",
+          "D": "ปิดการใช้งาน DNS Resolution บนเว็บเซิร์ฟเวอร์แต่ยังคงเปิดเส้นทาง IP ภายในทั้งหมดไว้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. Microsegmentation แยกแต่ละ Workload ออกเป็นโซนความปลอดภัยระดับละเอียดพร้อมกฎ East-West แบบ Default-Deny และการยืนยันตัวตนระหว่างบริการ (เช่น mTLS) ทำให้เว็บเซิร์ฟเวอร์ที่ถูกยึดไม่สามารถเชื่อมต่อไปยังฐานข้อมูลที่ไม่เกี่ยวข้องได้ ตัวเลือก A ไม่ถูกต้อง เพราะการเพิ่มแบนด์วิดท์ที่ขอบเครือข่ายไม่ได้ควบคุมทราฟฟิกภายในระหว่างเซิร์ฟเวอร์ ตัวเลือก B ไม่ถูกต้อง เพราะ Outbound NAT ทำหน้าที่แปลงที่อยู่ IP ขาออกสู่อินเทอร์เน็ตเท่านั้น ไม่ได้ป้องกัน Lateral Movement ภายใน ตัวเลือก D ไม่ถูกต้อง เพราะผู้โจมตียังคงสแกนและเชื่อมต่อผ่านหมายเลข IP ของฐานข้อมูลภายในได้โดยตรงแม้ไม่มี DNS"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:016",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "During a post-incident review, a SOC lead queries centralized SIEM logs to determine which administrator account disabled a firewall rule, the exact timestamp of the change, and the source IP address used. Which component of the AAA framework provides this capability?",
+    "options": {
+      "A": "Authentication",
+      "B": "Authorization",
+      "C": "Availability",
+      "D": "Accounting"
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Accounting (also called auditing) records user actions, resource usage, timestamps, and source metadata in tamper-resistant logs to support incident investigation and accountability. Option A is incorrect because authentication verifies who a user is at login rather than recording subsequent actions. Option B is incorrect because authorization determines which actions an authenticated user is permitted to perform. Option C is incorrect because availability is a pillar of the CIA triad, not a component of the AAA framework.",
+    "translations": {
+      "th": {
+        "question_text": "ระหว่างการทบทวนหลังเกิดเหตุการณ์ (Post-Incident Review) หัวหน้าทีม SOC ค้นหาข้อมูลจาก SIEM Logs ส่วนกลางเพื่อดูว่าบัญชีผู้ดูแลระบบใดเป็นคนปิดกฎ Firewall เวลาที่เกิดการเปลี่ยนแปลง และ Source IP ที่ใช้งาน องค์ประกอบใดของกรอบงาน AAA ที่ให้ความสามารถนี้?",
+        "options": {
+          "A": "Authentication",
+          "B": "Authorization",
+          "C": "Availability",
+          "D": "Accounting"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. Accounting (หรือ Auditing) คือการบันทึกกิจกรรมของผู้ใช้ การเข้าถึงทรัพยากร เวลา และข้อมูลต้นทางลงในล็อกเพื่อสนับสนุนการสืบสวนเหตุการณ์และการตรวจสอบย้อนกลับ ตัวเลือก A ไม่ถูกต้อง เพราะ Authentication เป็นขั้นตอนพิสูจน์ตัวตนเมื่อเข้าสู่ระบบ ไม่ใช่การบันทึกประวัติการใช้งาน ตัวเลือก B ไม่ถูกต้อง เพราะ Authorization เป็นการกำหนดสิทธิ์ว่าผู้ใช้ที่ยืนยันตัวตนแล้วทำอะไรได้บ้าง ตัวเลือก C ไม่ถูกต้อง เพราะ Availability เป็นองค์ประกอบของ CIA Triad ไม่ใช่องค์ประกอบของกรอบงาน AAA"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:017",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Transport Layer Security (TLS)",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+    "question_text": "An adversary silently captures encrypted HTTPS traffic from a university research portal for six months and later steals the web server's long-term TLS private key. Why does configuring TLS 1.3 with ephemeral Elliptic Curve Diffie-Hellman (ECDHE) prevent the adversary from decrypting those previously recorded sessions?",
+    "options": {
+      "A": "It provides Perfect Forward Secrecy (PFS) because each session derives a unique ephemeral key that is discarded afterward and cannot be reconstructed from the server's long-term private key.",
+      "B": "ECDHE permanently encrypts the server's private key inside the client browser cache.",
+      "C": "TLS 1.3 automatically deletes captured packet files on the attacker's network tap after 24 hours.",
+      "D": "ECDHE uses the server's long-term private key directly as the AES session key for every connection."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Perfect Forward Secrecy (PFS) via ephemeral key exchange (ECDHE) generates temporary per-session key pairs that are erased once the session ends; compromising the server's long-term authentication private key later does not reveal past session keys. Option B is incorrect because the server's private key is never sent to or stored in the client browser. Option C is incorrect because a transport protocol has no control over passive packet captures stored on an attacker's device. Option D is incorrect because using the long-term private key to derive or encrypt session keys (as in legacy static RSA key exchange) is precisely what breaks forward secrecy.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้โจมตีแอบดักเก็บทราฟฟิก HTTPS ที่เข้ารหัสของพอร์ทัลวิจัยมหาวิทยาลัยไว้นานหกเดือน และต่อมาสามารถขโมย Long-Term TLS Private Key ของเว็บเซิร์ฟเวอร์ไปได้ เหตุใดการตั้งค่า TLS 1.3 ร่วมกับ Ephemeral Elliptic Curve Diffie-Hellman (ECDHE) จึงป้องกันไม่ให้ผู้โจมตีถอดรหัสเซสชันที่ดักเก็บไว้ก่อนหน้านี้ได้?",
+        "options": {
+          "A": "ให้คุณสมบัติ Perfect Forward Secrecy (PFS) เพราะแต่ละเซสชันสร้าง Ephemeral Key ชั่วคราวที่ไม่ซ้ำกันแล้วลบทิ้งเมื่อจบเซสชัน จึงไม่สามารถคำนวณย้อนกลับจาก Long-Term Private Key ของเซิร์ฟเวอร์ได้",
+          "B": "ECDHE เข้ารหัส Private Key ของเซิร์ฟเวอร์เก็บไว้ในแคชของเบราว์เซอร์ผู้ใช้อย่างถาวร",
+          "C": "TLS 1.3 จะลบไฟล์แพ็กเก็ตที่ถูกดักจับบนอุปกรณ์ของฝั่งผู้โจมตีโดยอัตโนมัติหลังผ่านไป 24 ชั่วโมง",
+          "D": "ECDHE นำ Long-Term Private Key ของเซิร์ฟเวอร์มาใช้เป็น AES Session Key โดยตรงในทุกการเชื่อมต่อ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Perfect Forward Secrecy (PFS) ผ่านการแลกเปลี่ยนคีย์ชั่วคราว (ECDHE) จะสร้างคู่คีย์ชั่วคราวใหม่ทุกเซสชันและลบทิ้งหลังใช้งาน ทำให้แม้ Long-Term Private Key สำหรับยืนยันตัวตนจะรั่วไหลในภายหลังก็ไม่สามารถถอดรหัสข้อมูลในอดีตได้ ตัวเลือก B ไม่ถูกต้อง เพราะ Private Key ของเซิร์ฟเวอร์จะไม่ถูกส่งหรือเก็บไว้ในเบราว์เซอร์ของผู้ใช้ ตัวเลือก C ไม่ถูกต้อง เพราะโปรโตคอลเครือข่ายไม่สามารถควบคุมหรือลบไฟล์ที่ผู้โจมตีดักเก็บไว้ในเครื่องตนเองได้ ตัวเลือก D ไม่ถูกต้อง เพราะการผูก Session Key เข้ากับ Long-Term Private Key (เช่น Static RSA Key Exchange แบบเก่า) คือสาเหตุที่ทำให้สูญเสีย Forward Secrecy"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:018",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "An API gateway calls an external authorization policy service before forwarding requests to sensitive banking endpoints. During a brief network outage, the policy service times out. Following the security design principle of fail-safe defaults (fail-closed), how must the API gateway respond?",
+    "options": {
+      "A": "Allow the request through temporarily and log a warning so customers do not see errors.",
+      "B": "Deny the request by default (e.g., return HTTP 403 or 503) until authorization can be explicitly verified.",
+      "C": "Downgrade the connection from HTTPS to HTTP to speed up retries to the policy service.",
+      "D": "Grant temporary administrator privileges to the caller while the policy service restarts."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Fail-safe defaults (fail-closed) require a security control to deny access whenever an error or outage prevents positive verification of authorization, ensuring attackers cannot trigger a denial-of-service against the policy engine to bypass access controls. Option A is incorrect because failing open allows unauthorized callers to reach sensitive banking endpoints during an induced outage. Option C is incorrect because downgrading to plaintext HTTP exposes credentials and tokens in transit without fixing the policy outage. Option D is incorrect because escalating privileges during an error state is a severe security failure.",
+    "translations": {
+      "th": {
+        "question_text": "API Gateway ต้องเรียกใช้บริการตรวจสอบนโยบายสิทธิ์ (Authorization Policy Service) ภายนอกก่อนส่งต่อคำขอไปยัง Endpoint ธนาคารที่มีความอ่อนไหว ระหว่างที่เครือข่ายขัดข้องชั่วคราว บริการตรวจสอบสิทธิ์เกิด Timeout ตามหลักการออกแบบด้านความมั่นคงปลอดภัยแบบ Fail-Safe Defaults (Fail-Closed) API Gateway ต้องตอบสนองอย่างไร?",
+        "options": {
+          "A": "อนุญาตให้คำขอผ่านไปก่อนชั่วคราวพร้อมบันทึกคำเตือนเพื่อไม่ให้ลูกค้าพบข้อผิดพลาด",
+          "B": "ปฏิเสธคำขอเป็นค่าเริ่มต้น (เช่น ส่งกลับ HTTP 403 หรือ 503) จนกว่าจะสามารถตรวจสอบสิทธิ์ได้อย่างชัดเจน",
+          "C": "ลดระดับการเชื่อมต่อจาก HTTPS เป็น HTTP เพื่อเร่งความเร็วในการส่งคำขอซ้ำไปยังบริการตรวจสอบสิทธิ์",
+          "D": "มอบสิทธิ์ผู้ดูแลระบบชั่วคราวให้ผู้เรียกใช้งานระหว่างที่บริการตรวจสอบสิทธิ์กำลังรีสตาร์ต"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. หลักการ Fail-Safe Defaults (Fail-Closed) กำหนดให้ระบบปฏิเสธการเข้าถึงไว้ก่อนเมื่อเกิดข้อผิดพลาดหรือระบบตรวจสอบสิทธิ์ขัดข้อง เพื่อป้องกันไม่ให้ผู้โจมตีจงใจทำให้ Policy Service ล่มแล้วข้ามการตรวจสอบสิทธิ์ได้ ตัวเลือก A ไม่ถูกต้อง เพราะการปล่อยผ่าน (Fail-Open) เปิดช่องให้ผู้ไม่มีสิทธิ์เข้าถึง Endpoint ธนาคารได้เมื่อเกิดเหตุขัดข้อง ตัวเลือก C ไม่ถูกต้อง เพราะการลดระดับเป็น HTTP ทำให้ข้อมูลและโทเคนรั่วไหลระหว่างทางและไม่ได้แก้ปัญหา Policy Service ล่ม ตัวเลือก D ไม่ถูกต้อง เพราะการยกระดับสิทธิ์ระหว่างที่ระบบขัดข้องเป็นช่องโหว่ร้ายแรง"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:019",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Authentication",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+    "question_text": "A threat actor deploys an Adversary-in-the-Middle (AiTM) reverse-proxy phishing site (`login-campus-portal.example`) that relays user credentials and 6-digit TOTP codes in real time to the legitimate portal (`login.campus.edu`) to steal session cookies. Which MFA mechanism specifically defeats this attack through cryptographic origin binding?",
+    "options": {
+      "A": "SMS one-time passcodes sent over the cellular network.",
+      "B": "6-digit time-based one-time passcodes (TOTP) from an authenticator app.",
+      "C": "FIDO2 / WebAuthn hardware security keys or platform passkeys.",
+      "D": "Knowledge-based security questions asking for the user's childhood pet name."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. FIDO2/WebAuthn authenticators cryptographically bind the signed authentication assertion to the exact Relying Party origin (domain) verified by the browser; when the user visits the spoofed domain, the authenticator refuses to produce a valid assertion for `login.campus.edu`. Option A is incorrect because SMS OTPs are manually typed by the user and trivially relayed by an AiTM reverse proxy (and are also vulnerable to SIM swapping). Option B is incorrect because 6-digit TOTP codes are not bound to the browser's domain and are readily proxied in real time by AiTM kits. Option D is incorrect because knowledge-based questions are weak, guessable, and easily captured by phishing pages.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้โจมตีสร้างเว็บไซต์ฟิชชิงแบบ Adversary-in-the-Middle (AiTM) Reverse Proxy (`login-campus-portal.example`) ที่ส่งต่อรหัสผ่านและรหัส TOTP 6 หลักแบบเรียลไทม์ไปยังเว็บจริง (`login.campus.edu`) เพื่อขโมย Session Cookie กลไก MFA ใดที่สามารถป้องกันการโจมตีนี้ได้โดยตรงผ่านการผูกโยงโดเมนเชิงรหัสลับ (Cryptographic Origin Binding)?",
+        "options": {
+          "A": "รหัสผ่านใช้ครั้งเดียวทาง SMS (SMS OTP) ผ่านเครือข่ายโทรศัพท์มือถือ",
+          "B": "รหัสผ่านใช้ครั้งเดียวตามเวลา 6 หลัก (TOTP) จากแอป Authenticator",
+          "C": "ฮาร์ดแวร์คีย์ความปลอดภัยหรือ Passkey ตามมาตรฐาน FIDO2 / WebAuthn",
+          "D": "คำถามความปลอดภัยแบบวัดความจำ เช่น ชื่อสัตว์เลี้ยงในวัยเด็ก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. FIDO2/WebAuthn ผูกการลงนามยืนยันตัวตนเชิงรหัสลับเข้ากับโดเมนจริง (Origin) ที่เบราว์เซอร์ตรวจสอบ เมื่อผู้ใช้เข้าสู่โดเมนปลอม อุปกรณ์ยืนยันตัวตนจะไม่สร้างลายเซ็นที่ใช้งานได้กับ `login.campus.edu` จึงต้านทาน AiTM Phishing ได้ ตัวเลือก A ไม่ถูกต้อง เพราะผู้ใช้พิมพ์รหัส SMS OTP ลงเว็บปลอมทำให้พร็อกซีส่งต่อไปเว็บจริงได้ทันทีและยังเสี่ยงต่อการถูก SIM Swap ตัวเลือก B ไม่ถูกต้อง เพราะรหัส TOTP 6 หลักไม่ได้ผูกกับชื่อโดเมนของเบราว์เซอร์ จึงถูก AiTM ส่งต่อแบบเรียลไทม์ได้ ตัวเลือก D ไม่ถูกต้อง เพราะคำถามความจำเดาได้ง่ายและถูกดักเก็บผ่านหน้าเว็บฟิชชิงได้ทันที"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain1:020",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Certification",
+    "source_url": "https://www.isc2.org/certifications/cc",
+    "question_text": "During a security audit of a university SOC, an auditor reviews three safeguards: (1) a written Acceptable Use Policy, (2) full-disk encryption on analyst laptops, and (3) RFID badge readers on the SOC operations room door. How are these three controls respectively classified?",
+    "options": {
+      "A": "Technical, Physical, Administrative",
+      "B": "Physical, Administrative, Technical",
+      "C": "Detective, Corrective, Deterrent",
+      "D": "Administrative, Technical, Physical"
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. A written Acceptable Use Policy is an administrative (managerial) control governing human behavior, full-disk encryption is a technical (logical) control enforced by software/hardware cryptography, and an RFID badge reader on a room door is a physical control restricting facility entry. Option A is incorrect because it mislabels a written policy as technical and disk encryption as physical. Option B is incorrect because it reverses all three control categories. Option C is incorrect because those labels describe control functions (how they operate) rather than the three primary control categories, and full-disk encryption and badge readers are primarily preventive rather than corrective or deterrent.",
+    "translations": {
+      "th": {
+        "question_text": "ระหว่างการตรวจสอบความมั่นคงปลอดภัยของ SOC ในมหาวิทยาลัย ผู้ตรวจสอบพบมาตรการ 3 อย่าง ได้แก่ (1) นโยบายการใช้งานที่ยอมรับได้แบบลายลักษณ์อักษร (Acceptable Use Policy), (2) การเข้ารหัสข้อมูลทั้งดิสก์ (Full-Disk Encryption) บนแล็ปท็อปของนักวิเคราะห์ และ (3) เครื่องอ่านบัตร RFID ที่ประตูห้องปฏิบัติการ SOC มาตรการทั้งสามจัดอยู่ในประเภทใดตามลำดับ?",
+        "options": {
+          "A": "Technical, Physical, Administrative",
+          "B": "Physical, Administrative, Technical",
+          "C": "Detective, Corrective, Deterrent",
+          "D": "Administrative, Technical, Physical"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. นโยบายแบบลายลักษณ์อักษรเป็นมาตรการเชิงบริหาร (Administrative) การเข้ารหัสทั้งดิสก์เป็นมาตรการเชิงเทคนิค (Technical) และเครื่องอ่านบัตร RFID ที่ประตูห้องเป็นมาตรการเชิงกายภาพ (Physical) ตัวเลือก A ไม่ถูกต้อง เพราะจัดประเภทของนโยบายและการเข้ารหัสดิสก์สลับกัน ตัวเลือก B ไม่ถูกต้อง เพราะจัดลำดับประเภทของมาตรการทั้งสามไม่ตรงกับข้อเท็จจริง ตัวเลือก C ไม่ถูกต้อง เพราะเป็นการจำแนกตามหน้าที่การทำงานของมาตรการ ไม่ใช่หมวดหมู่หลักทั้งสาม และทั้งการเข้ารหัสดิสก์กับเครื่องอ่านบัตรล้วนมีบทบาทหลักเป็น Preventive"
+      }
+    }
+  }
+]

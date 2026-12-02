@@ -677,6 +677,31 @@
     - Strictly read-only (zero mutation endpoints or UI controls), omits `studyDomainHref` on `DomainBreakdown`, preserves `/admin/evaluations/statistics` pseudonymization, and runs autonomously through Go tests/build, Swagger sync, and frontend Vitest + build.
     - See `workflows/admin_learner_inspector.md`.
 
+## Canonical Terms (Issue #108: Reference Registry & Cited Bilingual Question Banks)
+
+- **Reference-Grounded Question Bank (`examination/{beginner,intermediate}/domain{1..5}.json`)**: Versioned, offline-seedable JSON question pools (**150 Beginner + 150 Intermediate = 300 questions**, scaled `20 / 35 / 25 / 40 / 30` across Domains 1–5) authored strictly from official, public/open-license websites registered in `docs/REFERENCES.md` (`R11–R16`) and `docs/references.bib`.
+- **Dual Citation Metadata (`source_ref` + `source_url`)**: Two nullable `TEXT` columns on `questions` pairing a human-readable citation (`"[R11] CISA Secure Our World — Turn On Multifactor Authentication"`) with a verified live `https://` official webpage URL (`"https://www.cisa.gov/secure-our-world/turn-mfa"`), rendered as clickable external links (`ExternalLink` + hostname badge) strictly post-submission while legacy SY0-701 (`advanced`) items carry `source_ref = "[R1] ..."` and `source_url = NULL`.
+- **Official Website Allowlist & Liveness Gate (`scripts/validate_question_banks.py`)**: Two-mode validator that checks live HTTP reachability (`--check-urls`) during authoring to prevent dead/hallucinated links and enforces offline deterministic `R-ID` → hostname allowlist, EN-only canonical purity, `150/150` counts, zero duplicates, and EN+TH Distractor Breakdown structure in CI.
+- **Pilot Batch Calibration Checkpoint**: Single push-right human review gate presenting **10 pilot questions** (5 Beginner + 5 Intermediate, 1 per domain) alongside registered `R11–R16` web sources to calibrate high-school vs. CS/CPE difficulty and Thai tone before scaling to all 300 questions.
+
+## Settled Decisions (Issue #108: Reference Registry & Cited Bilingual Question Banks — `/loop-me` Q1–Q10)
+
+86. **Official Website Registry (`R11–R16`), Reference-Grounded Authoring & Target Volume (`Q1, Q2, Q8`)**:
+    - Registers 6 official public/open-license web source families in `docs/REFERENCES.md` and `docs/references.bib` **before** authoring/ingestion: **Beginner** (`R11` CISA `cisa.gov`, `R12` NIST `nist.gov`/`csrc.nist.gov`, `R13` NCSA Thailand สกมช. `ncsa.or.th`) and **Intermediate** (`R14` ISC2 CC `isc2.org`, `R15` OWASP Top 10 & Cheat Sheet Series `owasp.org`/`cheatsheetseries.owasp.org`, `R16` NIST CSRC/NICE & MITRE ATT&CK `csrc.nist.gov`/`nist.gov`/`attack.mitre.org`).
+    - Uses 100% Reference-Grounded Original Authoring (`provenance_type: "authored_from_source"`, schema also supports `"public_qa"`) with **150 active questions per level** (`D1: 20, D2: 35, D3: 25, D4: 40, D5: 30` = 300 total) guaranteeing `5×` Zero-Overlap margin across Pre-Test, Post-Test, and `/learn`.
+    - Verifies live HTTP reachability for every unique `source_url` during authoring (`--check-urls`) and validates `R-ID` + hostname allowlist offline deterministically in CI.
+
+87. **Schema, Legacy Backfill, `sub_topic_id` Decoupling & Offline Idempotent Seeding (`Q3, Q4, Q7, Q10`)**:
+    - Adds `source_ref TEXT` and `source_url TEXT` to `questions` (`init.sql`, `models/migrate.go`, `models/exam.go`), backfilling all 540 legacy `advanced` SY0-701 questions to `"[R1] CompTIA Security+ SY0-701 Practice Tests (Gorgotsias, 2024)"` with `source_url = NULL`.
+    - Keeps `sub_topic_id = NULL` for Beginner and Intermediate questions in `#108` (preserving strict `1.1`–`5.6` validation for `advanced` only) so `#109` can classify them into `beg-*`/`int-*` sub-topics cleanly.
+    - Commits validated `examination/{beginner,intermediate}/domain{1..5}.json` (authored via resumable `scripts/author_level_questions.py`) so `scripts/load_exams_to_db.py` and Docker `seed` run 100% offline and idempotently without UUID churn.
+
+88. **Difficulty/Tone Calibration, Post-Submission Clickable Citations & Pilot Checkpoint (`Q5, Q6, Q9`)**:
+    - Calibrates Beginner to everyday high-school/non-tech scenarios in accessible Thai (with simple English terms in parentheses) and Intermediate to CS/CPE technical security in Hybrid Bilingual Thai, enforcing full EN + TH Distractor Breakdown (`parseExamExplanation`) on all 300 items and zero Thai Unicode in canonical EN columns.
+    - Exposes `source_ref` + `source_url` strictly post-submission on `ExamReviewPage.tsx` (`DetailedExamResultDTO`) and attempted `/learn` Sample Questions (`LearnSubtopicSampleQuestionDTO` / `AttemptSampleQuestionResponse`) via a reusable `QuestionCitationBadge` (clickable `target="_blank"` link + `ExternalLink` icon + hostname pill, plain text for `[R1]`), never leaking either field on active `QuestionDTO`.
+    - Uses **1 Push-Right Pilot Checkpoint** (10 sample questions: 5 Beginner + 5 Intermediate) for human calibration before generating all 300 questions and completing implementation autonomously.
+    - See `workflows/multilevel_cited_question_banks.md`.
+
 ## Proposed / Deferred Loops (Updated)
 
 - **Training Level-Up / Multi-Run Loop (Issue #111, blocked by `#102`, `#106`)**: Once Multi-Level Training Tracks (`Beginner` / `Intermediate` / `Advanced`, `#106`–`#110`) are shipped, upgrade `PreTestLevelUpCallout` so learners who pass Pre-Test `>= 70%` across all 5 domains on `beginner` or `intermediate` can opt in to promote to the next training level (`beginner → intermediate → advanced`) and start a fresh level-scoped run while preserving prior run history.

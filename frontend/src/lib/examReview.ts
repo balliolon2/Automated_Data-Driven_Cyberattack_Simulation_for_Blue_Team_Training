@@ -15,6 +15,8 @@ export interface ExamReviewItem {
   correct_answer: string;
   explanation: string;
   translations?: QuestionTranslationsMap | null;
+  source_ref?: string | null;
+  source_url?: string | null;
   mitre_ref?: string | null;
   order_index: number;
   user_answer: string;

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import DomainBreakdown from "../components/DomainBreakdown";
 import PreTestLevelUpCallout from "../components/PreTestLevelUpCallout";
+import QuestionCitationBadge from "../components/QuestionCitationBadge";
 import QuestionTranslationToggle from "../components/QuestionTranslationToggle";
 import QuestionnairePromptBanner from "../components/QuestionnairePromptBanner";
 import type { QuestionnaireStatusResponse } from "../lib/questionnaire";
@@ -455,6 +456,8 @@ function ReviewQuestionCard({
         correctAnswer={item.correct_answer}
         userAnswer={item.user_answer}
       />
+
+      <QuestionCitationBadge sourceRef={item.source_ref} sourceUrl={item.source_url} />
 
       <div className="flex flex-wrap items-center justify-end gap-3 pt-2 border-t border-graphite-800/70">
         <Link

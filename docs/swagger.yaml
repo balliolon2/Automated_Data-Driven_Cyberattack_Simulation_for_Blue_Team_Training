@@ -531,6 +531,10 @@ definitions:
       required_count:
         example: 2
         type: integer
+      source_ref:
+        type: string
+      source_url:
+        type: string
       sub_topic_id:
         example: "1.2"
         type: string
@@ -833,6 +837,12 @@ definitions:
         type: string
       question_text:
         example: Which security control provides non-repudiation?
+        type: string
+      source_ref:
+        example: '[R11] CISA Secure Our World — Turn On Multifactor Authentication'
+        type: string
+      source_url:
+        example: https://www.cisa.gov/secure-our-world/turn-mfa
         type: string
       sub_topic_id:
         example: "1.1"
@@ -1369,6 +1379,10 @@ definitions:
       question_id:
         type: string
       question_text:
+        type: string
+      source_ref:
+        type: string
+      source_url:
         type: string
       submitted_answer:
         type: string

@@ -1,0 +1,1157 @@
+[
+  {
+    "source_question_key": "intermediate:domain2:001",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "An authenticated customer notices that changing the numeric ID in `GET /api/invoices/1042` to `1043` returns another customer's billing record. Which vulnerability is present, and what is the primary fix?",
+    "options": {
+      "A": "Insecure Direct Object Reference (IDOR); enforce server-side object-level authorization verifying the authenticated user owns the requested invoice.",
+      "B": "Cross-Site Scripting (XSS); enable HTML entity encoding on the invoice PDF renderer.",
+      "C": "Cross-Site Request Forgery (CSRF); add a CAPTCHA to the invoice download button.",
+      "D": "Cryptographic Failure; Base64-encode the invoice ID in the URL so users cannot read it."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Allowing users to access another account's records by modifying a resource identifier is an Insecure Direct Object Reference (Broken Access Control), which requires server-side ownership checks on every request. Option B is incorrect because XSS involves injecting executable scripts into a browser rather than unauthorized API data access. Option C is incorrect because CSRF abuses a victim's session to perform unintended actions rather than letting a user query other IDs directly. Option D is incorrect because Base64 is trivially reversible encoding and does not enforce authorization.",
+    "translations": {
+      "th": {
+        "question_text": "ลูกค้าที่ล็อกอินแล้วพบว่าเมื่อเปลี่ยนเลข ID ใน `GET /api/invoices/1042` เป็น `1043` ระบบจะส่งข้อมูลใบแจ้งหนี้ของลูกค้ารายอื่นกลับมา กรณีนี้คือช่องโหว่ใด และควรแก้ไขอย่างไรเป็นหลัก?",
+        "options": {
+          "A": "Insecure Direct Object Reference (IDOR); ตรวจสอบ Object-Level Authorization ฝั่ง Server เพื่อยืนยันว่าผู้ใช้เป็นเจ้าของใบแจ้งหนี้นั้นจริง",
+          "B": "Cross-Site Scripting (XSS); เปิดใช้งาน HTML Entity Encoding บนตัวสร้างไฟล์ PDF",
+          "C": "Cross-Site Request Forgery (CSRF); เพิ่ม CAPTCHA บนปุ่มดาวน์โหลดใบแจ้งหนี้",
+          "D": "Cryptographic Failure; เข้ารหัสเลข ID ใน URL ด้วย Base64 เพื่อไม่ให้ผู้ใช้อ่านออก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การเปลี่ยนตัวระบุทรัพยากรเพื่อเข้าถึงข้อมูลของผู้อื่นคือช่องโหว่ IDOR (Broken Access Control) ซึ่งต้องแก้ด้วยการตรวจสอบสิทธิ์ความเป็นเจ้าของฝั่ง Server ทุกครั้ง ตัวเลือก B ไม่ถูกต้อง เพราะ XSS คือการแทรกสคริปต์ให้รันบนเบราว์เซอร์ ไม่ใช่การดึงข้อมูลข้ามบัญชี ตัวเลือก C ไม่ถูกต้อง เพราะ CSRF คือการหลอกให้เบราว์เซอร์เหยื่อส่งคำขอโดยไม่ตั้งใจ ตัวเลือก D ไม่ถูกต้อง เพราะ Base64 เป็นเพียงการแปลงรูปแบบที่ย้อนกลับได้ง่าย ไม่ใช่การคุมสิทธิ์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:002",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — SQL Injection Prevention",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    "question_text": "A developer uses prepared statements for filter values in a reporting API, but still needs to let users choose the sort column and direction (`ASC`/`DESC`) dynamically in an `ORDER BY` clause. How should this be secured against SQL Injection?",
+    "options": {
+      "A": "Pass the column name and sort direction as standard bound parameters in the prepared statement.",
+      "B": "Validate user input against a strict server-side allowlist mapping approved keys to hardcoded column names and `ASC`/`DESC` keywords.",
+      "C": "Strip single quotes and semicolons from the sort parameter before concatenating it into the query.",
+      "D": "Restrict the sort dropdown in the React frontend so users can only select valid options."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. SQL engines do not allow column names or sort keywords to be bound as data parameters, so mapping user input through a strict server-side allowlist prevents injection safely. Option A is incorrect because prepared statement placeholders only bind data literals, not SQL identifiers or keywords. Option C is incorrect because blocklist character stripping is easily bypassed in unquoted `ORDER BY` contexts. Option D is incorrect because attackers can bypass frontend UI controls by sending modified HTTP requests directly.",
+    "translations": {
+      "th": {
+        "question_text": "นักพัฒนาใช้ Prepared Statements สำหรับค่าเงื่อนไขใน Reporting API แล้ว แต่ยังต้องให้ผู้ใช้เลือกคอลัมน์และทิศทางการเรียงลำดับ (`ASC`/`DESC`) ใน `ORDER BY` แบบไดนามิก ควรป้องกัน SQL Injection ในส่วนนี้อย่างไร?",
+        "options": {
+          "A": "ส่งชื่อคอลัมน์และทิศทางการเรียงเป็น Bound Parameters ตามปกติใน Prepared Statement",
+          "B": "ตรวจสอบอินพุตกับ Allowlist ฝั่ง Server ที่แมปเฉพาะคีย์ที่อนุญาตไปยังชื่อคอลัมน์และ `ASC`/`DESC` ที่กำหนดตายตัว",
+          "C": "ลบเครื่องหมาย Single Quote และ Semicolon ออกจากพารามิเตอร์ก่อนต่อสตริงเข้า Query",
+          "D": "จำกัดตัวเลือกใน Dropdown ฝั่ง React Frontend ให้ผู้ใช้เลือกได้เฉพาะคอลัมน์ที่ถูกต้อง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. ฐานข้อมูลไม่รองรับการ Bind ชื่อคอลัมน์หรือคีย์เวิร์ดผ่าน Parameter จึงต้องใช้ Allowlist ฝั่ง Server เพื่อแมปค่าที่อนุญาตอย่างเข้มงวด ตัวเลือก A ไม่ถูกต้อง เพราะ Placeholder ของ Prepared Statement ใช้ได้กับค่าข้อมูล (Literals) เท่านั้น ตัวเลือก C ไม่ถูกต้อง เพราะการลบอักขระแบบ Blocklist หลบเลี่ยงได้ง่ายในบริบท `ORDER BY` ที่ไม่มี Quote ตัวเลือก D ไม่ถูกต้อง เพราะผู้โจมตีสามารถส่งคำขอ HTTP ตรงไปยัง API เพื่อข้าม UI ได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:003",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Cross-Site Scripting (XSS) Prevention",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+    "question_text": "A web search page echoes the URL query parameter `?q=` directly inside an HTML `<div>` without encoding, allowing an attacker to craft a malicious link that executes JavaScript in a victim's browser. Which vulnerability is this, and what is the primary remediation?",
+    "options": {
+      "A": "SQL Injection; use parameterized database queries.",
+      "B": "Server-Side Request Forgery (SSRF); block outbound HTTP requests from the web server.",
+      "C": "Reflected XSS; apply context-aware HTML output encoding before rendering untrusted input.",
+      "D": "Stored XSS; encrypt the database table storing search history."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Echoing untrusted URL parameters directly into the HTTP response causes Reflected XSS, which is primarily prevented by context-aware output encoding when rendering data into HTML. Option A is incorrect because the attack targets browser script execution rather than database queries. Option B is incorrect because SSRF forces the server to make unintended network requests. Option D is incorrect because the payload is reflected immediately in the response rather than persisted in storage, and database encryption does not neutralize HTML scripts.",
+    "translations": {
+      "th": {
+        "question_text": "หน้าค้นหาของเว็บไซต์นำค่าจาก URL Query Parameter `?q=` มาแสดงในแท็ก HTML `<div>` โดยตรงโดยไม่เข้ารหัส ทำให้ผู้โจมตีสร้างลิงก์ที่รัน JavaScript บนเบราว์เซอร์เหยื่อได้ นี่คือช่องโหว่ใดและควรแก้ไขหลักอย่างไร?",
+        "options": {
+          "A": "SQL Injection; ใช้ Parameterized Queries กับฐานข้อมูล",
+          "B": "Server-Side Request Forgery (SSRF); บล็อกการส่ง HTTP ขาออกจากเว็บเซิร์ฟเวอร์",
+          "C": "Reflected XSS; ทำ Context-Aware HTML Output Encoding ก่อนแสดงผลอินพุตที่ไม่น่าเชื่อถือ",
+          "D": "Stored XSS; เข้ารหัสตารางฐานข้อมูลที่เก็บประวัติการค้นหา"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การสะท้อนค่าจาก URL ลงในหน้า HTML โดยตรงคือ Reflected XSS ซึ่งป้องกันหลักได้ด้วยการทำ Context-Aware Output Encoding ก่อนแสดงผล ตัวเลือก A ไม่ถูกต้อง เพราะเป็นการโจมตีฝั่งเบราว์เซอร์ไม่ใช่ฐานข้อมูล ตัวเลือก B ไม่ถูกต้อง เพราะ SSRF คือการหลอกให้เซิร์ฟเวอร์ส่งคำขอเครือข่ายแทน ตัวเลือก D ไม่ถูกต้อง เพราะข้อมูลไม่ได้ถูกบันทึกลงฐานข้อมูลและการเข้ารหัสฐานข้อมูลไม่ได้หยุดการรันสคริปต์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:004",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Cross-Site Scripting (XSS) Prevention",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+    "question_text": "An internal ticketing portal lets users submit rich-text comments that are saved in PostgreSQL and viewed by support agents. An attacker submits a comment containing embedded script event handlers that execute whenever any agent opens the ticket. Which defense-in-depth combination best mitigates this?",
+    "options": {
+      "A": "Require TLS 1.3 and enable HSTS on the ticketing server.",
+      "B": "Store comments as Base64 strings and decode them directly into `innerHTML` on the client.",
+      "C": "Add a rate limiter to the comment submission endpoint.",
+      "D": "Sanitize rich-text HTML with a vetted allowlist sanitizer (e.g., DOMPurify) and enforce a strict Content Security Policy (CSP) without `unsafe-inline`."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Stored XSS in rich-text fields requires strict HTML sanitization using a maintained allowlist library combined with a strong CSP that blocks inline scripts as defense in depth. Option A is incorrect because TLS and HSTS protect transport confidentiality and integrity, not script injection in rendered HTML. Option B is incorrect because decoding Base64 into `innerHTML` still executes malicious scripts. Option C is incorrect because rate limiting only slows submission volume and does not prevent a single malicious comment from executing.",
+    "translations": {
+      "th": {
+        "question_text": "ระบบ Ticket ภายในให้ผู้ใช้ส่งคอมเมนต์แบบ Rich-Text ซึ่งบันทึกลง PostgreSQL และแสดงผลให้เจ้าหน้าที่ Support ดู ผู้โจมตีแทรก Event Handler ที่รันสคริปต์ได้ทุกครั้งที่เจ้าหน้าที่เปิดดู Ticket มาตรการ Defense-in-Depth ชุดใดป้องกันได้ดีที่สุด?",
+        "options": {
+          "A": "บังคับใช้ TLS 1.3 และเปิด HSTS บนเซิร์ฟเวอร์ระบบ Ticket",
+          "B": "เก็บคอมเมนต์เป็น Base64 แล้วถอดรหัสใส่ `innerHTML` โดยตรงฝั่ง Client",
+          "C": "เพิ่ม Rate Limiter บน Endpoint สำหรับส่งคอมเมนต์",
+          "D": "ทำความสะอาด HTML ด้วย Sanitizer แบบ Allowlist ที่เชื่อถือได้ (เช่น DOMPurify) ร่วมกับบังคับใช้ Content Security Policy (CSP) ที่ไม่อนุญาต `unsafe-inline`"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. ช่องโหว่ Stored XSS ในข้อมูล Rich-Text ต้องใช้ HTML Sanitizer แบบ Allowlist ที่ผ่านการตรวจสอบ ร่วมกับ CSP ที่บล็อก Inline Script เป็นชั้นป้องกันเสริม ตัวเลือก A ไม่ถูกต้อง เพราะ TLS และ HSTS ป้องกันการดักฟังระหว่างทาง ไม่ได้ป้องกันสคริปต์ใน HTML ตัวเลือก B ไม่ถูกต้อง เพราะการถอด Base64 ลง `innerHTML` ยังทำให้สคริปต์ทำงานได้ ตัวเลือก C ไม่ถูกต้อง เพราะ Rate Limiter แค่จำกัดความถี่ ไม่ได้กันคอมเมนต์อันตรายเพียงครั้งเดียว"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:005",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Cross-Site Scripting (XSS) Prevention",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+    "question_text": "A single-page application reads `window.location.hash` in client-side JavaScript and assigns it directly to `element.innerHTML` to display a status banner, without sending the hash to the server. Which vulnerability is introduced, and how should the code be fixed?",
+    "options": {
+      "A": "DOM-based XSS; use safe DOM sinks such as `element.textContent` instead of `innerHTML`.",
+      "B": "Reflected XSS; configure the Web Application Firewall (WAF) to inspect URL fragments.",
+      "C": "SQL Injection; escape special characters in the backend API controller.",
+      "D": "Clickjacking; add the `X-Frame-Options: DENY` header."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Writing untrusted client-side data from `location.hash` into an executable DOM sink like `innerHTML` causes DOM-based XSS; using `textContent` treats the value strictly as plain text. Option B is incorrect because URL fragments (`#...`) are never transmitted to the server or WAF in HTTP requests. Option C is incorrect because no database query or backend request is involved. Option D is incorrect because `X-Frame-Options` prevents iframe framing rather than DOM script execution.",
+    "translations": {
+      "th": {
+        "question_text": "แอปพลิเคชันแบบ Single-Page อ่านค่า `window.location.hash` ด้วย JavaScript ฝั่ง Client แล้วกำหนดลง `element.innerHTML` โดยตรงเพื่อแสดงแถบสถานะ โดยไม่ได้ส่งค่านี้ไปยัง Server กรณีนี้เกิดช่องโหว่ใดและควรแก้โค้ดอย่างไร?",
+        "options": {
+          "A": "DOM-based XSS; เปลี่ยนไปใช้ Safe Sink เช่น `element.textContent` แทน `innerHTML`",
+          "B": "Reflected XSS; ตั้งค่า Web Application Firewall (WAF) ให้ตรวจสอบ URL Fragment",
+          "C": "SQL Injection; ทำการ Escape อักขระพิเศษใน Controller ฝั่ง Backend",
+          "D": "Clickjacking; เพิ่ม Header `X-Frame-Options: DENY`"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การนำข้อมูลฝั่ง Client อย่าง `location.hash` ใส่ลงใน Sink ที่ตีความ HTML อย่าง `innerHTML` ทำให้เกิด DOM-based XSS การใช้ `textContent` จะบังคับให้แสดงเป็นข้อความธรรมดาเท่านั้น ตัวเลือก B ไม่ถูกต้อง เพราะ URL Fragment (`#...`) ไม่ถูกส่งไปยัง Server หรือ WAF ตัวเลือก C ไม่ถูกต้อง เพราะไม่ได้เกี่ยวข้องกับคำสั่งฐานข้อมูล ตัวเลือก D ไม่ถูกต้อง เพราะ `X-Frame-Options` ใช้ป้องกันการฝัง iframe ไม่ใช่การรันสคริปต์ใน DOM"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:006",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — CSRF Prevention",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+    "question_text": "An authenticated user visits a malicious external site that automatically submits a hidden HTML form to `POST https://portal.example.edu/account/email`, changing the user's recovery email because the browser automatically attaches the session cookie. What best prevents this attack?",
+    "options": {
+      "A": "Switch the endpoint from `POST` to `GET` so the browser caches the response.",
+      "B": "Validate a unique, unpredictable anti-CSRF token (Synchronizer Token Pattern) on state-changing requests and set `SameSite=Lax` or `Strict` on session cookies.",
+      "C": "Set the `HttpOnly` flag on the session cookie so cross-site forms cannot attach it.",
+      "D": "Require HTTPS on the portal so external websites cannot submit forms to it."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Anti-CSRF tokens cannot be guessed or read by a third-party origin, and `SameSite=Lax`/`Strict` restricts browsers from sending session cookies on cross-site state-changing requests. Option A is incorrect because `GET` requests are even easier to trigger cross-site (e.g., via `<img>` tags) and should never change state. Option C is incorrect because `HttpOnly` blocks JavaScript from reading cookies, not browsers from automatically attaching them to cross-site forms. Option D is incorrect because an external site can still submit cross-site forms to an HTTPS endpoint.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้ใช้ที่ล็อกอินอยู่เผลอเข้าเว็บอันตรายภายนอกซึ่งส่ง Hidden HTML Form ไปยัง `POST https://portal.example.edu/account/email` โดยอัตโนมัติ ทำให้ระบบเปลี่ยนอีเมลกู้คืนเพราะเบราว์เซอร์แนบ Session Cookie ไปด้วย วิธีใดป้องกันการโจมตีนี้ได้ดีที่สุด?",
+        "options": {
+          "A": "เปลี่ยน Endpoint จาก `POST` เป็น `GET` เพื่อให้เบราว์เซอร์ทำ Caching",
+          "B": "ตรวจสอบ Anti-CSRF Token ที่สุ่มและไม่ซ้ำกัน (Synchronizer Token Pattern) บนคำขอที่เปลี่ยนแปลงข้อมูล และตั้งค่า `SameSite=Lax` หรือ `Strict` บน Session Cookie",
+          "C": "ตั้งค่า Flag `HttpOnly` บน Session Cookie เพื่อไม่ให้ฟอร์มข้ามโดเมนแนบคุกกี้ได้",
+          "D": "บังคับใช้ HTTPS บนพอร์ทัลเพื่อไม่ให้เว็บภายนอกส่งฟอร์มเข้ามาได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Anti-CSRF Token ที่เว็บภายนอกเดาหรืออ่านไม่ได้ ร่วมกับ `SameSite=Lax`/`Strict` ช่วยป้องกันการแนบ Cookie ในคำขอข้ามเว็บไซต์ที่เป็นการโจมตี CSRF ได้ดีที่สุด ตัวเลือก A ไม่ถูกต้อง เพราะ `GET` ยิ่งถูกเรียกข้ามเว็บได้ง่ายกว่าเดิมและไม่ควรใช้เปลี่ยนสถานะระบบ ตัวเลือก C ไม่ถูกต้อง เพราะ `HttpOnly` กันแค่ JavaScript อ่านคุกกี้ ไม่ได้กันเบราว์เซอร์ส่งคุกกี้ไปกับฟอร์ม ตัวเลือก D ไม่ถูกต้อง เพราะเว็บภายนอกยังสามารถส่งฟอร์มไปยังปลายทาง HTTPS ได้ตามปกติ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:007",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "A cloud-hosted web app includes a webhook tester that fetches any user-supplied URL from the backend server. An attacker enters the cloud provider's internal link-local metadata address to retrieve temporary IAM role credentials. Which vulnerability is exploited, and what is the strongest mitigation?",
+    "options": {
+      "A": "Broken Access Control; enable multi-factor authentication on the webhook form.",
+      "B": "DOM-based XSS; sanitize the returned response before logging it.",
+      "C": "Server-Side Request Forgery (SSRF); enforce an allowlist of approved external domains/IPs, block internal/link-local ranges at the network layer, and require IMDSv2.",
+      "D": "Directory Traversal; strip `../` sequences from the URL path."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Abusing a server's outbound URL fetcher to reach internal cloud metadata endpoints is SSRF; mitigating it requires strict egress allowlisting, blocking private/link-local IP ranges, and enforcing token-based IMDSv2. Option A is incorrect because MFA verifies the user's identity but does not stop an authenticated user from supplying an internal URL. Option B is incorrect because the vulnerability occurs on the server's outbound network request, not client DOM rendering. Option D is incorrect because `../` filtering addresses filesystem path traversal rather than internal IP/metadata requests.",
+    "translations": {
+      "th": {
+        "question_text": "เว็บแอปบนคลาวด์มีฟีเจอร์ทดสอบ Webhook ที่ให้เซิร์ฟเวอร์ Backend ดึงข้อมูลจาก URL ที่ผู้ใช้กรอก ผู้โจมตีกรอกที่อยู่ Link-Local Metadata ภายในของคลาวด์เพื่อดึง Temporary IAM Credentials นี่คือช่องโหว่ใดและมาตรการป้องกันที่แข็งแกร่งที่สุดคือข้อใด?",
+        "options": {
+          "A": "Broken Access Control; เปิดใช้งาน MFA บนหน้าฟอร์มทดสอบ Webhook",
+          "B": "DOM-based XSS; ทำการ Sanitize ข้อมูลตอบกลับก่อนบันทึกลง Log",
+          "C": "Server-Side Request Forgery (SSRF); บังคับใช้ Allowlist ของโดเมน/IP ภายนอกที่อนุญาต บล็อกช่วง IP ภายใน/Link-Local ที่ระดับเครือข่าย และบังคับใช้ IMDSv2",
+          "D": "Directory Traversal; ลบอักขระ `../` ออกจากส่วน Path ของ URL"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การหลอกให้เซิร์ฟเวอร์ส่งคำขอไปยัง Metadata ภายในคือช่องโหว่ SSRF ซึ่งต้องแก้ด้วยการทำ Egress Allowlist บล็อกช่วง IP ภายใน/Link-Local และบังคับใช้ IMDSv2 ตัวเลือก A ไม่ถูกต้อง เพราะ MFA ไม่ได้ห้ามผู้ใช้ที่ล็อกอินแล้วกรอก URL ภายใน ตัวเลือก B ไม่ถูกต้อง เพราะปัญหาเกิดจากการเชื่อมต่อขาออกของเซิร์ฟเวอร์ ไม่ใช่การรันสคริปต์ฝั่งเบราว์เซอร์ ตัวเลือก D ไม่ถูกต้อง เพราะการลบ `../` ใช้แก้การเข้าถึงไฟล์บนดิสก์ ไม่ใช่การเรียก IP ภายใน"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:008",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "During an external scan of a newly deployed web service, an analyst discovers directory listing enabled, verbose framework stack traces exposing environment variables on HTTP 500 errors, and an untouched default admin console. Which OWASP Top 10 category best classifies these findings?",
+    "options": {
+      "A": "Cryptographic Failures",
+      "B": "Identification and Authentication Failures",
+      "C": "Server-Side Request Forgery",
+      "D": "Security Misconfiguration"
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Enabled directory listings, verbose debug error pages, and default administrative interfaces are textbook examples of Security Misconfiguration, resolved through hardened production templates and automated configuration checks. Option A is incorrect because cryptographic failures involve weak algorithms, missing encryption, or poor key management. Option B is incorrect because authentication failures specifically concern credential verification and session identity controls. Option C is incorrect because SSRF involves forcing the server to send unauthorized outbound requests.",
+    "translations": {
+      "th": {
+        "question_text": "ระหว่างการสแกนเว็บเซอร์วิสที่เพิ่งขึ้นระบบใหม่ นักวิเคราะห์พบว่าเปิด Directory Listing ไว้ หน้า HTTP 500 แสดง Stack Trace พร้อมตัวแปร Environment และยังมีหน้า Admin Console ค่าเริ่มต้นเปิดอยู่ กรณีนี้จัดอยู่ใน OWASP Top 10 หมวดใด?",
+        "options": {
+          "A": "Cryptographic Failures",
+          "B": "Identification and Authentication Failures",
+          "C": "Server-Side Request Forgery",
+          "D": "Security Misconfiguration"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การเปิด Directory Listing, Debug Stack Trace และหน้า Admin ค่าเริ่มต้นใน Production คือตัวอย่างชัดเจนของ Security Misconfiguration ตัวเลือก A ไม่ถูกต้อง เพราะ Cryptographic Failures เกี่ยวกับอัลกอริทึมเข้ารหัสหรือการจัดการคีย์ที่อ่อนแอ ตัวเลือก B ไม่ถูกต้อง เพราะเกี่ยวข้องกับกลไกยืนยันตัวตนและการจัดการรหัสผ่าน ตัวเลือก C ไม่ถูกต้อง เพราะ SSRF คือการหลอกให้เซิร์ฟเวอร์ส่งคำขอเครือข่ายไปยังปลายทางที่ไม่ได้รับอนุญาต"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:009",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "A backend service accepts base64-encoded native serialized objects from a client cookie and reconstructs them directly in memory without signature verification. What is the primary security risk, and how should the design be improved?",
+    "options": {
+      "A": "Insecure Deserialization leading to arbitrary code execution or privilege escalation; replace native object serialization with a data-only format like JSON and validate integrity with HMAC or server-side state.",
+      "B": "Buffer Overflow; increase the maximum HTTP header size on the reverse proxy.",
+      "C": "DNS Spoofing; enable DNS over HTTPS (DoH) on the application server.",
+      "D": "Clickjacking; add `SameSite=Strict` to the cookie."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Deserializing untrusted native objects can trigger gadget chains that execute arbitrary code or tamper with object state; using data-only formats like JSON alongside integrity checks or server-side sessions removes this risk. Option B is incorrect because increasing HTTP header size does not address object deserialization flaws. Option C is incorrect because DNS spoofing affects domain name resolution rather than cookie deserialization. Option D is incorrect because `SameSite` mitigates CSRF, not maliciously crafted serialized payloads.",
+    "translations": {
+      "th": {
+        "question_text": "บริการ Backend รับ Native Serialized Object ที่เข้ารหัส Base64 จาก Cookie ของ Client แล้วนำมา Deserialize ในหน่วยความจำโดยตรงโดยไม่ตรวจสอบลายเซ็นดิจิทัล ความเสี่ยงหลักคืออะไรและควรปรับปรุงการออกแบบอย่างไร?",
+        "options": {
+          "A": "Insecure Deserialization ซึ่งอาจนำไปสู่การรันโค้ดโดยไม่ได้รับอนุญาตหรือยกระดับสิทธิ์; เปลี่ยนไปใช้รูปแบบข้อมูลอย่าง JSON ร่วมกับการตรวจสอบความถูกต้องด้วย HMAC หรือเก็บสถานะไว้ฝั่ง Server",
+          "B": "Buffer Overflow; เพิ่มขนาดสูงสุดของ HTTP Header บน Reverse Proxy",
+          "C": "DNS Spoofing; เปิดใช้งาน DNS over HTTPS (DoH) บนเซิร์ฟเวอร์แอปพลิเคชัน",
+          "D": "Clickjacking; เพิ่ม `SameSite=Strict` ให้กับ Cookie"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การ Deserialize ออบเจ็กต์เนทีฟจากแหล่งที่ไม่น่าเชื่อถือเสี่ยงต่อการรันโค้ดอันตรายหรือแก้ไขสถานะออบเจ็กต์ ควรเปลี่ยนไปใช้รูปแบบข้อมูลล้วนอย่าง JSON พร้อมตรวจสอบความสมบูรณ์หรือเก็บ Session ไว้ฝั่ง Server ตัวเลือก B ไม่ถูกต้อง เพราะการขยายขนาด Header ไม่ได้แก้ช่องโหว่ Deserialization ตัวเลือก C ไม่ถูกต้อง เพราะ DNS Spoofing เป็นปัญหาการแปลงชื่อโดเมน ตัวเลือก D ไม่ถูกต้อง เพราะ `SameSite` ป้องกัน CSRF ไม่ใช่ข้อมูลที่ถูกดัดแปลงในคุกกี้"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:010",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "A critical remote code execution CVE is disclosed in a logging library used as a transitive dependency across several microservices, even though developers never imported it directly. Which practice best helps the team identify and remediate affected services quickly?",
+    "options": {
+      "A": "Manually grep source code files for direct `import` statements only.",
+      "B": "Maintain a Software Bill of Materials (SBOM) and run automated Software Composition Analysis (SCA) in CI/CD to flag and upgrade vulnerable direct and transitive dependencies.",
+      "C": "Disable application logging across all production containers permanently.",
+      "D": "Minify and obfuscate the compiled binaries so attackers cannot see library names."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. An SBOM and automated SCA scanning resolve the full dependency tree—including transitive packages—enabling rapid identification and patching of vulnerable components. Option A is incorrect because grepping direct imports misses transitive dependencies pulled in by other libraries. Option C is incorrect because disabling logging blinds security monitoring and does not remove the vulnerable library from the classpath/runtime. Option D is incorrect because obfuscation does not patch an exploitable vulnerability.",
+    "translations": {
+      "th": {
+        "question_text": "มีการเปิดเผยช่องโหว่ Remote Code Execution ระดับวิกฤตในไลบรารี Logging ซึ่งเป็น Transitive Dependency ของหลาย Microservices แม้ว่านักพัฒนาจะไม่ได้ Import โดยตรง แนวทางใดช่วยให้ทีมตรวจพบและแก้ไขบริการที่ได้รับผลกระทบได้เร็วที่สุด?",
+        "options": {
+          "A": "ใช้คำสั่ง grep ค้นหาเฉพาะคำสั่ง `import` โดยตรงในซอร์สโค้ดด้วยตนเอง",
+          "B": "จัดทำ Software Bill of Materials (SBOM) และรัน Software Composition Analysis (SCA) อัตโนมัติใน CI/CD เพื่อตรวจจับและอัปเกรดทั้ง Direct และ Transitive Dependencies ที่มีช่องโหว่",
+          "C": "ปิดระบบ Logging ของทุก Container บน Production อย่างถาวร",
+          "D": "ทำการ Minify และ Obfuscate ไฟล์ไบนารีเพื่อไม่ให้ผู้โจมตีเห็นชื่อไลบรารี"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. SBOM และเครื่องมือ SCA ใน CI/CD สามารถตรวจสอบโครงสร้าง Dependency ทั้งหมดรวมถึง Transitive Dependency ทำให้ระบุและอัปเดตแพตช์ได้อย่างรวดเร็ว ตัวเลือก A ไม่ถูกต้อง เพราะการค้นหาเฉพาะ `import` โดยตรงจะมองไม่เห็นไลบรารีที่ถูกดึงมาแบบอ้อม ตัวเลือก C ไม่ถูกต้อง เพราะการปิด Log ทำให้สูญเสียการเฝ้าระวังและไม่ได้ลบไลบรารีที่มีช่องโหว่ออก ตัวเลือก D ไม่ถูกต้อง เพราะการ Obfuscate ไม่ได้อุดช่องโหว่จริง"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:011",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "A web application loads a third-party JavaScript analytics library directly from a public CDN using a `<script>` tag without any integrity check. If the CDN is compromised and the script is modified, which control would prevent the browser from executing the tampered file?",
+    "options": {
+      "A": "Enabling HTTP/2 multiplexing on the origin server.",
+      "B": "Adding `autocomplete=\"off\"` to HTML login forms.",
+      "C": "Subresource Integrity (SRI) with a cryptographic hash attribute on the `<script>` tag, paired with pinned versions.",
+      "D": "Setting `Referrer-Policy: no-referrer` on the main HTML document."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Subresource Integrity (SRI) instructs the browser to verify the fetched script against an expected cryptographic hash and refuse execution if the file was altered. Option A is incorrect because HTTP/2 is a transport performance protocol and does not verify third-party script integrity. Option B is incorrect because `autocomplete=\"off\"` only hints at browser form-filling behavior. Option D is incorrect because `Referrer-Policy` controls URL referrer headers rather than script integrity.",
+    "translations": {
+      "th": {
+        "question_text": "เว็บแอปพลิเคชันโหลดไลบรารี JavaScript จาก Public CDN ผ่านแท็ก `<script>` โดยไม่มีการตรวจสอบความถูกต้องของไฟล์ หาก CDN ถูกแฮกและไฟล์ถูกแก้ไข มาตรการใดจะป้องกันไม่ให้เบราว์เซอร์รันไฟล์ที่ถูกดัดแปลง?",
+        "options": {
+          "A": "เปิดใช้งาน HTTP/2 Multiplexing บน Origin Server",
+          "B": "เพิ่มแอตทริบิวต์ `autocomplete=\"off\"` ในฟอร์มล็อกอิน HTML",
+          "C": "ใช้ Subresource Integrity (SRI) พร้อมระบุค่า Cryptographic Hash ในแท็ก `<script>` และล็อกเวอร์ชันของไฟล์",
+          "D": "ตั้งค่า `Referrer-Policy: no-referrer` บนเอกสาร HTML หลัก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. Subresource Integrity (SRI) ทำให้เบราว์เซอร์ตรวจสอบค่า Hash ของไฟล์ที่ดาวน์โหลดมาก่อนรัน และบล็อกทันทีหากไฟล์ถูกแก้ไข ตัวเลือก A ไม่ถูกต้อง เพราะ HTTP/2 เป็นโปรโตคอลเพิ่มประสิทธิภาพการส่งข้อมูล ไม่ได้ตรวจความสมบูรณ์ของไฟล์ ตัวเลือก B ไม่ถูกต้อง เพราะ `autocomplete=\"off\"` ใช้ควบคุมการกรอกฟอร์มอัตโนมัติเท่านั้น ตัวเลือก D ไม่ถูกต้อง เพราะ `Referrer-Policy` ควบคุมการส่ง Header อ้างอิง URL ไม่ใช่ความถูกต้องของสคริปต์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:012",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "A standard learner account hides the 'Manage Users' menu in the React UI, but when the learner manually sends `DELETE /api/admin/users/55` with their valid JWT, the backend deletes the account. What is the root cause?",
+    "options": {
+      "A": "The frontend failed to obfuscate the admin route name in the JavaScript bundle.",
+      "B": "The JWT was signed with RS256 instead of HS256.",
+      "C": "The database lacks a foreign key constraint on the users table.",
+      "D": "Broken Function Level Authorization (BFLA); the backend authenticated the JWT but failed to enforce role-based access control on the administrative endpoint."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Hiding UI links is not a security control; the backend must enforce server-side role/permission checks on every privileged endpoint to prevent Broken Function Level Authorization. Option A is incorrect because security through obscurity in frontend bundles does not stop direct API requests. Option B is incorrect because RS256 is a valid, strong JWT signing algorithm and is unrelated to missing role checks. Option C is incorrect because foreign keys enforce relational integrity, not API authorization.",
+    "translations": {
+      "th": {
+        "question_text": "บัญชีผู้ใช้ทั่วไปถูกซ่อนเมนู 'Manage Users' ไว้บนหน้า React UI แต่เมื่อผู้ใช้ส่งคำขอ `DELETE /api/admin/users/55` พร้อม JWT ของตนเองโดยตรง ระบบ Backend กลับลบบัญชีนั้นให้ สาเหตุหลักคือข้อใด?",
+        "options": {
+          "A": "ฝั่ง Frontend ไม่ได้ทำการ Obfuscate ชื่อ Route ของแอดมินในไฟล์ JavaScript Bundle",
+          "B": "JWT ถูกเซ็นด้วยอัลกอริทึม RS256 แทนที่จะเป็น HS256",
+          "C": "ฐานข้อมูลไม่มี Foreign Key Constraint บนตารางผู้ใช้",
+          "D": "Broken Function Level Authorization (BFLA); ฝั่ง Backend ตรวจสอบแค่ว่า JWT ถูกต้อง แต่ไม่ได้ตรวจสิทธิ์ Role-Based Access Control บน Endpoint ของผู้ดูแลระบบ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การซ่อนเมนูบน UI ไม่ใช่การป้องกันทางความมั่นคง ระบบ Backend ต้องตรวจสอบ Role หรือสิทธิ์บนทุก Endpoint ที่มีความสำคัญเสมอเพื่อป้องกัน BFLA ตัวเลือก A ไม่ถูกต้อง เพราะการซ่อนชื่อ Route ฝั่ง Client ไม่สามารถหยุดการเรียก API โดยตรงได้ ตัวเลือก B ไม่ถูกต้อง เพราะ RS256 เป็นอัลกอริทึมที่ปลอดภัยและไม่เกี่ยวกับการลืมตรวจสิทธิ์ ตัวเลือก C ไม่ถูกต้อง เพราะ Foreign Key ใช้คุมความสัมพันธ์ข้อมูล ไม่ใช่การคุมสิทธิ์ผู้ใช้"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:013",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — SQL Injection Prevention",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    "question_text": "A registration form safely inserts a user's display name using a parameterized query. Later, an administrative batch report reads that stored display name from the database and concatenates it directly into a separate SQL query. What type of vulnerability is this?",
+    "options": {
+      "A": "Second-order SQL Injection, because previously stored data is trusted unsafely in a subsequent dynamic SQL query.",
+      "B": "Stored Cross-Site Scripting, because the data was retrieved from a database.",
+      "C": "No vulnerability exists, because the original insert used a parameterized query.",
+      "D": "Buffer Underflow, because the batch job reads rows sequentially."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Second-order SQL Injection occurs when data safely stored in the database is later retrieved and concatenated into a new SQL query without parameterization; every query must use prepared statements regardless of data origin. Option B is incorrect because the unsafe sink is a SQL query rather than browser HTML rendering. Option C is incorrect because parameterized insertion preserves special characters literally, which then become active SQL syntax when concatenated later. Option D is incorrect because memory buffer errors are unrelated to SQL query construction.",
+    "translations": {
+      "th": {
+        "question_text": "ฟอร์มลงทะเบียนบันทึกชื่อแสดงผลของผู้ใช้ลงฐานข้อมูลอย่างปลอดภัยด้วย Parameterized Query แต่ต่อมามีระบบออกรายงานฝั่งแอดมินที่ดึงชื่อนั้นจากฐานข้อมูลมาต่อสตริงเข้าคำสั่ง SQL ใหม่อีกชุดโดยตรง กรณีนี้คือช่องโหว่ประเภทใด?",
+        "options": {
+          "A": "Second-order SQL Injection เนื่องจากนำข้อมูลที่เคยเก็บไว้ในฐานข้อมูลมาใช้ต่อสตริงในคำสั่ง SQL ภายหลังโดยไม่ใช้ Parameterized Query",
+          "B": "Stored Cross-Site Scripting เนื่องจากดึงข้อมูลที่เก็บไว้จากฐานข้อมูลมาใช้งาน",
+          "C": "ไม่เกิดช่องโหว่ เพราะขั้นตอนการบันทึกครั้งแรกใช้ Parameterized Query แล้ว",
+          "D": "Buffer Underflow เนื่องจากระบบรายงานอ่านข้อมูลทีละแถวต่อเนื่องกัน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Second-order SQL Injection เกิดขึ้นเมื่อข้อมูลที่บันทึกไว้อย่างปลอดภัยถูกดึงกลับมาต่อสตริงในคำสั่ง SQL อื่นในภายหลัง ดังนั้นทุก Query ต้องใช้ Prepared Statements เสมอ ตัวเลือก B ไม่ถูกต้อง เพราะปลายทางที่เป็นปัญหาคือคำสั่ง SQL ไม่ใช่การแสดงผล HTML บนเบราว์เซอร์ ตัวเลือก C ไม่ถูกต้อง เพราะการบันทึกแบบ Parameterized จะเก็บอักขระพิเศษไว้ครบถ้วน ซึ่งจะทำงานเป็นโค้ด SQL เมื่อนำไปต่อสตริงทีหลัง ตัวเลือก D ไม่ถูกต้อง เพราะไม่เกี่ยวกับข้อผิดพลาดหน่วยความจำ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:014",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — CSRF Prevention",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+    "question_text": "An API server reflects whatever `Origin` header a client sends into `Access-Control-Allow-Origin` while also returning `Access-Control-Allow-Credentials: true`. Why is this CORS configuration dangerous?",
+    "options": {
+      "A": "It prevents legitimate browsers from caching static CSS and image files.",
+      "B": "Any malicious website can make authenticated cross-origin requests on behalf of a logged-in user and read sensitive API responses.",
+      "C": "It forces the API to downgrade connections from HTTPS to plaintext HTTP.",
+      "D": "It exposes the server's private TLS key in HTTP response headers."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Reflecting arbitrary origins with credentials enabled bypasses the Same-Origin Policy, allowing untrusted websites to issue credentialed requests and read private API data; servers must validate `Origin` against an explicit allowlist. Option A is incorrect because CORS headers govern cross-origin script access, not static asset caching. Option C is incorrect because CORS does not negotiate or downgrade TLS. Option D is incorrect because CORS headers never transmit server cryptographic keys.",
+    "translations": {
+      "th": {
+        "question_text": "เซิร์ฟเวอร์ API สะท้อนค่า Header `Origin` ใดก็ตามที่ Client ส่งเข้ามาใส่ใน `Access-Control-Allow-Origin` พร้อมส่ง `Access-Control-Allow-Credentials: true` เหตุใดการตั้งค่า CORS แบบนี้จึงอันตราย?",
+        "options": {
+          "A": "ทำให้เบราว์เซอร์ปกติไม่สามารถทำ Caching ไฟล์ CSS และรูปภาพได้",
+          "B": "เว็บไซต์อันตรายใดก็ได้สามารถส่งคำขอข้ามโดเมนพร้อมสิทธิ์ของผู้ใช้ที่ล็อกอินอยู่และอ่านข้อมูลลับจาก API Response ได้",
+          "C": "บังคับให้ API ลดระดับการเชื่อมต่อจาก HTTPS ลงเป็น HTTP แบบไม่เข้ารหัส",
+          "D": "เปิดเผย Private TLS Key ของเซิร์ฟเวอร์ผ่าน HTTP Response Header"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การสะท้อน `Origin` โดยไม่ตรวจสอบร่วมกับการอนุญาต Credentials เป็นการทำลายขอบเขต Same-Origin Policy ทำให้เว็บอันตรายอ่านข้อมูลลับของผู้ใช้จาก API ได้ ควรตรวจ `Origin` กับ Allowlist ที่ชัดเจน ตัวเลือก A ไม่ถูกต้อง เพราะ CORS ไม่ได้ควบคุมการแคชไฟล์สแตติก ตัวเลือก C ไม่ถูกต้อง เพราะ CORS ไม่ได้ลดระดับการเข้ารหัส TLS ตัวเลือก D ไม่ถูกต้อง เพราะ CORS Header ไม่ได้ส่งคีย์ลับของเซิร์ฟเวอร์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:015",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "A network diagnostics tool in an admin portal executes an operating system ping utility by passing a user-supplied hostname string directly to a shell interpreter. What vulnerability does this create, and what is the safest remediation?",
+    "options": {
+      "A": "Cross-Site Scripting; HTML-encode the hostname before invoking the shell.",
+      "B": "Insecure Direct Object Reference; assign a UUID to each diagnostic test.",
+      "C": "OS Command Injection; avoid invoking a shell interpreter, use parameterized process execution APIs or native network libraries, and strictly validate hostnames against an allowlist pattern.",
+      "D": "Race Condition; add a mutex lock around the shell call."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Passing unvalidated input into a shell allows command separators to execute arbitrary OS commands; avoiding shell invocation, passing arguments safely as arrays (or using native libraries), and strictly validating the hostname eliminate the risk. Option A is incorrect because HTML encoding does not neutralize OS shell metacharacters. Option B is incorrect because UUIDs do not prevent shell metacharacter injection in the hostname field. Option D is incorrect because locking prevents concurrent execution issues, not command injection.",
+    "translations": {
+      "th": {
+        "question_text": "เครื่องมือตรวจสอบเครือข่ายในหน้า Admin Portal รันคำสั่ง ping ของระบบปฏิบัติการโดยส่งค่า Hostname จากผู้ใช้เข้าไปใน Shell Interpreter โดยตรง กรณีนี้ก่อให้เกิดช่องโหว่ใดและวิธีแก้ไขที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "Cross-Site Scripting; ทำ HTML-Encode ค่า Hostname ก่อนส่งเข้า Shell",
+          "B": "Insecure Direct Object Reference; กำหนด UUID ให้กับการทดสอบแต่ละครั้ง",
+          "C": "OS Command Injection; หลีกเลี่ยงการเรียกผ่าน Shell Interpreter ใช้ API รันโปรเซสแบบแยกอาร์กิวเมนต์หรือไลบรารีเครือข่ายโดยตรง และตรวจสอบรูปแบบ Hostname อย่างเข้มงวด",
+          "D": "Race Condition; เพิ่ม Mutex Lock ครอบคำสั่งเรียก Shell"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การส่งอินพุตเข้า Shell โดยตรงเปิดช่องให้แทรกคำสั่งระบบปฏิบัติการอื่นได้ วิธีแก้คือหลีกเลี่ยง Shell ใช้ API ที่ส่งพารามิเตอร์แบบแยกส่วนหรือไลบรารีเนทีฟ และตรวจสอบรูปแบบ Hostname แบบ Allowlist ตัวเลือก A ไม่ถูกต้อง เพราะ HTML Encoding ไม่ได้ป้องกันอักขระพิเศษของ Shell ตัวเลือก B ไม่ถูกต้อง เพราะ UUID ไม่ได้แก้การแทรกคำสั่งใน Hostname ตัวเลือก D ไม่ถูกต้อง เพราะ Mutex Lock แก้ปัญหาการทำงานพร้อมกัน ไม่ใช่ Command Injection"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:016",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "A document download endpoint `/download?file=report.pdf` joins the `file` parameter directly onto `/var/app/reports/` without path validation, allowing an attacker to traverse upward and read sensitive system configuration files. How should this be mitigated?",
+    "options": {
+      "A": "Hide the `/download` route from `robots.txt`.",
+      "B": "Replace `../` once using a non-recursive string replace.",
+      "C": "Compress all files in `/var/app/reports/` as ZIP archives.",
+      "D": "Map file requests through opaque database IDs or resolve the canonical absolute path and verify it stays strictly within the intended base directory."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Path traversal is best mitigated by avoiding user-supplied filenames via indirect ID lookups or by canonicalizing the resolved path and confirming it begins with the approved base directory path. Option A is incorrect because `robots.txt` is advisory for search crawlers and provides zero access control. Option B is incorrect because single-pass `../` removal is bypassed by nested sequences or alternate encodings. Option C is incorrect because zipping legitimate reports does not stop traversal outside the reports directory.",
+    "translations": {
+      "th": {
+        "question_text": "Endpoint ดาวน์โหลดเอกสาร `/download?file=report.pdf` นำพารามิเตอร์ `file` มาต่อเข้ากับ `/var/app/reports/` โดยตรงโดยไม่ตรวจสอบ Path ทำให้ผู้โจมตีไต่ระดับโฟลเดอร์ขึ้นไปอ่านไฟล์ตั้งค่าสำคัญของระบบได้ ควรป้องกันอย่างไร?",
+        "options": {
+          "A": "ซ่อนเส้นทาง `/download` ออกจากไฟล์ `robots.txt`",
+          "B": "ลบคำว่า `../` ออกหนึ่งครั้งด้วยฟังก์ชันแทนที่สตริงแบบไม่วนซ้ำ",
+          "C": "บีบอัดไฟล์ทั้งหมดใน `/var/app/reports/` เป็นไฟล์ ZIP",
+          "D": "อ้างอิงไฟล์ผ่าน ID ในฐานข้อมูลแทนชื่อไฟล์โดยตรง หรือแปลงเป็น Canonical Path แล้วตรวจสอบว่าอยู่ภายในโฟลเดอร์ที่อนุญาตเท่านั้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การป้องกัน Path Traversal ที่ดีที่สุดคือใช้ ID อ้างอิงแทนชื่อไฟล์ หรือตรวจสอบ Canonical Path ให้มั่นใจว่าอยู่ภายใน Base Directory ที่กำหนดเท่านั้น ตัวเลือก A ไม่ถูกต้อง เพราะ `robots.txt` เป็นเพียงคำแนะนำสำหรับ Search Engine ไม่ใช่การควบคุมสิทธิ์ ตัวเลือก B ไม่ถูกต้อง เพราะการลบ `../` รอบเดียวสามารถหลบเลี่ยงได้ด้วยรูปแบบซ้อนกันหรือการเข้ารหัส ตัวเลือก C ไม่ถูกต้อง เพราะการบีบอัดไฟล์ไม่ได้ห้ามการไต่โฟลเดอร์ออกไปอ่านไฟล์อื่น"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:017",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "A legacy SOAP service parses XML uploads with Document Type Definitions (DTDs) and external entity resolution enabled. An attacker uploads an XML document referencing local files and internal URLs, causing the parser to disclose file contents. Which vulnerability is this, and how is it fixed?",
+    "options": {
+      "A": "XML External Entity (XXE) injection; disable DTD processing and external entity resolution in the XML parser configuration.",
+      "B": "SQL Injection; migrate the SOAP service from PostgreSQL to MongoDB.",
+      "C": "Cross-Site Request Forgery; require custom `X-Requested-With` headers.",
+      "D": "Session Hijacking; shorten the JWT expiration time to 5 minutes."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Enabling DTDs and external entities in an XML parser exposes the service to XXE attacks that read local files or perform SSRF; disabling DTDs and external entities in the parser directly eliminates the flaw. Option B is incorrect because XXE is an XML parser vulnerability independent of the database engine. Option C is incorrect because CSRF targets browser-initiated requests, not server-side XML parsing. Option D is incorrect because shortening token lifetimes does not stop malicious XML entity expansion.",
+    "translations": {
+      "th": {
+        "question_text": "บริการ SOAP รุ่นเก่าประมวลผลไฟล์ XML ที่อัปโหลดโดยเปิดใช้งาน Document Type Definitions (DTDs) และการดึง External Entity ทำให้ผู้โจมตีอัปโหลด XML ที่อ้างอิงไฟล์ในเครื่องและ URL ภายในเพื่อดึงข้อมูลลับออกมาได้ นี่คือช่องโหว่ใดและแก้ไขอย่างไร?",
+        "options": {
+          "A": "XML External Entity (XXE) Injection; ปิดการประมวลผล DTD และ External Entity Resolution ในการตั้งค่า XML Parser",
+          "B": "SQL Injection; ย้ายฐานข้อมูลของบริการ SOAP จาก PostgreSQL ไปเป็น MongoDB",
+          "C": "Cross-Site Request Forgery; บังคับให้ส่ง Header `X-Requested-With`",
+          "D": "Session Hijacking; ลดอายุการใช้งานของ JWT เหลือ 5 นาที"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การเปิด DTD และ External Entity ใน XML Parser ทำให้เกิดช่องโหว่ XXE ซึ่งอ่านไฟล์ในเครื่องหรือทำ SSRF ได้ การปิดฟีเจอร์เหล่านี้ใน Parser จะแก้ปัญหาได้ตรงจุด ตัวเลือก B ไม่ถูกต้อง เพราะ XXE เป็นช่องโหว่ของ XML Parser ไม่เกี่ยวกับชนิดฐานข้อมูล ตัวเลือก C ไม่ถูกต้อง เพราะ CSRF เป็นการโจมตีฝั่งเบราว์เซอร์ ตัวเลือก D ไม่ถูกต้อง เพราะการลดอายุ Token ไม่ได้หยุดการอ่านไฟล์ผ่าน XML Entity"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:018",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "A profile avatar upload feature only checks the HTTP `Content-Type` header before saving uploaded files inside the web root directory. Why is this insufficient, and what is the proper defense?",
+    "options": {
+      "A": "Attackers can spoof `Content-Type`; rely solely on checking the `.jpg` file extension in JavaScript.",
+      "B": "Attackers can spoof `Content-Type` to upload executable scripts; validate actual file magic bytes/re-encode images, enforce an extension allowlist, rename files randomly, and store them outside the executable web root.",
+      "C": "The `Content-Type` header is encrypted by TLS; disable HTTPS on the upload endpoint.",
+      "D": "Large images cause SQL Injection; restrict uploads to 10 MB."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Client-supplied `Content-Type` headers are trivially forged; safe file handling validates file signatures (or re-encodes images), enforces strict allowlists, generates random filenames, and stores files in non-executable object storage or outside the web root. Option A is incorrect because client-side JavaScript extension checks are easily bypassed. Option C is incorrect because TLS protects data in transit and disabling it degrades security without fixing upload validation. Option D is incorrect because file size limits prevent resource exhaustion, not SQL Injection or arbitrary script execution.",
+    "translations": {
+      "th": {
+        "question_text": "ฟีเจอร์อัปโหลดรูปโปรไฟล์ตรวจสอบเฉพาะ HTTP `Content-Type` Header ก่อนบันทึกไฟล์ลงในโฟลเดอร์ Web Root โดยตรง เหตุใดจึงไม่เพียงพอและแนวทางป้องกันที่ถูกต้องคือข้อใด?",
+        "options": {
+          "A": "ผู้โจมตีปลอม `Content-Type` ได้; ควรตรวจสอบเฉพาะนามสกุลไฟล์ `.jpg` ด้วย JavaScript ฝั่ง Client",
+          "B": "ผู้โจมตีปลอม `Content-Type` เพื่ออัปโหลดสคริปต์ที่รันได้; ควรตรวจ Magic Bytes หรือแปลงไฟล์รูปใหม่ ใช้ Allowlist นามสกุล เปลี่ยนชื่อไฟล์แบบสุ่ม และเก็บไว้นอก Web Root ที่รันโค้ดไม่ได้",
+          "C": "`Content-Type` ถูกเข้ารหัสโดย TLS; ควรปิด HTTPS บน Endpoint อัปโหลด",
+          "D": "รูปขนาดใหญ่ทำให้เกิด SQL Injection; ควรจำกัดขนาดไฟล์ไม่เกิน 10 MB"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Header `Content-Type` สามารถปลอมแปลงได้ง่าย การป้องกันที่ถูกต้องคือตรวจเนื้อหาไฟล์จริง (Magic Bytes/Re-encode) ใช้ Allowlist สุ่มชื่อไฟล์ และเก็บในพื้นที่ที่ไม่สามารถรันโค้ดได้ ตัวเลือก A ไม่ถูกต้อง เพราะการตรวจสอบฝั่ง Client ถูกข้ามได้ง่าย ตัวเลือก C ไม่ถูกต้อง เพราะการปิด HTTPS ลดความปลอดภัยและไม่เกี่ยวกับการตรวจไฟล์ ตัวเลือก D ไม่ถูกต้อง เพราะการจำกัดขนาดไฟล์ช่วยกันการใช้ทรัพยากรเกินพิกัด ไม่ใช่การกันสคริปต์อันตราย"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:019",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "SOC analysts observe thousands of failed logins from rotating residential IPs, with only one or two attempts per username, using email-password pairs leaked from an unrelated e-commerce breach. Which attack is occurring, and which control is most effective?",
+    "options": {
+      "A": "Password Spraying; enforce a 12-character minimum password length only.",
+      "B": "SQL Injection; enable database query caching.",
+      "C": "Credential Stuffing; enforce multi-factor authentication (MFA), check passwords against breached-credential lists, and apply adaptive bot/rate controls.",
+      "D": "ARP Spoofing; enable port security on office switches."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Replaying leaked username-password pairs from external breaches across another site is Credential Stuffing; MFA blocks takeover even when passwords match, while breached-password screening and bot defenses reduce exposure. Option A is incorrect because password spraying tries a few common passwords across many accounts rather than breached pairs, and length alone does not stop reuse of leaked passwords. Option B is incorrect because this is an authentication abuse attack, not database query injection. Option D is incorrect because ARP spoofing is a local LAN Layer 2 attack.",
+    "translations": {
+      "th": {
+        "question_text": "นักวิเคราะห์ SOC พบการล็อกอินล้มเหลวหลายพันครั้งจาก IP ที่สลับไปเรื่อยๆ โดยลองเพียง 1-2 ครั้งต่อบัญชีผู้ใช้ ด้วยคู่ Email-Password ที่รั่วไหลมาจากเว็บอีคอมเมิร์ซอื่น การโจมตีนี้คืออะไรและมาตรการใดได้ผลดีที่สุด?",
+        "options": {
+          "A": "Password Spraying; บังคับความยาวรหัสผ่านขั้นต่ำ 12 ตัวอักษรเพียงอย่างเดียว",
+          "B": "SQL Injection; เปิดใช้งาน Database Query Caching",
+          "C": "Credential Stuffing; บังคับใช้ MFA ตรวจสอบรหัสผ่านกับฐานข้อมูลรหัสผ่านที่รั่วไหล และใช้มาตรการป้องกัน Bot/Rate Limiting",
+          "D": "ARP Spoofing; เปิดใช้งาน Port Security บนสวิตช์ในสำนักงาน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การนำคู่บัญชีและรหัสผ่านที่รั่วไหลจากเว็บอื่นมาลองล็อกอินซ้ำคือ Credential Stuffing ซึ่ง MFA ป้องกันการยึดบัญชีได้แม้รหัสผ่านจะตรงกัน ร่วมกับการกรองรหัสผ่านที่รั่วไหลและป้องกันบอท ตัวเลือก A ไม่ถูกต้อง เพราะ Password Spraying คือการลองรหัสผ่านยอดนิยมไม่กี่คำกับหลายบัญชี และความยาวอย่างเดียวไม่ช่วยหากผู้ใช้ใช้รหัสผ่านซ้ำ ตัวเลือก B ไม่ถูกต้อง เพราะไม่ใช่การแทรกคำสั่ง SQL ตัวเลือก D ไม่ถูกต้อง เพราะ ARP Spoofing เป็นการโจมตีระดับ LAN ภายใน"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:020",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "On a shared campus LAN segment, a rogue host broadcasts forged ARP replies associating the default gateway's IP address with the attacker's MAC address to intercept traffic. Which attack is this, and which controls mitigate it?",
+    "options": {
+      "A": "DNS Amplification; deploy a Web Application Firewall.",
+      "B": "SYN Flood; increase the TCP backlog queue on the gateway.",
+      "C": "Cross-Site Scripting; deploy a Content Security Policy.",
+      "D": "ARP Spoofing (On-Path/MITM); enable Dynamic ARP Inspection (DAI) with DHCP Snooping on switches and enforce end-to-end TLS encryption."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Forging ARP replies to redirect local LAN traffic through an attacker's interface is ARP Spoofing (an on-path/MITM attack); Dynamic ARP Inspection paired with DHCP Snooping blocks forged ARP frames, and TLS protects payload confidentiality. Option A is incorrect because DNS amplification is a volumetric DDoS reflection attack. Option B is incorrect because SYN flooding exhausts TCP connection state rather than poisoning Layer 2 address mappings. Option C is incorrect because XSS targets web browsers rather than Ethernet Layer 2 traffic.",
+    "translations": {
+      "th": {
+        "question_text": "ในเครือข่าย LAN ร่วมของมหาวิทยาลัย มีเครื่องแปลกปลอมส่ง ARP Reply ปลอมเพื่อจับคู่ IP ของ Default Gateway เข้ากับ MAC Address ของผู้โจมตีเพื่อดักจับข้อมูล การโจมตีนี้คืออะไรและมาตรการใดช่วยป้องกัน?",
+        "options": {
+          "A": "DNS Amplification; ติดตั้ง Web Application Firewall",
+          "B": "SYN Flood; เพิ่มขนาด TCP Backlog Queue บน Gateway",
+          "C": "Cross-Site Scripting; บังคับใช้ Content Security Policy",
+          "D": "ARP Spoofing (On-Path/MITM); เปิดใช้งาน Dynamic ARP Inspection (DAI) ร่วมกับ DHCP Snooping บนสวิตช์ และบังคับใช้การเข้ารหัส TLS แบบ End-to-End"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การปลอม ARP Reply เพื่อเบี่ยงเบนทราฟฟิกใน LAN ผ่านเครื่องผู้โจมตีคือ ARP Spoofing (MITM) ซึ่งป้องกันได้ที่ระดับสวิตช์ด้วย DAI และ DHCP Snooping พร้อมใช้ TLS เข้ารหัสข้อมูล ตัวเลือก A ไม่ถูกต้อง เพราะ DNS Amplification เป็นการโจมตี DDoS ตัวเลือก B ไม่ถูกต้อง เพราะ SYN Flood คือการทำให้ตารางการเชื่อมต่อ TCP เต็ม ตัวเลือก C ไม่ถูกต้อง เพราะ XSS เป็นการโจมตีระดับเว็บเบราว์เซอร์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:021",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "An attacker injects forged DNS records into a recursive resolver's cache so employees requesting `mail.company.example` are silently redirected to a phishing server. Which protocol extension cryptographically validates DNS record authenticity to mitigate this?",
+    "options": {
+      "A": "DNSSEC (Domain Name System Security Extensions)",
+      "B": "SNMPv3 (Simple Network Management Protocol v3)",
+      "C": "RADIUS (Remote Authentication Dial-In User Service)",
+      "D": "NTP (Network Time Protocol)"
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. DNSSEC uses digital signatures and a chain of trust to verify that DNS responses are authentic and unmodified, preventing DNS cache poisoning. Option B is incorrect because SNMPv3 secures network device management polling, not DNS records. Option C is incorrect because RADIUS handles centralized authentication, authorization, and accounting (AAA). Option D is incorrect because NTP synchronizes system clocks across networks.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้โจมตีแทรกข้อมูล DNS Record ปลอมเข้าไปในแคชของ Recursive Resolver ทำให้พนักงานที่เรียก `mail.company.example` ถูกส่งไปยังเซิร์ฟเวอร์ฟิชชิ่งโดยไม่รู้ตัว โปรโตคอลส่วนขยายใดที่ช่วยยืนยันความถูกต้องของข้อมูล DNS ด้วยลายเซ็นดิจิทัล?",
+        "options": {
+          "A": "DNSSEC (Domain Name System Security Extensions)",
+          "B": "SNMPv3 (Simple Network Management Protocol v3)",
+          "C": "RADIUS (Remote Authentication Dial-In User Service)",
+          "D": "NTP (Network Time Protocol)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. DNSSEC ใช้ลายเซ็นดิจิทัลและ Chain of Trust เพื่อยืนยันว่า DNS Record ไม่ถูกปลอมแปลง ช่วยป้องกัน DNS Cache Poisoning ตัวเลือก B ไม่ถูกต้อง เพราะ SNMPv3 ใช้จัดการและมอนิเตอร์อุปกรณ์เครือข่าย ตัวเลือก C ไม่ถูกต้อง เพราะ RADIUS ใช้สำหรับระบบยืนยันตัวตนแบบรวมศูนย์ (AAA) ตัวเลือก D ไม่ถูกต้อง เพราะ NTP ใช้ซิงโครไนซ์เวลาของระบบ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:022",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A public web portal experiences 100% CPU exhaustion during a sudden spike of valid-looking HTTPS `GET` requests targeting an expensive database search endpoint from thousands of botnet hosts, while network bandwidth remains under 15%. Which attack type is this, and what is the most targeted mitigation?",
+    "options": {
+      "A": "Volumetric UDP Flood; block all UDP ports on the perimeter router.",
+      "B": "Application-layer (Layer 7) DDoS; apply WAF rate limiting, bot challenges, and response caching on the search endpoint.",
+      "C": "ARP Flooding; enable VLAN tagging on the core switch.",
+      "D": "Smurf Attack; disable ICMP broadcast pings on the web server."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Exhausting backend CPU via high-cost valid HTTP/HTTPS requests without saturating bandwidth is a Layer 7 (application-layer) DDoS attack; WAF rate limiting, bot mitigation, and caching directly relieve application load. Option A is incorrect because bandwidth is low and traffic consists of HTTPS requests rather than UDP packets. Option C is incorrect because ARP flooding targets local Layer 2 switch CAM tables, not public HTTPS endpoints. Option D is incorrect because Smurf attacks abuse ICMP broadcasts rather than HTTPS search queries.",
+    "translations": {
+      "th": {
+        "question_text": "เว็บพอร์ทัลสาธารณะเกิดภาวะ CPU เต็ม 100% จากคำขอ HTTPS `GET` ที่ดูเหมือนปกติจำนวนมหาศาลจาก Botnet ยิงเข้าหน้าค้นหาที่ใช้ทรัพยากรฐานข้อมูลสูง ขณะที่แบนด์วิดท์เครือข่ายยังถูกใช้ไม่ถึง 15% กรณีนี้คือการโจมตีแบบใดและวิธีบรรเทาที่ตรงจุดที่สุดคือข้อใด?",
+        "options": {
+          "A": "Volumetric UDP Flood; บล็อกพอร์ต UDP ทั้งหมดบน Perimeter Router",
+          "B": "Application-layer (Layer 7) DDoS; ใช้ WAF ทำ Rate Limiting, Bot Challenge และทำ Caching บน Endpoint การค้นหา",
+          "C": "ARP Flooding; เปิดใช้งาน VLAN Tagging บน Core Switch",
+          "D": "Smurf Attack; ปิดการตอบรับ ICMP Broadcast Ping บนเว็บเซิร์ฟเวอร์"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การยิงคำขอ HTTPS ที่กินทรัพยากรประมวลผลสูงโดยที่แบนด์วิดท์ยังไม่เต็มคือ Layer 7 DDoS ซึ่งป้องกันได้ด้วย WAF Rate Limiting, Bot Challenge และ Caching ตัวเลือก A ไม่ถูกต้อง เพราะทราฟฟิกเป็น HTTPS ไม่ใช่ UDP Flood ตัวเลือก C ไม่ถูกต้อง เพราะ ARP Flooding เป็นการโจมตีระดับ Layer 2 ภายในเครือข่าย ตัวเลือก D ไม่ถูกต้อง เพราะ Smurf Attack ใช้ ICMP Broadcast ไม่ใช่คำขอ HTTPS"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:023",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "An attacker registers a lookalike domain (`c0mpany-finance.com`) and emails an accounts-payable clerk impersonating the CFO to request an urgent wire transfer. Which combination of technical and procedural controls best prevents this Business Email Compromise (BEC)?",
+    "options": {
+      "A": "Full-disk encryption on finance laptops and shorter screen-lock timeouts.",
+      "B": "Deploying an intrusion prevention system (IPS) on the database VLAN.",
+      "C": "Enforcing SPF/DKIM/DMARC with external-sender warnings and requiring out-of-band callback verification plus dual authorization for wire transfers.",
+      "D": "Disabling TLS on the corporate mail gateway so analysts can inspect headers."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Email authentication (SPF/DKIM/DMARC), external-sender banners, and mandatory out-of-band verification with dual approval directly counter domain spoofing and social-engineered wire fraud. Option A is incorrect because disk encryption and screen locks protect against physical theft, not social engineering via email. Option B is incorrect because a database VLAN IPS does not evaluate fraudulent finance emails. Option D is incorrect because disabling email TLS degrades transport security without stopping lookalike-domain BEC.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้โจมตีจดโดเมนที่ดูคล้ายของจริง (`c0mpany-finance.com`) แล้วส่งอีเมลแอบอ้างเป็น CFO สั่งเจ้าหน้าที่การเงินโอนเงินด่วน มาตรการเชิงเทคนิคและกระบวนการชุดใดช่วยป้องกัน Business Email Compromise (BEC) นี้ได้ดีที่สุด?",
+        "options": {
+          "A": "เปิดใช้งาน Full-Disk Encryption บนโน้ตบุ๊กฝ่ายการเงินและตั้งเวลาล็อกหน้าจอให้สั้นลง",
+          "B": "ติดตั้ง Intrusion Prevention System (IPS) บน VLAN ของฐานข้อมูล",
+          "C": "บังคับใช้ SPF/DKIM/DMARC ร่วมกับป้ายเตือนอีเมลจากภายนอก และกำหนดให้โทรยืนยันผ่านช่องทางอื่น (Out-of-Band) พร้อมการอนุมัติสองคนสำหรับการโอนเงิน",
+          "D": "ปิด TLS บน Mail Gateway ขององค์กรเพื่อให้นักวิเคราะห์ตรวจสอบ Header ได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การใช้ SPF/DKIM/DMARC ร่วมกับคำเตือนอีเมลภายนอกและขั้นตอนยืนยันตัวตนผ่านช่องทางแยก (Out-of-Band) รวมถึงการอนุมัติสองชั้น ช่วยป้องกันการปลอมแปลงและหลอกโอนเงินแบบ BEC ได้ตรงจุด ตัวเลือก A ไม่ถูกต้อง เพราะการเข้ารหัสดิสก์ป้องกันการขโมยเครื่องทางกายภาพ ไม่ใช่การหลอกลวงทางอีเมล ตัวเลือก B ไม่ถูกต้อง เพราะ IPS บน VLAN ฐานข้อมูลไม่ได้ตรวจจับอีเมลหลอกลวง ตัวเลือก D ไม่ถูกต้อง เพราะการปิด TLS ลดความปลอดภัยในการส่งอีเมลโดยไม่ได้แก้ปัญหา BEC"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:024",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "An attacker obtains a valid unauthenticated session ID from a web application, tricks a victim into logging in with that same session ID, and then hijacks the authenticated session because the server never changed the identifier after login. What is this attack called, and how is it prevented?",
+    "options": {
+      "A": "Credential Stuffing; require password rotation every 30 days.",
+      "B": "Clickjacking; enforce `X-Content-Type-Options: nosniff`.",
+      "C": "Replay Attack; switch the session cookie from `Secure` to plaintext.",
+      "D": "Session Fixation; invalidate the pre-login session ID and generate a brand-new cryptographically random session ID immediately upon authentication."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Session Fixation exploits a static session identifier that persists across authentication; regenerating and rotating the session ID on login invalidates the attacker's pre-set token. Option A is incorrect because credential stuffing replays leaked passwords rather than fixing a session ID. Option B is incorrect because `nosniff` prevents MIME-type confusion, not session reuse. Option C is incorrect because removing `Secure` exposes cookies over plaintext HTTP and does not stop session fixation.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้โจมตีรับ Session ID ที่ยังไม่ล็อกอินจากเว็บแอปแล้วหลอกให้เหยื่อล็อกอินด้วย Session ID เดิมนั้น จากนั้นจึงสวมรอยเข้าใช้งานได้เพราะเซิร์ฟเวอร์ไม่ได้เปลี่ยน Session ID หลังล็อกอิน การโจมตีนี้เรียกว่าอะไรและป้องกันอย่างไร?",
+        "options": {
+          "A": "Credential Stuffing; บังคับเปลี่ยนรหัสผ่านทุก 30 วัน",
+          "B": "Clickjacking; บังคับใช้ `X-Content-Type-Options: nosniff`",
+          "C": "Replay Attack; เปลี่ยน Session Cookie จาก `Secure` เป็นแบบไม่เข้ารหัส",
+          "D": "Session Fixation; ยกเลิก Session ID เดิมก่อนล็อกอินและสร้าง Session ID ใหม่แบบสุ่มทันทีเมื่อยืนยันตัวตนสำเร็จ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. Session Fixation อาศัยช่องโหว่ที่ระบบไม่เปลี่ยน Session ID หลังล็อกอิน การสร้าง Session ID ใหม่ทุกครั้งเมื่อผู้ใช้ล็อกอินจะทำให้ Token ที่ผู้โจมตีถือไว้ใช้ไม่ได้ทันที ตัวเลือก A ไม่ถูกต้อง เพราะ Credential Stuffing คือการใช้รหัสผ่านที่รั่วไหล ตัวเลือก B ไม่ถูกต้อง เพราะ `nosniff` ป้องกันการเดาชนิดไฟล์ ไม่ใช่การยึด Session ตัวเลือก C ไม่ถูกต้อง เพราะการเอา `Secure` ออกยิ่งทำให้คุกกี้เสี่ยงถูกดักจับมากขึ้น"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:025",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "Threat actors compromise a network-monitoring vendor's build pipeline and distribute a trojanized software update signed with the vendor's valid certificate to enterprise customers. Which threat category is this, and what helps limit its blast radius?",
+    "options": {
+      "A": "Supply Chain Attack; enforce least-privilege service accounts, strict egress filtering, and network segmentation for management tools.",
+      "B": "SQL Injection; enable prepared statements on customer web portals.",
+      "C": "Physical Tailgating; install mantraps at the data center entrance.",
+      "D": "Shoulder Surfing; apply privacy filters to SOC monitors."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Compromising a trusted vendor's update pipeline is a Supply Chain Attack; because signed updates bypass basic trust checks, least privilege, network segmentation, and egress filtering contain post-compromise impact. Option B is incorrect because SQL Injection targets database queries rather than vendor software distribution. Option C is incorrect because mantraps address physical facility intrusion. Option D is incorrect because privacy screens prevent visual observation, not trojanized software updates.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้โจมตีเจาะเข้าสู่ Build Pipeline ของผู้พัฒนาซอฟต์แวร์มอนิเตอร์เครือข่าย แล้วปล่อยอัปเดตที่แฝงมัลแวร์ซึ่งเซ็นด้วยใบรับรองจริงของผู้พัฒนาให้ลูกค้าองค์กร กรณีนี้จัดเป็นภัยคุกคามประเภทใดและแนวทางใดช่วยจำกัดวงความเสียหาย?",
+        "options": {
+          "A": "Supply Chain Attack; บังคับใช้หลัก Least Privilege กับ Service Account, ทำ Egress Filtering อย่างเข้มงวด และแบ่งส่วนเครือข่าย (Network Segmentation) สำหรับเครื่องมือจัดการระบบ",
+          "B": "SQL Injection; เปิดใช้ Prepared Statements บนเว็บพอร์ทัลของลูกค้า",
+          "C": "Physical Tailgating; ติดตั้งประตู Mantrap ที่ทางเข้าศูนย์ข้อมูล",
+          "D": "Shoulder Surfing; ติดฟิล์มกันมองข้างบนหน้าจอทีม SOC"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การแทรกมัลแวร์ผ่านกระบวนการอัปเดตของซอฟต์แวร์คู่ค้าคือ Supply Chain Attack ซึ่งแม้จะผ่านการตรวจลายเซ็นได้ แต่การใช้ Least Privilege, Network Segmentation และ Egress Filtering จะช่วยจำกัดผลกระทบได้ ตัวเลือก B ไม่ถูกต้อง เพราะไม่เกี่ยวกับคำสั่ง SQL ตัวเลือก C ไม่ถูกต้อง เพราะ Mantrap ป้องกันการบุกรุกทางกายภาพ ตัวเลือก D ไม่ถูกต้อง เพราะฟิล์มกันมองข้างไม่ได้ป้องกันซอฟต์แวร์ที่มีมัลแวร์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:026",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "An attacker embeds a bank's legitimate fund-transfer page inside a transparent `<iframe>` positioned directly over a fake 'Claim Prize' button on a malicious website, tricking logged-in victims into clicking 'Confirm Transfer'. Which vulnerability is exploited, and which HTTP response header mitigates it?",
+    "options": {
+      "A": "Stored XSS; set `Strict-Transport-Security: max-age=31536000`.",
+      "B": "Clickjacking (UI Redressing); set `Content-Security-Policy: frame-ancestors 'none'` (or `'self'`).",
+      "C": "Open Redirect; set `Cache-Control: no-store`.",
+      "D": "SSL Stripping; set `X-Powered-By: disabled`."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Overlaying an invisible iframe of a target site over decoy UI elements is Clickjacking; the CSP `frame-ancestors` directive (and legacy `X-Frame-Options`) prevents unauthorized sites from framing the page. Option A is incorrect because HSTS enforces HTTPS connections rather than restricting iframe embedding. Option C is incorrect because `Cache-Control` governs browser/proxy caching, not framing. Option D is incorrect because `X-Powered-By` only relates to server banner disclosure.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้โจมตีฝังหน้าโอนเงินจริงของธนาคารไว้ใน `<iframe>` โปร่งใสวางซ้อนทับปุ่ม 'รับรางวัล' ปลอมบนเว็บอันตราย เพื่อหลอกให้เหยื่อที่ล็อกอินอยู่เผลอกดปุ่ม 'ยืนยันการโอนเงิน' ช่องโหว่นี้คืออะไรและ HTTP Header ใดช่วยป้องกัน?",
+        "options": {
+          "A": "Stored XSS; กำหนด `Strict-Transport-Security: max-age=31536000`",
+          "B": "Clickjacking (UI Redressing); กำหนด `Content-Security-Policy: frame-ancestors 'none'` (หรือ `'self'`)",
+          "C": "Open Redirect; กำหนด `Cache-Control: no-store`",
+          "D": "SSL Stripping; กำหนด `X-Powered-By: disabled`"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การซ้อน iframe โปร่งใสทับปุ่มหลอกคือ Clickjacking ซึ่งป้องกันได้ด้วย CSP `frame-ancestors` (หรือ `X-Frame-Options`) เพื่อห้ามเว็บอื่นนำหน้าเว็บไปฝังใน iframe ตัวเลือก A ไม่ถูกต้อง เพราะ HSTS ใช้บังคับการเชื่อมต่อ HTTPS ตัวเลือก C ไม่ถูกต้อง เพราะ `Cache-Control` ใช้ควบคุมการแคชข้อมูล ตัวเลือก D ไม่ถูกต้อง เพราะ `X-Powered-By` เกี่ยวกับการซ่อนข้อมูลเวอร์ชันเซิร์ฟเวอร์เท่านั้น"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:027",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "An external adversary exploits an unpatched vulnerability in an internet-facing VPN appliance to obtain their first foothold inside the corporate network. Under which MITRE ATT&CK Enterprise tactic is this activity categorized?",
+    "options": {
+      "A": "Lateral Movement",
+      "B": "Exfiltration",
+      "C": "Initial Access",
+      "D": "Collection"
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Initial Access covers techniques adversaries use to gain an initial foothold within a network, such as exploiting public-facing applications or sending phishing attachments. Option A is incorrect because Lateral Movement occurs after initial compromise when moving between internal systems. Option B is incorrect because Exfiltration involves stealing data out of the network. Option D is incorrect because Collection involves gathering target data prior to exfiltration.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้โจมตีภายนอกเจาะช่องโหว่ที่ยังไม่ได้แพตช์บนอุปกรณ์ VPN ที่เปิดสู่อินเทอร์เน็ตเพื่อเข้ามาตั้งหลักในเครือข่ายองค์กรเป็นครั้งแรก กิจกรรมนี้จัดอยู่ใน Tactic ใดของ MITRE ATT&CK Enterprise?",
+        "options": {
+          "A": "Lateral Movement",
+          "B": "Exfiltration",
+          "C": "Initial Access",
+          "D": "Collection"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. Initial Access ครอบคลุมเทคนิคที่ผู้โจมตีใช้เพื่อเข้าสู่เครือข่ายเป็นครั้งแรก เช่น การเจาะแอปพลิเคชันที่เปิดสู่ภายนอกหรือการส่งฟิชชิ่ง ตัวเลือก A ไม่ถูกต้อง เพราะ Lateral Movement คือการเคลื่อนที่ข้ามเครื่องภายในหลังเข้ามาได้แล้ว ตัวเลือก B ไม่ถูกต้อง เพราะ Exfiltration คือการนำข้อมูลออกจากองค์กร ตัวเลือก D ไม่ถูกต้อง เพราะ Collection คือการรวบรวมข้อมูลเป้าหมายก่อนส่งออก"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:028",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "After gaining access to a Windows workstation, an intruder creates an unauthorized scheduled task and adds a startup registry entry so their payload automatically relaunches after every reboot. Which MITRE ATT&CK tactic does this represent?",
+    "options": {
+      "A": "Reconnaissance",
+      "B": "Discovery",
+      "C": "Impact",
+      "D": "Persistence"
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Persistence encompasses techniques used to maintain access across system restarts, credential changes, or other interruptions—such as creating unauthorized scheduled tasks or startup entries. Option A is incorrect because Reconnaissance gathers information prior to gaining access. Option B is incorrect because Discovery involves enumerating the local system or internal environment. Option C is incorrect because Impact involves disrupting availability or compromising data integrity.",
+    "translations": {
+      "th": {
+        "question_text": "หลังจากเข้าถึงเครื่อง Windows Workstation ได้แล้ว ผู้บุกรุกสร้าง Scheduled Task ที่ไม่ได้รับอนุญาตและเพิ่มค่าใน Startup Registry เพื่อให้โค้ดทำงานซ้ำอัตโนมัติทุกครั้งหลังรีสตาร์ต พฤติกรรมนี้ตรงกับ MITRE ATT&CK Tactic ใด?",
+        "options": {
+          "A": "Reconnaissance",
+          "B": "Discovery",
+          "C": "Impact",
+          "D": "Persistence"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. Persistence คือกลยุทธ์ในการคงสิทธิ์การเข้าถึงระบบให้อยู่รอดข้ามการรีสตาร์ตหรือการเปลี่ยนแปลงต่างๆ เช่น การสร้าง Scheduled Task หรือ Startup Entry ตัวเลือก A ไม่ถูกต้อง เพราะ Reconnaissance คือการสืบหาข้อมูลก่อนเข้าเจาะระบบ ตัวเลือก B ไม่ถูกต้อง เพราะ Discovery คือการสำรวจสภาพแวดล้อมภายในเครื่องหรือเครือข่าย ตัวเลือก C ไม่ถูกต้อง เพราะ Impact คือการทำลายหรือหยุดชะงักการทำงานของระบบ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:029",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "An attacker who compromised a low-privileged web service account abuses a misconfigured system service permission to execute code as `SYSTEM`/`root`. Which MITRE ATT&CK tactic is this, and which preventive control directly mitigates it?",
+    "options": {
+      "A": "Privilege Escalation; enforce least-privilege filesystem/service permissions and regularly audit elevated binaries and services.",
+      "B": "Resource Development; block newly registered domains at the web proxy.",
+      "C": "Command and Control; enable TLS inspection on outbound web traffic.",
+      "D": "Exfiltration; disable USB mass storage ports on servers."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Moving from a low-privileged service account to `SYSTEM`/`root` via misconfigured permissions is Privilege Escalation; enforcing strict least-privilege permissions and auditing privileged services prevents this abuse. Option B is incorrect because Resource Development refers to acquiring external infrastructure before an attack. Option C is incorrect because Command and Control covers ongoing remote communication rather than local permission elevation. Option D is incorrect because USB restrictions mitigate physical data theft, not local service permission abuse.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้โจมตีที่ยึดบัญชีเว็บเซอร์วิสสิทธิ์ต่ำได้อาศัยช่องโหว่จากการตั้งค่าสิทธิ์ของ System Service ที่หละหลวมเพื่อรันโค้ดในระดับ `SYSTEM`/`root` พฤติกรรมนี้คือ MITRE ATT&CK Tactic ใด และมาตรการป้องกันโดยตรงคือข้อใด?",
+        "options": {
+          "A": "Privilege Escalation; บังคับใช้สิทธิ์แบบ Least Privilege กับไฟล์และบริการของระบบ พร้อมตรวจสอบบริการที่มีสิทธิ์สูงอย่างสม่ำเสมอ",
+          "B": "Resource Development; บล็อกโดเมนที่เพิ่งจดทะเบียนใหม่บน Web Proxy",
+          "C": "Command and Control; เปิดใช้งาน TLS Inspection บนทราฟฟิกเว็บขาออก",
+          "D": "Exfiltration; ปิดการใช้งานพอร์ต USB Mass Storage บนเซิร์ฟเวอร์"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การเลื่อนระดับจากบัญชีสิทธิ์ต่ำไปเป็น `SYSTEM`/`root` คือ Privilege Escalation ซึ่งป้องกันได้ด้วยการตั้งค่าสิทธิ์ไฟล์และ Service ตามหลัก Least Privilege และตรวจสอบอย่างสม่ำเสมอ ตัวเลือก B ไม่ถูกต้อง เพราะ Resource Development คือการเตรียมโครงสร้างพื้นฐานภายนอกก่อนโจมตี ตัวเลือก C ไม่ถูกต้อง เพราะ Command and Control คือการสื่อสารควบคุมระยะไกล ตัวเลือก D ไม่ถูกต้อง เพราะการปิด USB ป้องกันการคัดลอกข้อมูลทางกายภาพ ไม่ใช่การยกระดับสิทธิ์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:030",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "An EDR alert flags a suspicious process attempting to read the memory of the Windows Local Security Authority Subsystem Service (`lsass.exe`) to extract password hashes and Kerberos tickets. Which MITRE ATT&CK tactic is occurring, and what Windows hardening control mitigates it?",
+    "options": {
+      "A": "Initial Access; enable email attachment sandboxing.",
+      "B": "Credential Access; enable Credential Guard and LSASS Protected Process Light (RunAsPPL) while restricting local administrator rights.",
+      "C": "Impact; deploy DDoS scrubbing at the ISP edge.",
+      "D": "Reconnaissance; hide internal hostnames from public WHOIS records."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Attempting to dump secrets from LSASS memory falls under Credential Access; Windows Defender Credential Guard, LSASS RunAsPPL, and limiting local admin privileges strongly protect credential material in memory. Option A is incorrect because LSASS dumping occurs post-compromise, not during Initial Access. Option C is incorrect because DDoS scrubbing mitigates availability attacks rather than memory credential theft. Option D is incorrect because WHOIS privacy affects external reconnaissance, not local OS credential protection.",
+    "translations": {
+      "th": {
+        "question_text": "ระบบ EDR แจ้งเตือนว่ามีโปรเซสต้องสงสัยพยายามอ่านหน่วยความจำของ `lsass.exe` บน Windows เพื่อดึง Password Hash และ Kerberos Ticket พฤติกรรมนี้จัดอยู่ใน MITRE ATT&CK Tactic ใด และมาตรการ Hardening ใดบน Windows ที่ช่วยป้องกัน?",
+        "options": {
+          "A": "Initial Access; เปิดใช้งาน Email Attachment Sandboxing",
+          "B": "Credential Access; เปิดใช้งาน Credential Guard และ LSASS Protected Process Light (RunAsPPL) พร้อมจำกัดสิทธิ์ Local Administrator",
+          "C": "Impact; ใช้บริการ DDoS Scrubbing ที่ฝั่ง ISP",
+          "D": "Reconnaissance; ซ่อนชื่อโฮสต์ภายในจากข้อมูล WHOIS สาธารณะ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การพยายามดึงข้อมูลรับรองจากหน่วยความจำของ LSASS คือ Credential Access ซึ่งป้องกันได้ด้วย Credential Guard, การเปิด RunAsPPL และลดจำนวนบัญชีที่มีสิทธิ์ Local Admin ตัวเลือก A ไม่ถูกต้อง เพราะเหตุการณ์นี้เกิดหลังเครื่องถูกเจาะแล้ว ไม่ใช่ Initial Access ตัวเลือก C ไม่ถูกต้อง เพราะ DDoS Scrubbing ป้องกันการโจมตีความพร้อมใช้งาน ตัวเลือก D ไม่ถูกต้อง เพราะ WHOIS เป็นข้อมูลภายนอก ไม่เกี่ยวกับการป้องกันหน่วยความจำในระบบปฏิบัติการ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:031",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "Using stolen administrator credentials, an attacker connects from a compromised marketing laptop to five finance workstations over SMB and RDP within ten minutes. Which MITRE ATT&CK tactic is this, and which architectural control most effectively restricts it?",
+    "options": {
+      "A": "Resource Development; enforce SPF records on outbound email.",
+      "B": "Collection; disable browser autofill on corporate laptops.",
+      "C": "Lateral Movement; enforce host-based firewalls and network micro-segmentation blocking workstation-to-workstation SMB/RDP, plus unique local admin passwords (LAPS).",
+      "D": "Reconnaissance; configure a WAF in front of the public marketing website."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Pivoting across internal hosts over remote administration protocols like SMB and RDP is Lateral Movement; blocking peer-to-peer workstation administration via host firewalls/micro-segmentation and rotating unique local admin passwords with LAPS sharply curtails spread. Option A is incorrect because SPF validates outbound mail servers rather than internal SMB/RDP traffic. Option B is incorrect because browser autofill does not restrict internal remote logins. Option D is incorrect because a public WAF does not inspect east-west internal network traffic.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้โจมตีใช้บัญชีแอดมินที่ขโมยมาเชื่อมต่อจากโน้ตบุ๊กฝ่ายการตลาดที่ถูกยึดไปยังเครื่อง Workstation ฝ่ายการเงิน 5 เครื่องผ่าน SMB และ RDP ภายใน 10 นาที พฤติกรรมนี้คือ MITRE ATT&CK Tactic ใด และมาตรการเชิงสถาปัตยกรรมใดจำกัดการลุกลามได้ดีที่สุด?",
+        "options": {
+          "A": "Resource Development; บังคับใช้ SPF Record บนอีเมลขาออก",
+          "B": "Collection; ปิดฟีเจอร์ Autofill ของเบราว์เซอร์บนโน้ตบุ๊กบริษัท",
+          "C": "Lateral Movement; ใช้ Host-Based Firewall และ Network Micro-Segmentation บล็อก SMB/RDP ระหว่างเครื่อง Workstation ร่วมกับการใช้รหัส Local Admin แยกแต่ละเครื่อง (LAPS)",
+          "D": "Reconnaissance; ติดตั้ง WAF หน้าเว็บไซต์การตลาดสาธารณะ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การเคลื่อนที่ข้ามเครื่องภายในผ่าน SMB/RDP คือ Lateral Movement ซึ่งจำกัดได้ดีที่สุดด้วยการบล็อกการเชื่อมต่อระหว่าง Workstation ด้วย Host Firewall/Micro-Segmentation และใช้ LAPS เพื่อไม่ให้รหัส Local Admin ซ้ำกัน ตัวเลือก A ไม่ถูกต้อง เพราะ SPF ใช้กับอีเมลขาออก ตัวเลือก B ไม่ถูกต้อง เพราะ Autofill ไม่ได้ป้องกันการรีโมตข้ามเครื่อง ตัวเลือก D ไม่ถูกต้อง เพราะ WAF หน้าเว็บสาธารณะไม่ได้ตรวจทราฟฟิกภายในองค์กร"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:032",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "To avoid detection by SOC analysts, malware clears Windows Security event logs, attempts to disable the endpoint antivirus service, and renames its executable to mimic a legitimate OS process. Which MITRE ATT&CK tactic describes these actions?",
+    "options": {
+      "A": "Initial Access",
+      "B": "Exfiltration",
+      "C": "Credential Access",
+      "D": "Defense Evasion"
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Clearing audit logs, impairing security tools, and masquerading filenames are core Defense Evasion behaviors aimed at avoiding detection; tamper-protected EDR and real-time SIEM log forwarding help counter them. Option A is incorrect because Initial Access describes how the adversary first entered the environment. Option B is incorrect because Exfiltration refers to transferring stolen data outside the network. Option C is incorrect because Credential Access focuses on stealing account names and passwords.",
+    "translations": {
+      "th": {
+        "question_text": "เพื่อหลบเลี่ยงการตรวจจับของทีม SOC มัลแวร์ทำการลบ Windows Security Event Logs พยายามปิดบริการแอนติไวรัสบนเครื่อง และเปลี่ยนชื่อไฟล์ให้คล้ายโปรเซสปกติของระบบปฏิบัติการ การกระทำเหล่านี้ตรงกับ MITRE ATT&CK Tactic ใด?",
+        "options": {
+          "A": "Initial Access",
+          "B": "Exfiltration",
+          "C": "Credential Access",
+          "D": "Defense Evasion"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การลบ Log, ปิดเครื่องมือรักษาความปลอดภัย และปลอมชื่อไฟล์เพื่อหลบการตรวจจับคือ Defense Evasion ซึ่งลดความเสี่ยงได้ด้วย EDR ที่มี Tamper Protection และการส่ง Log ไปยัง SIEM แบบเรียลไทม์ ตัวเลือก A ไม่ถูกต้อง เพราะ Initial Access คือขั้นตอนการเข้าสู่ระบบครั้งแรก ตัวเลือก B ไม่ถูกต้อง เพราะ Exfiltration คือการนำข้อมูลออกนอกเครือข่าย ตัวเลือก C ไม่ถูกต้อง เพราะ Credential Access คือการขโมยข้อมูลบัญชีและรหัสผ่าน"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:033",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "Shortly after a phishing compromise, SIEM telemetry shows the affected endpoint running built-in commands to enumerate domain administrators, internal subnets, and accessible network file shares. Which MITRE ATT&CK tactic is the adversary executing?",
+    "options": {
+      "A": "Discovery",
+      "B": "Impact",
+      "C": "Resource Development",
+      "D": "Exfiltration"
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Discovery consists of post-compromise techniques used to learn about the internal system, Active Directory accounts, network topology, and file shares before deciding how to escalate or move laterally. Option B is incorrect because Impact disrupts availability or destroys data rather than enumerating environment details. Option C is incorrect because Resource Development occurs externally prior to compromise. Option D is incorrect because Exfiltration involves transmitting collected data out of the organization.",
+    "translations": {
+      "th": {
+        "question_text": "ไม่นานหลังจากเกิดการบุกรุกผ่านฟิชชิ่ง ข้อมูล SIEM แสดงให้เห็นว่าเครื่องที่ถูกยึดรันคำสั่งพื้นฐานของระบบเพื่อไล่รายชื่อ Domain Administrator, ซับเน็ตภายใน และโฟลเดอร์แชร์บนเครือข่ายที่เข้าถึงได้ ผู้โจมตีกำลังทำ MITRE ATT&CK Tactic ใด?",
+        "options": {
+          "A": "Discovery",
+          "B": "Impact",
+          "C": "Resource Development",
+          "D": "Exfiltration"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Discovery คือการสำรวจข้อมูลภายในระบบหลังบุกรุก เช่น รายชื่อบัญชีผู้ดูแล โครงสร้างเครือข่าย และไฟล์แชร์ เพื่อวางแผนโจมตีขั้นต่อไป ตัวเลือก B ไม่ถูกต้อง เพราะ Impact คือการสร้างความเสียหายหรือทำให้ระบบหยุดทำงาน ตัวเลือก C ไม่ถูกต้อง เพราะ Resource Development คือการเตรียมทรัพยากรภายนอกก่อนบุกรุก ตัวเลือก D ไม่ถูกต้อง เพราะ Exfiltration คือการส่งข้อมูลที่ขโมยออกนอกองค์กร"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:034",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "Network sensors detect a compromised database server sending thousands of unusually long, high-entropy DNS queries to a single external domain controlled by an attacker to stealthily transfer customer records out of the network. Which MITRE ATT&CK tactic is this, and which controls help detect or block it?",
+    "options": {
+      "A": "Privilege Escalation; enforce password complexity policies.",
+      "B": "Exfiltration (via DNS Tunneling); restrict direct outbound DNS to approved internal resolvers, monitor DNS query entropy/volume, and apply egress filtering/DLP.",
+      "C": "Initial Access; enable browser pop-up blockers on employee laptops.",
+      "D": "Persistence; require multi-factor authentication on VPN logins."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Encoding stolen data into outbound DNS subdomains to bypass web proxies is Exfiltration via DNS tunneling; forcing DNS through monitored internal resolvers, alerting on high-entropy/high-volume queries, and enforcing strict server egress controls counter it. Option A is incorrect because password complexity does not stop covert DNS data transfer from a compromised server. Option C is incorrect because browser pop-up blockers are unrelated to server-side DNS egress. Option D is incorrect because VPN MFA protects remote login entry rather than covert outbound DNS traffic.",
+    "translations": {
+      "th": {
+        "question_text": "เซ็นเซอร์เครือข่ายตรวจพบเซิร์ฟเวอร์ฐานข้อมูลที่ถูกยึดส่งคำขอ DNS ที่มีชื่อยาวผิดปกติและมีค่า Entropy สูงหลายพันครั้งไปยังโดเมนภายนอกเพียงโดเมนเดียวเพื่อลักลอบส่งข้อมูลลูกค้าออกจากเครือข่าย พฤติกรรมนี้คือ MITRE ATT&CK Tactic ใด และมาตรการใดช่วยตรวจจับหรือบล็อกได้?",
+        "options": {
+          "A": "Privilege Escalation; บังคับใช้นโยบายความซับซ้อนของรหัสผ่าน",
+          "B": "Exfiltration (ผ่าน DNS Tunneling); จำกัด DNS ขาออกให้ผ่านเฉพาะ Internal Resolver ที่ได้รับอนุญาต ตรวจจับปริมาณและค่า Entropy ของ DNS Query และใช้ Egress Filtering/DLP",
+          "C": "Initial Access; เปิดใช้งานตัวบล็อก Pop-up บนเบราว์เซอร์ของพนักงาน",
+          "D": "Persistence; บังคับใช้ MFA สำหรับการล็อกอิน VPN"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การซ่อนข้อมูลที่ขโมยไว้ในคำขอ DNS ขาออกคือ Exfiltration แบบ DNS Tunneling ซึ่งป้องกันและตรวจจับได้ด้วยการบังคับผ่าน Internal DNS Resolver เฝ้าระวังความผิดปกติของ Query และคุม Egress Filtering/DLP ตัวเลือก A ไม่ถูกต้อง เพราะนโยบายรหัสผ่านไม่ได้หยุดการส่งข้อมูลผ่าน DNS ตัวเลือก C ไม่ถูกต้อง เพราะตัวบล็อก Pop-up ไม่เกี่ยวกับทราฟฟิก DNS ของเซิร์ฟเวอร์ ตัวเลือก D ไม่ถูกต้อง เพราะ MFA บน VPN ป้องกันการเข้าถึงเริ่มต้น ไม่ใช่การรั่วไหลผ่าน DNS"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain2:035",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "question_text": "In the final stage of an intrusion, ransomware encrypts production file servers and deletes local volume shadow copies to prevent rapid recovery. Which MITRE ATT&CK tactic does this represent, and what is the primary resilience control?",
+    "options": {
+      "A": "Discovery; enable ICMP rate limiting on internal switches.",
+      "B": "Collection; deploy email spam filters.",
+      "C": "Impact; maintain immutable, offline (air-gapped) backups with separate administrative credentials and regularly test restoration.",
+      "D": "Reconnaissance; disable directory listing on public web servers."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Encrypting systems for ransom and inhibiting recovery by deleting shadow copies fall under the Impact tactic; immutable offline backups isolated from domain credentials ensure reliable recovery. Option A is incorrect because ICMP rate limiting does not prevent ransomware encryption or restore data. Option B is incorrect because spam filters operate at email ingress and cannot recover encrypted servers. Option D is incorrect because web directory listing is a web misconfiguration unrelated to ransomware recovery.",
+    "translations": {
+      "th": {
+        "question_text": "ในระยะสุดท้ายของการบุกรุก Ransomware เข้ารหัสไฟล์บนเซิร์ฟเวอร์หลักและลบ Volume Shadow Copies ในเครื่องเพื่อขัดขวางการกู้คืน พฤติกรรมนี้ตรงกับ MITRE ATT&CK Tactic ใด และมาตรการหลักที่ช่วยให้ระบบฟื้นตัวได้คือข้อใด?",
+        "options": {
+          "A": "Discovery; เปิดใช้งาน ICMP Rate Limiting บนสวิตช์ภายใน",
+          "B": "Collection; ติดตั้งตัวกรองสแปมอีเมล",
+          "C": "Impact; จัดทำข้อมูลสำรองแบบ Immutable และ Offline (Air-Gapped) ที่แยกสิทธิ์ผู้ดูแลออกจากโดเมนหลัก พร้อมทดสอบการกู้คืนสม่ำเสมอ",
+          "D": "Reconnaissance; ปิด Directory Listing บนเว็บเซิร์ฟเวอร์สาธารณะ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การเข้ารหัสข้อมูลเพื่อเรียกค่าไถ่และลบ Shadow Copies เพื่อทำลายความพร้อมใช้งานและการกู้คืนจัดอยู่ใน Impact Tactic ซึ่งรับมือได้ดีที่สุดด้วย Offline/Immutable Backup ที่แยกสิทธิ์การจัดการและทดสอบการกู้คืนจริง ตัวเลือก A ไม่ถูกต้อง เพราะ ICMP Rate Limiting ไม่ช่วยกู้ข้อมูลจาก Ransomware ตัวเลือก B ไม่ถูกต้อง เพราะตัวกรองสแปมไม่ได้ช่วยกู้คืนเซิร์ฟเวอร์ที่ถูกเข้ารหัสแล้ว ตัวเลือก D ไม่ถูกต้อง เพราะ Directory Listing เป็นเรื่องการตั้งค่าเว็บเซิร์ฟเวอร์"
+      }
+    }
+  }
+]

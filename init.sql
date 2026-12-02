@@ -79,6 +79,8 @@ CREATE TABLE questions (
   translations JSONB NOT NULL DEFAULT '{}'::jsonb,
   difficulty INT DEFAULT 3,
   difficulty_level difficulty_level NOT NULL DEFAULT 'advanced',
+  source_ref TEXT,
+  source_url TEXT,
   mitre_ref VARCHAR REFERENCES mitre_techniques(technique_id),
   is_active BOOLEAN DEFAULT true,
   created_at TIMESTAMP DEFAULT now()

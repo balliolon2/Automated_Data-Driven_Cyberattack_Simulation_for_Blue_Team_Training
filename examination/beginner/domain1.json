@@ -1,0 +1,662 @@
+[
+  {
+    "source_question_key": "beginner:domain1:001",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST CSRC Computer Security Glossary",
+    "source_url": "https://csrc.nist.gov/glossary",
+    "question_text": "A teacher restricts access to a spreadsheet of student exam scores so that only authorized staff can view the grades. Which core security principle of the CIA triad does this protect?",
+    "options": {
+      "A": "Confidentiality, because sensitive information is kept private from unauthorized viewers.",
+      "B": "Availability, because the spreadsheet is backed up on multiple school computers.",
+      "C": "Integrity, because the spreadsheet uses larger fonts to make grades easier to read.",
+      "D": "Portability, because the file can be opened on both laptops and smartphones."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Confidentiality ensures that private or sensitive information is disclosed only to authorized individuals, such as teachers viewing student exam scores. Option B is incorrect because availability focuses on keeping systems and data accessible when needed, not restricting who can read them. Option C is incorrect because integrity is about preventing unauthorized alteration of data, not font formatting. Option D is incorrect because portability is not one of the three pillars of the CIA triad.",
+    "translations": {
+      "th": {
+        "question_text": "คุณครูจำกัดสิทธิ์การเข้าถึงไฟล์ตารางคะแนนสอบของนักเรียน ให้เฉพาะบุคลากรที่ได้รับอนุญาตเท่านั้นที่เปิดดูได้ การกระทำนี้ช่วยปกป้องหลักความปลอดภัยใดในหลัก CIA Triad?",
+        "options": {
+          "A": "การรักษาความลับ (Confidentiality) เพราะช่วยปกป้องข้อมูลสำคัญไม่ให้ผู้ที่ไม่มีสิทธิ์เปิดดูได้",
+          "B": "ความพร้อมใช้งาน (Availability) เพราะไฟล์ตารางคะแนนถูกสำรองไว้ในคอมพิวเตอร์หลายเครื่อง",
+          "C": "ความถูกต้องสมบูรณ์ของข้อมูล (Integrity) เพราะไฟล์ใช้ขนาดตัวอักษรใหญ่ขึ้นเพื่อให้อ่านคะแนนง่าย",
+          "D": "ความสะดวกในการพกพา (Portability) เพราะไฟล์สามารถเปิดได้ทั้งบนโน้ตบุ๊กและสมาร์ตโฟน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การรักษาความลับ (Confidentiality) คือการทำให้มั่นใจว่าข้อมูลส่วนตัวหรือข้อมูลสำคัญจะถูกเข้าถึงได้เฉพาะผู้ที่ได้รับอนุญาตเท่านั้น ตัวเลือก B ไม่ถูกต้อง เพราะความพร้อมใช้งานเน้นการทำให้ระบบและข้อมูลใช้งานได้เมื่อต้องการ ไม่ใช่การจำกัดผู้เปิดดู ตัวเลือก C ไม่ถูกต้อง เพราะความถูกต้องสมบูรณ์ของข้อมูลหมายถึงการป้องกันการแก้ไขโดยไม่ได้รับอนุญาต ไม่ใช่ขนาดตัวอักษร ตัวเลือก D ไม่ถูกต้อง เพราะความสะดวกในการพกพาไม่ได้เป็นหนึ่งในสามหลักของ CIA Triad"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:002",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST CSRC Computer Security Glossary",
+    "source_url": "https://csrc.nist.gov/glossary",
+    "question_text": "Someone breaks into a school website and secretly changes the science fair winner's name before the results are announced. Which principle of the CIA triad was violated?",
+    "options": {
+      "A": "Confidentiality, because the website was already visible to the public.",
+      "B": "Integrity, because the information was altered without authorization.",
+      "C": "Availability, because the website stayed online throughout the day.",
+      "D": "Usability, because visitors had to scroll down to see the results."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Integrity means keeping data accurate, complete, and trustworthy by protecting it from unauthorized modification; secretly altering the winner's name directly violates integrity. Option A is incorrect because confidentiality is about unauthorized disclosure of private data, whereas the winner announcement was tampered with. Option C is incorrect because availability is violated when a service or data becomes inaccessible, not when its content is quietly altered. Option D is incorrect because usability is not part of the CIA triad.",
+    "translations": {
+      "th": {
+        "question_text": "มีผู้แอบเจาะเข้าระบบเว็บไซต์โรงเรียนแล้วแอบเปลี่ยนชื่อผู้ชนะการประกวดโครงงานวิทยาศาสตร์ก่อนประกาศผล การกระทำนี้ละเมิดหลักความปลอดภัยใดของ CIA Triad?",
+        "options": {
+          "A": "การรักษาความลับ (Confidentiality) เพราะเว็บไซต์เปิดให้สาธารณะเข้าชมได้อยู่แล้ว",
+          "B": "ความถูกต้องสมบูรณ์ของข้อมูล (Integrity) เพราะข้อมูลถูกแก้ไขเปลี่ยนแปลงโดยไม่ได้รับอนุญาต",
+          "C": "ความพร้อมใช้งาน (Availability) เพราะเว็บไซต์ยังคงเปิดใช้งานได้ตลอดทั้งวัน",
+          "D": "ความง่ายในการใช้งาน (Usability) เพราะผู้เข้าชมต้องเลื่อนหน้าจอลงมาดูผล"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. ความถูกต้องสมบูรณ์ของข้อมูล (Integrity) คือการรักษาให้ข้อมูลถูกต้องและน่าเชื่อถือ ไม่ถูกแก้ไขโดยไม่ได้รับอนุญาต การแอบเปลี่ยนชื่อผู้ชนะจึงเป็นการละเมิดหลัก Integrity โดยตรง ตัวเลือก A ไม่ถูกต้อง เพราะการรักษาความลับเกี่ยวกับการป้องกันข้อมูลรั่วไหล ไม่ใช่การแก้ไขข้อมูล ตัวเลือก C ไม่ถูกต้อง เพราะความพร้อมใช้งานจะถูกละเมิดเมื่อระบบล่มหรือเข้าใช้งานไม่ได้ ตัวเลือก D ไม่ถูกต้อง เพราะความง่ายในการใช้งานไม่ใช่ส่วนหนึ่งของ CIA Triad"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:003",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST CSRC Computer Security Glossary",
+    "source_url": "https://csrc.nist.gov/glossary",
+    "question_text": "On the evening before a major assignment deadline, a school's online homework portal crashes and students cannot log in to upload their work for several hours. Which CIA triad principle is primarily affected?",
+    "options": {
+      "A": "Confidentiality, because students forgot their usernames.",
+      "B": "Integrity, because students submitted different essay topics.",
+      "C": "Availability, because authorized users cannot access the service when they need it.",
+      "D": "Accountability, because the teacher set a midnight deadline."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Availability ensures that systems and data remain reliably accessible to authorized users whenever needed; a portal outage before a deadline directly disrupts availability. Option A is incorrect because confidentiality concerns preventing unauthorized viewing of sensitive data, not system downtime. Option B is incorrect because integrity concerns protecting data from unauthorized changes, not service outages. Option D is incorrect because accountability tracks user actions and is not one of the three CIA triad principles.",
+    "translations": {
+      "th": {
+        "question_text": "ในคืนก่อนวันครบกำหนดส่งงานสำคัญ เว็บไซต์ส่งการบ้านออนไลน์ของโรงเรียนล่มจนนักเรียนไม่สามารถล็อกอินเพื่ออัปโหลดงานได้นานหลายชั่วโมง หลักความปลอดภัยใดของ CIA Triad ที่ได้รับผลกระทบโดยตรง?",
+        "options": {
+          "A": "การรักษาความลับ (Confidentiality) เพราะนักเรียนลืมชื่อผู้ใช้ของตนเอง",
+          "B": "ความถูกต้องสมบูรณ์ของข้อมูล (Integrity) เพราะนักเรียนส่งเรียงความคนละหัวข้อกัน",
+          "C": "ความพร้อมใช้งาน (Availability) เพราะผู้ที่มีสิทธิ์ใช้งานไม่สามารถเข้าถึงระบบได้ในเวลาที่ต้องการ",
+          "D": "ความรับผิดชอบตรวจสอบได้ (Accountability) เพราะคุณครูกำหนดเวลาส่งเที่ยงคืน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. ความพร้อมใช้งาน (Availability) คือการทำให้ระบบและข้อมูลพร้อมให้บริการแก่ผู้มีสิทธิ์ใช้งานได้ตลอดเวลาที่ต้องการ เมื่อระบบล่มจึงกระทบต่อหลักนี้โดยตรง ตัวเลือก A ไม่ถูกต้อง เพราะการรักษาความลับเกี่ยวข้องกับการป้องกันการเปิดเผยข้อมูลส่วนตัว ไม่ใช่ระบบล่ม ตัวเลือก B ไม่ถูกต้อง เพราะความถูกต้องสมบูรณ์ของข้อมูลเกี่ยวกับการป้องกันการแก้ไขข้อมูลโดยไม่ได้รับอนุญาต ตัวเลือก D ไม่ถูกต้อง เพราะความรับผิดชอบตรวจสอบได้ไม่ใช่หนึ่งในสามหลักของ CIA Triad"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:004",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Use Strong Passwords",
+    "source_url": "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+    "question_text": "You are creating a password for your new personal email account. Which choice follows best practices for a strong password?",
+    "options": {
+      "A": "Your first name followed by your birth year, such as `Mint2009`.",
+      "B": "A short keyboard pattern like `qwerty123` so you can type it quickly.",
+      "C": "A common word with one letter replaced, such as `P@ssword1`.",
+      "D": "A long, random passphrase of 16 or more characters using unrelated words, such as `purple-cactus-bicycle-storm7`."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Length and randomness are the biggest factors in password strength; a long passphrase of 16 or more characters made of unrelated words is both hard for attackers to guess and easier for humans to remember. Option A is incorrect because personal details like names and birth years are easy to find on social media and guess. Option B is incorrect because keyboard patterns are among the first combinations automated cracking tools try. Option C is incorrect because simple character substitutions like `@` for `a` are well known to password-cracking dictionaries.",
+    "translations": {
+      "th": {
+        "question_text": "คุณกำลังตั้งรหัสผ่านสำหรับบัญชีอีเมลส่วนตัวใหม่ ข้อใดเป็นไปตามแนวทางปฏิบัติที่ดีที่สุดสำหรับการตั้งรหัสผ่านที่ปลอดภัย?",
+        "options": {
+          "A": "ชื่อเล่นตามด้วยปีเกิด เช่น `Mint2009`",
+          "B": "รูปแบบการกดแป้นพิมพ์สั้นๆ เช่น `qwerty123` เพื่อให้พิมพ์ได้เร็ว",
+          "C": "คำทั่วไปที่เปลี่ยนตัวอักษรหนึ่งตัว เช่น `P@ssword1`",
+          "D": "วลีรหัสผ่าน (Passphrase) ที่ยาว 16 ตัวอักษรขึ้นไปจากคำที่ไม่เกี่ยวข้องกัน เช่น `purple-cactus-bicycle-storm7`"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. ความยาวและการสุ่มเป็นปัจจัยสำคัญที่สุดของรหัสผ่านที่แข็งแรง วลีรหัสผ่านที่ยาว 16 ตัวอักษรขึ้นไปจากคำที่ไม่เชื่อมโยงกันจะเดาได้ยากมากแต่คนยังจำได้ง่าย ตัวเลือก A ไม่ถูกต้อง เพราะข้อมูลส่วนตัวเช่นชื่อและปีเกิดหาได้ง่ายจากโซเชียลมีเดีย ตัวเลือก B ไม่ถูกต้อง เพราะรูปแบบแป้นพิมพ์เป็นกลุ่มแรกๆ ที่โปรแกรมเดารหัสผ่านจะลองใช้ ตัวเลือก C ไม่ถูกต้อง เพราะการแทนตัวอักษรง่ายๆ เช่น `@` แทน `a` อยู่ในพจนานุกรมเดารหัสผ่านของแฮกเกอร์อยู่แล้ว"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:005",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Use Strong Passwords",
+    "source_url": "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+    "question_text": "Why should you avoid using the same password for a casual gaming forum and your primary email or banking account?",
+    "options": {
+      "A": "If the gaming forum suffers a data breach, attackers can try that leaked password on your email and banking accounts.",
+      "B": "Using the same password twice automatically locks your smartphone.",
+      "C": "Email providers delete accounts that share a password with other websites.",
+      "D": "Reusing a password slows down your home internet connection."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Attackers routinely take leaked email-and-password pairs from one breached website and automatically test them across banking, email, and social media sites (credential stuffing), so every important account needs a unique password. Option B is incorrect because smartphones do not lock automatically when passwords are reused across websites. Option C is incorrect because email providers cannot see your passwords on unrelated websites and do not delete accounts for reuse. Option D is incorrect because password choices have no effect on internet speed.",
+    "translations": {
+      "th": {
+        "question_text": "ทำไมคุณจึงไม่ควรใช้รหัสผ่านเดียวกันทั้งกับเว็บบอร์ดเกมทั่วไปและบัญชีอีเมลหลักหรือแอปธนาคารของคุณ?",
+        "options": {
+          "A": "หากเว็บบอร์ดเกมถูกเจาะและข้อมูลรั่วไหล คนร้ายจะนำรหัสผ่านนั้นมาลองล็อกอินเข้าอีเมลและบัญชีธนาคารของคุณได้",
+          "B": "การใช้รหัสผ่านซ้ำสองเว็บไซต์จะทำให้สมาร์ตโฟนถูกล็อกโดยอัตโนมัติ",
+          "C": "ผู้ให้บริการอีเมลจะลบบัญชีที่ตั้งรหัสผ่านตรงกับเว็บไซต์อื่น",
+          "D": "การใช้รหัสผ่านซ้ำจะทำให้อินเทอร์เน็ตที่บ้านช้าลง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. คนร้ายมักนำคู่ชื่ออีเมลและรหัสผ่านที่รั่วไหลจากเว็บหนึ่งไปลองล็อกอินกับเว็บธนาคารหรืออีเมลโดยอัตโนมัติ (Credential Stuffing) ดังนั้นแต่ละบัญชีจึงควรมีรหัสผ่านเฉพาะไม่ซ้ำกัน ตัวเลือก B ไม่ถูกต้อง เพราะสมาร์ตโฟนไม่ได้ล็อกตัวเองจากการใช้รหัสผ่านซ้ำ ตัวเลือก C ไม่ถูกต้อง เพราะผู้ให้บริการอีเมลไม่สามารถเห็นรหัสผ่านของคุณในเว็บไซต์อื่นได้ ตัวเลือก D ไม่ถูกต้อง เพราะการตั้งรหัสผ่านไม่ส่งผลต่อความเร็วอินเทอร์เน็ต"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:006",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Use Strong Passwords",
+    "source_url": "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+    "question_text": "You have more than 25 online accounts for school, shopping, and social media, and you cannot memorize a unique 16-character password for each one. What is the safest way to manage them?",
+    "options": {
+      "A": "Write all 25 passwords on a sticky note taped to your laptop screen.",
+      "B": "Store unique, randomly generated passwords in a reputable password manager protected by one strong master passphrase and MFA.",
+      "C": "Save them in an unencrypted plain-text file named `passwords.txt` on your desktop.",
+      "D": "Use the exact same password everywhere and add a number at the end for each site."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. A reputable password manager encrypts your vault, generates unique complex passwords for every site, and lets you remember only one strong master passphrase protected with MFA. Option A is incorrect because sticky notes on a device can be easily read or photographed by anyone nearby. Option C is incorrect because a plain-text file on the desktop offers no encryption if the device is stolen or infected with malware. Option D is incorrect because predictable patterns with a trailing number are easy for attackers to guess once one password leaks.",
+    "translations": {
+      "th": {
+        "question_text": "คุณมีบัญชีออนไลน์มากกว่า 25 บัญชีทั้งเรื่องเรียน ช้อปปิ้ง และโซเชียลมีเดีย และไม่สามารถจำรหัสผ่านยาว 16 ตัวอักษรที่ไม่ซ้ำกันได้ทั้งหมด วิธีจัดการที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "จดรหัสผ่านทั้ง 25 บัญชีลงกระดาษโน้ตแล้วแปะไว้ที่ขอบจอโน้ตบุ๊ก",
+          "B": "เก็บรหัสผ่านที่สุ่มสร้างไม่ซ้ำกันไว้ในโปรแกรมจัดการรหัสผ่าน (Password Manager) ที่น่าเชื่อถือ พร้อมตั้งรหัสผ่านหลักที่แข็งแรงและเปิด MFA",
+          "C": "บันทึกทั้งหมดไว้ในไฟล์ข้อความธรรมดาชื่อ `passwords.txt` บนหน้าจอเดสก์ท็อปโดยไม่เข้ารหัส",
+          "D": "ใช้รหัสผ่านเดิมทุกเว็บแล้วเติมตัวเลขต่อท้ายต่างกันไปทีละเว็บ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. โปรแกรมจัดการรหัสผ่าน (Password Manager) ที่น่าเชื่อถือจะช่วยสร้างและเข้ารหัสเก็บรหัสผ่านที่ไม่ซ้ำกันให้ทุกเว็บ โดยคุณจำแค่รหัสผ่านหลัก (Master Passphrase) ที่รัดกุมเพียงอันเดียวและเปิด MFA เสริม ตัวเลือก A ไม่ถูกต้อง เพราะกระดาษโน้ตที่แปะไว้บนเครื่องอาจถูกคนอื่นแอบดูหรือถ่ายรูปได้ง่าย ตัวเลือก C ไม่ถูกต้อง เพราะไฟล์ข้อความธรรมดาไม่มีการเข้ารหัส หากเครื่องหายหรือติดมัลแวร์ข้อมูลจะรั่วไหลทันที ตัวเลือก D ไม่ถูกต้อง เพราะรูปแบบรหัสผ่านที่เติมตัวเลขต่อท้ายคาดเดาได้ง่ายมากหากหลุดไปเพียงหนึ่งบัญชี"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:007",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Turn On Multifactor Authentication",
+    "source_url": "https://www.cisa.gov/secure-our-world/turn-mfa",
+    "question_text": "Multifactor authentication (MFA) combines at least two different categories of verification: something you know, something you have, or something you are. Which login setup is a true example of MFA?",
+    "options": {
+      "A": "Entering your password and then answering a secret security question about your favorite color.",
+      "B": "Typing your username followed by your home address.",
+      "C": "Entering your password and then confirming the login with a code from an authenticator app on your phone.",
+      "D": "Entering two different passwords one after another."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. A password (something you know) paired with a code from an authenticator app on your personal phone (something you have) combines two distinct authentication factors. Option A is incorrect because both a password and a security question belong to the same category (something you know). Option B is incorrect because a username and home address are publicly discoverable identifiers rather than separate security factors. Option D is incorrect because two passwords are still only one factor category (something you know).",
+    "translations": {
+      "th": {
+        "question_text": "การยืนยันตัวตนหลายปัจจัย (MFA) ต้องใช้ปัจจัยอย่างน้อย 2 ประเภทที่ต่างกัน ได้แก่ สิ่งที่คุณรู้ (Knowledge) สิ่งที่คุณมี (Possession) หรือสิ่งที่คุณเป็น (Inherence) ข้อใดคือตัวอย่างของ MFA ที่แท้จริง?",
+        "options": {
+          "A": "กรอกรหัสผ่าน แล้วตอบคำถามความปลอดภัยเรื่องสีที่ชอบ",
+          "B": "พิมพ์ชื่อผู้ใช้ ตามด้วยที่อยู่บ้านของคุณ",
+          "C": "กรอกรหัสผ่าน แล้วใส่รหัสยืนยันจากแอป Authenticator บนมือถือของคุณ",
+          "D": "กรอกรหัสผ่านสองชุดที่ต่างกันต่อเนื่องกัน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. รหัสผ่านคือ 'สิ่งที่คุณรู้' ส่วนรหัสจากแอป Authenticator บนมือถือคือ 'สิ่งที่คุณมี' จึงเป็นการผสมผสานปัจจัย 2 ประเภทที่แตกต่างกันจริง ตัวเลือก A ไม่ถูกต้อง เพราะทั้งรหัสผ่านและคำถามความปลอดภัยต่างเป็น 'สิ่งที่คุณรู้' เหมือนกัน ตัวเลือก B ไม่ถูกต้อง เพราะชื่อผู้ใช้และที่อยู่บ้านเป็นข้อมูลระบุตัวตนทั่วไปที่ผู้อื่นอาจหาเจอได้ ไม่ใช่ปัจจัยยืนยันตัวตนสองประเภท ตัวเลือก D ไม่ถูกต้อง เพราะรหัสผ่านสองชุดก็ยังนับเป็นประเภท 'สิ่งที่คุณรู้' เพียงประเภทเดียว"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:008",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Turn On Multifactor Authentication",
+    "source_url": "https://www.cisa.gov/secure-our-world/turn-mfa",
+    "question_text": "When setting up MFA for your main email account, you can choose between receiving SMS text codes or using an authenticator app (or hardware security key). Why do security experts generally prefer an authenticator app or security key over SMS?",
+    "options": {
+      "A": "Authenticator apps automatically reset your password every hour.",
+      "B": "SMS messages cannot be received on modern smartphones.",
+      "C": "Security keys work without needing to protect your account with a login.",
+      "D": "SMS codes can be intercepted through SIM-swapping scams, whereas authenticator apps and security keys stay tied to your physical device."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. While SMS MFA is better than no MFA, attackers can hijack phone numbers through SIM-swapping scams; authenticator apps and hardware security keys generate codes or cryptographic proofs locally on your device, making them much harder to intercept remotely. Option A is incorrect because authenticator apps generate short-lived verification codes rather than changing your password. Option B is incorrect because modern smartphones readily receive SMS messages. Option C is incorrect because security keys are an authentication factor used during login, not a replacement for access control.",
+    "translations": {
+      "th": {
+        "question_text": "เมื่อตั้งค่า MFA สำหรับบัญชีอีเมลหลัก คุณสามารถเลือกระหว่างรับรหัสผ่านทาง SMS หรือใช้แอป Authenticator (หรือกุญแจความปลอดภัยฮาร์ดแวร์) ทำไมผู้เชี่ยวชาญจึงแนะนำแอป Authenticator หรือกุญแจความปลอดภัยมากกว่า SMS?",
+        "options": {
+          "A": "เพราะแอป Authenticator จะช่วยรีเซ็ตรหัสผ่านใหม่ให้คุณทุกชั่วโมงโดยอัตโนมัติ",
+          "B": "เพราะสมาร์ตโฟนรุ่นใหม่ไม่สามารถรับข้อความ SMS ได้แล้ว",
+          "C": "เพราะกุญแจความปลอดภัยทำให้ไม่ต้องล็อกอินเข้าบัญชีอีกต่อไป",
+          "D": "เพราะรหัส SMS อาจถูกดักขโมยได้จากการหลอกเปลี่ยนซิม (SIM Swapping) ขณะที่แอป Authenticator และกุญแจความปลอดภัยผูกอยู่กับอุปกรณ์จริงของคุณ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. แม้ว่ารหัส SMS จะดีกว่าไม่เปิด MFA เลย แต่คนร้ายสามารถยึดเบอร์โทรผ่านการหลอกเปลี่ยนซิม (SIM Swapping) ได้ ส่วนแอป Authenticator หรือกุญแจความปลอดภัยจะสร้างรหัสบนอุปกรณ์ของคุณโดยตรง จึงปลอดภัยจากการดักจับระยะไกลมากกว่า ตัวเลือก A ไม่ถูกต้อง เพราะแอป Authenticator สร้างรหัสยืนยันชั่วคราว ไม่ได้เปลี่ยนรหัสผ่านของคุณ ตัวเลือก B ไม่ถูกต้อง เพราะสมาร์ตโฟนยังคงรับ SMS ได้ตามปกติ ตัวเลือก C ไม่ถูกต้อง เพราะกุญแจความปลอดภัยใช้ร่วมกับการล็อกอินเพื่อยืนยันตัวตน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:009",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "You are studying in a school library and need to walk over to a bookshelf for two minutes, leaving your laptop on the table. What should you do before stepping away?",
+    "options": {
+      "A": "Lock the screen immediately and ensure your device requires a passcode or biometric unlock after a short idle period.",
+      "B": "Minimize your browser window so no one sees your tabs.",
+      "C": "Lower the screen brightness to zero while leaving the laptop unlocked.",
+      "D": "Ask a stranger at the next table to watch your unlocked laptop."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Locking your screen manually before stepping away (and enabling short automatic screen lock) stops anyone nearby from accessing your open accounts, files, or messages. Option B is incorrect because anyone can restore a minimized window in one click. Option C is incorrect because turning down brightness leaves the session fully unlocked and accessible. Option D is incorrect because trusting a stranger with an unlocked device exposes all your personal data and logged-in sessions.",
+    "translations": {
+      "th": {
+        "question_text": "คุณกำลังอ่านหนังสือในห้องสมุดโรงเรียนและต้องเดินไปหยิบหนังสือที่ชั้นสัก 2 นาที โดยวางโน้ตบุ๊กไว้ที่โต๊ะ คุณควรทำสิ่งใดก่อนลุกออกไป?",
+        "options": {
+          "A": "ล็อกหน้าจอทันที และตั้งค่าให้เครื่องล็อกอัตโนมัติพร้อมต้องใส่รหัสผ่านหรือสแกนชีวมิติเมื่อไม่ได้ใช้งาน",
+          "B": "ย่อหน้าต่างเบราว์เซอร์ลงเพื่อไม่ให้คนอื่นเห็นแท็บที่เปิดอยู่",
+          "C": "ลดความสว่างหน้าจอลงจนมืดสนิทโดยปล่อยเครื่องปลดล็อกไว้",
+          "D": "ฝากคนแปลกหน้าที่โต๊ะข้างๆ ช่วยดูโน้ตบุ๊กที่ยังเปิดหน้าจอค้างไว้ให้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การกดล็อกหน้าจอทันทีที่ลุกจากโต๊ะร่วมกับการตั้งล็อกอัตโนมัติจะช่วยป้องกันไม่ให้คนรอบข้างเข้ามาเปิดดูบัญชี อีเมล หรือไฟล์ส่วนตัวของคุณได้ ตัวเลือก B ไม่ถูกต้อง เพราะใครก็สามารถกดขยายหน้าต่างที่ย่อไว้ขึ้นมาดูได้ทันที ตัวเลือก C ไม่ถูกต้อง เพราะการลดความสว่างหน้าจอไม่ได้ล็อกเครื่อง คนอื่นยังกดใช้งานได้ ตัวเลือก D ไม่ถูกต้อง เพราะการฝากเครื่องที่ยังปลดล็อกไว้กับคนแปลกหน้าเสี่ยงต่อการถูกเข้าถึงข้อมูลส่วนตัว"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:010",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "Your smartphone notifies you that an official operating system security update is available. Why is installing updates promptly an essential cyber hygiene habit?",
+    "options": {
+      "A": "Updates permanently remove the need to use screen locks or passwords.",
+      "B": "Updates patch known security vulnerabilities that attackers actively exploit to break into devices.",
+      "C": "Updates prevent your mobile carrier from charging for data usage.",
+      "D": "Updates make your phone immune to social engineering phone calls."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Software and operating system updates fix discovered security flaws (vulnerabilities) before cybercriminals can exploit them to install malware or steal data. Option A is incorrect because updates do not replace strong passwords or device locks. Option C is incorrect because security updates do not affect mobile data billing. Option D is incorrect because software patches fix technical flaws in code, not human-targeted phone scams.",
+    "translations": {
+      "th": {
+        "question_text": "สมาร์ตโฟนของคุณแจ้งเตือนว่ามีการอัปเดตความปลอดภัยของระบบปฏิบัติการอย่างเป็นทางการ ทำไมการรีบติดตั้งอัปเดตจึงเป็นสุขอนามัยทางไซเบอร์ที่สำคัญมาก?",
+        "options": {
+          "A": "การอัปเดตทำให้ไม่จำเป็นต้องตั้งรหัสผ่านหรือล็อกหน้าจออีกต่อไป",
+          "B": "การอัปเดตช่วยอุดช่องโหว่ด้านความปลอดภัยที่ถูกค้นพบ เพื่อไม่ให้คนร้ายใช้เจาะเข้าเครื่องได้",
+          "C": "การอัปเดตช่วยให้เครือข่ายมือถือไม่คิดค่าอินเทอร์เน็ต",
+          "D": "การอัปเดตทำให้มือถือปลอดภัยจากสายโทรเข้าของแก๊งคอลเซ็นเตอร์ได้ร้อยเปอร์เซ็นต์"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การอัปเดตระบบปฏิบัติการและแอปพลิเคชันช่วยแก้ไขช่องโหว่ (Vulnerabilities) ที่ถูกค้นพบ เพื่อปิดโอกาสไม่ให้แฮกเกอร์ใช้เจาะเครื่องหรือติดตั้งมัลแวร์ ตัวเลือก A ไม่ถูกต้อง เพราะการอัปเดตไม่ได้ทดแทนการใช้รหัสผ่านและการล็อกหน้าจอ ตัวเลือก C ไม่ถูกต้อง เพราะการอัปเดตไม่เกี่ยวข้องกับการคิดค่าบริการเครือข่ายมือถือ ตัวเลือก D ไม่ถูกต้อง เพราะการอัปเดตซอฟต์แวร์อุดช่องโหว่ทางเทคนิค ไม่สามารถป้องกันการหลอกลวงทางโทรศัพท์ได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:011",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Cyber Essentials",
+    "source_url": "https://www.cisa.gov/resources-tools/resources/cyber-essentials",
+    "question_text": "A family shares one desktop computer at home for homework and web browsing. Following the principle of least privilege, how should user accounts on that computer be set up?",
+    "options": {
+      "A": "Everyone should log in using one shared Administrator account with no password.",
+      "B": "Give every family member Administrator rights so anyone can install software without a prompt.",
+      "C": "Give each family member a separate standard (non-administrator) account for daily use, and reserve the Administrator account only for trusted system changes.",
+      "D": "Disable all user accounts and let guests access every folder on the hard drive."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. The principle of least privilege gives users only the permissions they need for daily tasks; using separate standard accounts limits what accidental clicks or malware can change on the system, while keeping admin rights for deliberate maintenance. Option A is incorrect because a shared passwordless Administrator account provides neither privacy nor protection against system-wide malware. Option B is incorrect because granting everyone Administrator rights allows any accidental download to modify core system files. Option D is incorrect because leaving all folders open to guests removes basic access control.",
+    "translations": {
+      "th": {
+        "question_text": "ครอบครัวหนึ่งใช้คอมพิวเตอร์ตั้งโต๊ะเครื่องเดียวกันที่บ้านสำหรับทำการบ้านและท่องเว็บ ตามหลักสิทธิ์น้อยที่สุด (Principle of Least Privilege) ควรตั้งค่าบัญชีผู้ใช้บนเครื่องนี้อย่างไร?",
+        "options": {
+          "A": "ให้ทุกคนใช้บัญชีผู้ดูแลระบบ (Administrator) ร่วมกันอันเดียวโดยไม่ต้องตั้งรหัสผ่าน",
+          "B": "ให้สมาชิกทุกคนมีสิทธิ์ Administrator เพื่อจะได้ติดตั้งโปรแกรมเองได้โดยไม่ต้องมีหน้าต่างถามยืนยัน",
+          "C": "สร้างบัญชีผู้ใช้ทั่วไป (Standard User) แยกให้แต่ละคนสำหรับใช้งานประจำวัน และใช้บัญชี Administrator เฉพาะตอนตั้งค่าหรือติดตั้งโปรแกรมที่เชื่อถือได้เท่านั้น",
+          "D": "ปิดระบบบัญชีผู้ใช้ทั้งหมดเพื่อให้แขกที่มาบ้านเปิดดูทุกโฟลเดอร์บนเครื่องได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. หลักสิทธิ์น้อยที่สุด (Least Privilege) คือการให้สิทธิ์เท่าที่จำเป็นต่อการใช้งาน การใช้บัญชีผู้ใช้ทั่วไปแยกกันช่วยลดความเสียหายหากมีคนเผลอคลิกมัลแวร์หรือตั้งค่าผิดพลาด และเก็บสิทธิ์ผู้ดูแลระบบไว้ใช้เฉพาะเวลาจำเป็น ตัวเลือก A ไม่ถูกต้อง เพราะการใช้บัญชี Administrator ร่วมกันแบบไม่มีรหัสผ่านทำให้ไม่มีทั้งความเป็นส่วนตัวและการป้องกันระบบ ตัวเลือก B ไม่ถูกต้อง เพราะหากทุกคนมีสิทธิ์สูงสุด มัลแวร์ที่เผลอโหลดมาจะแก้ไขไฟล์ระบบทั้งหมดได้ทันที ตัวเลือก D ไม่ถูกต้อง เพราะการเปิดทุกโฟลเดอร์ให้ใครก็ได้เข้าถึงถือเป็นการละเลยการควบคุมสิทธิ์"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:012",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "You just finished checking your email and submitting an assignment on a shared computer in the school computer lab. What should you do before leaving the workstation?",
+    "options": {
+      "A": "Close the monitor power button without logging out of your websites.",
+      "B": "Click 'Remember my password' in the browser so you can log in faster next week.",
+      "C": "Leave your email tab open because the next student will probably close it.",
+      "D": "Decline browser password saving, sign out of all accounts, delete any temporary files you downloaded, and log out of the computer."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. On any shared or public computer, declining saved credentials, signing out of every website, removing downloaded files, and logging out of the workstation prevents the next user from accessing your accounts or personal documents. Option A is incorrect because turning off the monitor leaves your browser sessions active for the next person. Option B is incorrect because saving your password on a shared computer hands your account to future users. Option C is incorrect because leaving your email open allows anyone who sits down next to read or hijack your account.",
+    "translations": {
+      "th": {
+        "question_text": "คุณเพิ่งเช็กอีเมลและส่งการบ้านเสร็จบนคอมพิวเตอร์ส่วนกลางในห้องคอมพิวเตอร์ของโรงเรียน คุณควรทำอย่างไรก่อนลุกออกจากเครื่อง?",
+        "options": {
+          "A": "กดปุ่มปิดหน้าจอมอนิเตอร์โดยไม่ต้องออกจากระบบเว็บไซต์ต่างๆ",
+          "B": "กด 'จำรหัสผ่านของฉัน' (Remember my password) ในเบราว์เซอร์เพื่อให้สัปดาห์หน้าล็อกอินเร็วขึ้น",
+          "C": "เปิดหน้าอีเมลค้างไว้เพราะนักเรียนคนถัดไปคงช่วยกดปิดให้เอง",
+          "D": "ไม่บันทึกรหัสผ่านในเบราว์เซอร์ กดออกจากระบบ (Sign out) ทุกบัญชี ลบไฟล์ที่ดาวน์โหลดไว้ชั่วคราว และออกจากระบบคอมพิวเตอร์"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. เมื่อใช้คอมพิวเตอร์ส่วนกลางหรือสาธารณะ การไม่บันทึกรหัสผ่าน การกดออกจากระบบทุกบัญชี การลบไฟล์ที่โหลดไว้ และการ Log out ออกจากเครื่องจะช่วยป้องกันไม่ให้ผู้ใช้คนถัดไปเข้าถึงบัญชีและเอกสารส่วนตัวของคุณ ตัวเลือก A ไม่ถูกต้อง เพราะการปิดแค่หน้าจอมอนิเตอร์ไม่ได้ปิดเซสชันที่ล็อกอินค้างไว้ ตัวเลือก B ไม่ถูกต้อง เพราะการบันทึกรหัสผ่านไว้บนเครื่องส่วนกลางจะทำให้คนอื่นเข้ามาใช้บัญชีคุณได้ ตัวเลือก C ไม่ถูกต้อง เพราะการเปิดอีเมลทิ้งไว้เสี่ยงถูกคนถัดไปแอบอ่านหรือยึดบัญชี"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:013",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "Before typing your password or payment card number into an online store's website, what should you verify in the browser address bar?",
+    "options": {
+      "A": "That the web address uses `https://` to encrypt data in transit AND that the domain name is spelled correctly for the real store.",
+      "B": "Only that the website displays a green logo somewhere on the homepage.",
+      "C": "That the address begins with `http://` so the page loads without encryption overhead.",
+      "D": "That the website has a pop-up chat box promising a limited-time discount."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. HTTPS encrypts the connection between your browser and the website so eavesdroppers on the network cannot read your password or card details, and checking the exact domain spelling ensures you are not on a lookalike phishing site (which can also use HTTPS). Option B is incorrect because any fake site can display a green graphic or logo on its page. Option C is incorrect because plain `http://` sends passwords and card numbers unencrypted across the network. Option D is incorrect because discount pop-ups are frequently used by scam sites and prove nothing about legitimacy.",
+    "translations": {
+      "th": {
+        "question_text": "ก่อนพิมพ์รหัสผ่านหรือหมายเลขบัตรชำระเงินลงในเว็บไซต์ร้านค้าออนไลน์ คุณควรตรวจสอบสิ่งใดที่แถบที่อยู่ (Address Bar) ของเบราว์เซอร์?",
+        "options": {
+          "A": "ตรวจสอบว่าที่อยู่เว็บขึ้นต้นด้วย `https://` เพื่อเข้ารหัสข้อมูลระหว่างส่ง และชื่อโดเมนสะกดถูกต้องตรงกับร้านค้าจริง",
+          "B": "ดูแค่ว่าบนหน้าเว็บมีรูปโลโก้สีเขียวแสดงอยู่ตรงไหนก็ได้",
+          "C": "ตรวจสอบว่าที่อยู่เว็บขึ้นต้นด้วย `http://` เพื่อให้หน้าเว็บโหลดเร็วโดยไม่ต้องเข้ารหัส",
+          "D": "ดูว่ามีกล่องแชทเด้งขึ้นมาเสนอส่วนลดจำกัดเวลาหรือไม่"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. `https://` ช่วยเข้ารหัสข้อมูลระหว่างเบราว์เซอร์กับเว็บไซต์เพื่อไม่ให้ผู้ดักฟังบนเครือข่ายอ่านรหัสผ่านหรือเลขบัตรได้ และการตรวจตัวสะกดชื่อโดเมนให้เป๊ะช่วยป้องกันเว็บปลอมที่เลียนแบบชื่อ (ซึ่งอาจมี HTTPS ได้เช่นกัน) ตัวเลือก B ไม่ถูกต้อง เพราะเว็บปลอมก็สามารถใส่รูปโลโก้สีเขียวเองได้ ตัวเลือก C ไม่ถูกต้อง เพราะ `http://` ส่งข้อมูลแบบไม่เข้ารหัส ทำให้ถูกดักอ่านได้ง่าย ตัวเลือก D ไม่ถูกต้อง เพราะกล่องแชทเสนอส่วนลดไม่ได้ยืนยันความปลอดภัยของเว็บไซต์"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:014",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Overview",
+    "source_url": "https://www.cisa.gov/secure-our-world",
+    "question_text": "You are working on a semester-long school project stored on your laptop. Which backup habit best protects your work if your laptop is stolen, broken, or hit by ransomware?",
+    "options": {
+      "A": "Copy the project folder into a second folder on the same laptop hard drive.",
+      "B": "Regularly back up copies to both a separate cloud service and an external drive that is kept disconnected when not backing up.",
+      "C": "Wait until the night before submission to save the document for the first time.",
+      "D": "Keep your external backup drive plugged into the laptop 24 hours a day so ransomware can reach it too."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Keeping multiple backup copies in separate locations—such as cloud storage plus a disconnected (offline) external drive—ensures you can recover your work even if your laptop fails, is stolen, or is encrypted by ransomware. Option A is incorrect because a copy on the same hard drive is lost if the laptop breaks or is stolen. Option C is incorrect because waiting until the last night leaves months of work unprotected against sudden failure. Option D is incorrect because leaving an external backup drive permanently connected allows ransomware to encrypt the backup along with your laptop.",
+    "translations": {
+      "th": {
+        "question_text": "คุณกำลังทำโครงงานโรงเรียนตลอดภาคการศึกษาไว้ในโน้ตบุ๊ก วิธีสำรองข้อมูล (Backup) แบบใดที่ช่วยปกป้องงานของคุณได้ดีที่สุดหากโน้ตบุ๊กหาย พัง หรือติดแรนซัมแวร์?",
+        "options": {
+          "A": "คัดลอกโฟลเดอร์โครงงานไปวางไว้อีกโฟลเดอร์หนึ่งบนฮาร์ดดิสก์ของโน้ตบุ๊กเครื่องเดิม",
+          "B": "สำรองข้อมูลอย่างสม่ำเสมอไว้ทั้งบนบริการคลาวด์และฮาร์ดดิสก์ภายนอก โดยถอดฮาร์ดดิสก์ภายนอกออกเมื่อสำรองเสร็จ",
+          "C": "รอจนถึงคืนก่อนวันส่งงานค่อยกดบันทึกไฟล์เป็นครั้งแรก",
+          "D": "เสียบฮาร์ดดิสก์สำรองข้อมูลคาไว้กับโน้ตบุ๊กตลอด 24 ชั่วโมง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การเก็บสำเนาข้อมูลไว้หลายแหล่งแยกจากกัน เช่น บนคลาวด์และฮาร์ดดิสก์ภายนอกแบบออฟไลน์ (ถอดออกเมื่อไม่ได้ใช้) ช่วยให้กู้คืนงานได้แม้เครื่องพัง หาย หรือโดนแรนซัมแวร์เข้ารหัส ตัวเลือก A ไม่ถูกต้อง เพราะหากโน้ตบุ๊กหายหรือฮาร์ดดิสก์เสีย ไฟล์ทั้งสองโฟลเดอร์ก็จะหายไปพร้อมกัน ตัวเลือก C ไม่ถูกต้อง เพราะหากเกิดเหตุไม่คาดคิดระหว่างทำ งานทั้งหมดจะสูญหาย ตัวเลือก D ไม่ถูกต้อง เพราะการเสียบไดรฟ์สำรองคาไว้ตลอดเวลาทำให้แรนซัมแวร์สามารถล็อกไฟล์ในไดรฟ์สำรองไปด้วยได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:015",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "After you install a free calculator app on your phone, it immediately asks for permission to access your contacts, microphone, SMS messages, and precise GPS location. What is the safest response?",
+    "options": {
+      "A": "Grant all permissions because every mobile app needs full access to run.",
+      "B": "Grant contacts and SMS access but deny GPS so the calculator still opens.",
+      "C": "Deny the unnecessary permissions and uninstall the app, since a basic calculator does not need access to personal communications or location.",
+      "D": "Turn off your phone's screen lock so the app stops asking for permissions."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Applying least privilege and data minimization to mobile apps means denying permissions that make no sense for the app's function; an over-privileged calculator app is a strong red flag for spyware or data harvesting and should be removed. Option A is incorrect because legitimate apps only need permissions directly tied to their features. Option B is incorrect because contacts and SMS access are especially sensitive and completely unnecessary for a calculator. Option D is incorrect because disabling your screen lock weakens physical security and has nothing to do with app permissions.",
+    "translations": {
+      "th": {
+        "question_text": "หลังจากคุณติดตั้งแอปเครื่องคิดเลขฟรีบนมือถือ แอปกลับเด้งขอสิทธิ์เข้าถึงรายชื่อผู้ติดต่อ ไมโครโฟน ข้อความ SMS และตำแหน่ง GPS แบบละเอียดทันที วิธีรับมือที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "กดอนุญาตทั้งหมดเพราะแอปมือถือทุกตัวจำเป็นต้องใช้สิทธิ์เต็มรูปแบบจึงจะทำงานได้",
+          "B": "อนุญาตเฉพาะรายชื่อผู้ติดต่อและ SMS แต่ปฏิเสธ GPS เพื่อให้แอปเปิดใช้งานได้",
+          "C": "ปฏิเสธสิทธิ์ที่ไม่จำเป็นและถอนการติดตั้งแอปนั้นออก เพราะเครื่องคิดเลขทั่วไปไม่จำเป็นต้องเข้าถึงข้อมูลส่วนตัวหรือตำแหน่งของคุณ",
+          "D": "ปิดการล็อกหน้าจอมือถือเพื่อไม่ให้แอปเด้งถามขอสิทธิ์อีก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. ตามหลักการให้สิทธิ์เท่าที่จำเป็น แอปเครื่องคิดเลขไม่มีเหตุผลใดๆ ที่ต้องอ่านรายชื่อผู้ติดต่อ ข้อความ SMS หรือไมโครโฟน การขอสิทธิ์เกินจำเป็นเป็นสัญญาณเตือนของแอปแอบเก็บข้อมูลหรือสปายแวร์ จึงควรปฏิเสธและลบแอปทิ้ง ตัวเลือก A ไม่ถูกต้อง เพราะแอปที่ปลอดภัยจะขอเฉพาะสิทธิ์ที่เกี่ยวข้องกับการทำงานจริงเท่านั้น ตัวเลือก B ไม่ถูกต้อง เพราะรายชื่อและ SMS เป็นข้อมูลอ่อนไหวมากและไม่เกี่ยวกับการคิดเลข ตัวเลือก D ไม่ถูกต้อง เพราะการปิดล็อกหน้าจอทำให้เครื่องไม่ปลอดภัยและไม่ได้แก้ปัญหาสิทธิ์ของแอป"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:016",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber",
+    "question_text": "On a school learning portal, you prove your identity by entering your student ID, password, and MFA code, after which the system allows you to view your own grades but blocks you from editing the teacher's gradebook. Which pair of security concepts describes these two steps in order?",
+    "options": {
+      "A": "Encryption first, then backup.",
+      "B": "Availability first, then confidentiality.",
+      "C": "Authorization first, then authentication.",
+      "D": "Authentication first, then authorization."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Authentication verifies who you are (using your student ID, password, and MFA code), and authorization determines what actions and resources you are permitted to access (viewing your own grades without editing the teacher's gradebook). Option A is incorrect because encryption scrambles data and backups copy data; neither defines login identity vs permission checks. Option B is incorrect because availability and confidentiality are CIA triad goals rather than the two-step access control sequence. Option C is incorrect because the order is reversed—the system must authenticate your identity before authorizing permissions.",
+    "translations": {
+      "th": {
+        "question_text": "ในระบบการเรียนออนไลน์ของโรงเรียน คุณยืนยันตัวตนด้วยรหัสนักเรียน รหัสผ่าน และรหัส MFA จากนั้นระบบอนุญาตให้คุณดูเกรดของตนเองได้แต่ไม่อนุญาตให้แก้ไขสมุดคะแนนของอาจารย์ คู่แนวคิดความปลอดภัยใดที่อธิบายสองขั้นตอนนี้ตามลำดับ?",
+        "options": {
+          "A": "การเข้ารหัส (Encryption) ก่อน แล้วตามด้วยการสำรองข้อมูล (Backup)",
+          "B": "ความพร้อมใช้งาน (Availability) ก่อน แล้วตามด้วยการรักษาความลับ (Confidentiality)",
+          "C": "การกำหนดสิทธิ์ (Authorization) ก่อน แล้วตามด้วยการยืนยันตัวตน (Authentication)",
+          "D": "การยืนยันตัวตน (Authentication) ก่อน แล้วตามด้วยการกำหนดสิทธิ์ (Authorization)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การยืนยันตัวตน (Authentication) คือการพิสูจน์ว่าคุณเป็นใคร (ด้วยรหัสนักเรียน รหัสผ่าน และ MFA) จากนั้นจึงเข้าสู่ขั้นตอนการกำหนดสิทธิ์ (Authorization) เพื่อควบคุมว่าคุณมีสิทธิ์ทำอะไรได้บ้าง (ดูเกรดตัวเองได้แต่แก้คะแนนไม่ได้) ตัวเลือก A ไม่ถูกต้อง เพราะการเข้ารหัสและการสำรองข้อมูลไม่ได้อธิบายขั้นตอนการล็อกอินและตรวจสิทธิ์ ตัวเลือก B ไม่ถูกต้อง เพราะทั้งสองเป็นเป้าหมายใน CIA Triad ไม่ใช่ลำดับขั้นตอนการตรวจสอบสิทธิ์ ตัวเลือก C ไม่ถูกต้อง เพราะลำดับสลับกัน ระบบต้องรู้ก่อนว่าคุณเป็นใครจึงจะกำหนดสิทธิ์ให้ได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:017",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "You are sitting in a crowded coffee shop and need to unlock your banking app on your phone. What simple physical precaution protects you against shoulder surfing?",
+    "options": {
+      "A": "Angle your screen away from others, shield the keypad while entering your PIN, or use biometric unlock such as a fingerprint or face scan.",
+      "B": "Increase your screen brightness to maximum so you can type faster.",
+      "C": "Say your PIN out loud so you do not mistype it.",
+      "D": "Hold your phone up at eye level facing the seating area behind you."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Shoulder surfing is when someone nearby watches your screen or fingers to steal PINs or sensitive data; angling the screen away, shielding the keypad, or using biometric unlock directly prevents onlookers from seeing your PIN. Option B is incorrect because maximum brightness makes your screen even easier for people nearby to read. Option C is incorrect because speaking your PIN aloud lets anyone within earshot steal it. Option D is incorrect because facing your screen toward people behind you exposes your credentials directly.",
+    "translations": {
+      "th": {
+        "question_text": "คุณนั่งอยู่ในร้านกาแฟที่มีคนพลุกพล่านและต้องปลดล็อกแอปธนาคารบนมือถือ วิธีป้องกันทางกายภาพแบบง่ายข้อใดช่วยป้องกันการแอบมองหน้าจอ (Shoulder Surfing) ได้ดีที่สุด?",
+        "options": {
+          "A": "เอียงหน้าจอหลบสายตาคนรอบข้าง ใช้มือบังแป้นขณะกดรหัส PIN หรือใช้การปลดล็อกด้วยลายนิ้วมือหรือใบหน้าแทน",
+          "B": "ปรับความสว่างหน้าจอให้สูงสุดเพื่อให้พิมพ์รหัสได้เร็วขึ้น",
+          "C": "พูดรหัส PIN ออกมาเบาๆ เพื่อกันกดผิด",
+          "D": "ยกมือถือขึ้นระดับสายตาโดยหันหน้าจอไปทางที่นั่งด้านหลัง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Shoulder Surfing คือการที่คนรอบข้างแอบมองหน้าจอหรือนิ้วมือเพื่อขโมยรหัส PIN การเอียงหน้าจอหลบ ใช้มือบัง หรือสแกนนิ้ว/ใบหน้าช่วยป้องกันไม่ให้คนอื่นเห็นรหัสได้โดยตรง ตัวเลือก B ไม่ถูกต้อง เพราะความสว่างสูงสุดยิ่งทำให้คนรอบข้างมองเห็นหน้าจอชัดขึ้น ตัวเลือก C ไม่ถูกต้อง เพราะการพูดรหัสออกมาทำให้คนใกล้เคียงได้ยินและจำไปใช้ได้ ตัวเลือก D ไม่ถูกต้อง เพราะการหันหน้าจอไปหาคนด้านหลังเท่ากับเปิดเผยข้อมูลให้เห็นโดยตรง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:018",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Cyber Essentials",
+    "source_url": "https://www.cisa.gov/resources-tools/resources/cyber-essentials",
+    "question_text": "Why do cybersecurity guides recommend combining strong unique passwords, MFA, automatic software updates, and regular backups instead of relying on just one security tool?",
+    "options": {
+      "A": "Because using multiple tools is required by internet service providers to stay online.",
+      "B": "Because layered security (defense in depth) ensures that if one safeguard fails, another layer still helps protect your accounts and data.",
+      "C": "Because antivirus software only works on weekdays.",
+      "D": "Because backups automatically stop phishing emails from arriving."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Defense in depth uses multiple independent security layers so that no single failure—such as a leaked password or an accidental click—results in total compromise of your accounts or files. Option A is incorrect because internet service providers do not enforce personal security checklists as a condition for connectivity. Option C is incorrect because antivirus tools run continuously, not only on weekdays. Option D is incorrect because backups help you recover lost files after an incident rather than filtering incoming phishing emails.",
+    "translations": {
+      "th": {
+        "question_text": "ทำไมคู่มือความปลอดภัยไซเบอร์จึงแนะนำให้ใช้ทั้งรหัสผ่านที่แข็งแรงไม่ซ้ำกัน การเปิด MFA การอัปเดตซอฟต์แวร์อัตโนมัติ และการสำรองข้อมูลควบคู่กัน แทนที่จะพึ่งพาเครื่องมือป้องกันเพียงอย่างเดียว?",
+        "options": {
+          "A": "เพราะผู้ให้บริการอินเทอร์เน็ตบังคับให้ต้องใช้หลายเครื่องมือจึงจะต่อเน็ตได้",
+          "B": "เพราะการป้องกันหลายชั้น (Defense in Depth) ช่วยให้หากด่านใดด่านหนึ่งพลาด ยังมีด่านอื่นคอยปกป้องบัญชีและข้อมูลไว้ได้",
+          "C": "เพราะโปรแกรมแอนติไวรัสทำงานเฉพาะวันจันทร์ถึงวันศุกร์เท่านั้น",
+          "D": "เพราะการสำรองข้อมูลช่วยบล็อกอีเมลหลอกลวงไม่ให้ส่งเข้ามาในกล่องข้อความได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. แนวคิดการป้องกันหลายชั้น (Defense in Depth) ช่วยลดความเสี่ยงจากการพึ่งพาจุดเดียว เช่น หากรหัสผ่านรั่วไหลก็ยังมี MFA ช่วยกันไว้ หรือหากเครื่องติดแรนซัมแวร์ก็ยังมีข้อมูลสำรองไว้กู้คืน ตัวเลือก A ไม่ถูกต้อง เพราะผู้ให้บริการอินเทอร์เน็ตไม่ได้บังคับเงื่อนไขนี้ ตัวเลือก C ไม่ถูกต้อง เพราะโปรแกรมแอนติไวรัสทำงานตลอดเวลาทุกวัน ตัวเลือก D ไม่ถูกต้อง เพราะการสำรองข้อมูลใช้เพื่อกู้คืนไฟล์ ไม่ได้กรองอีเมลฟิชชิง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:019",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "How does turning on built-in full-device encryption on a laptop or smartphone protect your personal files?",
+    "options": {
+      "A": "It prevents the device from ever running out of storage space.",
+      "B": "It blocks pop-up advertisements in your web browser.",
+      "C": "It scrambles stored data so that even if someone steals the device or removes its storage drive, they cannot read your files without your unlock credentials.",
+      "D": "It automatically emails your files to your contacts if the battery dies."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Full-device encryption protects data at rest by scrambling everything on the storage drive so thieves cannot read your photos, notes, or saved documents without the passcode or recovery key. Option A is incorrect because encryption protects confidentiality rather than managing disk capacity. Option B is incorrect because blocking ads is handled by browser settings or extensions, not disk encryption. Option D is incorrect because device encryption does not send files over email.",
+    "translations": {
+      "th": {
+        "question_text": "การเปิดใช้งานการเข้ารหัสทั้งอุปกรณ์ (Full-Device Encryption) บนโน้ตบุ๊กหรือสมาร์ตโฟนช่วยปกป้องไฟล์ส่วนตัวของคุณอย่างไร?",
+        "options": {
+          "A": "ช่วยป้องกันไม่ให้พื้นที่เก็บข้อมูลในเครื่องเต็ม",
+          "B": "ช่วยบล็อกโฆษณาป๊อปอัปในเว็บเบราว์เซอร์",
+          "C": "ช่วยแปลงข้อมูลที่จัดเก็บให้กลายเป็นรหัสลับ แม้มีคนขโมยเครื่องหรือถอดฮาร์ดดิสก์ออกไปก็ไม่สามารถเปิดอ่านไฟล์ได้หากไม่มีรหัสปลดล็อก",
+          "D": "ช่วยส่งอีเมลไฟล์ทั้งหมดไปให้เพื่อนในรายชื่อผู้ติดต่ออัตโนมัติเมื่อแบตเตอรี่หมด"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การเข้ารหัสทั้งอุปกรณ์ (เช่น BitLocker, FileVault หรือระบบเข้ารหัสบนมือถือ) ช่วยปกป้องข้อมูลที่จัดเก็บอยู่ในเครื่อง (Data at Rest) ไม่ให้ผู้ที่ขโมยเครื่องหรือถอดไดรฟ์ไปสามารถอ่านไฟล์ได้โดยไม่มีรหัสผ่านหรือคีย์กู้คืน ตัวเลือก A ไม่ถูกต้อง เพราะการเข้ารหัสไม่ได้ช่วยเพิ่มหรือจัดการพื้นที่จัดเก็บ ตัวเลือก B ไม่ถูกต้อง เพราะการบล็อกโฆษณาเป็นหน้าที่ของเบราว์เซอร์หรือส่วนเสริม ไม่ใช่การเข้ารหัสดิสก์ ตัวเลือก D ไม่ถูกต้อง เพราะการเข้ารหัสอุปกรณ์ไม่ได้ส่งไฟล์ทางอีเมล"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain1:020",
+    "difficulty_level": "beginner",
+    "domain_id": "domain1",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "While browsing a free streaming website, a loud flashing pop-up fills your browser claiming 'WARNING: 5 VIRUSES DETECTED! Call Tech Support now or download this cleaner immediately!' What is the safest way to handle this?",
+    "options": {
+      "A": "Call the phone number on the pop-up so a technician can remotely clean your computer.",
+      "B": "Download and run the cleaner tool offered in the pop-up window.",
+      "C": "Enter your credit card details to purchase the emergency antivirus license shown on the page.",
+      "D": "Close the browser tab or exit the browser without clicking links inside the pop-up, then run a scan using your computer's legitimate built-in antivirus."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Loud, urgent browser warnings with phone numbers or instant download buttons are classic scareware scams; closing the tab or browser without interacting and checking with your built-in security tool keeps you safe. Option A is incorrect because calling fake tech-support numbers leads to scammers asking for remote access or payment. Option B is incorrect because downloading tools from fake virus pop-ups usually installs actual malware. Option C is incorrect because entering payment details on a scareware page hands your card information directly to scammers.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะเปิดดูเว็บไซต์สตรีมมิงฟรี มีหน้าต่างป๊อปอัปกระพริบพร้อมเสียงดังเด้งขึ้นมาในเบราว์เซอร์ว่า 'คำเตือน: พบไวรัส 5 ตัว! รีบโทรหาฝ่ายสนับสนุนหรือดาวน์โหลดโปรแกรมล้างไวรัสทันที!' วิธีรับมือที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "รีบโทรไปตามเบอร์ที่แสดงบนหน้าต่างป๊อปอัปเพื่อให้ช่างรีโมตเข้ามาล้างเครื่องให้",
+          "B": "ดาวน์โหลดและกดรันโปรแกรมล้างไวรัสที่หน้าต่างป๊อปอัปแนะนำทันที",
+          "C": "กรอกข้อมูลบัตรเครดิตเพื่อซื้อโปรแกรมแอนติไวรัสฉุกเฉินจากหน้าเว็บนั้น",
+          "D": "ปิดแท็บหรือปิดเบราว์เซอร์โดยไม่คลิกลิงก์ใดๆ ในป๊อปอัป แล้วค่อยใช้โปรแกรมแอนติไวรัสของแท้ที่ติดมากับเครื่องสแกนตรวจสอบแทน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. หน้าต่างแจ้งเตือนในเบราว์เซอร์ที่เร่งรัดให้โทรหาฝ่ายสนับสนุนหรือให้กดดาวน์โหลดทันทีคือกลโกงแบบ Scareware การปิดแท็บหรือเบราว์เซอร์โดยไม่คลิกอะไรข้างในแล้วตรวจสอบด้วยแอนติไวรัสของแท้ในเครื่องคือวิธีที่ปลอดภัยที่สุด ตัวเลือก A ไม่ถูกต้อง เพราะเบอร์โทรบนป๊อปอัปเป็นเบอร์ของมิจฉาชีพที่หลอกขอควบคุมเครื่องระยะไกลหรือหลอกเก็บเงิน ตัวเลือก B ไม่ถูกต้อง เพราะไฟล์ที่ให้ดาวน์โหลดจากป๊อปอัปปลอมมักเป็นมัลแวร์จริง ตัวเลือก C ไม่ถูกต้อง เพราะการกรอกข้อมูลบัตรในหน้าหลอกลวงจะทำให้ถูกขโมยเงินทันที"
+      }
+    }
+  }
+]

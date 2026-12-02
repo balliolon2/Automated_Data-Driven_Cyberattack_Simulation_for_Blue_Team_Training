@@ -1,0 +1,1322 @@
+[
+  {
+    "source_question_key": "beginner:domain4:001",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Turn On Multifactor Authentication",
+    "source_url": "https://www.cisa.gov/secure-our-world/turn-mfa",
+    "question_text": "You receive a security alert email from your email provider stating that someone signed in to your account from another country while you are at home. What should you do first?",
+    "options": {
+      "A": "Go directly to the official email website, review recent login activity, sign out of unknown sessions, change your password, and turn on MFA.",
+      "B": "Ignore the alert because you are still able to read your inbox normally.",
+      "C": "Reply to the alert email with your current password so support can verify your identity.",
+      "D": "Turn off security notifications so you are not bothered by travel warnings."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Signing in directly through the official site to revoke unknown sessions, change your password, and enable MFA stops unauthorized access safely. Option B is incorrect because an attacker can read or abuse your account even while you remain logged in. Option C is incorrect because legitimate providers never ask you to email your password. Option D is incorrect because disabling alerts hides future intrusion warnings.",
+    "translations": {
+      "th": {
+        "question_text": "คุณได้รับอีเมลแจ้งเตือนความปลอดภัยจากผู้ให้บริการอีเมลว่ามีคนเข้าสู่ระบบบัญชีของคุณจากต่างประเทศ ทั้งที่คุณอยู่ที่บ้าน คุณควรทำอย่างไรเป็นอันดับแรก?",
+        "options": {
+          "A": "เข้าเว็บไซต์ทางการของอีเมลโดยตรง ตรวจสอบประวัติการเข้าสู่ระบบ ออกจากระบบในเครื่องที่ไม่รู้จัก เปลี่ยนรหัสผ่าน และเปิดใช้การยืนยันตัวตนสองชั้น (MFA)",
+          "B": "ไม่ต้องสนใจการแจ้งเตือน เพราะคุณยังเปิดอ่านกล่องข้อความได้ตามปกติ",
+          "C": "ตอบกลับอีเมลแจ้งเตือนพร้อมแจ้งรหัสผ่านปัจจุบันเพื่อให้เจ้าหน้าที่ช่วยยืนยันตัวตน",
+          "D": "ปิดการแจ้งเตือนความปลอดภัยเพื่อไม่ให้มีข้อความเตือนรบกวนอีก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การเข้าผ่านเว็บไซต์ทางการโดยตรงเพื่อเตะเซสชันที่ไม่รู้จัก เปลี่ยนรหัสผ่าน และเปิด MFA ช่วยหยุดผู้ไม่หวังดีได้อย่างปลอดภัย ตัวเลือก B ไม่ถูกต้อง เพราะคนร้ายสามารถแอบใช้งานบัญชีได้แม้คุณยังเข้าใช้งานได้ปกติ ตัวเลือก C ไม่ถูกต้อง เพราะผู้ให้บริการจริงจะไม่ขอรหัสผ่านทางอีเมล ตัวเลือก D ไม่ถูกต้อง เพราะการปิดแจ้งเตือนจะทำให้คุณไม่รู้ตัวเมื่อบัญชีถูกบุกรุกอีก"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:002",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Turn On Multifactor Authentication",
+    "source_url": "https://www.cisa.gov/secure-our-world/turn-mfa",
+    "question_text": "Late at night, your phone receives five login approval push notifications in a row for your gaming account even though you are not trying to sign in. What is the safest response?",
+    "options": {
+      "A": "Tap Approve once so the notifications stop appearing on your screen.",
+      "B": "Deny every request, immediately change your gaming account password, and check recent sign-in activity.",
+      "C": "Uninstall your authenticator app so the prompts stop popping up.",
+      "D": "Put your phone on silent and keep using the same password tomorrow."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Repeated unexpected prompts indicate someone has your password and is trying MFA fatigue; denying them, changing your password, and checking login activity protects the account. Option A is incorrect because approving even one prompt lets the attacker in. Option C is incorrect because removing MFA weakens your account without stopping the attacker who knows your password. Option D is incorrect because leaving a compromised password unchanged leaves your account exposed.",
+    "translations": {
+      "th": {
+        "question_text": "ช่วงดึก มือถือของคุณได้รับการแจ้งเตือนให้กดอนุมัติการเข้าสู่ระบบบัญชีเกมติดกัน 5 ครั้ง ทั้งที่คุณไม่ได้กำลังล็อกอิน วิธีรับมือที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "กดอนุมัติไปหนึ่งครั้งเพื่อให้การแจ้งเตือนหยุดเด้งบนหน้าจอ",
+          "B": "กดปฏิเสธทุกคำขอ รีบเปลี่ยนรหัสผ่านบัญชีเกมทันที และตรวจสอบประวัติการเข้าสู่ระบบล่าสุด",
+          "C": "ถอนการติดตั้งแอปยืนยันตัวตน (Authenticator) เพื่อไม่ให้มีแจ้งเตือนเด้งขึ้นมาอีก",
+          "D": "เปิดโหมดเงียบแล้วใช้รหัสผ่านเดิมต่อไปในวันพรุ่งนี้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การส่งคำขออนุมัติซ้ำๆ แสดงว่ามีคนรู้รหัสผ่านของคุณแล้วและพยายามหลอกให้เผลอกดรับ (MFA Fatigue) การกดปฏิเสธ เปลี่ยนรหัสผ่าน และเช็กประวัติล็อกอินจะช่วยป้องกันบัญชีได้ ตัวเลือก A ไม่ถูกต้อง เพราะการกดอนุมัติเพียงครั้งเดียวจะเปิดทางให้คนร้ายเข้าบัญชีทันที ตัวเลือก C ไม่ถูกต้อง เพราะการลบแอป MFA ไม่ได้แก้ปัญหารหัสผ่านรั่วไหล ตัวเลือก D ไม่ถูกต้อง เพราะการปล่อยรหัสผ่านเดิมไว้ทำให้บัญชียังเสี่ยงอยู่"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:003",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+    "source_url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "question_text": "You receive an email at school claiming your student account will be deleted in one hour unless you click a link to confirm your login details. The sender address looks misspelled. What should you do?",
+    "options": {
+      "A": "Click the link to see if the school logo appears on the page.",
+      "B": "Forward the email to all classmates so they can test the link.",
+      "C": "Do not click the link; use your email client's Report Phishing option or notify school IT, then delete the message.",
+      "D": "Reply to ask whether the deadline can be extended until tomorrow."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Urgent threats paired with a misspelled sender address are classic phishing signs; reporting the email helps school IT block it for others before you delete it. Option A is incorrect because attackers easily copy official logos and clicking risks malware or credential theft. Option B is incorrect because forwarding phishing links puts classmates at risk. Option D is incorrect because replying confirms your address is active.",
+    "translations": {
+      "th": {
+        "question_text": "คุณได้รับอีเมลที่โรงเรียนอ้างว่าบัญชีนักเรียนจะถูกลบภายใน 1 ชั่วโมงหากไม่คลิกลิงก์เพื่อยืนยันข้อมูลล็อกอิน และชื่ออีเมลผู้ส่งสะกดผิดแปลกๆ คุณควรทำอย่างไร?",
+        "options": {
+          "A": "คลิกลิงก์เข้าไปดูว่าหน้าเว็บมีโลโก้โรงเรียนจริงหรือไม่",
+          "B": "ส่งต่ออีเมลนี้ให้เพื่อนร่วมห้องทุกคนช่วยกันลองกดลิงก์",
+          "C": "ไม่คลิกลิงก์ ใช้ปุ่มรายงานฟิชชิง (Report Phishing) หรือแจ้งฝ่ายไอทีของโรงเรียน แล้วลบอีเมลทิ้ง",
+          "D": "ตอบกลับอีเมลเพื่อขอเลื่อนกำหนดเวลาออกไปเป็นพรุ่งนี้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การขู่ให้รีบทำพร้อมชื่อผู้ส่งที่สะกดผิดเป็นสัญญาณของอีเมลฟิชชิง (Phishing) การรายงานให้ฝ่ายไอทีทราบจะช่วยป้องกันคนอื่นด้วยก่อนลบทิ้ง ตัวเลือก A ไม่ถูกต้อง เพราะคนร้ายสามารถปลอมโลโก้โรงเรียนได้ง่ายและการคลิกลิงก์มีความเสี่ยง ตัวเลือก B ไม่ถูกต้อง เพราะการส่งต่อลิงก์อันตรายอาจทำให้เพื่อนเผลอถูกหลอก ตัวเลือก D ไม่ถูกต้อง เพราะการตอบกลับเป็นการยืนยันว่าอีเมลนี้มีคนใช้งานจริง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:004",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+    "source_url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "question_text": "A friend realizes they accidentally entered their email password on a fake prize website five minutes ago. What should they do immediately?",
+    "options": {
+      "A": "Clear their browser history and hope the website forgets the password.",
+      "B": "Wait a week to see if any strange emails appear before taking action.",
+      "C": "Delete the fake website's bookmark and restart the computer.",
+      "D": "Change the email password right away (plus any other accounts using the same password), enable MFA, and check account activity."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Attackers often use stolen passwords within minutes; immediately changing the exposed password everywhere it was used, turning on MFA, and checking account activity limits the damage. Option A is incorrect because clearing browser history does not erase data already sent to the attacker. Option B is incorrect because delaying gives attackers time to lock you out. Option C is incorrect because restarting does not revoke a stolen password.",
+    "translations": {
+      "th": {
+        "question_text": "เพื่อนของคุณเพิ่งรู้ตัวว่าเผลอกรอกรหัสผ่านอีเมลลงในเว็บแจกรางวัลปลอมเมื่อ 5 นาทีก่อน เพื่อนของคุณควรทำอะไรทันที?",
+        "options": {
+          "A": "ลบประวัติการเข้าเว็บในเบราว์เซอร์แล้วหวังว่าเว็บนั้นจะลืมรหัสผ่านไปเอง",
+          "B": "รอดูอาการหนึ่งสัปดาห์ว่ามีอีเมลแปลกๆ เข้ามาหรือไม่ค่อยจัดการ",
+          "C": "ลบบุ๊กมาร์กเว็บปลอมออกแล้วรีสตาร์ตคอมพิวเตอร์",
+          "D": "รีบเปลี่ยนรหัสผ่านอีเมลทันที (รวมถึงบัญชีอื่นที่ใช้รหัสผ่านเดียวกัน) เปิดใช้ MFA และตรวจสอบประวัติการใช้งานบัญชี"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. คนร้ายมักนำรหัสผ่านที่ขโมยไปใช้ภายในไม่กี่นาที การรีบเปลี่ยนรหัสผ่านทุกบัญชีที่ใช้ซ้ำ เปิด MFA และตรวจประวัติการใช้งานจะช่วยลดความเสียหายได้ทัน ตัวเลือก A ไม่ถูกต้อง เพราะการลบประวัติเบราว์เซอร์ไม่ได้ลบข้อมูลที่ถูกส่งไปให้คนร้ายแล้ว ตัวเลือก B ไม่ถูกต้อง เพราะการรอดูจะเปิดโอกาสให้คนร้ายยึดบัญชีได้ ตัวเลือก C ไม่ถูกต้อง เพราะการรีสตาร์ตเครื่องไม่ได้เปลี่ยนรหัสผ่านที่รั่วไหล"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:005",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA #StopRansomware Guide",
+    "source_url": "https://www.cisa.gov/stopransomware",
+    "question_text": "While working on your home computer, all your photos suddenly turn into unreadable files and a message demands payment to unlock them. What is the most important first action?",
+    "options": {
+      "A": "Disconnect the computer from Wi-Fi and unplug any network cables or external drives immediately, and do not pay the ransom.",
+      "B": "Pay the requested amount right away to get the decryption key quickly.",
+      "C": "Connect your family's shared backup hard drive to copy whatever files are left.",
+      "D": "Leave the computer connected to home Wi-Fi while emailing the attackers to negotiate."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Disconnecting the infected computer immediately prevents ransomware from spreading to other home devices or encrypting connected drives, and paying is discouraged because recovery is never guaranteed. Option B is incorrect because paying funds cybercrime and often fails to restore files. Option C is incorrect because connecting a backup drive exposes the backup to encryption. Option D is incorrect because staying online lets the malware spread across the home network.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะใช้งานคอมพิวเตอร์ที่บ้าน รูปภาพทั้งหมดของคุณกลายเป็นไฟล์ที่เปิดไม่ได้และมีข้อความเรียกเงินค่าไถ่เพื่อปลดล็อก สิ่งแรกที่สำคัญที่สุดที่ควรทำคือข้อใด?",
+        "options": {
+          "A": "ตัดการเชื่อมต่อ Wi-Fi ถอดสายแลนและไดรฟ์สำรองข้อมูลออกทันที และไม่จ่ายเงินค่าไถ่",
+          "B": "รีบโอนเงินตามที่เรียกร้องเพื่อจะได้รหัสปลดล็อกไฟล์เร็วๆ",
+          "C": "เสียบฮาร์ดดิสก์สำรองข้อมูลของครอบครัวเข้าไปเพื่อก๊อปปี้ไฟล์ที่ยังเหลืออยู่",
+          "D": "ปล่อยเครื่องต่อ Wi-Fi บ้านไว้แล้วส่งอีเมลต่อรองราคากับคนร้าย"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การตัดการเชื่อมต่อเครือข่ายและไดรฟ์ทันทีจะช่วยหยุดไม่ให้แรนซัมแวร์ (Ransomware) ลามไปเครื่องอื่นหรือเข้ารหัสไฟล์สำรอง และไม่ควรจ่ายค่าไถ่เพราะไม่รับประกันว่าจะได้ไฟล์คืน ตัวเลือก B ไม่ถูกต้อง เพราะการจ่ายเงินไม่รับประกันว่าจะปลดล็อกได้และเป็นการสนับสนุนอาชญากร ตัวเลือก C ไม่ถูกต้อง เพราะการเสียบไดรฟ์สำรองเข้าเครื่องที่ติดเชื้อจะทำให้ไฟล์สำรองถูกเข้ารหัสไปด้วย ตัวเลือก D ไม่ถูกต้อง เพราะการต่อ Wi-Fi ทิ้งไว้เสี่ยงให้มัลแวร์แพร่กระจายไปอุปกรณ์อื่นในบ้าน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:006",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA #StopRansomware Guide",
+    "source_url": "https://www.cisa.gov/stopransomware",
+    "question_text": "Your laptop was infected with ransomware, and you have a clean offline backup of your school essays on an external drive. What is the safest order of steps to recover your files?",
+    "options": {
+      "A": "Plug the backup drive in immediately and copy the essays over the encrypted files.",
+      "B": "Wipe and reinstall a clean operating system first, update it, and only then restore your essays from the clean offline backup.",
+      "C": "Rename the encrypted files back to .docx so they open normally again.",
+      "D": "Delete the ransom note text file and plug in the backup drive right away."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Wiping and reinstalling the OS removes the ransomware completely so that when you restore files from the clean offline backup, they are not immediately re-encrypted. Option A is incorrect because active ransomware will encrypt your backup drive as soon as it is plugged in. Option C is incorrect because renaming extensions does not decrypt encrypted files. Option D is incorrect because deleting the ransom note does not remove the underlying malware.",
+    "translations": {
+      "th": {
+        "question_text": "โน้ตบุ๊กของคุณติดแรนซัมแวร์ (Ransomware) แต่คุณมีไฟล์งานโรงเรียนสำรองไว้อย่างปลอดภัยในฮาร์ดดิสก์ภายนอก ลำดับขั้นตอนการกู้คืนที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "เสียบฮาร์ดดิสก์สำรองเข้าไปทันทีแล้วก๊อปปี้ไฟล์งานทับไฟล์ที่ถูกเข้ารหัส",
+          "B": "ล้างเครื่องและติดตั้งระบบปฏิบัติการใหม่ให้สะอาดพร้อมอัปเดตก่อน จากนั้นจึงค่อยกู้คืนไฟล์งานจากไดรฟ์สำรอง",
+          "C": "เปลี่ยนนามสกุลไฟล์ที่ถูกเข้ารหัสกลับมาเป็น .docx เพื่อให้เปิดอ่านได้เหมือนเดิม",
+          "D": "ลบไฟล์ข้อความเรียกค่าไถ่ออกแล้วเสียบไดรฟ์สำรองใช้งานต่อทันที"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การล้างเครื่องและลงระบบปฏิบัติการใหม่ช่วยกำจัดแรนซัมแวร์ออกให้หมดก่อน เพื่อให้ไฟล์ที่กู้คืนมาจากไดรฟ์สำรองไม่ถูกเข้ารหัสซ้ำ ตัวเลือก A ไม่ถูกต้อง เพราะแรนซัมแวร์ที่ยังทำงานอยู่จะเข้ารหัสไฟล์ในไดรฟ์สำรองทันทีที่เสียบ ตัวเลือก C ไม่ถูกต้อง เพราะการเปลี่ยนนามสกุลไฟล์ไม่ได้ช่วยถอดรหัสไฟล์ ตัวเลือก D ไม่ถูกต้อง เพราะการลบข้อความเรียกค่าไถ่ไม่ได้ลบตัวมัลแวร์ออกจากเครื่อง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:007",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "question_text": "Your laptop's operating system displays an official notification that an important security update is ready to install. What should you do?",
+    "options": {
+      "A": "Postpone the update indefinitely so your computer never has to restart.",
+      "B": "Turn off the update service permanently to save battery life.",
+      "C": "Save your work and install the update promptly, and keep automatic updates turned on.",
+      "D": "Search for a third-party website to download an unofficial version of the update."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Installing official security updates promptly—and enabling automatic updates—closes vulnerabilities that attackers actively exploit. Option A is incorrect because delaying patches leaves known security holes open. Option B is incorrect because disabling updates permanently leaves the device vulnerable. Option D is incorrect because unofficial update downloads often contain malware.",
+    "translations": {
+      "th": {
+        "question_text": "ระบบปฏิบัติการในโน้ตบุ๊กของคุณแสดงการแจ้งเตือนทางการว่ามีอัปเดตความปลอดภัยสำคัญพร้อมให้ติดตั้ง คุณควรทำอย่างไร?",
+        "options": {
+          "A": "กดเลื่อนการอัปเดตออกไปเรื่อยๆ เพื่อไม่ให้เครื่องต้องรีสตาร์ต",
+          "B": "ปิดระบบอัปเดตถาวรเพื่อช่วยประหยัดแบตเตอรี่",
+          "C": "บันทึกงานที่ทำอยู่แล้วรีบติดตั้งอัปเดต พร้อมเปิดการอัปเดตอัตโนมัติไว้เสมอ",
+          "D": "ค้นหาเว็บไซต์ภายนอกเพื่อดาวน์โหลดไฟล์อัปเดตแบบไม่เป็นทางการมาลงแทน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การรีบติดตั้งอัปเดตความปลอดภัยทางการและเปิดอัปเดตอัตโนมัติช่วยอุดช่องโหว่ที่คนร้ายมักใช้โจมตีได้ทันเวลา ตัวเลือก A ไม่ถูกต้อง เพราะการเลื่อนอัปเดตจะปล่อยให้ช่องโหว่ยังเปิดอยู่ ตัวเลือก B ไม่ถูกต้อง เพราะการปิดอัปเดตถาวรทำให้เครื่องเสี่ยงต่อภัยคุกคามในอนาคต ตัวเลือก D ไม่ถูกต้อง เพราะไฟล์อัปเดตจากแหล่งไม่เป็นทางการมักแฝงมัลแวร์"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:008",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "question_text": "Your web browser shows a built-in banner in the top corner warning that your browser is out of date. What is the safest way to handle this?",
+    "options": {
+      "A": "Ignore the banner because browsers do not need security updates.",
+      "B": "Click a pop-up ad on a random streaming site that offers a faster browser update.",
+      "C": "Switch to incognito mode so outdated browser bugs cannot affect you.",
+      "D": "Use the browser's built-in update menu to install the latest official version and restart the browser."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Updating through the browser's built-in official updater ensures you receive genuine security patches that protect you while browsing websites. Option A is incorrect because web browsers are a frequent target for web-based attacks. Option B is incorrect because pop-up ads offering browser updates are a common malware trap. Option C is incorrect because incognito mode does not patch software vulnerabilities.",
+    "translations": {
+      "th": {
+        "question_text": "เว็บเบราว์เซอร์ของคุณแสดงแถบเตือนมุมบนว่าเบราว์เซอร์ล้าสมัยแล้ว วิธีจัดการที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "ไม่ต้องสนใจแถบเตือน เพราะเว็บเบราว์เซอร์ไม่จำเป็นต้องอัปเดตความปลอดภัย",
+          "B": "คลิกโฆษณาป๊อปอัปบนเว็บดูหนังที่เสนอให้อัปเดตเบราว์เซอร์เวอร์ชันเร็วกว่า",
+          "C": "เปลี่ยนไปใช้โหมดไม่ระบุตัวตน (Incognito) เพื่อไม่ให้ช่องโหว่ของเบราว์เซอร์มีผล",
+          "D": "ใช้เมนูอัปเดตในตัวของเบราว์เซอร์เพื่อติดตั้งเวอร์ชันทางการล่าสุดแล้วเปิดเบราว์เซอร์ใหม่"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การอัปเดตผ่านเมนูในตัวของเบราว์เซอร์โดยตรงจะช่วยให้ได้แพตช์ความปลอดภัยของแท้และป้องกันการโจมตีผ่านหน้าเว็บ ตัวเลือก A ไม่ถูกต้อง เพราะเบราว์เซอร์เป็นเป้าหมายยอดนิยมของการโจมตี ตัวเลือก B ไม่ถูกต้อง เพราะป๊อปอัปชวนอัปเดตบนเว็บทั่วไปมักเป็นกับดักมัลแวร์ ตัวเลือก C ไม่ถูกต้อง เพราะโหมดไม่ระบุตัวตนไม่ได้ช่วยอุดช่องโหว่ของโปรแกรม"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:009",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "While checking the 'Your Devices' page in your cloud storage account settings, you notice an unfamiliar laptop signed in two days ago. What should you do?",
+    "options": {
+      "A": "Remotely sign out that unknown device, change your account password, and verify MFA is enabled.",
+      "B": "Leave the device signed in just in case it belongs to a friend.",
+      "C": "Delete all your cloud files and abandon the account without changing the password.",
+      "D": "Only rename the unknown device in your settings list."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Revoking the unfamiliar device's session immediately cuts off unauthorized access, and changing your password with MFA prevents the intruder from signing back in. Option B is incorrect because leaving an unknown device connected allows ongoing access to your files. Option C is incorrect because deleting your own files does not secure the account and causes unnecessary data loss. Option D is incorrect because renaming a device does not sign it out.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะเปิดดูหน้า 'อุปกรณ์ของคุณ' ในการตั้งค่าบัญชีคลาวด์ คุณพบว่ามีโน้ตบุ๊กที่ไม่รู้จักเข้าสู่ระบบอยู่เมื่อสองวันก่อน คุณควรทำอย่างไร?",
+        "options": {
+          "A": "สั่งออกจากระบบอุปกรณ์ที่ไม่รู้จักนั้นจากระยะไกล เปลี่ยนรหัสผ่านบัญชี และตรวจสอบว่าเปิด MFA แล้ว",
+          "B": "ปล่อยให้อุปกรณ์นั้นล็อกอินค้างไว้เผื่อจะเป็นเครื่องของเพื่อน",
+          "C": "ลบไฟล์ทั้งหมดบนคลาวด์แล้วเลิกใช้บัญชีโดยไม่เปลี่ยนรหัสผ่าน",
+          "D": "แค่เปลี่ยนชื่ออุปกรณ์ที่ไม่รู้จักในรายการตั้งค่า"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การสั่งออกจากระบบอุปกรณ์แปลกปลอมจะตัดสิทธิ์การเข้าถึงทันที และการเปลี่ยนรหัสผ่านพร้อมเปิด MFA จะกันไม่ให้กลับเข้ามาได้อีก ตัวเลือก B ไม่ถูกต้อง เพราะการปล่อยไว้ทำให้คนอื่นเข้าถึงไฟล์ส่วนตัวของคุณได้ต่อเนื่อง ตัวเลือก C ไม่ถูกต้อง เพราะทำให้สูญเสียข้อมูลโดยไม่จำเป็นและไม่ได้ปิดช่องโหว่บัญชี ตัวเลือก D ไม่ถูกต้อง เพราะการเปลี่ยนชื่อไม่ได้เตะอุปกรณ์นั้นออกจากระบบ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:010",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "You review the list of third-party apps connected to your main email account and spot an old trivia app that still has permission to read your emails. What should you do?",
+    "options": {
+      "A": "Keep the permission active because you might play the trivia game again next year.",
+      "B": "Revoke the app's access immediately in your account security settings.",
+      "C": "Change your email display name so the trivia app cannot recognize you.",
+      "D": "Uninstall the app from your phone without removing its cloud account permission."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Revoking unnecessary third-party app permissions removes ongoing access to your private emails and reduces your exposure if that app is ever compromised. Option A is incorrect because unused apps with broad access create unnecessary risk. Option C is incorrect because changing your display name does not revoke an active OAuth token. Option D is incorrect because uninstalling an app from a phone does not automatically revoke its cloud access permissions.",
+    "translations": {
+      "th": {
+        "question_text": "คุณตรวจสอบรายชื่อแอปภายนอกที่เชื่อมต่อกับบัญชีอีเมลหลัก แล้วพบแอปเกมตอบคำถามเก่าที่ยังมีสิทธิ์อ่านอีเมลของคุณอยู่ คุณควรทำอย่างไร?",
+        "options": {
+          "A": "เปิดสิทธิ์ทิ้งไว้เผื่อปีหน้าอยากกลับไปเล่นเกมตอบคำถามนี้อีก",
+          "B": "เพิกถอนสิทธิ์การเข้าถึงของแอปนั้นทันทีในการตั้งค่าความปลอดภัยของบัญชี",
+          "C": "เปลี่ยนชื่อที่แสดงในอีเมลเพื่อให้แอปเกมจำบัญชีของคุณไม่ได้",
+          "D": "ลบแอปออกจากมือถืออย่างเดียวโดยไม่ต้องถอนสิทธิ์ในหน้าตั้งค่าบัญชี"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การเพิกถอนสิทธิ์แอปภายนอกที่ไม่ได้ใช้งานช่วยตัดการเข้าถึงอีเมลส่วนตัวและลดความเสี่ยงหากแอปนั้นถูกแฮ็ก ตัวเลือก A ไม่ถูกต้อง เพราะการให้สิทธิ์ค้างไว้กับแอปที่ไม่ได้ใช้สร้างความเสี่ยงโดยไม่จำเป็น ตัวเลือก C ไม่ถูกต้อง เพราะการเปลี่ยนชื่อไม่ได้ตัดสิทธิ์การเชื่อมต่อของแอป ตัวเลือก D ไม่ถูกต้อง เพราะการลบแอปจากมือถือไม่ได้ยกเลิกสิทธิ์การเข้าถึงบัญชีบนคลาวด์โดยอัตโนมัติ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:011",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "Your home desktop suddenly runs very slowly, shows constant pop-up ads even when no browser is open, and its fan runs loudly nonstop. What is the best first troubleshooting step for security?",
+    "options": {
+      "A": "Turn down the screen brightness so the pop-ups are less distracting.",
+      "B": "Download a random 'PC speed booster' from a banner ad.",
+      "C": "Disconnect from the internet and run a full scan using your trusted, updated antivirus software.",
+      "D": "Turn off your antivirus so the computer has more memory to run faster."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Sudden slowdowns and pop-ups outside the browser are common malware symptoms; disconnecting from the internet contains potential data theft while a full antivirus scan detects and removes threats. Option A is incorrect because dimming the screen ignores the underlying infection. Option B is incorrect because banner-ad boosters are frequently malware themselves. Option D is incorrect because disabling antivirus removes your protection during an active infection.",
+    "translations": {
+      "th": {
+        "question_text": "คอมพิวเตอร์ที่บ้านอยู่ๆ ก็ช้าลงมาก มีป๊อปอัปโฆษณาเด้งตลอดเวลาแม้ไม่ได้เปิดเบราว์เซอร์ และพัดลมเครื่องดังตลอด วิธีตรวจสอบเบื้องต้นเพื่อความปลอดภัยที่ดีที่สุดคือข้อใด?",
+        "options": {
+          "A": "ลดความสว่างหน้าจอลงเพื่อไม่ให้ป๊อปอัปกวนสายตา",
+          "B": "ดาวน์โหลดโปรแกรมเร่งความเร็วคอมพิวเตอร์จากป้ายโฆษณาทั่วไป",
+          "C": "ตัดการเชื่อมต่ออินเทอร์เน็ตแล้วสแกนเต็มระบบด้วยโปรแกรมแอนติไวรัสที่เชื่อถือได้และอัปเดตแล้ว",
+          "D": "ปิดโปรแกรมแอนติไวรัสเพื่อให้เครื่องมีหน่วยความจำเหลือและทำงานเร็วขึ้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. อาการเครื่องช้าผิดปกติและมีโฆษณาเด้งนอกเบราว์เซอร์เป็นสัญญาณของมัลแวร์ การตัดเน็ตช่วยกันข้อมูลรั่วไหลและสแกนเต็มระบบช่วยตรวจจับและกำจัดภัยคุกคาม ตัวเลือก A ไม่ถูกต้อง เพราะไม่ได้แก้ปัญหาต้นเหตุของการติดเชื้อ ตัวเลือก B ไม่ถูกต้อง เพราะโปรแกรมเร่งความเร็วจากโฆษณามักเป็นมัลแวร์เสียเอง ตัวเลือก D ไม่ถูกต้อง เพราะการปิดแอนติไวรัสทำให้เครื่องไร้การป้องกันระหว่างที่อาจติดเชื้ออยู่"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:012",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "You hear on the news that an online store where you have an account suffered a data breach. How should you check your exposure and respond?",
+    "options": {
+      "A": "Post your email and password on social media to ask if anyone sees them in the leak.",
+      "B": "Do nothing because the breach happened to the store, not your laptop.",
+      "C": "Keep the same password on the store and your email so you do not get confused.",
+      "D": "Check official breach alerts or your password manager's breach monitor, change your password on that store and any site reusing it, and watch for phishing emails."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Checking reputable breach alerts, changing the affected password everywhere it was reused, and staying alert for targeted phishing protects you from credential stuffing and follow-up scams. Option A is incorrect because posting credentials publicly guarantees account takeover. Option B is incorrect because attackers use leaked store databases to try logging in to your other accounts. Option C is incorrect because reusing a leaked password puts your email and other accounts at immediate risk.",
+    "translations": {
+      "th": {
+        "question_text": "คุณได้ยินข่าวว่าร้านค้าออนไลน์ที่คุณเคยสมัครสมาชิกไว้เกิดเหตุข้อมูลรั่วไหล (Data Breach) คุณควรตรวจสอบและรับมืออย่างไร?",
+        "options": {
+          "A": "โพสต์อีเมลและรหัสผ่านของคุณบนโซเชียลเพื่อถามว่ามีชื่อหลุดในข่าวไหม",
+          "B": "ไม่ต้องทำอะไร เพราะเหตุการณ์เกิดที่ระบบของร้านค้า ไม่ได้เกิดที่เครื่องของคุณ",
+          "C": "ใช้รหัสผ่านเดิมทั้งที่ร้านค้าและอีเมลต่อไปเพื่อจะได้ไม่สับสน",
+          "D": "ตรวจสอบผ่านระบบแจ้งเตือนข้อมูลรั่วไหลที่น่าเชื่อถือหรือแอปจัดการรหัสผ่าน เปลี่ยนรหัสผ่านร้านค้านั้นรวมถึงเว็บอื่นที่ใช้รหัสซ้ำ และระวังอีเมลฟิชชิง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การตรวจสอบแจ้งเตือนข้อมูลรั่วไหล เปลี่ยนรหัสผ่านที่ได้รับผลกระทบและบัญชีที่ใช้ซ้ำ พร้อมระวังอีเมลหลอกลวง จะช่วยป้องกันการสวมรอยเข้าบัญชีอื่น ตัวเลือก A ไม่ถูกต้อง เพราะการเผยแพร่รหัสผ่านในที่สาธารณะจะทำให้ถูกยึดบัญชีทันที ตัวเลือก B ไม่ถูกต้อง เพราะคนร้ายมักนำข้อมูลที่หลุดจากร้านค้าไปลองล็อกอินบัญชีอื่นของคุณ ตัวเลือก C ไม่ถูกต้อง เพราะการใช้รหัสซ้ำจะทำให้อีเมลเสี่ยงถูกแฮ็กไปด้วย"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:013",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "You realize your smartphone was stolen on the bus ride home from school. What is the best immediate step to protect your personal data?",
+    "options": {
+      "A": "Use Find My Device or Find My iPhone from a trusted device to lock the phone, remotely wipe it if it cannot be recovered, and notify your mobile carrier.",
+      "B": "Wait a few days to see if the thief returns the phone before changing any passwords.",
+      "C": "Disable your screen lock remotely so whoever found it can see your contacts.",
+      "D": "Cancel your home Wi-Fi subscription because your phone connected to it earlier."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Remotely locking and wiping the stolen phone protects stored photos, banking apps, and messages, while notifying your carrier stops SIM abuse. Option B is incorrect because waiting gives the thief time to exploit your SIM card or accounts. Option C is incorrect because removing the screen lock gives full access to your personal data. Option D is incorrect because canceling home Wi-Fi does not protect data stored on the phone.",
+    "translations": {
+      "th": {
+        "question_text": "คุณเพิ่งรู้ตัวว่ามือถือถูกขโมยระหว่างนั่งรถกลับบ้านจากโรงเรียน ขั้นตอนแรกที่ดีที่สุดเพื่อปกป้องข้อมูลส่วนตัวคือข้อใด?",
+        "options": {
+          "A": "ใช้บริการ Find My Device หรือ Find My iPhone จากเครื่องที่ไว้ใจได้เพื่อล็อกเครื่อง สั่งล้างข้อมูลระยะไกลหากตามคืนไม่ได้ และแจ้งเครือข่ายมือถือเพื่อระงับซิม",
+          "B": "รอสักสองสามวันเผื่อคนเอาไปจะนำมาคืนก่อนค่อยเปลี่ยนรหัสผ่าน",
+          "C": "ปลดล็อกหน้าจอจากระยะไกลเพื่อให้คนที่เก็บได้เปิดดูเบอร์ติดต่อของคุณ",
+          "D": "ยกเลิกอินเทอร์เน็ตบ้านเพราะมือถือเคยเชื่อมต่อ Wi-Fi ที่บ้านมาก่อน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การสั่งล็อกและล้างข้อมูลระยะไกลช่วยปกป้องรูปภาพ แอปธนาคาร และข้อความส่วนตัว ส่วนการแจ้งเครือข่ายช่วยป้องกันการนำซิมไปรับรหัส OTP ตัวเลือก B ไม่ถูกต้อง เพราะการรอจะเปิดโอกาสให้คนร้ายนำซิมหรือบัญชีไปใช้งานในทางที่ผิด ตัวเลือก C ไม่ถูกต้อง เพราะการปลดล็อกหน้าจอทำให้คนร้ายเข้าถึงข้อมูลทั้งหมดได้ทันที ตัวเลือก D ไม่ถูกต้อง เพราะการยกเลิกเน็ตบ้านไม่ได้ปกป้องข้อมูลในตัวเครื่องมือถือ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:014",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "Moments after buying sneakers online, you realize the website was a scam and you already submitted your debit card number and security code. What should you do right away?",
+    "options": {
+      "A": "Close the browser tab and check your bank balance next month.",
+      "B": "Immediately freeze or cancel the card using your bank's official app or hotline, and monitor your account for unauthorized charges.",
+      "C": "Email the scam website asking them politely to delete your card number.",
+      "D": "Buy another cheap item on the same site to see if the card still works."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Freezing or canceling the compromised card immediately through your bank's official channels stops fraudulent charges, and monitoring transactions lets you dispute any unauthorized activity quickly. Option A is incorrect because waiting a month allows thieves to drain the account. Option C is incorrect because scammers will not honor deletion requests. Option D is incorrect because making another transaction only gives scammers more money and data.",
+    "translations": {
+      "th": {
+        "question_text": "หลังสั่งซื้อรองเท้าออนไลน์ได้ไม่นาน คุณเพิ่งรู้ตัวว่าเว็บนั้นเป็นเว็บหลอกลวงและคุณกรอกเลขบัตรเดบิตกับรหัสหลังบัตรไปแล้ว คุณควรทำอย่างไรทันที?",
+        "options": {
+          "A": "ปิดหน้าเว็บนั้นแล้วค่อยเช็กยอดเงินในบัญชีเดือนหน้า",
+          "B": "รีบอายัดหรือระงับบัตรทันทีผ่านแอปทางการหรือคอลเซ็นเตอร์ของธนาคาร และเฝ้าดูรายการเดินบัญชีที่ผิดปกติ",
+          "C": "ส่งอีเมลไปขอร้องเว็บหลอกลวงอย่างสุภาพให้ช่วยลบเลขบัตรของคุณออก",
+          "D": "ลองซื้อสินค้าราคาถูกอีกชิ้นในเว็บเดิมเพื่อทดสอบว่าบัตรยังใช้ได้ไหม"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การรีบระงับหรืออายัดบัตรผ่านช่องทางทางการของธนาคารทันทีจะช่วยหยุดการตัดเงินโดยมิชอบ และช่วยแจ้งปฏิเสธรายการได้ทัน ตัวเลือก A ไม่ถูกต้อง เพราะการรอถึงเดือนหน้าอาจทำให้เงินถูกถอนออกไปหมดแล้ว ตัวเลือก C ไม่ถูกต้อง เพราะมิจฉาชีพจะไม่ลบข้อมูลบัตรตามคำขอ ตัวเลือก D ไม่ถูกต้อง เพราะเป็นการส่งเงินและข้อมูลให้มิจฉาชีพเพิ่ม"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:015",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "Several friends text you saying your social media account is sending them messages asking to borrow money. What is the best sequence of actions?",
+    "options": {
+      "A": "Delete the social media app from your phone and ignore your friends.",
+      "B": "Comment under one post saying 'please ignore' without changing your password.",
+      "C": "Regain control via the official app, sign out all active sessions, change your password, enable MFA, and warn your contacts not to transfer money.",
+      "D": "Create a second account using the exact same email and password."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Evicting active sessions, resetting the password, enabling MFA, and warning friends stops both the account takeover and financial harm to your contacts. Option A is incorrect because uninstalling the app does not kick the attacker out of your account. Option B is incorrect because the attacker still controls the account if you do not change the password. Option D is incorrect because reusing the compromised password leaves the new account vulnerable too.",
+    "translations": {
+      "th": {
+        "question_text": "เพื่อนหลายคนทักมาบอกว่าบัญชีโซเชียลมีเดียของคุณกำลังส่งข้อความไปขอยืมเงินพวกเขา วิธีจัดการที่ดีที่สุดคือข้อใด?",
+        "options": {
+          "A": "ลบแอปโซเชียลออกจากมือถือแล้วไม่ต้องสนใจข้อความของเพื่อน",
+          "B": "ไปคอมเมนต์ใต้โพสต์หนึ่งว่า 'ไม่ต้องสนใจ' โดยไม่ต้องเปลี่ยนรหัสผ่าน",
+          "C": "กู้คืนบัญชีผ่านแอปทางการ สั่งออกจากระบบทุกเครื่อง เปลี่ยนรหัสผ่าน เปิด MFA และรีบเตือนคนรู้จักไม่ให้โอนเงิน",
+          "D": "สร้างบัญชีใหม่โดยใช้อีเมลและรหัสผ่านเดิมเป๊ะๆ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การเตะเซสชันทั้งหมด เปลี่ยนรหัสผ่าน เปิด MFA และรีบเตือนเพื่อนจะช่วยหยุดทั้งการยึดบัญชีและความเสียหายทางการเงินของคนรอบข้าง ตัวเลือก A ไม่ถูกต้อง เพราะการลบแอปไม่ได้ทำให้คนร้ายหลุดออกจากบัญชี ตัวเลือก B ไม่ถูกต้อง เพราะถ้าไม่เปลี่ยนรหัสผ่าน คนร้ายก็ยังคุมบัญชีอยู่ ตัวเลือก D ไม่ถูกต้อง เพราะการใช้รหัสผ่านเดิมที่รั่วไปแล้วจะทำให้บัญชีใหม่เสี่ยงถูกแฮ็กเช่นกัน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:016",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+    "source_url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "question_text": "Someone calls claiming to be from your bank's fraud team and asks you to read out the 6-digit SMS verification code you just received to cancel a fake transfer. What should you do?",
+    "options": {
+      "A": "Read the code quickly so they can cancel the transfer before you lose money.",
+      "B": "Read only the first three digits to test if they are really from the bank.",
+      "C": "Stay on the line and give them your mobile banking PIN instead.",
+      "D": "Hang up immediately without sharing the code, and call the official bank number printed on the back of your card."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Real bank staff never ask you to read out a one-time verification code; hanging up and calling the verified number on your card prevents account takeover. Option A is incorrect because sharing the OTP lets the caller complete a real transfer from your account. Option B is incorrect because sharing any part of a verification code compromises security. Option C is incorrect because your banking PIN must never be shared with anyone.",
+    "translations": {
+      "th": {
+        "question_text": "มีคนโทรมาอ้างว่าเป็นเจ้าหน้าที่ฝ่ายป้องกันทุจริตของธนาคาร และขอให้คุณบอกรหัส OTP 6 หลักที่เพิ่งได้รับทาง SMS เพื่อช่วยยกเลิกรายการโอนเงินปลอม คุณควรทำอย่างไร?",
+        "options": {
+          "A": "รีบบอกรหัสให้เขาทันทีเพื่อจะได้ยกเลิกรายการโอนก่อนเสียเงิน",
+          "B": "บอกแค่ 3 ตัวแรกเพื่อทดสอบว่าเป็นเจ้าหน้าที่ธนาคารจริงหรือไม่",
+          "C": "ถือสายรอแล้วบอกรหัส PIN ของแอปธนาคารให้แทน",
+          "D": "วางสายทันทีโดยไม่บอกรหัส แล้วโทรกลับไปยังเบอร์ทางการของธนาคารที่อยู่ด้านหลังบัตร"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. เจ้าหน้าที่ธนาคารจริงจะไม่ขอรหัส OTP จากลูกค้า การวางสายและโทรกลับเบอร์ทางการหลังบัตรช่วยป้องกันการถูกหลอกโอนเงิน ตัวเลือก A ไม่ถูกต้อง เพราะการบอกรหัส OTP จะทำให้คนร้ายทำรายการโอนเงินจากบัญชีคุณสำเร็จ ตัวเลือก B ไม่ถูกต้อง เพราะไม่ควรเปิดเผยส่วนใดส่วนหนึ่งของรหัสยืนยันตัวตน ตัวเลือก C ไม่ถูกต้อง เพราะห้ามบอกรหัส PIN ให้ผู้อื่นเด็ดขาด"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:017",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "question_text": "Why does keeping automatic app updates enabled on your smartphone help with everyday security monitoring and protection?",
+    "options": {
+      "A": "It ensures newly discovered security flaws in apps are patched quickly before attackers can exploit them.",
+      "B": "It automatically deletes all phishing text messages from your phone.",
+      "C": "It replaces the need to use a screen lock or strong passwords.",
+      "D": "It prevents your phone from ever connecting to public Wi-Fi networks."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Automatic updates apply developer security fixes promptly, shrinking the window of time attackers have to exploit known bugs. Option B is incorrect because app updates do not filter or delete SMS phishing messages. Option C is incorrect because updates complement—rather than replace—screen locks and strong passwords. Option D is incorrect because app updates do not control Wi-Fi connection settings.",
+    "translations": {
+      "th": {
+        "question_text": "เหตุใดการเปิดอัปเดตแอปอัตโนมัติบนสมาร์ตโฟนจึงช่วยเสริมความปลอดภัยในการใช้งานประจำวันได้?",
+        "options": {
+          "A": "ช่วยให้ช่องโหว่ความปลอดภัยที่เพิ่งค้นพบในแอปได้รับการแก้ไขอย่างรวดเร็ว ก่อนที่คนร้ายจะนำไปใช้โจมตี",
+          "B": "ช่วยลบข้อความ SMS ฟิชชิงทั้งหมดออกจากมือถือโดยอัตโนมัติ",
+          "C": "ทำให้ไม่จำเป็นต้องตั้งรหัสล็อกหน้าจอหรือรหัสผ่านที่รัดกุมอีกต่อไป",
+          "D": "ช่วยป้องกันไม่ให้มือถือเชื่อมต่อกับ Wi-Fi สาธารณะได้อีก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การอัปเดตอัตโนมัติช่วยให้แอปได้รับแพตช์อุดช่องโหว่อย่างทันท่วงที ลดช่วงเวลาที่คนร้ายจะฉวยโอกาสโจมตี ตัวเลือก B ไม่ถูกต้อง เพราะการอัปเดตแอปไม่ได้ทำหน้าที่คัดกรองหรือลบข้อความ SMS หลอกลวง ตัวเลือก C ไม่ถูกต้อง เพราะยังต้องใช้การล็อกหน้าจอและรหัสผ่านที่ปลอดภัยควบคู่กัน ตัวเลือก D ไม่ถูกต้อง เพราะการอัปเดตแอปไม่ได้ควบคุมการเชื่อมต่อ Wi-Fi"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:018",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "Your web browser suddenly redirects every search to an unfamiliar search engine and injects extra shopping ads on every webpage. What should you check first?",
+    "options": {
+      "A": "Replace your laptop keyboard because it may be typing wrong addresses.",
+      "B": "Inspect your installed browser extensions, remove any unknown or suspicious ones, reset browser settings, and run an antivirus scan.",
+      "C": "Zoom out on the webpage so the extra ads look smaller.",
+      "D": "Save your banking password in the browser to make signing in faster."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Search hijacking and injected ads are commonly caused by malicious or unwanted browser extensions; removing suspicious extensions, resetting browser settings, and scanning cleans the browser. Option A is incorrect because search redirects are a software issue, not a keyboard fault. Option C is incorrect because zooming out leaves the malicious extension running. Option D is incorrect because entering banking passwords in a hijacked browser risks credential theft.",
+    "translations": {
+      "th": {
+        "question_text": "เว็บเบราว์เซอร์ของคุณอยู่ๆ ก็พาไปค้นหาผ่านเว็บแปลกหน้าทุกครั้งและมีโฆษณาแทรกขึ้นมาทุกหน้าเว็บ สิ่งแรกที่คุณควรตรวจสอบคือข้อใด?",
+        "options": {
+          "A": "เปลี่ยนคีย์บอร์ดโน้ตบุ๊กใหม่เพราะอาจพิมพ์ชื่อเว็บผิดเอง",
+          "B": "ตรวจสอบส่วนขยาย (Extensions) ที่ติดตั้งในเบราว์เซอร์ ลบตัวที่ไม่รู้จักหรือน่าสงสัย รีเซ็ตการตั้งค่าเบราว์เซอร์ และสแกนแอนติไวรัส",
+          "C": "ย่อขนาดหน้าจอเว็บลงเพื่อให้โฆษณาที่แทรกมาดูเล็กลง",
+          "D": "บันทึกรหัสผ่านธนาคารไว้ในเบราว์เซอร์เพื่อให้ล็อกอินได้เร็วขึ้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. อาการเปลี่ยนหน้าค้นหาและแทรกโฆษณามักเกิดจากส่วนขยายเบราว์เซอร์อันตราย การลบส่วนขยายแปลกปลอม รีเซ็ตเบราว์เซอร์ และสแกนไวรัสจะช่วยแก้ปัญหาได้ ตัวเลือก A ไม่ถูกต้อง เพราะเป็นปัญหาด้านซอฟต์แวร์ไม่ใช่ฮาร์ดแวร์คีย์บอร์ด ตัวเลือก C ไม่ถูกต้อง เพราะส่วนขยายอันตรายยังคงทำงานอยู่เบื้องหลัง ตัวเลือก D ไม่ถูกต้อง เพราะการกรอกหรือเก็บรหัสผ่านธนาคารในเบราว์เซอร์ที่ผิดปกติเสี่ยงถูกขโมยข้อมูล"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:019",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "Why is turning on real-time transaction notifications in your banking or e-wallet app a good everyday security monitoring habit?",
+    "options": {
+      "A": "It encrypts your home Wi-Fi password automatically.",
+      "B": "It stops scammers from ever calling your phone number.",
+      "C": "It alerts you immediately if an unauthorized purchase occurs so you can freeze the account quickly.",
+      "D": "It increases your daily transfer limit without asking you."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Real-time transaction alerts give you immediate visibility into account activity, letting you spot fraud within seconds and freeze your card or account before larger losses happen. Option A is incorrect because banking notifications do not change Wi-Fi encryption. Option B is incorrect because transaction alerts do not block phone calls. Option D is incorrect because notifications only inform you of transactions and do not raise limits.",
+    "translations": {
+      "th": {
+        "question_text": "เหตุใดการเปิดการแจ้งเตือนธุรกรรมแบบเรียลไทม์ในแอปธนาคารหรืออีวอลเล็ต (E-wallet) จึงเป็นนิสัยการเฝ้าระวังความปลอดภัยที่ดี?",
+        "options": {
+          "A": "ช่วยเข้ารหัสรหัสผ่าน Wi-Fi ที่บ้านให้โดยอัตโนมัติ",
+          "B": "ช่วยกันไม่ให้มิจฉาชีพโทรเข้ามาที่เบอร์มือถือของคุณได้อีก",
+          "C": "ช่วยแจ้งเตือนคุณทันทีหากมีการตัดเงินโดยไม่ได้รับอนุญาต เพื่อให้คุณรีบระงับบัญชีได้ทัน",
+          "D": "ช่วยเพิ่มวงเงินโอนต่อวันให้โดยไม่ต้องขออนุญาต"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การแจ้งเตือนธุรกรรมทันทีทำให้คุณรู้ความเคลื่อนไหวของเงินตลอดเวลา หากเกิดรายการผิดปกติจะสามารถรีบอายัดบัตรหรือบัญชีได้ก่อนเสียหายหนัก ตัวเลือก A ไม่ถูกต้อง เพราะการแจ้งเตือนแอปธนาคารไม่เกี่ยวกับการเข้ารหัส Wi-Fi ตัวเลือก B ไม่ถูกต้อง เพราะไม่ได้ทำหน้าที่บล็อกสายโทรเข้า ตัวเลือก D ไม่ถูกต้อง เพราะการแจ้งเตือนไม่ได้ปรับเพิ่มวงเงินโอน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:020",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+    "source_url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "question_text": "You receive an unexpected email from an unknown sender with a file attached named 'unpaid_invoice.zip' and no explanation in the message body. What should you do?",
+    "options": {
+      "A": "Download and unzip the file to find out who sent it.",
+      "B": "Forward the attachment to your personal email to open it on your phone instead.",
+      "C": "Reply to ask what the file contains before opening it.",
+      "D": "Do not download or open the attachment; report the email as phishing or spam and delete it."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Unexpected compressed attachments like .zip files from unknown senders frequently hide malware; reporting and deleting the email without opening the file keeps your device safe. Option A is incorrect because opening the archive can launch malicious scripts or executables. Option B is incorrect because moving a malicious file to another device still risks infection. Option C is incorrect because replying confirms your email is active.",
+    "translations": {
+      "th": {
+        "question_text": "คุณได้รับอีเมลจากผู้ส่งที่ไม่รู้จักพร้อมไฟล์แนบชื่อ 'unpaid_invoice.zip' โดยไม่มีคำอธิบายในเนื้อหาอีเมลเลย คุณควรทำอย่างไร?",
+        "options": {
+          "A": "ดาวน์โหลดและแตกไฟล์ออกมาดูว่าใครเป็นคนส่งมา",
+          "B": "ส่งต่อไฟล์แนบไปยังอีเมลส่วนตัวเพื่อลองเปิดบนมือถือแทน",
+          "C": "ตอบกลับอีเมลเพื่อถามว่าข้างในไฟล์คืออะไรก่อนเปิดดู",
+          "D": "ไม่ดาวน์โหลดและไม่เปิดไฟล์แนบ ให้รายงานอีเมลเป็นฟิชชิงหรือสแปมแล้วลบทิ้ง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. ไฟล์บีบอัดอย่าง .zip ที่ส่งมาจากคนแปลกหน้าโดยไม่มีที่มาที่ไปมักซ่อนมัลแวร์ไว้ การไม่เปิดไฟล์ รายงาน และลบทิ้งคือวิธีที่ปลอดภัยที่สุด ตัวเลือก A ไม่ถูกต้อง เพราะการแตกไฟล์และเปิดดูอาจทำให้มัลแวร์ทำงานทันที ตัวเลือก B ไม่ถูกต้อง เพราะการย้ายไฟล์อันตรายไปเปิดบนอุปกรณ์อื่นก็ยังเสี่ยงติดเชื้ออยู่ ตัวเลือก C ไม่ถูกต้อง เพราะการตอบกลับเป็นการยืนยันว่าอีเมลนี้ใช้งานอยู่จริง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:021",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA #StopRansomware Guide",
+    "source_url": "https://www.cisa.gov/stopransomware",
+    "question_text": "Why is it important to occasionally test restoring a sample file from your personal backup drive?",
+    "options": {
+      "A": "To verify that the backup is not corrupted and that you actually know how to recover files before an emergency happens.",
+      "B": "To make your internet connection download files faster.",
+      "C": "To permanently delete the original files from your laptop.",
+      "D": "To stop phishing emails from arriving in your inbox."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Testing a restore confirms your backup files are readable, complete, and recoverable when you really need them after hardware failure or ransomware. Option B is incorrect because backup tests have no effect on internet speed. Option C is incorrect because a restore test reads from the backup rather than deleting originals. Option D is incorrect because backups do not filter incoming emails.",
+    "translations": {
+      "th": {
+        "question_text": "เหตุใดการลองทดสอบกู้คืนไฟล์ตัวอย่างจากไดรฟ์สำรองข้อมูลส่วนตัวเป็นครั้งคราวจึงมีความสำคัญ?",
+        "options": {
+          "A": "เพื่อยืนยันว่าไฟล์สำรองไม่เสียหายและคุณสามารถกู้คืนข้อมูลได้จริงก่อนเกิดเหตุฉุกเฉิน",
+          "B": "เพื่อช่วยให้การเชื่อมต่ออินเทอร์เน็ตดาวน์โหลดไฟล์ได้เร็วขึ้น",
+          "C": "เพื่อลบไฟล์ต้นฉบับออกจากโน้ตบุ๊กอย่างถาวร",
+          "D": "เพื่อป้องกันไม่ให้อีเมลฟิชชิงส่งเข้ามาในกล่องข้อความ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การทดสอบกู้คืนข้อมูลช่วยให้มั่นใจว่าไฟล์สำรองใช้งานได้จริง ไม่เสียหาย และคุณรู้ขั้นตอนกู้คืนเมื่อเกิดเหตุเครื่องพังหรือติดแรนซัมแวร์ ตัวเลือก B ไม่ถูกต้อง เพราะการทดสอบไฟล์สำรองไม่เกี่ยวกับความเร็วอินเทอร์เน็ต ตัวเลือก C ไม่ถูกต้อง เพราะการทดสอบกู้คืนไม่ใช่การลบไฟล์ต้นฉบับ ตัวเลือก D ไม่ถูกต้อง เพราะการสำรองข้อมูลไม่ได้ช่วยกรองอีเมลหลอกลวง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:022",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Turn On Multifactor Authentication",
+    "source_url": "https://www.cisa.gov/secure-our-world/turn-mfa",
+    "question_text": "You receive a genuine security alert from your account provider saying your recovery phone number was just changed, even though you did not change it. What should you do immediately?",
+    "options": {
+      "A": "Wait until next weekend to check your settings when you have more free time.",
+      "B": "Go directly to the official account security page, remove the unauthorized recovery number, sign out other devices, change your password, and check MFA settings.",
+      "C": "Delete the alert email so nobody else sees it.",
+      "D": "Send a text message to the new unknown phone number asking who they are."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. An unauthorized change to your recovery phone number is a major sign of account takeover; immediately fixing recovery info, revoking sessions, and resetting your password via the official site restores control. Option A is incorrect because waiting lets the attacker lock you out permanently. Option C is incorrect because deleting the alert does not undo the attacker's change. Option D is incorrect because texting the attacker does not secure your account and exposes your phone number.",
+    "translations": {
+      "th": {
+        "question_text": "คุณได้รับข้อความแจ้งเตือนความปลอดภัยของจริงจากผู้ให้บริการบัญชีว่าเบอร์โทรศัพท์สำหรับกู้คืนบัญชีเพิ่งถูกเปลี่ยน ทั้งที่คุณไม่ได้เป็นคนทำ คุณควรทำอย่างไรทันที?",
+        "options": {
+          "A": "รอจนถึงสุดสัปดาห์หน้าค่อยเข้าไปเช็กการตั้งค่าตอนมีเวลาว่าง",
+          "B": "เข้าหน้าตั้งค่าความปลอดภัยของเว็บไซต์ทางการโดยตรง ลบเบอร์กู้คืนที่ไม่ได้รับอนุญาตออก สั่งออกจากระบบเครื่องอื่น เปลี่ยนรหัสผ่าน และตรวจสอบการตั้งค่า MFA",
+          "C": "ลบอีเมลแจ้งเตือนทิ้งเพื่อไม่ให้คนอื่นมาเห็น",
+          "D": "ส่งข้อความไปหาเบอร์แปลกที่ถูกเพิ่มเข้ามาเพื่อถามว่าเป็นใคร"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การเปลี่ยนเบอร์กู้คืนโดยไม่ได้รับอนุญาตเป็นสัญญาณชัดเจนว่าบัญชีถูกบุกรุก การรีบเข้าไปแก้ไขผ่านเว็บทางการ เตะเครื่องอื่นออก และเปลี่ยนรหัสผ่านจะช่วยยึดบัญชีคืนได้ทัน ตัวเลือก A ไม่ถูกต้อง เพราะการรอจะทำให้คนร้ายล็อกคุณออกจากบัญชีได้ถาวร ตัวเลือก C ไม่ถูกต้อง เพราะการลบแจ้งเตือนไม่ได้ยกเลิกการเปลี่ยนแปลงของคนร้าย ตัวเลือก D ไม่ถูกต้อง เพราะการทักไปหาคนร้ายไม่ได้ช่วยป้องกันบัญชี"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:023",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "When you open your email 'Sent' folder, you discover dozens of spam emails with strange links sent to your contacts that you never wrote. What does this indicate, and how should you respond?",
+    "options": {
+      "A": "It is just a harmless display bug; empty the Sent folder and move on.",
+      "B": "Your contacts' accounts were hacked, so you do not need to change your own password.",
+      "C": "Your email account is likely compromised; change your password, revoke unknown sessions/apps, enable MFA, and alert your contacts.",
+      "D": "Your inbox is too full; delete old photos to stop the outgoing emails."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Unrecognized messages in your Sent folder strongly indicate someone has access to your account; resetting your password, revoking active sessions and apps, enabling MFA, and warning contacts contains the incident. Option A is incorrect because clearing the Sent folder does not remove the intruder. Option B is incorrect because messages in your own Sent folder come from your account, not your contacts'. Option D is incorrect because storage space does not cause spam to be sent.",
+    "translations": {
+      "th": {
+        "question_text": "เมื่อคุณเปิดโฟลเดอร์ 'ส่งแล้ว' (Sent) ในอีเมล คุณพบว่ามีอีเมลสแปมพร้อมลิงก์แปลกๆ ถูกส่งไปยังรายชื่อผู้ติดต่อของคุณจำนวนมากทั้งที่คุณไม่ได้ส่ง เหตุการณ์นี้บอกอะไรและคุณควรรับมืออย่างไร?",
+        "options": {
+          "A": "เป็นแค่บั๊กแสดงผลเล็กน้อย ลบข้อความในโฟลเดอร์ส่งแล้วทิ้งก็พอ",
+          "B": "บัญชีของเพื่อนๆ ถูกแฮ็ก คุณจึงไม่จำเป็นต้องเปลี่ยนรหัสผ่านของตัวเอง",
+          "C": "บัญชีอีเมลของคุณน่าจะถูกบุกรุกแล้ว ควรรีบเปลี่ยนรหัสผ่าน ถอนสิทธิ์เซสชันและแอปที่ไม่รู้จัก เปิด MFA และเตือนผู้ติดต่อของคุณ",
+          "D": "พื้นที่กล่องข้อความเต็ม ให้ลบรูปเก่าออกเพื่อหยุดการส่งอีเมล"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การมีข้อความที่ไม่ได้ส่งเองอยู่ในโฟลเดอร์ Sent เป็นสัญญาณชัดว่าบัญชีถูกเข้าถึงโดยไม่ได้รับอนุญาต ต้องรีบเปลี่ยนรหัสผ่าน เตะเซสชัน เปิด MFA และเตือนเพื่อน ตัวเลือก A ไม่ถูกต้อง เพราะการลบประวัติการส่งไม่ได้ไล่คนร้ายออกจากบัญชี ตัวเลือก B ไม่ถูกต้อง เพราะข้อความถูกส่งออกจากบัญชีของคุณเอง ตัวเลือก D ไม่ถูกต้อง เพราะพื้นที่เก็บข้อมูลเต็มไม่ได้ทำให้ส่งสแปมออกไปเอง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:024",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "While checking your email settings after a suspicious login, you find an automatic forwarding rule you never created that sends copies of all incoming emails to an unknown address. What should you do?",
+    "options": {
+      "A": "Leave the rule alone because it might be a built-in backup feature.",
+      "B": "Reply to the unknown email address to ask why they want copies of your mail.",
+      "C": "Only create a new folder to hide the forwarding settings.",
+      "D": "Delete the unauthorized forwarding rule immediately, sign out all other sessions, change your password, and turn on MFA."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Attackers often add hidden forwarding rules to keep spying on password reset emails even after you change your password; removing the rule alongside resetting credentials and enabling MFA closes the backdoor. Option A is incorrect because email providers do not secretly forward your mail to random addresses. Option B is incorrect because contacting the attacker does not stop the data leak. Option C is incorrect because hiding settings leaves the forwarding rule active.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะตรวจดูการตั้งค่าอีเมลหลังพบการล็อกอินที่ผิดปกติ คุณเจอกฎการส่งต่ออีเมลอัตโนมัติ (Auto-forwarding) ที่คุณไม่เคยสร้าง โดยมันส่งสำเนาอีเมลเข้าทั้งหมดไปยังอีเมลที่ไม่รู้จัก คุณควรทำอย่างไร?",
+        "options": {
+          "A": "ปล่อยกฎนั้นไว้เพราะอาจเป็นฟีเจอร์สำรองข้อมูลอัตโนมัติของระบบ",
+          "B": "ส่งอีเมลไปถามที่อยู่อีเมลแปลกหน้านั้นว่าต้องการสำเนาอีเมลของคุณไปทำไม",
+          "C": "แค่สร้างโฟลเดอร์ใหม่เพื่อซ่อนการตั้งค่าการส่งต่อ",
+          "D": "ลบกฎการส่งต่อที่ไม่ได้รับอนุญาตนั้นทันที สั่งออกจากระบบเครื่องอื่น เปลี่ยนรหัสผ่าน และเปิด MFA"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. คนร้ายมักแอบตั้งกฎส่งต่ออีเมลไว้เพื่อดักอ่านอีเมลรีเซ็ตรหัสผ่านแม้คุณจะเปลี่ยนรหัสแล้ว การลบกฎนี้พร้อมเตะเซสชัน เปลี่ยนรหัสผ่าน และเปิด MFA จะช่วยปิดช่องโหว่ได้ครบถ้วน ตัวเลือก A ไม่ถูกต้อง เพราะผู้ให้บริการไม่ได้ตั้งกฎส่งต่อให้คนแปลกหน้าเอง ตัวเลือก B ไม่ถูกต้อง เพราะการติดต่อคนร้ายไม่ได้หยุดการรั่วไหลของอีเมล ตัวเลือก C ไม่ถูกต้อง เพราะการซ่อนไม่ได้ยกเลิกการทำงานของกฎส่งต่อ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:025",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "Your laptop's webcam indicator light turns on by itself while you are just reading a document and not on any video call. What should you do?",
+    "options": {
+      "A": "Cover the camera, disconnect from the internet, check which apps currently have camera permission, and run a full antivirus scan.",
+      "B": "Ignore it because webcams randomly turn on to test their lights.",
+      "C": "Lower the laptop's speaker volume so nobody can hear you.",
+      "D": "Restart the browser only and continue using the laptop online without checking permissions."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Covering the lens protects your privacy immediately, disconnecting stops live streaming, and reviewing camera permissions plus running a full scan identifies unauthorized apps or spyware. Option B is incorrect because webcam lights activate when software accesses the camera, not for random self-tests. Option C is incorrect because speaker volume does not mute your microphone or stop camera access. Option D is incorrect because spyware can run outside the browser.",
+    "translations": {
+      "th": {
+        "question_text": "ไฟแสดงสถานะกล้องเว็บแคมบนโน้ตบุ๊กของคุณติดขึ้นมาเองขณะที่คุณแค่นั่งอ่านเอกสารและไม่ได้วิดีโอคอลอยู่ คุณควรทำอย่างไร?",
+        "options": {
+          "A": "ปิดหน้ากล้อง ตัดการเชื่อมต่ออินเทอร์เน็ต ตรวจสอบว่าแอปใดกำลังใช้สิทธิ์กล้องอยู่ และสแกนแอนติไวรัสเต็มระบบ",
+          "B": "ไม่ต้องสนใจ เพราะกล้องเว็บแคมมักเปิดไฟทดสอบตัวเองแบบสุ่มอยู่แล้ว",
+          "C": "ลดเสียงลำโพงของโน้ตบุ๊กลงเพื่อไม่ให้ใครได้ยินเสียงคุณ",
+          "D": "ปิดเปิดเบราว์เซอร์ใหม่แล้วใช้งานออนไลน์ต่อโดยไม่ต้องเช็กสิทธิ์แอป"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การปิดกล้องช่วยปกป้องความเป็นส่วนตัวทันที การตัดเน็ตหยุดการส่งภาพ และตรวจสิทธิ์กล้องพร้อมสแกนไวรัสช่วยหาแอปแปลกปลอมหรือสปายแวร์ ตัวเลือก B ไม่ถูกต้อง เพราะไฟกล้องจะติดเมื่อมีซอฟต์แวร์เรียกใช้งานกล้องเท่านั้น ตัวเลือก C ไม่ถูกต้อง เพราะการลดเสียงลำโพงไม่ได้ปิดไมโครโฟนหรือกล้อง ตัวเลือก D ไม่ถูกต้อง เพราะสปายแวร์อาจทำงานอยู่นอกเบราว์เซอร์"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:026",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+    "source_url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "question_text": "You downloaded and ran a free 'cracked' version of a paid video editor from an unofficial website, but nothing opened on screen. You now suspect it was malware. What should you do next?",
+    "options": {
+      "A": "Run the installer a second time as administrator to see if it opens.",
+      "B": "Disconnect from the internet, run a full antivirus scan (or wipe/reinstall if needed), and change passwords for accounts saved on that computer using a clean device.",
+      "C": "Move the installer file to the Recycle Bin and assume the computer is safe.",
+      "D": "Share the installer file with a friend to see if it works on their laptop."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Silent installers from pirated software sites often install info-stealers in the background; isolating the device, scanning thoroughly, and changing saved passwords from a clean device limits theft. Option A is incorrect because running malware as administrator gives it full control of the system. Option C is incorrect because deleting the installer does not remove malware already installed. Option D is incorrect because sharing the file risks infecting your friend's computer.",
+    "translations": {
+      "th": {
+        "question_text": "คุณดาวน์โหลดและกดรันโปรแกรมตัดต่อวิดีโอแบบแคร็กฟรีจากเว็บไม่เป็นทางการ แต่ไม่มีหน้าต่างโปรแกรมใดเปิดขึ้นมาเลย และคุณสงสัยว่าอาจเป็นมัลแวร์ คุณควรทำอย่างไรต่อ?",
+        "options": {
+          "A": "กดรันไฟล์ติดตั้งซ้ำอีกครั้งด้วยสิทธิ์ผู้ดูแลระบบ (Run as Administrator) เผื่อจะเปิดได้",
+          "B": "ตัดการเชื่อมต่ออินเทอร์เน็ต สแกนแอนติไวรัสเต็มระบบ (หรือล้างเครื่องลงใหม่หากจำเป็น) และใช้เครื่องอื่นที่สะอาดเปลี่ยนรหัสผ่านบัญชีที่เคยบันทึกไว้",
+          "C": "ลากไฟล์ติดตั้งลงถังขยะแล้วถือว่าคอมพิวเตอร์ปลอดภัยแล้ว",
+          "D": "ส่งไฟล์ติดตั้งให้เพื่อนช่วยลองเปิดดูในเครื่องของเพื่อน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. ไฟล์แคร็กที่กดรันแล้วเงียบมักแอบติดตั้งมัลแวร์ขโมยรหัสผ่านไว้เบื้องหลัง การตัดเน็ต สแกนเต็มระบบ และเปลี่ยนรหัสผ่านจากเครื่องที่สะอาดช่วยลดความเสียหายได้ ตัวเลือก A ไม่ถูกต้อง เพราะการรันด้วยสิทธิ์ผู้ดูแลระบบจะยิ่งเปิดทางให้มัลแวร์คุมเครื่องได้เต็มที่ ตัวเลือก C ไม่ถูกต้อง เพราะการลบไฟล์ติดตั้งไม่ได้ลบมัลแวร์ที่ติดตั้งไปแล้ว ตัวเลือก D ไม่ถูกต้อง เพราะจะทำให้เครื่องของเพื่อนเสี่ยงติดเชื้อไปด้วย"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:027",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "question_text": "Why should you periodically check for firmware updates on your home Wi-Fi router?",
+    "options": {
+      "A": "Router updates automatically create strong passwords for your social media accounts.",
+      "B": "Router updates remove the need to have antivirus software on your laptop.",
+      "C": "Router firmware updates patch known security flaws that attackers could use to hijack your home network.",
+      "D": "Router updates make your monthly internet bill cheaper."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Routers run software (firmware) just like phones and laptops; updating it fixes security vulnerabilities that attackers could exploit to intercept traffic or take over the home network. Option A is incorrect because router updates do not manage social media passwords. Option B is incorrect because endpoints still need their own protection. Option D is incorrect because firmware updates do not change internet pricing.",
+    "translations": {
+      "th": {
+        "question_text": "เหตุใดคุณจึงควรตรวจสอบการอัปเดตเฟิร์มแวร์ (Firmware) ของเราเตอร์ Wi-Fi ที่บ้านเป็นระยะ?",
+        "options": {
+          "A": "การอัปเดตเราเตอร์ช่วยสร้างรหัสผ่านที่รัดกุมให้บัญชีโซเชียลมีเดียโดยอัตโนมัติ",
+          "B": "การอัปเดตเราเตอร์ทำให้ไม่ต้องใช้แอนติไวรัสบนโน้ตบุ๊กอีกต่อไป",
+          "C": "การอัปเดตเฟิร์มแวร์เราเตอร์ช่วยอุดช่องโหว่ความปลอดภัยที่คนร้ายอาจใช้ยึดเครือข่ายอินเทอร์เน็ตในบ้าน",
+          "D": "การอัปเดตเราเตอร์ช่วยลดค่าบริการอินเทอร์เน็ตรายเดือน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. เราเตอร์มีซอฟต์แวร์ภายในที่อาจพบช่องโหว่ได้เหมือนคอมพิวเตอร์ การอัปเดตเฟิร์มแวร์จะช่วยอุดช่องโหว่ไม่ให้คนร้ายเจาะเข้ามาคุมเครือข่ายบ้านได้ ตัวเลือก A ไม่ถูกต้อง เพราะเราเตอร์ไม่ได้จัดการรหัสผ่านโซเชียล ตัวเลือก B ไม่ถูกต้อง เพราะอุปกรณ์ปลายทางยังต้องมีการป้องกันของตัวเอง ตัวเลือก D ไม่ถูกต้อง เพราะการอัปเดตไม่เกี่ยวกับค่าบริการรายเดือน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:028",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "Your computer's built-in antivirus software flags a file you just downloaded from an unfamiliar website and moves it to Quarantine. What should you do?",
+    "options": {
+      "A": "Restore the file from Quarantine and turn off antivirus so you can open it.",
+      "B": "Rename the file and upload it to your school's shared drive.",
+      "C": "Disable real-time scanning permanently so alerts stop popping up.",
+      "D": "Keep the file quarantined or permanently delete it, and avoid downloading files from that untrusted site."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Quarantine isolates suspicious files so they cannot harm your system; leaving the file quarantined or deleting it and avoiding the untrusted site keeps your computer safe. Option A is incorrect because restoring a flagged file from an untrusted source risks executing malware. Option B is incorrect because uploading a suspected malicious file endangers everyone on the shared drive. Option C is incorrect because turning off real-time scanning leaves your PC defenseless.",
+    "translations": {
+      "th": {
+        "question_text": "โปรแกรมแอนติไวรัสในเครื่องตรวจพบว่าไฟล์ที่คุณเพิ่งดาวน์โหลดจากเว็บไม่คุ้นเคยมีความเสี่ยงและย้ายไปไว้ในเขตกักกัน (Quarantine) คุณควรทำอย่างไร?",
+        "options": {
+          "A": "กู้คืนไฟล์ออกจากเขตกักกันแล้วปิดแอนติไวรัสเพื่อเปิดไฟล์นั้นให้ได้",
+          "B": "เปลี่ยนชื่อไฟล์แล้วอัปโหลดขึ้นไดรฟ์แชร์ของโรงเรียน",
+          "C": "ปิดการสแกนแบบเรียลไทม์ถาวรเพื่อไม่ให้มีแจ้งเตือนเด้งมากวนใจ",
+          "D": "ปล่อยไฟล์ไว้ในเขตกักกันหรือลบทิ้งถาวร และหลีกเลี่ยงการดาวน์โหลดไฟล์จากเว็บที่ไม่น่าเชื่อถือนั้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. เขตกักกัน (Quarantine) ช่วยแยกไฟล์อันตรายไม่ให้ทำงานได้ การปล่อยไว้หรือลบทิ้งถาวรและเลี่ยงเว็บนั้นจะช่วยปกป้องเครื่องของคุณ ตัวเลือก A ไม่ถูกต้อง เพราะการดึงไฟล์อันตรายออกมาเปิดอาจทำให้เครื่องติดมัลแวร์ทันที ตัวเลือก B ไม่ถูกต้อง เพราะอาจทำให้คนอื่นในไดรฟ์แชร์ติดเชื้อไปด้วย ตัวเลือก C ไม่ถูกต้อง เพราะการปิดสแกนเรียลไทม์ทำให้เครื่องไร้การป้องกัน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:029",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "If you fall victim to an online scam and need to report the incident to your bank, school IT, or cybercrime authorities, what evidence is most useful to preserve?",
+    "options": {
+      "A": "Screenshots of the messages, sender email addresses or phone numbers, exact dates and times, and any transfer receipts—without clicking malicious links.",
+      "B": "A list of all your personal passwords written in a text file.",
+      "C": "Nothing—delete all messages and receipts immediately before reporting.",
+      "D": "A video of you clicking the scam link again to prove it is fake."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Preserving screenshots, sender details, timestamps, and receipts gives investigators actionable evidence while keeping you safe from further exposure. Option B is incorrect because investigators never need your personal passwords. Option C is incorrect because deleting everything destroys evidence needed to trace the scam or dispute charges. Option D is incorrect because clicking malicious links again risks further compromise.",
+    "translations": {
+      "th": {
+        "question_text": "หากคุณตกเป็นเหยื่อการหลอกลวงออนไลน์และต้องแจ้งเหตุกับธนาคาร ฝ่ายไอทีของโรงเรียน หรือตำรวจไซเบอร์ หลักฐานใดที่มีประโยชน์ที่สุดในการเก็บไว้?",
+        "options": {
+          "A": "ภาพหน้าจอข้อความ อีเมลหรือเบอร์โทรของผู้ส่ง วันเวลาที่เกิดเหตุ และสลิปการโอนเงิน โดยไม่ไปคลิกลิงก์อันตรายซ้ำ",
+          "B": "รายการรหัสผ่านส่วนตัวทั้งหมดของคุณที่พิมพ์รวมไว้ในไฟล์ข้อความ",
+          "C": "ไม่ต้องเก็บอะไรเลย ให้ลบข้อความและสลิปทั้งหมดทิ้งทันทีก่อนแจ้งเหตุ",
+          "D": "คลิปวิดีโอตอนคุณกดคลิกลิงก์หลอกลวงซ้ำอีกครั้งเพื่อพิสูจน์ว่าเป็นเว็บปลอม"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การเก็บภาพหน้าจอ ข้อมูลผู้ส่ง วันเวลา และหลักฐานการโอนเงินช่วยให้เจ้าหน้าที่ตรวจสอบและติดตามคดีได้ง่ายโดยไม่เพิ่มความเสี่ยง ตัวเลือก B ไม่ถูกต้อง เพราะเจ้าหน้าที่ไม่จำเป็นต้องใช้รหัสผ่านส่วนตัวของคุณ ตัวเลือก C ไม่ถูกต้อง เพราะการลบหลักฐานทั้งหมดจะทำให้ตรวจสอบหรือปฏิเสธรายการได้ยาก ตัวเลือก D ไม่ถูกต้อง เพราะการกดลิงก์อันตรายซ้ำเสี่ยงต่อการติดมัลแวร์หรือถูกหลอกเพิ่ม"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:030",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "After installing an app from a link in a chat group, your phone suddenly overheats when idle, drains battery rapidly, and shows unfamiliar icons. What is the safest response?",
+    "options": {
+      "A": "Keep a power bank plugged in all day so the phone does not turn off.",
+      "B": "Uninstall the suspicious app, check device administrator and accessibility permissions, run a trusted security scan, and consider a factory reset after backing up clean personal files.",
+      "C": "Turn off airplane mode and install three more free cleaner apps from pop-up ads.",
+      "D": "Log in to all your banking apps to check whether they still open quickly."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Overheating, battery drain, and unknown icons after sideloading an app point to mobile malware; removing the app, revoking elevated permissions, scanning, or performing a factory reset removes the threat cleanly. Option A is incorrect because charging the phone ignores the malware running in the background. Option C is incorrect because pop-up cleaner apps often add more malware. Option D is incorrect because opening banking apps on an infected phone risks credential theft.",
+    "translations": {
+      "th": {
+        "question_text": "หลังจากติดตั้งแอปจากลิงก์ในกลุ่มแชท มือถือของคุณอยู่ๆ ก็ร้อนแม้ไม่ได้ใช้งาน แบตหมดเร็วผิดปกติ และมีไอคอนแอปแปลกๆ โผล่ขึ้นมา วิธีรับมือที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "เสียบพาวเวอร์แบงก์ชาร์จไว้ทั้งวันเพื่อไม่ให้เครื่องดับ",
+          "B": "ถอนการติดตั้งแอปต้องสงสัย ตรวจสอบสิทธิ์ควบคุมเครื่อง (Device Admin/Accessibility) สแกนความปลอดภัย และพิจารณารีเซ็ตค่าโรงงานหลังสำรองไฟล์ส่วนตัวที่สะอาด",
+          "C": "ปิดโหมดเครื่องบินแล้วลงแอปทำความสะอาดเครื่องฟรีจากโฆษณาป๊อปอัปเพิ่มอีก 3 แอป",
+          "D": "ล็อกอินเข้าแอปธนาคารทุกแอปเพื่อลองเช็กว่ายังเปิดได้เร็วเหมือนเดิมไหม"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. อาการเครื่องร้อน แบตลดฮวบ และมีแอปแปลกปลอมหลังลงแอปนอกสโตร์เป็นสัญญาณมัลแวร์มือถือ การถอนแอป เช็กสิทธิ์พิเศษ สแกน หรือรีเซ็ตโรงงานจะช่วยกำจัดภัยคุกคามได้หมดจด ตัวเลือก A ไม่ถูกต้อง เพราะไม่ได้กำจัดมัลแวร์ที่แอบทำงานอยู่เบื้องหลัง ตัวเลือก C ไม่ถูกต้อง เพราะแอปจากป๊อปอัปมักแฝงมัลแวร์เพิ่ม ตัวเลือก D ไม่ถูกต้อง เพราะการเปิดแอปธนาคารบนเครื่องที่สงสัยว่าติดมัลแวร์เสี่ยงถูกขโมยรหัสหรือเงิน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:031",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Turn On Multifactor Authentication",
+    "source_url": "https://www.cisa.gov/secure-our-world/turn-mfa",
+    "question_text": "After arriving home from the public library, you realize you forgot to sign out of your personal email account on the shared library computer. What should you do right away?",
+    "options": {
+      "A": "Hope the next library visitor closes the browser without looking at your inbox.",
+      "B": "Wait until the library opens tomorrow morning to go back and click Sign Out.",
+      "C": "Sign in from your phone or home computer, use the account security page to sign out all other active sessions, and change your password.",
+      "D": "Send yourself an email saying 'please log out' so the next person sees it."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Remotely signing out all other sessions immediately ends your logged-in session on the library PC, and changing your password ensures nobody who saw or saved credentials can log back in. Option A is incorrect because relying on strangers leaves your private data exposed. Option B is incorrect because waiting overnight gives anyone using that computer hours of access. Option D is incorrect because emailing yourself draws attention to the open inbox without ending the session.",
+    "translations": {
+      "th": {
+        "question_text": "พอกลับถึงบ้านจากห้องสมุดสาธารณะ คุณเพิ่งนึกขึ้นได้ว่าลืมกดออกจากระบบ (Sign Out) อีเมลส่วนตัวบนคอมพิวเตอร์ส่วนกลางของห้องสมุด คุณควรทำอย่างไรทันที?",
+        "options": {
+          "A": "ภาวนาให้คนต่อไปที่มาใช้เครื่องช่วยปิดหน้าเว็บให้โดยไม่แอบดูอีเมล",
+          "B": "รอห้องสมุดเปิดพรุ่งนี้เช้าค่อยกลับไปกดออกจากระบบ",
+          "C": "ล็อกอินจากมือถือหรือคอมพิวเตอร์ที่บ้าน เข้าหน้าตั้งค่าความปลอดภัยเพื่อสั่งออกจากระบบทุกเครื่องที่เปิดค้างอยู่ แล้วเปลี่ยนรหัสผ่าน",
+          "D": "ส่งอีเมลหาตัวเองว่า 'ช่วยล็อกเอาต์ให้หน่อย' เพื่อให้คนที่ใช้เครื่องต่อเห็น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การสั่งออกจากระบบทุกเซสชันจากระยะไกลจะตัดการล็อกอินบนเครื่องห้องสมุดทันที และการเปลี่ยนรหัสผ่านช่วยกันการล็อกอินซ้ำหากมีการบันทึกรหัสไว้ ตัวเลือก A ไม่ถูกต้อง เพราะการพึ่งพาความไว้ใจจากคนแปลกหน้าทำให้ข้อมูลส่วนตัวเสี่ยง ตัวเลือก B ไม่ถูกต้อง เพราะการรอถึงพรุ่งนี้เปิดโอกาสให้ผู้อื่นเข้าถึงบัญชีได้นาน ตัวเลือก D ไม่ถูกต้อง เพราะไม่ได้ช่วยปิดเซสชันและยิ่งทำให้คนอื่นสังเกตเห็นกล่องข้อความที่เปิดอยู่"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:032",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA #StopRansomware Guide",
+    "source_url": "https://www.cisa.gov/stopransomware",
+    "question_text": "Why is it a good habit to safely eject and unplug your external backup drive once your weekly backup finishes?",
+    "options": {
+      "A": "It makes your laptop screen display brighter colors.",
+      "B": "It automatically upgrades your operating system to the latest version.",
+      "C": "It prevents anyone from sending you spam emails.",
+      "D": "It keeps your backup offline so ransomware on your computer cannot reach and encrypt your backup files."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Keeping a backup drive physically disconnected (offline) protects it from ransomware, which typically encrypts every attached drive it can reach. Option A is incorrect because unplugging a drive has no effect on screen brightness. Option B is incorrect because external drives do not upgrade your OS. Option C is incorrect because offline backups do not block spam emails.",
+    "translations": {
+      "th": {
+        "question_text": "เหตุใดการถอดฮาร์ดดิสก์สำรองข้อมูลออกอย่างปลอดภัยทุกครั้งหลังสำรองข้อมูลประจำสัปดาห์เสร็จจึงเป็นนิสัยที่ดี?",
+        "options": {
+          "A": "ช่วยให้หน้าจอโน้ตบุ๊กแสดงสีสันได้สว่างขึ้น",
+          "B": "ช่วยอัปเกรดระบบปฏิบัติการเป็นเวอร์ชันล่าสุดโดยอัตโนมัติ",
+          "C": "ช่วยป้องกันไม่ให้มีใครส่งอีเมลสแปมเข้ามาหาคุณ",
+          "D": "ช่วยให้ไฟล์สำรองอยู่นอกระบบ (Offline) เพื่อไม่ให้แรนซัมแวร์บนคอมพิวเตอร์เข้ามาเข้ารหัสไฟล์สำรองไปด้วย"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การถอดไดรฟ์สำรองเก็บไว้แบบออฟไลน์ช่วยป้องกันไม่ให้แรนซัมแวร์ที่มักไล่เข้ารหัสทุกไดรฟ์ที่เสียบอยู่มาทำลายไฟล์สำรองของคุณ ตัวเลือก A ไม่ถูกต้อง เพราะไม่เกี่ยวกับความสว่างของหน้าจอ ตัวเลือก B ไม่ถูกต้อง เพราะไดรฟ์สำรองไม่ได้อัปเกรดระบบปฏิบัติการ ตัวเลือก C ไม่ถูกต้อง เพราะไม่ได้ช่วยกรองอีเมลสแปม"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:033",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "A classmate alerts you that someone created a fake social media profile using your photo and name to message your friends. What should you do?",
+    "options": {
+      "A": "Report the fake account directly through the platform's impersonation tool and post a notice warning your friends not to interact with it.",
+      "B": "Message the fake account with your national ID card photo to prove you are the real person.",
+      "C": "Delete your own real account immediately so only one profile exists.",
+      "D": "Ignore the fake profile because it does not have your real password."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Reporting the impersonator through the platform's official tools gets the fake profile removed, and warning friends prevents them from being scammed. Option B is incorrect because sending your ID photo to a scammer enables severe identity theft. Option C is incorrect because deleting your real account leaves the scammer as the only profile using your name. Option D is incorrect because scammers still defraud friends using impersonation accounts.",
+    "translations": {
+      "th": {
+        "question_text": "เพื่อนร่วมห้องแจ้งคุณว่ามีคนสร้างบัญชีโซเชียลปลอมโดยใช้รูปและชื่อของคุณไปทักแชทหาเพื่อนๆ คุณควรทำอย่างไร?",
+        "options": {
+          "A": "รายงานบัญชีปลอมผ่านระบบแจ้งแอบอ้างตัวตนของแพลตฟอร์มโดยตรง และโพสต์เตือนเพื่อนไม่ให้หลงเชื่อหรือโต้ตอบกับบัญชีนั้น",
+          "B": "ส่งรูปบัตรประชาชนของคุณไปให้บัญชีปลอมดูเพื่อพิสูจน์ว่าคุณคือตัวจริง",
+          "C": "ลบบัญชีจริงของคุณทิ้งทันทีเพื่อจะได้มีแค่บัญชีเดียว",
+          "D": "ไม่ต้องสนใจบัญชีปลอมเพราะคนร้ายไม่ได้มีรหัสผ่านจริงของคุณ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การรายงานบัญชีแอบอ้างผ่านช่องทางของแพลตฟอร์มช่วยให้บัญชีปลอมถูกลบ และการโพสต์เตือนเพื่อนช่วยกันไม่ให้คนรู้จักถูกหลอก ตัวเลือก B ไม่ถูกต้อง เพราะการส่งรูปบัตรประชาชนให้มิจฉาชีพจะยิ่งเสี่ยงถูกสวมรอยทำธุรกรรม ตัวเลือก C ไม่ถูกต้อง เพราะจะเหลือแต่บัญชีปลอมของคนร้ายให้หลอกคนอื่นง่ายขึ้น ตัวเลือก D ไม่ถูกต้อง เพราะแม้ไม่มีรหัสผ่าน คนร้ายก็ยังใช้บัญชีปลอมหลอกยืมเงินเพื่อนได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:034",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "Why should you regularly check your monthly bank or e-wallet statements even if you rarely buy things online?",
+    "options": {
+      "A": "Banks automatically close accounts if you do not view your statement every week.",
+      "B": "Reviewing statements helps you catch small unauthorized test charges early and report fraud before larger losses occur.",
+      "C": "Viewing statements increases the interest rate on your savings account.",
+      "D": "Checking statements removes viruses from your smartphone."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Fraudsters often test stolen cards with tiny charges first; reviewing statements regularly lets you spot unrecognized transactions early and dispute them before major theft happens. Option A is incorrect because banks do not close accounts simply for not viewing statements. Option C is incorrect because reviewing statements does not change interest rates. Option D is incorrect because bank statements cannot detect or remove device malware.",
+    "translations": {
+      "th": {
+        "question_text": "เหตุใดคุณจึงควรตรวจสอบรายการเดินบัญชีธนาคารหรืออีวอลเล็ต (E-wallet) เป็นประจำทุกเดือน แม้จะไม่ค่อยได้ซื้อของออนไลน์ก็ตาม?",
+        "options": {
+          "A": "ธนาคารจะปิดบัญชีอัตโนมัติหากไม่กดดูรายการเดินบัญชีทุกสัปดาห์",
+          "B": "ช่วยให้ตรวจพบรายการตัดเงินเล็กๆ น้อยๆ ที่ไม่ได้รับอนุญาตได้ตั้งแต่เนิ่นๆ และรีบแจ้งระงับก่อนเสียหายหนัก",
+          "C": "การเปิดดูรายการเดินบัญชีช่วยเพิ่มดอกเบี้ยเงินฝากให้สูงขึ้น",
+          "D": "การเช็กรายการเดินบัญชีช่วยลบไวรัสออกจากสมาร์ตโฟนได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. มิจฉาชีพมักลองตัดเงินจำนวนน้อยๆ เพื่อทดสอบบัตรที่ขโมยมา การตรวจรายการเดินบัญชีสม่ำเสมอช่วยให้เจอรายการแปลกปลอมและแจ้งอายัดได้ทัน ตัวเลือก A ไม่ถูกต้อง เพราะธนาคารไม่ได้ปิดบัญชีเพียงเพราะไม่เปิดดูสเตตเมนต์ ตัวเลือก C ไม่ถูกต้อง เพราะไม่เกี่ยวกับอัตราดอกเบี้ย ตัวเลือก D ไม่ถูกต้อง เพราะการดูรายการเดินบัญชีไม่ได้ช่วยกำจัดไวรัสในมือถือ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:035",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "While browsing a recipe website, a loud full-screen pop-up appears claiming 'CRITICAL ALERT: Your computer has 5 viruses! Call this toll-free tech support number immediately!' What should you do?",
+    "options": {
+      "A": "Call the phone number shown on screen and let the technician remotely control your computer.",
+      "B": "Click the 'Download Cleaner Now' button inside the pop-up.",
+      "C": "Close the browser tab or force-close the browser without calling the number or downloading anything, then run your own trusted antivirus if you want peace of mind.",
+      "D": "Enter your credit card details to pay for their emergency cleanup service."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Browser pop-ups with loud alarms and phone numbers are tech-support scams (scareware); closing the browser without interacting and using only your own trusted antivirus keeps you safe. Option A is incorrect because calling hands your computer over to scammers. Option B is incorrect because pop-up 'cleaners' are typically malware. Option D is incorrect because paying scammers steals your money and card details.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะเปิดดูเว็บสูตรอาหาร อยู่ๆ มีป๊อปอัปเต็มจอพร้อมเสียงเตือนดังขึ้นว่า 'คำเตือนด่วน! คอมพิวเตอร์ของคุณติดไวรัส 5 ตัว รีบโทรหาฝ่ายซัพพอร์ตเบอร์นี้ทันที!' คุณควรทำอย่างไร?",
+        "options": {
+          "A": "รีบโทรไปตามเบอร์ที่แสดงบนหน้าจอแล้วให้ช่างรีโมตเข้ามาควบคุมเครื่อง",
+          "B": "กดปุ่ม 'ดาวน์โหลดตัวล้างไวรัสตอนนี้' ที่อยู่ในป๊อปอัป",
+          "C": "ปิดแท็บหรือบังคับปิดเบราว์เซอร์โดยไม่โทรและไม่ดาวน์โหลดอะไรทั้งสิ้น แล้วค่อยใช้แอนติไวรัสในเครื่องที่เชื่อถือได้สแกนเพื่อความสบายใจ",
+          "D": "กรอกข้อมูลบัตรเครดิตเพื่อจ่ายค่าบริการล้างไวรัสฉุกเฉินให้เว็บนั้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. ป๊อปอัปแจ้งเตือนเสียงดังพร้อมเบอร์โทรเป็นกลโกงหลอกซ่อมคอม (Scareware/Tech Support Scam) การปิดเบราว์เซอร์ทิ้งโดยไม่กดอะไรและใช้แอนติไวรัสของตัวเองคือวิธีที่ปลอดภัย ตัวเลือก A ไม่ถูกต้อง เพราะการโทรตามเบอร์นั้นคือการเปิดทางให้มิจฉาชีพคุมเครื่อง ตัวเลือก B ไม่ถูกต้อง เพราะปุ่มดาวน์โหลดในป๊อปอัปมักเป็นมัลแวร์ ตัวเลือก D ไม่ถูกต้อง เพราะจะเป็นการเสียเงินและข้อมูลบัตรให้มิจฉาชีพ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:036",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+    "source_url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "question_text": "A classmate hands you a USB flash drive for a group project, and when you view the folder you see a suspicious file named 'slides.pdf.exe'. What should you do?",
+    "options": {
+      "A": "Double-click the file because it has '.pdf' in its name.",
+      "B": "Copy the file onto your laptop desktop before opening it.",
+      "C": "Disable your antivirus temporarily so it does not block the file.",
+      "D": "Do not open the file; scan the USB drive with updated antivirus software and warn your classmate that their drive may be infected."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. A double extension like '.pdf.exe' is a classic trick to disguise an executable malware program as a document; not opening it, scanning the drive, and alerting your classmate stops the spread. Option A is incorrect because the real file type is '.exe' (an executable program), not a PDF. Option B is incorrect because copying and running it still infects your laptop. Option C is incorrect because disabling antivirus removes your defense against the malicious program.",
+    "translations": {
+      "th": {
+        "question_text": "เพื่อนร่วมห้องส่งแฟลชไดรฟ์ USB มาให้สำหรับทำรายงานกลุ่ม เมื่อคุณเปิดดูโฟลเดอร์กลับเห็นไฟล์น่าสงสัยชื่อ 'slides.pdf.exe' คุณควรทำอย่างไร?",
+        "options": {
+          "A": "ดับเบิลคลิกเปิดไฟล์ได้เลยเพราะมีคำว่า '.pdf' อยู่ในชื่อไฟล์",
+          "B": "ก๊อปปี้ไฟล์นั้นมาวางบนหน้าจอโน้ตบุ๊กก่อนแล้วค่อยเปิด",
+          "C": "ปิดแอนติไวรัสชั่วคราวเพื่อไม่ให้ระบบบล็อกไฟล์นี้",
+          "D": "ไม่เปิดไฟล์นั้น สแกนแฟลชไดรฟ์ด้วยแอนติไวรัสที่อัปเดตแล้ว และเตือนเพื่อนว่าแฟลชไดรฟ์อาจติดไวรัส"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. นามสกุลซ้อนอย่าง '.pdf.exe' เป็นกลลวงยอดนิยมที่ใช้ปลอมโปรแกรมมัลแวร์ให้ดูเหมือนไฟล์เอกสาร การไม่เปิดไฟล์ สแกนไดรฟ์ และเตือนเพื่อนจะช่วยหยุดการแพร่กระจายได้ ตัวเลือก A ไม่ถูกต้อง เพราะนามสกุลจริงที่อยู่ท้ายสุดคือ '.exe' ซึ่งเป็นโปรแกรม ไม่ใช่ไฟล์ PDF ตัวเลือก B ไม่ถูกต้อง เพราะการย้ายมาเปิดบนเครื่องก็ยังติดเชื้ออยู่ดี ตัวเลือก C ไม่ถูกต้อง เพราะการปิดแอนติไวรัสทำให้เครื่องไร้การป้องกัน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:037",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "question_text": "You notice a notification stating that your old laptop's operating system has reached end-of-life and will no longer receive security updates. Why is this a security concern, and what should you do?",
+    "options": {
+      "A": "Newly discovered vulnerabilities will never be patched, so you should back up your data and upgrade to a supported operating system or device.",
+      "B": "End-of-life means the operating system is completely bug-free and needs no further protection.",
+      "C": "You can stay fully safe online simply by changing your desktop wallpaper.",
+      "D": "End-of-life only affects the laptop's battery life and has no impact on security."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Once an OS reaches end-of-life, the vendor stops releasing security patches, leaving future vulnerabilities permanently open; backing up and upgrading to a supported OS keeps you protected. Option B is incorrect because new flaws are still discovered in old systems after support ends. Option C is incorrect because wallpaper changes do not fix software vulnerabilities. Option D is incorrect because end-of-life is primarily a major security risk.",
+    "translations": {
+      "th": {
+        "question_text": "คุณเห็นการแจ้งเตือนว่าระบบปฏิบัติการบนโน้ตบุ๊กเครื่องเก่าของคุณสิ้นสุดระยะเวลาสนับสนุนแล้ว (End-of-Life) และจะไม่ได้รับอัปเดตความปลอดภัยอีกต่อไป เหตุใดเรื่องนี้จึงน่ากังวลและคุณควรทำอย่างไร?",
+        "options": {
+          "A": "ช่องโหว่ใหม่ๆ ที่พบในอนาคตจะไม่ได้รับการแก้ไขอีก จึงควรสำรองข้อมูลแล้วอัปเกรดเป็นระบบปฏิบัติการหรืออุปกรณ์ที่ยังได้รับการสนับสนุน",
+          "B": "หมายความว่าระบบปฏิบัติการนั้นสมบูรณ์แบบไม่มีช่องโหว่แล้วและไม่ต้องป้องกันอะไรเพิ่ม",
+          "C": "คุณสามารถใช้งานออนไลน์ได้อย่างปลอดภัยเต็มที่เพียงแค่เปลี่ยนภาพพื้นหลังหน้าจอ",
+          "D": "มีผลแค่เรื่องอายุแบตเตอรี่เท่านั้น ไม่มีผลต่อความปลอดภัยของข้อมูล"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. เมื่อระบบปฏิบัติการหมดระยะสนับสนุน ผู้พัฒนาจะหยุดออกแพตช์อุดช่องโหว่ ทำให้เครื่องเสี่ยงถูกโจมตีมากขึ้นเรื่อยๆ จึงควรสำรองข้อมูลและอัปเกรดเป็นรุ่นที่ยังรองรับ ตัวเลือก B ไม่ถูกต้อง เพราะยังคงมีการค้นพบช่องโหว่ใหม่ในระบบเก่าอยู่เสมอ ตัวเลือก C ไม่ถูกต้อง เพราะการเปลี่ยนภาพพื้นหลังไม่ได้อุดช่องโหว่ระบบ ตัวเลือก D ไม่ถูกต้อง เพราะความเสี่ยงหลักของ End-of-Life คือด้านความปลอดภัย"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:038",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "While reviewing app permissions on your smartphone, you see that a simple calculator app has permission to access your contacts, location, and microphone. What should you do?",
+    "options": {
+      "A": "Keep all permissions enabled because every app needs microphone access to run.",
+      "B": "Revoke the unnecessary permissions immediately or uninstall the app and use a trusted built-in calculator instead.",
+      "C": "Share the app link with your family so they can use it too.",
+      "D": "Turn off your phone's screen lock to make checking permissions faster."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. A calculator has no legitimate need for contacts, location, or a microphone; revoking excessive permissions or removing the app protects your privacy and stops potential spyware. Option A is incorrect because apps should only receive permissions required for their actual purpose. Option C is incorrect because recommending a suspicious app puts family members at risk. Option D is incorrect because disabling screen lock weakens physical device security.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะตรวจสอบสิทธิ์การเข้าถึงแอปบนสมาร์ตโฟน คุณพบว่าแอปเครื่องคิดเลขธรรมดาๆ มีสิทธิ์เข้าถึงรายชื่อผู้ติดต่อ ตำแหน่งที่ตั้ง และไมโครโฟน คุณควรทำอย่างไร?",
+        "options": {
+          "A": "เปิดสิทธิ์ทั้งหมดทิ้งไว้เพราะทุกแอปต้องใช้ไมโครโฟนในการทำงาน",
+          "B": "เพิกถอนสิทธิ์ที่ไม่จำเป็นเหล่านั้นทันที หรือถอนการติดตั้งแอปแล้วใช้แอปเครื่องคิดเลขมาตรฐานที่มากับเครื่องแทน",
+          "C": "แชร์ลิงก์แอปนี้ให้คนในครอบครัวดาวน์โหลดไปใช้ด้วย",
+          "D": "ปิดการล็อกหน้าจอมือถือเพื่อให้เข้ามาเช็กสิทธิ์ได้เร็วขึ้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. แอปเครื่องคิดเลขไม่มีความจำเป็นต้องเข้าถึงรายชื่อ ตำแหน่ง หรือไมโครโฟน การถอนสิทธิ์เกินจำเป็นหรือลบแอปทิ้งช่วยปกป้องความเป็นส่วนตัวและป้องกันสปายแวร์ ตัวเลือก A ไม่ถูกต้อง เพราะควรให้สิทธิ์แอปเฉพาะเท่าที่จำเป็นต่อการใช้งานจริงเท่านั้น ตัวเลือก C ไม่ถูกต้อง เพราะอาจทำให้คนในครอบครัวเสี่ยงติดแอปอันตรายไปด้วย ตัวเลือก D ไม่ถูกต้อง เพราะการปิดล็อกหน้าจอทำให้เครื่องไม่ปลอดภัย"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:039",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "After your antivirus successfully removes malware from your laptop, what is an important follow-up step before returning to normal daily use?",
+    "options": {
+      "A": "Immediately reconnect and keep using all your old passwords without checking anything.",
+      "B": "Turn off automatic updates so the laptop stays exactly as it is now.",
+      "C": "Change passwords for important accounts used on that laptop, verify OS and antivirus updates are current, and check account activity for signs of misuse.",
+      "D": "Uninstall the antivirus software now that the single scan is finished."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Malware may have stolen saved passwords before being removed; rotating credentials, ensuring updates are current, and checking account logs completes safe recovery. Option A is incorrect because stolen credentials can still be abused even after the malware is gone. Option B is incorrect because disabling updates leaves the device open to reinfection. Option D is incorrect because uninstalling antivirus leaves you unprotected against future threats.",
+    "translations": {
+      "th": {
+        "question_text": "หลังจากแอนติไวรัสกำจัดมัลแวร์ออกจากโน้ตบุ๊กของคุณได้สำเร็จแล้ว ขั้นตอนติดตามผลที่สำคัญก่อนกลับไปใช้งานตามปกติคือข้อใด?",
+        "options": {
+          "A": "ต่อเน็ตใช้งานต่อทันทีโดยใช้รหัสผ่านเดิมทั้งหมดไม่ต้องตรวจเช็กอะไรเพิ่ม",
+          "B": "ปิดการอัปเดตอัตโนมัติเพื่อให้สภาพเครื่องคงอยู่เหมือนเดิม",
+          "C": "เปลี่ยนรหัสผ่านบัญชีสำคัญที่เคยใช้บนเครื่องนั้น ตรวจสอบให้ระบบปฏิบัติการและแอนติไวรัสอัปเดตล่าสุด และเช็กประวัติการใช้งานบัญชีว่ามีความผิดปกติหรือไม่",
+          "D": "ถอนการติดตั้งโปรแกรมแอนติไวรัสออกได้เพราะสแกนเสร็จแล้ว"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. มัลแวร์อาจแอบขโมยรหัสผ่านไปแล้วก่อนจะถูกลบ การเปลี่ยนรหัสผ่าน อัปเดตระบบให้ล่าสุด และตรวจเช็กประวัติการใช้งานบัญชีจะช่วยให้การกู้คืนปลอดภัยครบถ้วน ตัวเลือก A ไม่ถูกต้อง เพราะรหัสผ่านที่อาจรั่วไปแล้วจะยังถูกนำไปใช้ได้แม้ลบมัลแวร์ออกแล้ว ตัวเลือก B ไม่ถูกต้อง เพราะการปิดอัปเดตจะทำให้เสี่ยงติดเชื้อซ้ำ ตัวเลือก D ไม่ถูกต้อง เพราะยังต้องมีแอนติไวรัสป้องกันภัยคุกคามในอนาคต"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain4:040",
+    "difficulty_level": "beginner",
+    "domain_id": "domain4",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "You read an official security advisory from ThaiCERT warning about a newly discovered security flaw in a popular messaging app that you use every day. What is the best action to take?",
+    "options": {
+      "A": "Wait until someone hacks your chat account before checking for updates.",
+      "B": "Download a patched version of the app from an unofficial file-sharing link posted in a random comment.",
+      "C": "Ignore the advisory because security flaws only affect large companies.",
+      "D": "Open your official app store right away to install the developer's latest security update for the messaging app."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Acting on official advisories by updating immediately through the official app store patches the flaw before attackers can widely exploit it. Option A is incorrect because waiting until after an attack causes preventable harm. Option B is incorrect because unofficial download links often distribute fake apps containing malware. Option C is incorrect because everyday consumer apps are frequently targeted by attackers.",
+    "translations": {
+      "th": {
+        "question_text": "คุณอ่านประกาศแจ้งเตือนความปลอดภัยอย่างเป็นทางการจาก ThaiCERT ที่เตือนถึงช่องโหว่ความปลอดภัยใหม่ในแอปแชทยอดนิยมที่คุณใช้งานทุกวัน สิ่งที่ดีที่สุดที่ควรทำคือข้อใด?",
+        "options": {
+          "A": "รอให้มีคนแฮ็กบัญชีแชทของคุณก่อนค่อยเข้าไปเช็กอัปเดต",
+          "B": "ดาวน์โหลดแอปเวอร์ชันแก้บั๊กจากลิงก์แชร์ไฟล์ไม่เป็นทางการที่มีคนแปะไว้ในคอมเมนต์",
+          "C": "ไม่ต้องสนใจประกาศเตือน เพราะช่องโหว่ความปลอดภัยมีผลเฉพาะกับบริษัทใหญ่ๆ เท่านั้น",
+          "D": "รีบเปิด App Store หรือ Play Store ทางการทันทีเพื่อติดตั้งอัปเดตความปลอดภัยล่าสุดจากผู้พัฒนาแอปแชทนั้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การปฏิบัติตามประกาศเตือนภัยอย่างเป็นทางการโดยรีบอัปเดตผ่านสโตร์ทางการช่วยอุดช่องโหว่ได้ก่อนที่คนร้ายจะโจมตีเป็นวงกว้าง ตัวเลือก A ไม่ถูกต้อง เพราะการรอให้ถูกแฮ็กก่อนจะทำให้เกิดความเสียหายที่ป้องกันได้ ตัวเลือก B ไม่ถูกต้อง เพราะลิงก์ดาวน์โหลดนอกสโตร์มักเป็นแอปปลอมที่แฝงมัลแวร์ ตัวเลือก C ไม่ถูกต้อง เพราะแอปสำหรับผู้ใช้ทั่วไปก็ตกเป็นเป้าหมายการโจมตีบ่อยครั้ง"
+      }
+    }
+  }
+]

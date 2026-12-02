@@ -433,6 +433,22 @@ func RunMigrations(db *gorm.DB) error {
 		}
 	}
 
+	// 5b. Add question citation columns (Issue #108) and backfill legacy SY0-701 items to [R1]
+	if err := db.Exec(`ALTER TABLE questions ADD COLUMN IF NOT EXISTS source_ref TEXT`).Error; err != nil {
+		log.Printf("Warning adding questions.source_ref column: %v", err)
+	}
+	if err := db.Exec(`ALTER TABLE questions ADD COLUMN IF NOT EXISTS source_url TEXT`).Error; err != nil {
+		log.Printf("Warning adding questions.source_url column: %v", err)
+	}
+	if err := db.Exec(`
+		UPDATE questions
+		SET source_ref = '[R1] CompTIA Security+ SY0-701 Practice Tests (Gorgotsias, 2024)'
+		WHERE difficulty_level = 'advanced'
+		  AND (source_ref IS NULL OR btrim(source_ref) = '')
+	`).Error; err != nil {
+		log.Printf("Warning backfilling questions.source_ref for legacy SY0-701 items: %v", err)
+	}
+
 	log.Println("Database schema migration completed successfully.")
 	return nil
 }

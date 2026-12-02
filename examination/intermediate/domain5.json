@@ -1,0 +1,992 @@
+[
+  {
+    "source_question_key": "intermediate:domain5:001",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-30 Rev. 1 — Guide for Conducting Risk Assessments",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+    "question_text": "During a risk assessment of an internet-facing web server, an analyst documents an external ransomware group, an unpatched remote code execution flaw in the web framework, and a potential revenue loss from downtime. According to NIST SP 800-30, which item represents the vulnerability?",
+    "options": {
+      "A": "The unpatched remote code execution flaw in the web framework.",
+      "B": "The external ransomware group targeting the organization.",
+      "C": "The potential revenue loss caused by extended service downtime.",
+      "D": "The firewall rule allowing HTTPS traffic on port 443."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. A vulnerability is a weakness in an information system, security procedure, or internal control that can be exploited by a threat source. Option B is incorrect because the external ransomware group is the threat source. Option C is incorrect because revenue loss from downtime represents the adverse impact. Option D is incorrect because allowing HTTPS traffic on port 443 is a normal operational exposure or predisposing condition rather than a software weakness itself.",
+    "translations": {
+      "th": {
+        "question_text": "ระหว่างการประเมินความเสี่ยง (Risk Assessment) ของ Web Server ที่เปิดสู่สาธารณะ นักวิเคราะห์ระบุถึงกลุ่ม Ransomware ภายนอก, ช่องโหว่ Remote Code Execution ที่ยังไม่ได้แพตช์ใน Web Framework และความเสียหายด้านรายได้หากระบบล่ม ตามแนวทาง NIST SP 800-30 รายการใดจัดเป็น Vulnerability?",
+        "options": {
+          "A": "ช่องโหว่ Remote Code Execution ที่ยังไม่ได้แพตช์ใน Web Framework",
+          "B": "กลุ่ม Ransomware ภายนอกที่มุ่งโจมตีองค์กร",
+          "C": "ความเสียหายด้านรายได้ที่เกิดจากระบบหยุดทำงานเป็นเวลานาน",
+          "D": "กฎ Firewall ที่อนุญาตให้ทราฟฟิก HTTPS ผ่านพอร์ต 443"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Vulnerability คือจุดอ่อนในระบบสารสนเทศ กระบวนการ หรือมาตรการควบคุมที่ผู้คุกคามสามารถใช้ประโยชน์ได้ ตัวเลือก B ไม่ถูกต้อง เพราะกลุ่ม Ransomware ภายนอกคือ Threat Source ตัวเลือก C ไม่ถูกต้อง เพราะความเสียหายด้านรายได้คือผลกระทบ (Impact) ตัวเลือก D ไม่ถูกต้อง เพราะการเปิดพอร์ต 443 สำหรับ HTTPS เป็นการใช้งานปกติหรือเงื่อนไขแวดล้อม ไม่ใช่ตัวช่องโหว่โดยตรง"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:002",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A mid-sized e-commerce company purchases a cyber liability insurance policy to cover legal fees, breach notification costs, and regulatory fines in the event of a major data breach. Which risk treatment strategy is the company applying?",
+    "options": {
+      "A": "Risk avoidance",
+      "B": "Risk transference",
+      "C": "Risk mitigation",
+      "D": "Risk acceptance"
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Risk transference shifts a portion of the financial impact of a risk to a third party, such as an insurance provider or contracted vendor. Option A is incorrect because risk avoidance eliminates the risk entirely by stopping the risky business activity. Option C is incorrect because risk mitigation reduces likelihood or impact by implementing security controls. Option D is incorrect because risk acceptance retains the full financial impact internally without transferring it.",
+    "translations": {
+      "th": {
+        "question_text": "บริษัทอีคอมเมิร์ซขนาดกลางซื้อกรมธรรม์ประกันภัยไซเบอร์ (Cyber Liability Insurance) เพื่อคุ้มครองค่าทนายความ ค่าแจ้งเตือนเหตุข้อมูลรั่วไหล และค่าปรับตามกฎหมายหากเกิด Data Breach ครั้งใหญ่ บริษัทกำลังใช้กลยุทธ์จัดการความเสี่ยง (Risk Treatment) แบบใด?",
+        "options": {
+          "A": "การหลีกเลี่ยงความเสี่ยง (Risk Avoidance)",
+          "B": "การถ่ายโอนความเสี่ยง (Risk Transference)",
+          "C": "การลดความเสี่ยง (Risk Mitigation)",
+          "D": "การยอมรับความเสี่ยง (Risk Acceptance)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Risk Transference คือการโอนย้ายภาระผลกระทบทางการเงินบางส่วนไปยังบุคคลที่สาม เช่น บริษัทประกันภัยหรือผู้ให้บริการภายนอก ตัวเลือก A ไม่ถูกต้อง เพราะ Risk Avoidance คือการยกเลิกกิจกรรมที่มีความเสี่ยงนั้นไปเลย ตัวเลือก C ไม่ถูกต้อง เพราะ Risk Mitigation คือการลดโอกาสหรือผลกระทบด้วยมาตรการควบคุมความปลอดภัย ตัวเลือก D ไม่ถูกต้อง เพราะ Risk Acceptance คือการยอมรับภาระความเสียหายไว้เองทั้งหมด"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:003",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-30 Rev. 1 — Guide for Conducting Risk Assessments",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+    "question_text": "A quantitative risk analysis estimates that a critical billing server has a Single Loss Expectancy (SLE) of $40,000 per outage and an Annualized Rate of Occurrence (ARO) of 0.5. What is the Annualized Loss Expectancy (ALE), and what is the maximum annual cost justified for a countermeasure that completely eliminates this risk?",
+    "options": {
+      "A": "ALE is $80,000; up to $80,000 per year is justified.",
+      "B": "ALE is $40,000; up to $40,000 per year is justified.",
+      "C": "ALE is $20,000; up to $20,000 per year is justified.",
+      "D": "ALE is $10,000; up to $10,000 per year is justified."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. ALE is calculated as SLE multiplied by ARO ($40,000 x 0.5 = $20,000), meaning a control should not cost more than $20,000 annually to remain cost-effective. Option A is incorrect because it divides SLE by ARO instead of multiplying. Option B is incorrect because it uses the SLE directly without factoring in the once-every-two-years frequency. Option D is incorrect because it halves the correct ALE without justification.",
+    "translations": {
+      "th": {
+        "question_text": "การวิเคราะห์ความเสี่ยงเชิงปริมาณ (Quantitative Risk Analysis) ประเมินว่าเซิร์ฟเวอร์ระบบเรียกเก็บเงินมีค่า Single Loss Expectancy (SLE) เท่ากับ 40,000 ดอลลาร์ต่อเหตุการณ์ และมี Annualized Rate of Occurrence (ARO) เท่ากับ 0.5 ค่า Annualized Loss Expectancy (ALE) คือเท่าใด และงบประมาณสูงสุดต่อปีที่คุ้มค่าสำหรับมาตรการป้องกันที่ขจัดความเสี่ยงนี้ได้ทั้งหมดคือเท่าใด?",
+        "options": {
+          "A": "ALE คือ 80,000 ดอลลาร์ และคุ้มค่าหากใช้งบไม่เกิน 80,000 ดอลลาร์ต่อปี",
+          "B": "ALE คือ 40,000 ดอลลาร์ และคุ้มค่าหากใช้งบไม่เกิน 40,000 ดอลลาร์ต่อปี",
+          "C": "ALE คือ 20,000 ดอลลาร์ และคุ้มค่าหากใช้งบไม่เกิน 20,000 ดอลลาร์ต่อปี",
+          "D": "ALE คือ 10,000 ดอลลาร์ และคุ้มค่าหากใช้งบไม่เกิน 10,000 ดอลลาร์ต่อปี"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. สูตรคำนวณคือ ALE = SLE x ARO (40,000 x 0.5 = 20,000 ดอลลาร์ต่อปี) ดังนั้นมาตรการป้องกันที่คุ้มค่าไม่ควรมีต้นทุนเกิน 20,000 ดอลลาร์ต่อปี ตัวเลือก A ไม่ถูกต้อง เพราะนำ SLE ไปหารด้วย ARO แทนที่จะคูณ ตัวเลือก B ไม่ถูกต้อง เพราะใช้ค่า SLE โดยไม่นำความถี่ในการเกิดต่อปีมาคำนวณ ตัวเลือก D ไม่ถูกต้อง เพราะลดทอนค่า ALE ลงครึ่งหนึ่งโดยไม่มีเหตุผลรองรับ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:004",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-30 Rev. 1 — Guide for Conducting Risk Assessments",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+    "question_text": "Before applying any security controls, a newly acquired legacy ERP system carries a High risk of unauthorized data exposure. After placing it on an isolated VLAN, enforcing MFA on jump hosts, and enabling SIEM alerting, the risk drops to Low. Which pair accurately labels the initial and post-control risk levels?",
+    "options": {
+      "A": "Initial: Residual risk; Post-control: Inherent risk",
+      "B": "Initial: Secondary risk; Post-control: Total risk",
+      "C": "Initial: Accepted risk; Post-control: Transferred risk",
+      "D": "Initial: Inherent risk; Post-control: Residual risk"
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Inherent risk is the baseline exposure before controls are implemented, while residual risk is the remaining risk after controls such as VLAN isolation, MFA, and SIEM monitoring are applied. Option A is incorrect because it reverses inherent and residual risk. Option B is incorrect because secondary risk refers to new risk introduced by a control itself, not the baseline risk. Option C is incorrect because accepted and transferred describe risk treatment decisions rather than pre- and post-control risk states.",
+    "translations": {
+      "th": {
+        "question_text": "ก่อนติดตั้งมาตรการควบคุมใดๆ ระบบ ERP รุ่นเก่าที่เพิ่งรับโอนมามีความเสี่ยงระดับ High ต่อการเข้าถึงข้อมูลโดยไม่ได้รับอนุญาต หลังจากย้ายระบบเข้า VLAN ที่แยกส่วน บังคับใช้ MFA บน Jump Host และเปิดการแจ้งเตือนบน SIEM ความเสี่ยงลดลงเหลือระดับ Low คู่คำศัพท์ใดระบุระดับความเสี่ยงก่อนและหลังติดตั้งมาตรการได้อย่างถูกต้อง?",
+        "options": {
+          "A": "ก่อนควบคุม: Residual Risk; หลังควบคุม: Inherent Risk",
+          "B": "ก่อนควบคุม: Secondary Risk; หลังควบคุม: Total Risk",
+          "C": "ก่อนควบคุม: Accepted Risk; หลังควบคุม: Transferred Risk",
+          "D": "ก่อนควบคุม: Inherent Risk; หลังควบคุม: Residual Risk"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. Inherent Risk คือความเสี่ยงตั้งต้นก่อนมีมาตรการควบคุม ส่วน Residual Risk คือความเสี่ยงที่ยังเหลืออยู่หลังจากติดตั้งมาตรการเช่น VLAN Isolation, MFA และ SIEM แล้ว ตัวเลือก A ไม่ถูกต้อง เพราะสลับความหมายของ Inherent Risk กับ Residual Risk ตัวเลือก B ไม่ถูกต้อง เพราะ Secondary Risk คือความเสี่ยงใหม่ที่เกิดจากตัวมาตรการป้องกันเอง ไม่ใช่ความเสี่ยงตั้งต้น ตัวเลือก C ไม่ถูกต้อง เพราะ Accepted และ Transferred เป็นแนวทางการจัดการความเสี่ยง ไม่ใช่สถานะความเสี่ยงก่อนและหลังควบคุม"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:005",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Certification",
+    "source_url": "https://www.isc2.org/certifications/cc",
+    "question_text": "A university security team discovers that an old, unencrypted FTP service used by a discontinued student portal still runs on a public server. Because the service is no longer needed, the team shuts it down permanently and removes the server. Which risk response does this represent?",
+    "options": {
+      "A": "Risk avoidance",
+      "B": "Risk transference",
+      "C": "Risk acceptance",
+      "D": "Risk tolerance"
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Risk avoidance eliminates the risk completely by discontinuing the system, service, or activity that creates the exposure. Option B is incorrect because no third party is assuming the liability. Option C is incorrect because the team actively removed the exposure rather than leaving it in place. Option D is incorrect because risk tolerance defines the acceptable variance in risk appetite rather than a decommissioning action.",
+    "translations": {
+      "th": {
+        "question_text": "ทีมความปลอดภัยของมหาวิทยาลัยพบว่าบริการ FTP แบบไม่เข้ารหัสของพอร์ทัลนักศึกษาที่เลิกใช้งานไปแล้ว ยังคงเปิดทำงานอยู่บนเซิร์ฟเวอร์สาธารณะ เนื่องจากไม่มีความจำเป็นต้องใช้อีก ทีมจึงปิดบริการถาวรและปลดระวางเซิร์ฟเวอร์ การดำเนินการนี้คือการตอบสนองความเสี่ยงแบบใด?",
+        "options": {
+          "A": "การหลีกเลี่ยงความเสี่ยง (Risk Avoidance)",
+          "B": "การถ่ายโอนความเสี่ยง (Risk Transference)",
+          "C": "การยอมรับความเสี่ยง (Risk Acceptance)",
+          "D": "ระดับความเสี่ยงที่ยอมรับได้ (Risk Tolerance)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Risk Avoidance คือการขจัดความเสี่ยงให้หมดไปโดยการยุติระบบ บริการ หรือกิจกรรมที่เป็นต้นเหตุของความเสี่ยง ตัวเลือก B ไม่ถูกต้อง เพราะไม่ได้มีการโอนย้ายภาระความเสียหายให้บุคคลที่สาม ตัวเลือก C ไม่ถูกต้อง เพราะทีมได้ปลดระวางระบบออกแทนที่จะปล่อยให้มีความเสี่ยงอยู่ต่อ ตัวเลือก D ไม่ถูกต้อง เพราะ Risk Tolerance คือขอบเขตความคลาดเคลื่อนของความเสี่ยงที่องค์กรรับได้ ไม่ใช่การปลดระวางระบบ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:006",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-30 Rev. 1 — Guide for Conducting Risk Assessments",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+    "question_text": "A junior SOC analyst finds a low-severity misconfiguration on an internal lab printer whose remediation would cost five times the printer's replacement value. What is the proper governance process to formally accept this risk?",
+    "options": {
+      "A": "The junior analyst closes the finding silently and deletes the scan report.",
+      "B": "Document the risk, rationale, and expiration date in the risk register and obtain formal sign-off from the designated risk owner or senior management.",
+      "C": "Ignore the finding indefinitely because low-severity issues never require tracking.",
+      "D": "Ask the printer vendor's sales representative to verbally approve the exception."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Formal risk acceptance requires documenting the exposure, business justification, and review timeline in a risk register with authorization from the accountable risk owner or senior leadership. Option A is incorrect because deleting audit evidence and deciding unilaterally violates governance and accountability. Option C is incorrect because untracked risks can accumulate or change severity over time. Option D is incorrect because an external vendor representative has no authority to accept risk on behalf of the organization.",
+    "translations": {
+      "th": {
+        "question_text": "นักวิเคราะห์ SOC ระดับ Junior พบการตั้งค่าผิดพลาดระดับ Low บนเครื่องพิมพ์ในห้องแล็บภายใน ซึ่งค่าใช้จ่ายในการแก้ไขสูงกว่ามูลค่าเครื่องพิมพ์ถึงห้าเท่า กระบวนการกำกับดูแล (Governance) ที่ถูกต้องในการยอมรับความเสี่ยงนี้อย่างเป็นทางการคือข้อใด?",
+        "options": {
+          "A": "ให้นักวิเคราะห์ปิดรายการแจ้งเตือนเงียบๆ และลบรายงานผลการสแกนทิ้ง",
+          "B": "บันทึกรายละเอียดความเสี่ยง เหตุผล และวันหมดอายุข้อยกเว้นลงใน Risk Register พร้อมขออนุมัติอย่างเป็นทางการจาก Risk Owner หรือผู้บริหารระดับสูง",
+          "C": "เพิกเฉยต่อรายการนี้ตลอดไปเพราะความเสี่ยงระดับ Low ไม่จำเป็นต้องติดตาม",
+          "D": "ขอให้ตัวแทนฝ่ายขายของผู้ผลิตเครื่องพิมพ์อนุมัติข้อยกเว้นด้วยวาจา"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การทำ Risk Acceptance อย่างเป็นทางการต้องมีการบันทึกความเสี่ยง เหตุผลทางธุรกิจ และกรอบเวลาทบทวนใน Risk Register โดยมี Risk Owner หรือผู้บริหารผู้มีอำนาจลงนามอนุมัติ ตัวเลือก A ไม่ถูกต้อง เพราะการลบหลักฐานและการตัดสินใจโดยพลการขัดต่อหลัก Governance และความรับผิดชอบ ตัวเลือก C ไม่ถูกต้อง เพราะความเสี่ยงที่ไม่ได้ติดตามอาจสะสมหรือเปลี่ยนระดับความรุนแรงในอนาคต ตัวเลือก D ไม่ถูกต้อง เพราะตัวแทนฝ่ายขายภายนอกไม่มีอำนาจยอมรับความเสี่ยงแทนองค์กร"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:007",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "An organization implements three safeguards: (1) mandatory annual security awareness training, (2) full-disk encryption on laptops, and (3) badge-controlled mantrap doors at the data center. How are these controls classified?",
+    "options": {
+      "A": "(1) Technical, (2) Physical, (3) Administrative",
+      "B": "(1) Physical, (2) Administrative, (3) Technical",
+      "C": "(1) Administrative, (2) Technical, (3) Physical",
+      "D": "(1) Detective, (2) Corrective, (3) Deterrent"
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Security awareness training is an administrative (managerial/operational) control, full-disk encryption is a technical (logical) control, and badge-controlled mantraps are a physical control. Option A is incorrect because it misclassifies all three safeguards. Option B is incorrect because training is not physical and encryption is not administrative. Option D is incorrect because full-disk encryption is preventive rather than corrective, and the question asks for control categories (administrative/technical/physical).",
+    "translations": {
+      "th": {
+        "question_text": "องค์กรนำมาตรการป้องกัน 3 อย่างมาใช้ ได้แก่ (1) การอบรมความตระหนักด้านความปลอดภัยประจำปี (2) การเข้ารหัสฮาร์ดดิสก์ทั้งลูก (Full-Disk Encryption) บนโน้ตบุ๊ก และ (3) ประตู Mantrap แบบแตะบัตรหน้าห้อง Data Center มาตรการทั้งสามจัดอยู่ในหมวดหมู่ใดตามลำดับ?",
+        "options": {
+          "A": "(1) Technical, (2) Physical, (3) Administrative",
+          "B": "(1) Physical, (2) Administrative, (3) Technical",
+          "C": "(1) Administrative, (2) Technical, (3) Physical",
+          "D": "(1) Detective, (2) Corrective, (3) Deterrent"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การอบรมเป็นมาตรการเชิงบริหารจัดการ (Administrative), การเข้ารหัสดิสก์เป็นมาตรการเชิงเทคนิค (Technical) และประตู Mantrap เป็นมาตรการเชิงกายภาพ (Physical) ตัวเลือก A ไม่ถูกต้อง เพราะจัดหมวดหมู่สลับกันทั้งหมด ตัวเลือก B ไม่ถูกต้อง เพราะการอบรมไม่ใช่ Physical และการเข้ารหัสไม่ใช่ Administrative ตัวเลือก D ไม่ถูกต้อง เพราะการเข้ารหัสดิสก์เป็นมาตรการป้องกัน (Preventive) ไม่ใช่ Corrective และไม่ใช่การจำแนกตามหมวดหมู่หลักทั้งสาม"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:008",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "A hospital operates an FDA-certified imaging device running an unsupported operating system that cannot install modern EDR agents without voiding clinical certification. To satisfy security policy, engineers isolate the device on a dedicated micro-segmented VLAN with strict firewall allowlists and passive IDS monitoring. What type of control is this workaround?",
+    "options": {
+      "A": "Deterrent control",
+      "B": "Directive control",
+      "C": "Recovery control",
+      "D": "Compensating control"
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. A compensating control is an alternative safeguard deployed to meet the intent of a security requirement when the primary control (patching or EDR) is technically or operationally infeasible. Option A is incorrect because deterrent controls discourage attackers psychologically (such as warning banners or signage). Option B is incorrect because directive controls specify desired behavior through policies or signs. Option C is incorrect because recovery controls restore operations after an incident rather than offsetting a missing preventive control.",
+    "translations": {
+      "th": {
+        "question_text": "โรงพยาบาลใช้งานเครื่องถ่ายภาพทางการแพทย์ที่ผ่านการรับรองมาตรฐานแต่รันระบบปฏิบัติการรุ่นเก่าและไม่สามารถติดตั้ง EDR ได้เนื่องจากจะทำให้การรับรองหมดอายุ ทีมวิศวกรจึงแยกเครื่องไว้บน Micro-Segmented VLAN พร้อมตั้ง Firewall Allowlist เข้มงวดและติดตั้ง Passive IDS มาตรการทดแทนนี้เรียกว่าอะไร?",
+        "options": {
+          "A": "มาตรการป้องปราม (Deterrent Control)",
+          "B": "มาตรการชี้นำ (Directive Control)",
+          "C": "มาตรการกู้คืน (Recovery Control)",
+          "D": "มาตรการชดเชย (Compensating Control)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. Compensating Control คือมาตรการทางเลือกที่นำมาใช้เพื่อให้บรรลุวัตถุประสงค์ด้านความปลอดภัย เมื่อไม่สามารถใช้มาตรการหลัก (เช่น การแพตช์หรือ EDR) ได้จริง ตัวเลือก A ไม่ถูกต้อง เพราะ Deterrent Control เน้นยับยั้งทางจิตวิทยา เช่น ป้ายเตือนหรือ Banner ตัวเลือก B ไม่ถูกต้อง เพราะ Directive Control คือการกำหนดแนวทางปฏิบัติผ่านนโยบายหรือคำสั่ง ตัวเลือก C ไม่ถูกต้อง เพราะ Recovery Control ใช้กู้คืนระบบหลังเกิดเหตุ ไม่ใช่ทดแทนมาตรการป้องกันที่ขาดหาย"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:009",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "A security engineer wants to enforce hardened baseline server images, track unauthorized configuration drift, and require documented approval before modifying production parameters. Which NIST SP 800-53 Rev. 5 control family directly governs these practices?",
+    "options": {
+      "A": "Configuration Management (CM)",
+      "B": "Media Protection (MP)",
+      "C": "Awareness and Training (AT)",
+      "D": "Physical and Environmental Protection (PE)"
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. The Configuration Management (CM) family in NIST SP 800-53 covers baseline configurations, configuration change control, least functionality, and drift monitoring. Option B is incorrect because Media Protection (MP) addresses storage media handling, transport, and sanitization. Option C is incorrect because Awareness and Training (AT) governs workforce security education. Option D is incorrect because Physical and Environmental Protection (PE) covers facility access, power, and fire controls.",
+    "translations": {
+      "th": {
+        "question_text": "วิศวกรความปลอดภัยต้องการบังคับใช้ Baseline Image ที่ผ่านการ Hardening สำหรับเซิร์ฟเวอร์ ตรวจจับ Configuration Drift ที่ไม่ได้รับอนุญาต และบังคับให้มีการอนุมัติเป็นลายลักษณ์อักษรก่อนแก้ไขค่าบน Production หมวดหมู่มาตรการ (Control Family) ใดใน NIST SP 800-53 Rev. 5 ที่กำกับดูแลเรื่องนี้โดยตรง?",
+        "options": {
+          "A": "Configuration Management (CM)",
+          "B": "Media Protection (MP)",
+          "C": "Awareness and Training (AT)",
+          "D": "Physical and Environmental Protection (PE)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. หมวด Configuration Management (CM) ใน NIST SP 800-53 ครอบคลุมการจัดทำ Baseline Configuration, การควบคุมการเปลี่ยนแปลง และการตรวจสอบ Configuration Drift ตัวเลือก B ไม่ถูกต้อง เพราะ Media Protection (MP) เกี่ยวกับการจัดการและทำลายสื่อบันทึกข้อมูล ตัวเลือก C ไม่ถูกต้อง เพราะ Awareness and Training (AT) เกี่ยวกับการอบรมบุคลากร ตัวเลือก D ไม่ถูกต้อง เพราะ Physical and Environmental Protection (PE) เกี่ยวกับความปลอดภัยทางกายภาพและสิ่งแวดล้อมของอาคาร"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:010",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "In a financial software team, developers can write and commit application code, but only an independent release engineer can approve and deploy changes to the production payment cluster. Which security principle is being enforced to reduce insider fraud and errors?",
+    "options": {
+      "A": "Security through obscurity",
+      "B": "Separation of duties",
+      "C": "Implicit trust",
+      "D": "Mandatory job elimination"
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Separation of duties divides critical tasks across multiple individuals so that no single person can both introduce and deploy unauthorized or fraudulent changes without oversight. Option A is incorrect because security through obscurity relies on hiding system design rather than enforcing role boundaries. Option C is incorrect because implicit trust assumes users are trustworthy without verification, which is the opposite of this control. Option D is incorrect because mandatory job elimination is not a recognized security governance control.",
+    "translations": {
+      "th": {
+        "question_text": "ในทีมพัฒนาซอฟต์แวร์การเงิน นักพัฒนาสามารถเขียนและ Commit โค้ดได้ แต่มีเพียง Release Engineer อิสระอีกคนเท่านั้นที่สามารถอนุมัติและ Deploy การเปลี่ยนแปลงขึ้น Production Payment Cluster ได้ หลักการความปลอดภัยใดที่ถูกนำมาใช้เพื่อลดความเสี่ยงการทุจริตภายในและความผิดพลาด?",
+        "options": {
+          "A": "การรักษาความปลอดภัยด้วยการปิดบัง (Security through Obscurity)",
+          "B": "การแบ่งแยกหน้าที่ (Separation of Duties)",
+          "C": "ความไว้วางใจโดยปริยาย (Implicit Trust)",
+          "D": "การยุบตำแหน่งงานบังคับ (Mandatory Job Elimination)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Separation of Duties แบ่งแยกงานสำคัญให้หลายคนรับผิดชอบ เพื่อไม่ให้บุคคลเดียวสามารถเขียนและนำโค้ดที่ไม่ได้รับอนุญาตขึ้นระบบ Production ได้โดยลำพัง ตัวเลือก A ไม่ถูกต้อง เพราะ Security through Obscurity คือการพึ่งพาการปิดบังโครงสร้างระบบแทนการแบ่งสิทธิ์ ตัวเลือก C ไม่ถูกต้อง เพราะ Implicit Trust คือการเชื่อใจโดยไม่ตรวจสอบ ซึ่งตรงข้ามกับมาตรการนี้ ตัวเลือก D ไม่ถูกต้อง เพราะไม่ใช่หลักการกำกับดูแลด้านความปลอดภัยที่เป็นมาตรฐาน"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:011",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "An organization publishes four governance documents: a high-level mandatory directive stating that all remote access must be strongly authenticated; a mandatory technical requirement specifying FIDO2 or TOTP MFA; step-by-step instructions for enrolling a hardware key; and optional tips for travel security. Which document is the Standard?",
+    "options": {
+      "A": "The high-level mandatory directive on remote access.",
+      "B": "The step-by-step instructions for enrolling a hardware key.",
+      "C": "The mandatory technical requirement specifying FIDO2 or TOTP MFA.",
+      "D": "The optional tips for travel security."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. A standard defines mandatory, specific technical or operational requirements (such as FIDO2 or TOTP MFA) that support a high-level policy. Option A is incorrect because a high-level mandatory directive is a Policy. Option B is incorrect because step-by-step operational instructions are a Procedure. Option D is incorrect because optional recommendations are a Guideline.",
+    "translations": {
+      "th": {
+        "question_text": "องค์กรออกเอกสารกำกับดูแล 4 ฉบับ ได้แก่ ข้อกำหนดระดับสูงที่บังคับให้การเข้าถึงระยะไกลทั้งหมดต้องมีการยืนยันตัวตนที่รัดกุม, ข้อกำหนดเชิงเทคนิคภาคบังคับที่ระบุให้ใช้ FIDO2 หรือ TOTP MFA, คู่มือขั้นตอนการลงทะเบียน Hardware Key ทีละขั้น และคำแนะนำเพิ่มเติมแบบไม่บังคับสำหรับการเดินทาง เอกสารฉบับใดคือ Standard?",
+        "options": {
+          "A": "ข้อกำหนดระดับสูงที่บังคับเรื่องการเข้าถึงระยะไกล",
+          "B": "คู่มือขั้นตอนการลงทะเบียน Hardware Key ทีละขั้น",
+          "C": "ข้อกำหนดเชิงเทคนิคภาคบังคับที่ระบุให้ใช้ FIDO2 หรือ TOTP MFA",
+          "D": "คำแนะนำเพิ่มเติมแบบไม่บังคับสำหรับการเดินทาง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. Standard คือข้อกำหนดเฉพาะเจาะจงที่เป็นภาคบังคับ (เช่น การระบุเทคโนโลยี FIDO2 หรือ TOTP) เพื่อรองรับนโยบายระดับสูง ตัวเลือก A ไม่ถูกต้อง เพราะข้อกำหนดระดับสูงคือ Policy ตัวเลือก B ไม่ถูกต้อง เพราะคู่มือปฏิบัติทีละขั้นตอนคือ Procedure ตัวเลือก D ไม่ถูกต้อง เพราะคำแนะนำแบบไม่บังคับคือ Guideline"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:012",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Certification",
+    "source_url": "https://www.isc2.org/certifications/cc",
+    "question_text": "Under the ISC2 Code of Ethics, four mandatory canons are ordered by priority. If a cybersecurity professional faces a conflict between protecting critical public infrastructure and satisfying a client's request to conceal a severe public safety flaw, which canon takes highest precedence?",
+    "options": {
+      "A": "Advance and protect the profession.",
+      "B": "Provide diligent and competent service to principals.",
+      "C": "Act honorably, honestly, justly, responsibly, and legally.",
+      "D": "Protect society, the common good, necessary public trust and confidence, and the infrastructure."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. The first and highest-priority canon of the ISC2 Code of Ethics is to protect society, the common good, necessary public trust and confidence, and the infrastructure, overriding obligations to individual principals when conflicts arise. Option A is incorrect because advancing and protecting the profession is the fourth canon. Option B is incorrect because service to principals is the third canon and cannot supersede public safety. Option C is incorrect because acting honorably, honestly, justly, responsibly, and legally is the second canon.",
+    "translations": {
+      "th": {
+        "question_text": "ตามจรรยาบรรณ ISC2 Code of Ethics ซึ่งเรียงลำดับความสำคัญของหลักปฏิบัติ (Canons) ทั้ง 4 ข้อ หากผู้เชี่ยวชาญด้านความปลอดภัยไซเบอร์เผชิญความขัดแย้งระหว่างการปกป้องโครงสร้างพื้นฐานสาธารณะกับคำขอของลูกค้าให้ปกปิดช่องโหว่ที่กระทบความปลอดภัยสาธารณะ หลักข้อใดมีความสำคัญสูงสุด?",
+        "options": {
+          "A": "ส่งเสริมและปกป้องวิชาชีพ (Advance and protect the profession)",
+          "B": "ให้บริการแก่ผู้ว่าจ้างด้วยความขยันขันแข็งและมีความสามารถ (Provide diligent and competent service to principals)",
+          "C": "ปฏิบัติตนอย่างมีเกียรติ ซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย (Act honorably, honestly, justly, responsibly, and legally)",
+          "D": "ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจของสาธารณชน และโครงสร้างพื้นฐาน (Protect society, the common good, necessary public trust and confidence, and the infrastructure)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. หลักข้อแรกและสำคัญสูงสุดของ ISC2 Code of Ethics คือการปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจสาธารณะ และโครงสร้างพื้นฐาน ซึ่งอยู่เหนือผลประโยชน์ของผู้ว่าจ้างรายบุคคลเมื่อเกิดความขัดแย้ง ตัวเลือก A ไม่ถูกต้อง เพราะเป็นหลักข้อที่สี่ ตัวเลือก B ไม่ถูกต้อง เพราะเป็นหลักข้อที่สามและไม่สามารถอยู่เหนือความปลอดภัยสาธารณะได้ ตัวเลือก C ไม่ถูกต้อง เพราะเป็นหลักข้อที่สองรองจากการปกป้องสังคม"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:013",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "Before drafting a Business Continuity Plan (BCP), a security manager interviews department heads to identify mission-essential functions, upstream system dependencies, and the Maximum Tolerable Downtime (MTD) for each process. What is this foundational assessment called?",
+    "options": {
+      "A": "Business Impact Analysis (BIA)",
+      "B": "Penetration test",
+      "C": "Vulnerability scan",
+      "D": "Forensic chain-of-custody audit"
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. A Business Impact Analysis (BIA) identifies critical business functions, dependencies, financial/operational impacts of disruption, and recovery targets such as MTD, RTO, and RPO. Option B is incorrect because a penetration test simulates active attacks against technical systems rather than mapping business process criticality. Option C is incorrect because a vulnerability scan enumerates known software flaws rather than business downtime tolerances. Option D is incorrect because chain-of-custody audits track legal evidence handling during incident investigations.",
+    "translations": {
+      "th": {
+        "question_text": "ก่อนจัดทำแผนความต่อเนื่องทางธุรกิจ (BCP) ผู้จัดการด้านความปลอดภัยได้สัมภาษณ์หัวหน้าแผนกต่างๆ เพื่อระบุฟังก์ชันงานที่สำคัญต่อภารกิจ ระบบที่ต้องพึ่งพากัน และระยะเวลาหยุดชะงักสูงสุดที่ยอมรับได้ (Maximum Tolerable Downtime: MTD) ของแต่ละกระบวนการ การประเมินพื้นฐานนี้เรียกว่าอะไร?",
+        "options": {
+          "A": "การวิเคราะห์ผลกระทบทางธุรกิจ (Business Impact Analysis: BIA)",
+          "B": "การทดสอบเจาะระบบ (Penetration Test)",
+          "C": "การสแกนช่องโหว่ (Vulnerability Scan)",
+          "D": "การตรวจสอบห่วงโซ่หลักฐาน (Forensic Chain-of-Custody Audit)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Business Impact Analysis (BIA) มีหน้าที่ระบุฟังก์ชันธุรกิจวิกฤต ความเชื่อมโยงของระบบ ผลกระทบเมื่อหยุดชะงัก และเป้าหมายการกู้คืน เช่น MTD, RTO และ RPO ตัวเลือก B ไม่ถูกต้อง เพราะ Penetration Test เป็นการจำลองการโจมตีระบบทางเทคนิค ตัวเลือก C ไม่ถูกต้อง เพราะ Vulnerability Scan เป็นการตรวจหาช่องโหว่ซอฟต์แวร์ ตัวเลือก D ไม่ถูกต้อง เพราะ Chain-of-Custody ใช้กำกับการเก็บรักษาหลักฐานทางนิติวิทยาศาสตร์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:014",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "An online banking service specifies that after a major outage, systems must be restored to service within 2 hours and the organization can lose at most 15 minutes of transaction data. Which metrics correspond to 2 hours and 15 minutes respectively?",
+    "options": {
+      "A": "RPO = 2 hours; RTO = 15 minutes",
+      "B": "RTO = 2 hours; RPO = 15 minutes",
+      "C": "MTBF = 2 hours; SLA = 15 minutes",
+      "D": "ALE = 2 hours; SLE = 15 minutes"
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Recovery Time Objective (RTO) is the maximum acceptable time to restore a system after disruption (2 hours), while Recovery Point Objective (RPO) is the maximum acceptable data loss measured in time (15 minutes), which dictates backup frequency. Option A is incorrect because it swaps RTO and RPO. Option C is incorrect because MTBF measures average time between hardware/system failures and SLA is a contractual agreement. Option D is incorrect because ALE and SLE are financial risk metrics measured in currency.",
+    "translations": {
+      "th": {
+        "question_text": "บริการธนาคารออนไลน์กำหนดว่าหลังเกิดเหตุระบบล่มครั้งใหญ่ ต้องกู้คืนระบบให้กลับมาให้บริการได้ภายใน 2 ชั่วโมง และยอมให้สูญเสียข้อมูลธุรกรรมย้อนหลังได้ไม่เกิน 15 นาที ตัวชี้วัดใดตรงกับค่า 2 ชั่วโมง และ 15 นาทีตามลำดับ?",
+        "options": {
+          "A": "RPO = 2 ชั่วโมง; RTO = 15 นาที",
+          "B": "RTO = 2 ชั่วโมง; RPO = 15 นาที",
+          "C": "MTBF = 2 ชั่วโมง; SLA = 15 นาที",
+          "D": "ALE = 2 ชั่วโมง; SLE = 15 นาที"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Recovery Time Objective (RTO) คือระยะเวลาสูงสุดที่ยอมรับได้ในการกู้คืนระบบให้กลับมาทำงาน (2 ชั่วโมง) ส่วน Recovery Point Objective (RPO) คือปริมาณข้อมูลที่ยอมให้สูญหายได้เมื่อนับเป็นเวลา (15 นาที) ซึ่งกำหนดความถี่การสำรองข้อมูล ตัวเลือก A ไม่ถูกต้อง เพราะสลับค่า RTO กับ RPO ตัวเลือก C ไม่ถูกต้อง เพราะ MTBF คือระยะเวลาเฉลี่ยระหว่างการขัดข้อง และ SLA คือข้อตกลงระดับบริการ ตัวเลือก D ไม่ถูกต้อง เพราะ ALE และ SLE เป็นตัวชี้วัดความเสียหายเชิงการเงิน"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:015",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "An infrastructure team automates failover runbooks to reduce the average time required to diagnose, fix, and restore a failed database node from 90 minutes down to 12 minutes. Which operational metric did the team directly improve?",
+    "options": {
+      "A": "Mean Time Between Failures (MTBF)",
+      "B": "Annualized Rate of Occurrence (ARO)",
+      "C": "Mean Time to Repair / Recover (MTTR)",
+      "D": "Single Loss Expectancy (SLE)"
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Mean Time to Repair / Recover (MTTR) measures the average elapsed time needed to diagnose and restore a failed component to normal operation. Option A is incorrect because MTBF measures average operational uptime between consecutive failures rather than restoration speed. Option B is incorrect because ARO measures how often a threat event occurs per year. Option D is incorrect because SLE measures the monetary loss from a single incident.",
+    "translations": {
+      "th": {
+        "question_text": "ทีมโครงสร้างพื้นฐานพัฒนา Automation Runbook สำหรับการทำ Failover เพื่อลดระยะเวลาเฉลี่ยในการวินิจฉัย แก้ไข และกู้คืน Database Node ที่ล่มจาก 90 นาทีเหลือ 12 นาที ทีมได้ปรับปรุงตัวชี้วัดเชิงปฏิบัติการใดโดยตรง?",
+        "options": {
+          "A": "Mean Time Between Failures (MTBF)",
+          "B": "Annualized Rate of Occurrence (ARO)",
+          "C": "Mean Time to Repair / Recover (MTTR)",
+          "D": "Single Loss Expectancy (SLE)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. Mean Time to Repair / Recover (MTTR) วัดระยะเวลาเฉลี่ยตั้งแต่ระบบขัดข้องจนกระทั่งวินิจฉัยและกู้คืนให้กลับมาทำงานปกติ ตัวเลือก A ไม่ถูกต้อง เพราะ MTBF วัดระยะเวลาเฉลี่ยที่ระบบทำงานได้ปกติก่อนจะเสียครั้งถัดไป ตัวเลือก B ไม่ถูกต้อง เพราะ ARO วัดความถี่ของการเกิดเหตุการณ์ต่อปี ตัวเลือก D ไม่ถูกต้อง เพราะ SLE วัดมูลค่าความเสียหายต่อเหตุการณ์เดียว"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:016",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "How does a Business Continuity Plan (BCP) primarily differ from a Disaster Recovery Plan (DRP)?",
+    "options": {
+      "A": "BCP applies only to cloud workloads, whereas DRP applies only to physical paper records.",
+      "B": "BCP is executed only after a cyberattack is fully resolved, whereas DRP prevents attacks before they occur.",
+      "C": "BCP replaces the need for backups, whereas DRP focuses exclusively on employee payroll.",
+      "D": "BCP focuses on maintaining essential business operations during a disruption, whereas DRP focuses on restoring IT infrastructure and systems after a disaster."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. A BCP takes a broad organizational view to keep critical business processes running during disruptions, while a DRP is a subset focused specifically on restoring technical IT infrastructure, applications, and data after a disaster. Option A is incorrect because both plans cover on-premises and cloud environments as needed. Option B is incorrect because BCP operates throughout a disruption and DRP is reactive recovery rather than attack prevention. Option C is incorrect because backups remain essential to both plans and DRP is IT-focused rather than payroll-focused.",
+    "translations": {
+      "th": {
+        "question_text": "แผนความต่อเนื่องทางธุรกิจ (Business Continuity Plan: BCP) แตกต่างจากแผนกู้คืนระบบเมื่อเกิดภัยพิบัติ (Disaster Recovery Plan: DRP) อย่างไรเป็นหลัก?",
+        "options": {
+          "A": "BCP ใช้กับระบบ Cloud เท่านั้น ส่วน DRP ใช้กับเอกสารกระดาษเท่านั้น",
+          "B": "BCP จะเริ่มใช้หลังการโจมตีไซเบอร์จบสิ้นแล้ว ส่วน DRP ใช้ป้องกันการโจมตีก่อนเกิดเหตุ",
+          "C": "BCP ช่วยให้ไม่ต้องสำรองข้อมูล ส่วน DRP เน้นเฉพาะระบบจ่ายเงินเดือนพนักงาน",
+          "D": "BCP เน้นการประคองให้กระบวนการธุรกิจสำคัญดำเนินต่อได้ระหว่างเกิดเหตุขัดข้อง ส่วน DRP เน้นการกู้คืนโครงสร้างพื้นฐานและระบบ IT หลังเกิดภัยพิบัติ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. BCP มองภาพรวมทั้งองค์กรเพื่อให้ภารกิจธุรกิจหลักทำงานต่อได้ระหว่างเหตุขัดข้อง ส่วน DRP เป็นส่วนย่อยที่เจาะจงการกู้คืนระบบ IT แอปพลิเคชัน และข้อมูลหลังเกิดภัยพิบัติ ตัวเลือก A ไม่ถูกต้อง เพราะทั้งสองแผนครอบคลุมทั้ง On-Premises และ Cloud ตัวเลือก B ไม่ถูกต้อง เพราะ BCP ทำงานระหว่างเกิดเหตุและ DRP เป็นการกู้คืนหลังเกิดเหตุไม่ใช่การป้องกัน ตัวเลือก C ไม่ถูกต้อง เพราะการสำรองข้อมูลยังจำเป็นอย่างยิ่งและ DRP มุ่งเน้นระบบ IT"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:017",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A company requires a disaster recovery facility that already has power, cooling, network connectivity, and pre-installed servers, but where recent backup data must still be restored before cutover to keep costs lower than real-time replication. Which recovery site type fits this requirement?",
+    "options": {
+      "A": "Warm site",
+      "B": "Cold site",
+      "C": "Hot site",
+      "D": "Mirrored active-active site"
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. A warm site contains power, HVAC, networking, and pre-staged hardware, requiring data restoration and final configuration before becoming operational, offering a balance between cost and recovery speed. Option B is incorrect because a cold site provides only empty space and basic utilities without pre-installed servers. Option C is incorrect because a hot site maintains continuously synchronized or near-real-time data for immediate failover at higher cost. Option D is incorrect because a mirrored active-active site runs live synchronized workloads continuously, which exceeds the stated budget and requirements.",
+    "translations": {
+      "th": {
+        "question_text": "บริษัทต้องการศูนย์สำรองฉุกเฉิน (Disaster Recovery Facility) ที่มีระบบไฟฟ้า ระบบทำความเย็น เครือข่าย และเซิร์ฟเวอร์ติดตั้งไว้พร้อมแล้ว แต่ยังต้องนำข้อมูล Backup ล่าสุดมา Restore ก่อนสลับระบบใช้งาน เพื่อควบคุมงบประมาณให้ต่ำกว่าการซิงก์ข้อมูลแบบ Real-Time ศูนย์สำรองประเภทใดตรงกับความต้องการนี้?",
+        "options": {
+          "A": "Warm Site",
+          "B": "Cold Site",
+          "C": "Hot Site",
+          "D": "Mirrored Active-Active Site"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Warm Site มีโครงสร้างพื้นฐานและฮาร์ดแวร์ติดตั้งไว้แล้ว เพียงแค่นำข้อมูล Backup มา Restore และตั้งค่าเพิ่มเติม ช่วยสร้างสมดุลระหว่างต้นทุนกับความเร็วในการกู้คืน ตัวเลือก B ไม่ถูกต้อง เพราะ Cold Site มีเพียงพื้นที่เปล่าและสาธารณูปโภคพื้นฐาน ไม่มีเซิร์ฟเวอร์พร้อมใช้งาน ตัวเลือก C ไม่ถูกต้อง เพราะ Hot Site มีการซิงก์ข้อมูลใกล้เคียง Real-Time พร้อมสลับทันทีซึ่งมีต้นทุนสูงกว่า ตัวเลือก D ไม่ถูกต้อง เพราะ Mirrored Active-Active Site ทำงานคู่ขนานแบบ Real-Time ตลอดเวลาซึ่งเกินงบประมาณที่กำหนด"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:018",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST NICE Cybersecurity Workforce Framework",
+    "source_url": "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center",
+    "question_text": "A CISO wants to standardize job descriptions, training curricula, and competency assessments across SOC analysts, incident responders, and risk managers using a common vocabulary of Work Roles and Task, Knowledge, and Skill (TKS) statements. Which framework is specifically designed for this purpose?",
+    "options": {
+      "A": "OWASP Top 10",
+      "B": "NIST NICE Cybersecurity Workforce Framework",
+      "C": "MITRE ATT&CK Matrix",
+      "D": "PCI DSS"
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. The NIST NICE Workforce Framework establishes a standardized taxonomy of cybersecurity Work Roles and Task, Knowledge, and Skill (TKS) statements to align hiring, training, and workforce planning. Option A is incorrect because OWASP Top 10 categorizes common web application security risks. Option C is incorrect because MITRE ATT&CK models adversary tactics and techniques rather than HR workforce roles. Option D is incorrect because PCI DSS is a payment card industry security standard.",
+    "translations": {
+      "th": {
+        "question_text": "CISO ต้องการสร้างมาตรฐานคำบรรยายลักษณะงาน (Job Description) หลักสูตรฝึกอบรม และการประเมินสมรรถนะสำหรับนักวิเคราะห์ SOC, ทีม Incident Response และผู้จัดการความเสี่ยง โดยใช้คำศัพท์กลางสำหรับ Work Roles และ Task, Knowledge, and Skill (TKS) กรอบงานใดถูกออกแบบมาเพื่อวัตถุประสงค์นี้โดยเฉพาะ?",
+        "options": {
+          "A": "OWASP Top 10",
+          "B": "NIST NICE Cybersecurity Workforce Framework",
+          "C": "MITRE ATT&CK Matrix",
+          "D": "PCI DSS"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. NIST NICE Workforce Framework กำหนดหมวดหมู่มาตรฐานของ Work Roles และชุด Task, Knowledge, and Skill (TKS) เพื่อช่วยวางแผนกำลังคน การรับสมัคร และการพัฒนาบุคลากรด้านไซเบอร์ ตัวเลือก A ไม่ถูกต้อง เพราะ OWASP Top 10 จัดหมวดหมู่ความเสี่ยงของเว็บแอปพลิเคชัน ตัวเลือก C ไม่ถูกต้อง เพราะ MITRE ATT&CK ใช้อธิบายกลยุทธ์และเทคนิคของผู้โจมตี ตัวเลือก D ไม่ถูกต้อง เพราะ PCI DSS เป็นมาตรฐานความปลอดภัยสำหรับข้อมูลบัตรชำระเงิน"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:019",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "question_text": "After recovering from a phishing-led account compromise, the incident response team holds a post-incident lessons-learned meeting with IT, legal, and leadership. Which governance outcome is the primary goal of this phase according to NIST SP 800-61 Rev. 3?",
+    "options": {
+      "A": "Assigning individual blame to the employee who clicked the phishing link.",
+      "B": "Deleting all incident timelines and tickets so external auditors cannot review them.",
+      "C": "Updating security controls, playbooks, and risk assessments based on root-cause findings to reduce future recurrence.",
+      "D": "Suspending all security monitoring tools while policies are rewritten."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Post-incident lessons learned feed root-cause findings back into risk management, control improvements, playbook updates, and training to strengthen organizational resilience. Option A is incorrect because a blameless review focuses on systemic control gaps rather than punishing individuals. Option B is incorrect because destroying incident records undermines compliance, legal readiness, and continuous improvement. Option D is incorrect because disabling monitoring exposes the organization to ongoing threats.",
+    "translations": {
+      "th": {
+        "question_text": "หลังกู้คืนระบบจากเหตุบัญชีถูกยึดผ่าน Phishing ทีม Incident Response ได้จัดประชุมทบทวนบทเรียนหลังเกิดเหตุ (Post-Incident Lessons Learned) ร่วมกับฝ่าย IT ฝ่ายกฎหมาย และผู้บริหาร เป้าหมายด้าน Governance หลักของขั้นตอนนี้ตาม NIST SP 800-61 Rev. 3 คือข้อใด?",
+        "options": {
+          "A": "หาตัวพนักงานที่เผลอกดลิงก์ Phishing เพื่อลงโทษเป็นรายบุคคล",
+          "B": "ลบไทม์ไลน์และ Ticket ของเหตุการณ์ทั้งหมดเพื่อไม่ให้ผู้ตรวจสอบภายนอกเห็น",
+          "C": "ปรับปรุงมาตรการควบคุม, Playbook และการประเมินความเสี่ยงจากสาเหตุรากเหง้า (Root Cause) เพื่อลดโอกาสเกิดซ้ำในอนาคต",
+          "D": "ปิดระบบเฝ้าระวังความปลอดภัยทั้งหมดชั่วคราวระหว่างเขียนนโยบายใหม่"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. ขั้นตอน Lessons Learned มีเป้าหมายเพื่อนำผลการวิเคราะห์สาเหตุรากเหง้าไปปรับปรุงมาตรการควบคุม Playbook การอบรม และการบริหารความเสี่ยงขององค์กร ตัวเลือก A ไม่ถูกต้อง เพราะการทบทวนที่ดีควรเน้นแก้จุดอ่อนเชิงระบบมากกว่าการกล่าวโทษรายบุคคล ตัวเลือก B ไม่ถูกต้อง เพราะการลบหลักฐานขัดต่อข้อกำหนดการตรวจสอบและการปรับปรุงอย่างต่อเนื่อง ตัวเลือก D ไม่ถูกต้อง เพราะการปิดระบบเฝ้าระวังจะเปิดช่องให้เกิดการโจมตีซ้ำได้ทันที"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:020",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "A vulnerability management team has limited engineering capacity this week and must choose between two flaws: Vulnerability X has a CVSS base score of 8.8 on an internet-facing authentication API with known active exploitation in the wild; Vulnerability Y has a CVSS base score of 9.1 on an air-gapped lab server with no known exploit. Which should be prioritized first and why?",
+    "options": {
+      "A": "Vulnerability Y, because raw CVSS base score is the only valid metric for remediation order.",
+      "B": "Neither, because both should wait until the next annual penetration test.",
+      "C": "Vulnerability Y, because air-gapped lab servers always have higher business impact than production APIs.",
+      "D": "Vulnerability X, because risk-based prioritization combines severity with asset exposure, business criticality, and active exploitation."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Risk-based vulnerability management weighs CVSS base severity alongside environmental exposure, asset criticality, and real-world exploitability; an actively exploited internet-facing auth API poses immediate organizational risk. Option A is incorrect because relying solely on base CVSS ignores exposure and active threat context. Option B is incorrect because delaying actively exploited internet-facing flaws invites rapid compromise. Option C is incorrect because an air-gapped lab server typically has far lower exposure and business impact than a public authentication API.",
+    "translations": {
+      "th": {
+        "question_text": "ทีมบริหารจัดการช่องโหว่มีกำลังวิศวกรจำกัดในสัปดาห์นี้และต้องเลือกระหว่างช่องโหว่ 2 รายการ: ช่องโหว่ X มีคะแนน CVSS Base 8.8 อยู่บน Authentication API ที่เปิดสู่อินเทอร์เน็ตและมีการโจมตีจริงแล้ว ส่วนช่องโหว่ Y มีคะแนน CVSS Base 9.1 อยู่บนเซิร์ฟเวอร์ห้องแล็บแบบ Air-Gapped ที่ยังไม่มีการโจมตีจริง ควรจัดลำดับความสำคัญให้รายการใดก่อนและเพราะเหตุใด?",
+        "options": {
+          "A": "ช่องโหว่ Y เพราะคะแนน CVSS Base เพียงอย่างเดียวเป็นเกณฑ์ที่ถูกต้องที่สุดในการจัดลำดับการแพตช์",
+          "B": "ยังไม่แก้ทั้งคู่ เพื่อรอผลการทดสอบเจาะระบบประจำปีครั้งถัดไป",
+          "C": "ช่องโหว่ Y เพราะเซิร์ฟเวอร์ห้องแล็บแบบ Air-Gapped มีผลกระทบทางธุรกิจสูงกว่า Production API เสมอ",
+          "D": "ช่องโหว่ X เพราะการจัดลำดับตามความเสี่ยงต้องพิจารณาทั้งความรุนแรง การเปิดรับความเสี่ยง ความสำคัญของสินทรัพย์ และสถานะการถูกโจมตีจริง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การจัดการช่องโหว่ตามความเสี่ยง (Risk-Based Prioritization) ต้องพิจารณาร่วมกันระหว่างคะแนน CVSS, สภาพแวดล้อมที่เปิดรับ, ความสำคัญทางธุรกิจ และหลักฐานการถูกโจมตีจริง ดังนั้น API สาธารณะที่ถูกโจมตีจริงอยู่จึงเร่งด่วนกว่า ตัวเลือก A ไม่ถูกต้อง เพราะการดูเฉพาะคะแนน CVSS พื้นฐานละเลยบริบทความเสี่ยงจริง ตัวเลือก B ไม่ถูกต้อง เพราะการปล่อยช่องโหว่ที่ถูกโจมตีจริงไว้เสี่ยงต่อการถูกยึดระบบทันที ตัวเลือก C ไม่ถูกต้อง เพราะเซิร์ฟเวอร์ห้องแล็บแบบ Air-Gapped มีโอกาสถูกโจมตีและผลกระทบทางธุรกิจต่ำกว่ามาก"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:021",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "Before onboarding a third-party SaaS payroll provider that will process employee tax records, the security governance team requests the vendor's recent SOC 2 Type II report and adds breach-notification clauses to the contract. What governance function is this team performing?",
+    "options": {
+      "A": "Third-party and supply-chain risk management",
+      "B": "Endpoint malware containment",
+      "C": "Physical perimeter hardening",
+      "D": "Network packet inspection"
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Evaluating independent audit attestations (such as SOC 2 Type II) and embedding contractual security obligations are core third-party and supply-chain risk management practices. Option B is incorrect because endpoint malware containment is a technical incident response action. Option C is incorrect because physical perimeter hardening addresses facility security. Option D is incorrect because packet inspection analyzes network traffic rather than vendor governance.",
+    "translations": {
+      "th": {
+        "question_text": "ก่อนเริ่มใช้งานผู้ให้บริการ SaaS ระบบเงินเดือนภายนอกที่จะประมวลผลข้อมูลภาษีพนักงาน ทีมกำกับดูแลความปลอดภัยได้ขอตรวจสอบรายงาน SOC 2 Type II ล่าสุดของผู้ให้บริการและเพิ่มเงื่อนไขการแจ้งเหตุข้อมูลรั่วไหลในสัญญา ทีมกำลังดำเนินงานด้านใด?",
+        "options": {
+          "A": "การบริหารความเสี่ยงบุคคลที่สามและห่วงโซ่อุปทาน (Third-Party and Supply-Chain Risk Management)",
+          "B": "การกักกันมัลแวร์บนเครื่องปลายทาง (Endpoint Malware Containment)",
+          "C": "การเสริมความแข็งแกร่งทางกายภาพรอบอาคาร (Physical Perimeter Hardening)",
+          "D": "การตรวจสอบแพ็กเก็ตเครือข่าย (Network Packet Inspection)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การตรวจสอบรายงานการรับรองอิสระ (เช่น SOC 2 Type II) และการกำหนดข้อผูกพันด้านความปลอดภัยในสัญญาเป็นหัวใจของการบริหารความเสี่ยงบุคคลที่สามและห่วงโซ่อุปทาน ตัวเลือก B ไม่ถูกต้อง เพราะเป็นการตอบสนองเหตุการณ์บนเครื่องปลายทาง ตัวเลือก C ไม่ถูกต้อง เพราะเกี่ยวกับความปลอดภัยทางกายภาพของสถานที่ ตัวเลือก D ไม่ถูกต้อง เพราะเป็นการวิเคราะห์ทราฟฟิกเครือข่าย"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:022",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A cloud hosting contract specifies 99.95% monthly uptime, a 30-minute response time for critical outages, and financial service credits if those targets are missed. Which type of agreement defines these measurable performance commitments?",
+    "options": {
+      "A": "Non-Disclosure Agreement (NDA)",
+      "B": "Service Level Agreement (SLA)",
+      "C": "Acceptable Use Policy (AUP)",
+      "D": "Rules of Engagement (RoE)"
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. A Service Level Agreement (SLA) contractually defines measurable service metrics such as uptime percentages, support response times, and remedies or penalties for non-compliance. Option A is incorrect because an NDA legally protects confidential information from unauthorized disclosure. Option C is incorrect because an AUP defines permissible user behavior on organizational IT resources. Option D is incorrect because Rules of Engagement define the authorized scope and boundaries of a security assessment or penetration test.",
+    "translations": {
+      "th": {
+        "question_text": "สัญญาบริการ Cloud Hosting ระบุความพร้อมใช้งาน (Uptime) ที่ 99.95% ต่อเดือน เวลาตอบสนองเหตุขัดข้องวิกฤตภายใน 30 นาที และเครดิตชดเชยค่าบริการหากไม่เป็นไปตามเป้าหมาย ข้อตกลงประเภทใดที่กำหนดมาตรฐานการให้บริการที่วัดผลได้เหล่านี้?",
+        "options": {
+          "A": "ข้อตกลงการรักษาความลับ (Non-Disclosure Agreement: NDA)",
+          "B": "ข้อตกลงระดับการให้บริการ (Service Level Agreement: SLA)",
+          "C": "นโยบายการใช้งานที่เหมาะสม (Acceptable Use Policy: AUP)",
+          "D": "กฎการปฏิบัติการทดสอบระบบ (Rules of Engagement: RoE)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Service Level Agreement (SLA) กำหนดตัวชี้วัดระดับการให้บริการที่เป็นลายลักษณ์อักษร เช่น Uptime เวลาตอบสนอง และค่าชดเชยเมื่อผิดสัญญา ตัวเลือก A ไม่ถูกต้อง เพราะ NDA ใช้คุ้มครองข้อมูลความลับไม่ให้เปิดเผยโดยไม่ได้รับอนุญาต ตัวเลือก C ไม่ถูกต้อง เพราะ AUP กำหนดแนวทางการใช้ทรัพยากร IT ของบุคลากรในองค์กร ตัวเลือก D ไม่ถูกต้อง เพราะ RoE กำหนดขอบเขตและเงื่อนไขของการทดสอบเจาะระบบ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:023",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A network engineer proposes modifying a core production firewall ruleset to support a new partner API. Before the Change Advisory Board (CAB) approves the request, which artifact is most critical to ensure service can be restored quickly if the rule change breaks production traffic?",
+    "options": {
+      "A": "A marketing press release announcing the partner integration.",
+      "B": "A list of employee birthdates for access auditing.",
+      "C": "A tested rollback (backout) plan with documented pre-change configuration backups.",
+      "D": "A verbal assurance from the engineer that the change looks safe."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Formal change management requires an impact analysis, testing evidence, and a documented rollback (backout) plan with configuration backups so engineers can rapidly revert broken production changes. Option A is incorrect because marketing materials do not support technical recovery. Option B is incorrect because employee birthdates are irrelevant personal data. Option D is incorrect because verbal assurances lack verifiable controls and auditability.",
+    "translations": {
+      "th": {
+        "question_text": "วิศวกรเครือข่ายเสนอขอแก้ไขกฎ Firewall หลักบน Production เพื่อรองรับ Partner API ใหม่ ก่อนที่คณะกรรมการ Change Advisory Board (CAB) จะอนุมัติคำขอ เอกสารหรือองค์ประกอบใดสำคัญที่สุดเพื่อให้มั่นใจว่าสามารถกู้คืนบริการได้ทันทีหากกฎใหม่ทำให้ทราฟฟิก Production ขัดข้อง?",
+        "options": {
+          "A": "ข่าวประชาสัมพันธ์ทางการตลาดเพื่อประกาศการเชื่อมต่อกับพาร์ตเนอร์",
+          "B": "รายชื่อวันเกิดพนักงานเพื่อใช้ในการตรวจสอบสิทธิ์",
+          "C": "แผนการย้อนกลับที่ผ่านการทดสอบ (Rollback Plan) พร้อมสำรองค่าคอนฟิกก่อนการเปลี่ยนแปลง",
+          "D": "คำรับรองด้วยวาจาจากวิศวกรว่าการแก้ไขดูปลอดภัยดี"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. กระบวนการ Change Management ที่ดีต้องมีการประเมินผลกระทบและแผน Rollback พร้อมไฟล์สำรองคอนฟิกเดิม เพื่อให้ย้อนกลับได้ทันทีหากเกิดปัญหาบน Production ตัวเลือก A ไม่ถูกต้อง เพราะเอกสารการตลาดไม่ได้ช่วยกู้คืนระบบทางเทคนิค ตัวเลือก B ไม่ถูกต้อง เพราะเป็นข้อมูลส่วนบุคคลที่ไม่เกี่ยวข้องกับการเปลี่ยนแปลง Firewall ตัวเลือก D ไม่ถูกต้อง เพราะคำรับรองด้วยวาจาไม่สามารถตรวจสอบย้อนหลังหรือใช้กู้คืนระบบได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:024",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "An organization classifies its data into four tiers: Public, Internal, Confidential, and Restricted. What is the primary purpose of data classification in a security management program?",
+    "options": {
+      "A": "To encrypt every public webpage with the same maximum-cost hardware security module.",
+      "B": "To prevent employees from accessing any data needed for their daily jobs.",
+      "C": "To eliminate the need for access control lists and authentication.",
+      "D": "To ensure security controls, handling rules, and storage protections are applied proportionately to the data's sensitivity and value."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Data classification enables an organization to apply commensurate protection—protecting sensitive or regulated data strictly without overspending on public information. Option A is incorrect because applying maximum-cost controls to public data wastes resources. Option B is incorrect because classification guides appropriate authorized access rather than blocking legitimate work. Option C is incorrect because classification informs access controls rather than replacing them.",
+    "translations": {
+      "th": {
+        "question_text": "องค์กรจัดระดับชั้นความลับของข้อมูลออกเป็น 4 ระดับ ได้แก่ Public, Internal, Confidential และ Restricted วัตถุประสงค์หลักของการจัดชั้นความลับข้อมูล (Data Classification) ในงานบริหารจัดการความปลอดภัยคือข้อใด?",
+        "options": {
+          "A": "เพื่อเข้ารหัสหน้าเว็บสาธารณะทุกหน้าด้วย Hardware Security Module ที่มีต้นทุนสูงสุดเหมือนกันหมด",
+          "B": "เพื่อห้ามพนักงานเข้าถึงข้อมูลใดๆ ที่ต้องใช้ในการทำงานประจำวัน",
+          "C": "เพื่อยกเลิกความจำเป็นในการใช้ Access Control List และการยืนยันตัวตน",
+          "D": "เพื่อให้มั่นใจว่ามาตรการความปลอดภัย กฎการจัดการ และการจัดเก็บข้อมูลมีความเหมาะสมสอดคล้องกับระดับความอ่อนไหวและมูลค่าของข้อมูล"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. Data Classification ช่วยให้องค์กรจัดสรรมาตรการป้องกันอย่างเหมาะสมกับระดับความสำคัญของข้อมูล โดยปกป้องข้อมูลอ่อนไหวอย่างเข้มงวดโดยไม่สิ้นเปลืองงบประมาณกับข้อมูลสาธารณะ ตัวเลือก A ไม่ถูกต้อง เพราะการใช้มาตรการต้นทุนสูงสุดกับข้อมูลสาธารณะเป็นการสิ้นเปลืองทรัพยากร ตัวเลือก B ไม่ถูกต้อง เพราะการจัดชั้นข้อมูลมีไว้กำหนดสิทธิ์การเข้าถึงอย่างเหมาะสม ไม่ใช่ปิดกั้นงานที่จำเป็น ตัวเลือก C ไม่ถูกต้อง เพราะการจัดชั้นข้อมูลเป็นพื้นฐานในการกำหนด Access Control ไม่ใช่การยกเลิก"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:025",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A healthcare clinic is decommissioning encrypted solid-state drives (SSDs) that previously stored patient records whose legal retention period has expired. Which disposal action best prevents data remanence before recycling the hardware?",
+    "options": {
+      "A": "Perform cryptographic erasure (destroying the encryption keys) or physical destruction (shredding/disintegration) and record a certificate of destruction.",
+      "B": "Perform a quick OS file deletion and empty the Recycle Bin.",
+      "C": "Rename the database files to random strings and sell the drives online.",
+      "D": "Store the drives unlocked in a public hallway until an IT intern picks them up."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Cryptographic erasure (for properly encrypted SSDs) or physical destruction such as shredding eliminates data remanence, and a certificate of destruction provides compliance audit proof. Option B is incorrect because quick deletion only removes filesystem pointers, leaving underlying data recoverable. Option C is incorrect because renaming files does not remove sensitive content. Option D is incorrect because leaving decommissioned drives unsecured risks physical theft of patient data.",
+    "translations": {
+      "th": {
+        "question_text": "คลินิกการแพทย์กำลังปลดระวางไดรฟ์ SSD แบบเข้ารหัสซึ่งเคยจัดเก็บประวัติผู้ป่วยที่ครบกำหนดระยะเวลาการเก็บรักษาตามกฎหมายแล้ว แนวทางทำลายข้อมูลใดป้องกันปัญหาข้อมูลตกค้าง (Data Remanence) ได้ดีที่สุดก่อนส่งฮาร์ดแวร์ไปรีไซเคิล?",
+        "options": {
+          "A": "ทำการลบแบบ Cryptographic Erasure (ทำลายคีย์เข้ารหัส) หรือทำลายทางกายภาพ (เช่น บดย่อย) พร้อมจัดเก็บใบรับรองการทำลายข้อมูล",
+          "B": "สั่งลบไฟล์แบบ Quick Delete บนระบบปฏิบัติการแล้วล้าง Recycle Bin",
+          "C": "เปลี่ยนชื่อไฟล์ฐานข้อมูลเป็นตัวอักษรสุ่มแล้วนำไดรฟ์ไปขายต่อออนไลน์",
+          "D": "วางไดรฟ์ไว้ในโถงทางเดินสาธารณะโดยไม่ล็อกเพื่อรอนักศึกษาฝึกงานมาเก็บ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Cryptographic Erasure (สำหรับ SSD ที่เข้ารหัสอย่างถูกต้อง) หรือการทำลายทางกายภาพช่วยกำจัดข้อมูลตกค้างได้อย่างมีประสิทธิภาพ และใบรับรองการทำลายใช้เป็นหลักฐานด้าน Compliance ตัวเลือก B ไม่ถูกต้อง เพราะการลบปกติเพียงลบตัวชี้ไฟล์แต่ข้อมูลยังกู้คืนได้ ตัวเลือก C ไม่ถูกต้อง เพราะการเปลี่ยนชื่อไฟล์ไม่ได้ลบเนื้อหาความลับ ตัวเลือก D ไม่ถูกต้อง เพราะการวางสื่อบันทึกข้อมูลไว้โดยไม่ควบคุมเสี่ยงต่อการถูกขโมยข้อมูลผู้ป่วย"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:026",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Logging",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "question_text": "A compliance auditor reviews an application's centralized audit logging pipeline. Which logging practice best supports forensic accountability while avoiding new privacy or credential-exposure risks?",
+    "options": {
+      "A": "Log full plaintext user passwords and credit card numbers so analysts can verify every failed login.",
+      "B": "Record security-relevant events (authentication, authorization failures, privilege changes) with synchronized timestamps in tamper-evident storage while excluding secrets and sensitive PII.",
+      "C": "Allow application users to edit or delete their own audit log entries to save disk space.",
+      "D": "Disable logging on production servers and keep logs enabled only on developer laptops."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. OWASP Logging guidance recommends capturing security-critical events with accurate timestamps and integrity protection while strictly excluding passwords, session tokens, and unnecessary sensitive PII. Option A is incorrect because logging plaintext passwords and payment card numbers creates severe credential and compliance exposure. Option C is incorrect because allowing users to alter audit logs destroys non-repudiation and forensic integrity. Option D is incorrect because production systems are the primary targets requiring audit trails.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้ตรวจสอบ Compliance กำลังประเมินระบบ Centralized Audit Logging ของแอปพลิเคชัน แนวปฏิบัติการบันทึก Log แบบใดสนับสนุนการตรวจสอบย้อนหลังได้ดีที่สุดโดยไม่สร้างความเสี่ยงด้านความเป็นส่วนตัวหรือการรั่วไหลของรหัสผ่าน?",
+        "options": {
+          "A": "บันทึกรหัสผ่านแบบ Plaintext และหมายเลขบัตรเครดิตเต็มรูปแบบลงใน Log เพื่อให้นักวิเคราะห์ตรวจสอบการล็อกอินล้มเหลวได้ง่าย",
+          "B": "บันทึกเหตุการณ์สำคัญด้านความปลอดภัย (เช่น Authentication, Authorization Failure, การเปลี่ยนสิทธิ์) พร้อมเวลาที่ซิงก์ตรงกันในที่จัดเก็บที่ป้องกันการแก้ไข โดยไม่บันทึก Secret หรือ PII ที่อ่อนไหว",
+          "C": "อนุญาตให้ผู้ใช้แอปพลิเคชันแก้ไขหรือลบรายการ Audit Log ของตนเองได้เพื่อประหยัดพื้นที่ดิสก์",
+          "D": "ปิดการบันทึก Log บนเซิร์ฟเวอร์ Production และเปิดไว้เฉพาะบนโน้ตบุ๊กของนักพัฒนา"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. ตามแนวทาง OWASP Logging ควรบันทึกเหตุการณ์สำคัญพร้อม Timestamp ที่แม่นยำและป้องกันการดัดแปลง พร้อมหลีกเลี่ยงการบันทึกรหัสผ่าน Token หรือข้อมูลส่วนบุคคลที่อ่อนไหว ตัวเลือก A ไม่ถูกต้อง เพราะการบันทึกรหัสผ่านและเลขบัตรแบบ Plaintext สร้างความเสี่ยงรั่วไหลและผิดกฎ Compliance ร้ายแรง ตัวเลือก C ไม่ถูกต้อง เพราะการให้ผู้ใช้แก้ Log ได้ทำลายความน่าเชื่อถือและหลักฐานทางนิติวิทยาศาสตร์ ตัวเลือก D ไม่ถูกต้อง เพราะระบบ Production คือเป้าหมายหลักที่ต้องมี Audit Trail"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:027",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Authorization",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "question_text": "An employee transfers from Finance to Marketing, and six months later still retains administrative access to the payroll database alongside new Marketing permissions. Which governance control is specifically designed to detect and remediate this privilege creep?",
+    "options": {
+      "A": "Increasing password complexity to 20 characters.",
+      "B": "Deploying a Web Application Firewall (WAF) in front of the public website.",
+      "C": "Conducting periodic user access reviews (recertification) and automated role-change deprovisioning.",
+      "D": "Enabling TLS 1.3 on internal web portals."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Periodic access recertification (access reviews) combined with HR-driven deprovisioning identifies and revokes stale permissions accumulated across role changes, enforcing least privilege. Option A is incorrect because longer passwords do not remove excessive authorization privileges. Option B is incorrect because a WAF filters web attacks rather than auditing internal RBAC assignments. Option D is incorrect because TLS protects data in transit rather than managing authorization lifecycle.",
+    "translations": {
+      "th": {
+        "question_text": "พนักงานคนหนึ่งย้ายจากแผนกการเงินไปแผนกการตลาด แต่ผ่านไปหกเดือนยังคงมีสิทธิ์ระดับ Admin บนฐานข้อมูลเงินเดือนค้างอยู่พร้อมกับสิทธิ์ใหม่ของฝ่ายการตลาด มาตรการกำกับดูแลใดถูกออกแบบมาโดยเฉพาะเพื่อตรวจจับและแก้ไขปัญหาการสะสมสิทธิ์ (Privilege Creep) นี้?",
+        "options": {
+          "A": "เพิ่มความยาวขั้นต่ำของรหัสผ่านเป็น 20 ตัวอักษร",
+          "B": "ติดตั้ง Web Application Firewall (WAF) หน้าเว็บไซต์สาธารณะ",
+          "C": "ดำเนินการทบทวนสิทธิ์ผู้ใช้งานตามรอบเวลา (Periodic Access Reviews / Recertification) ร่วมกับการถอดถอนสิทธิ์อัตโนมัติเมื่อย้ายตำแหน่ง",
+          "D": "เปิดใช้งาน TLS 1.3 บนเว็บพอร์ทัลภายในองค์กร"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การทำ Access Recertification เป็นประจำร่วมกับการเชื่อมโยงข้อมูลการย้ายงานจาก HR ช่วยตรวจพบและเพิกถอนสิทธิ์ที่เกินจำเป็นตามหลัก Least Privilege ตัวเลือก A ไม่ถูกต้อง เพราะการเพิ่มความยาวรหัสผ่านไม่ได้ลดสิทธิ์การเข้าถึงที่ค้างอยู่ ตัวเลือก B ไม่ถูกต้อง เพราะ WAF ป้องกันการโจมตีเว็บ ไม่ได้ตรวจสอบสิทธิ์ RBAC ภายใน ตัวเลือก D ไม่ถูกต้อง เพราะ TLS เข้ารหัสข้อมูลระหว่างส่ง ไม่ได้จัดการวงจรสิทธิ์ผู้ใช้"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:028",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Certification",
+    "source_url": "https://www.isc2.org/certifications/cc",
+    "question_text": "A security awareness manager wants to demonstrate to the executive board that quarterly phishing training is actually improving employee behavior rather than merely checking a compliance box. Which pair of metrics best measures program effectiveness?",
+    "options": {
+      "A": "Total number of slides in the training deck and average video file size.",
+      "B": "Number of firewalls installed and average CPU utilization on the SIEM.",
+      "C": "Total IT budget spent and number of pages in the Acceptable Use Policy.",
+      "D": "Decline in simulated phishing click rates combined with an increase in timely employee reporting of suspicious emails."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Tracking behavioral outcomes—specifically lower click/credential-submission rates and higher, faster reporting of suspicious emails—directly demonstrates measurable risk reduction from awareness training. Option A is incorrect because slide count and file size measure content volume, not behavior change. Option B is incorrect because firewall count and SIEM CPU reflect infrastructure telemetry rather than workforce awareness. Option C is incorrect because spending and policy length do not prove employees act securely.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้จัดการโครงการ Security Awareness ต้องการนำเสนอต่อคณะกรรมการบริหารว่าการอบรมป้องกัน Phishing รายไตรมาสช่วยปรับเปลี่ยนพฤติกรรมพนักงานได้จริง ไม่ใช่แค่ทำตามระเบียบให้ครบ ตัวชี้วัดคู่ใดวัดประสิทธิผลของโครงการได้ดีที่สุด?",
+        "options": {
+          "A": "จำนวนสไลด์ทั้งหมดในเอกสารอบรมและขนาดไฟล์วิดีโอเฉลี่ย",
+          "B": "จำนวน Firewall ที่ติดตั้งและอัตราการใช้ CPU เฉลี่ยของ SIEM",
+          "C": "งบประมาณ IT ที่ใช้ทั้งหมดและจำนวนหน้าของเอกสาร Acceptable Use Policy",
+          "D": "อัตราการคลิกลิงก์จำลอง Phishing ที่ลดลง ควบคู่กับอัตราการรายงานอีเมลต้องสงสัยอย่างรวดเร็วที่เพิ่มขึ้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การวัดผลลัพธ์เชิงพฤติกรรม เช่น อัตราการหลงเชื่อคลิกลิงก์ที่ลดลงและอัตราการแจ้งเตือนอีเมลต้องสงสัยที่สูงขึ้น แสดงให้เห็นถึงการลดความเสี่ยงจริงจากการอบรม ตัวเลือก A ไม่ถูกต้อง เพราะจำนวนสไลด์และขนาดไฟล์ไม่ได้สะท้อนการเปลี่ยนพฤติกรรม ตัวเลือก B ไม่ถูกต้อง เพราะเป็นตัวชี้วัดโครงสร้างพื้นฐาน ไม่ใช่ความตระหนักรู้ของพนักงาน ตัวเลือก C ไม่ถูกต้อง เพราะงบประมาณและความยาวนโยบายไม่ได้พิสูจน์ว่าพนักงานปฏิบัติได้อย่างปลอดภัย"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:029",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Cryptographic Storage",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+    "question_text": "An enterprise encrypts customer database backups at rest using AES-256, but stores the decryption key in the same cloud storage bucket as the backup files with no key-rotation schedule. Which cryptographic governance principle is violated?",
+    "options": {
+      "A": "Algorithm deprecation of AES-256.",
+      "B": "Separation of encryption keys from protected data and lifecycle key management.",
+      "C": "Mandatory use of Base64 encoding instead of symmetric encryption.",
+      "D": "Eliminating all backup copies to prevent key theft."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Sound cryptographic key management requires storing encryption keys separately from encrypted data (e.g., in a dedicated KMS or HSM with separate IAM controls) and enforcing periodic key rotation and compromise recovery procedures. Option A is incorrect because AES-256 remains a strong, approved symmetric encryption standard. Option C is incorrect because Base64 is encoding, not encryption, and provides zero confidentiality. Option D is incorrect because eliminating backups destroys availability and disaster recovery capability.",
+    "translations": {
+      "th": {
+        "question_text": "องค์กรเข้ารหัสไฟล์สำรองฐานข้อมูลลูกค้าแบบ At Rest ด้วย AES-256 แต่เก็บคีย์ถอดรหัสไว้ใน Cloud Storage Bucket เดียวกันกับไฟล์สำรอง และไม่มีตารางหมุนเวียนคีย์ (Key Rotation) หลักการกำกับดูแลด้านการเข้ารหัสใดที่ถูกละเมิด?",
+        "options": {
+          "A": "การเลิกใช้งานอัลกอริทึม AES-256 เนื่องจากไม่ปลอดภัยแล้ว",
+          "B": "การแยกจัดเก็บคีย์เข้ารหัสออกจากข้อมูลที่ปกป้อง และการบริหารวงจรชีวิตคีย์ (Key Management Lifecycle)",
+          "C": "การบังคับใช้การเข้ารหัสแบบ Base64 แทนการเข้ารหัสแบบสมมาตร",
+          "D": "การลบไฟล์สำรองทั้งหมดเพื่อป้องกันการขโมยคีย์"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การบริหารคีย์ที่ดีต้องแยกจัดเก็บคีย์ออกจากข้อมูลที่เข้ารหัส (เช่น ใช้ KMS หรือ HSM ที่แยกสิทธิ์เข้าถึง) พร้อมกำหนดรอบการหมุนเวียนคีย์และแผนรับมือเมื่อคีย์รั่วไหล ตัวเลือก A ไม่ถูกต้อง เพราะ AES-256 ยังคงเป็นมาตรฐานการเข้ารหัสที่แข็งแกร่งและได้รับการรับรอง ตัวเลือก C ไม่ถูกต้อง เพราะ Base64 เป็นเพียงการแปลงรูปแบบข้อมูล ไม่ใช่การเข้ารหัสเพื่อความลับ ตัวเลือก D ไม่ถูกต้อง เพราะการลบไฟล์สำรองทำลายความพร้อมใช้งานและการกู้คืนระบบ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain5:030",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain5",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "A regulated fintech company conducts monthly internal control self-assessments, yet enterprise banking partners still require an annual external audit by an accredited third-party assessor. Why is an independent external audit required in addition to internal reviews?",
+    "options": {
+      "A": "Internal teams are prohibited from fixing vulnerabilities they discover.",
+      "B": "External auditors replace the need for continuous monitoring throughout the year.",
+      "C": "An independent third-party assessor provides objective, unbiased assurance to external stakeholders and regulators without organizational conflict of interest.",
+      "D": "External audits guarantee that zero cyberattacks can occur for the next 12 months."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Independent external audits provide objective verification free from internal management bias or conflict of interest, giving customers, partners, and regulators credible assurance of control effectiveness. Option A is incorrect because internal teams actively remediate findings during self-assessments. Option B is incorrect because point-in-time external audits complement rather than replace ongoing continuous monitoring. Option D is incorrect because no audit can guarantee immunity from future cyberattacks.",
+    "translations": {
+      "th": {
+        "question_text": "บริษัทฟินเทคที่อยู่ภายใต้การกำกับดูแลทำ Internal Control Self-Assessment เป็นประจำทุกเดือน แต่ธนาคารพันธมิตรยังคงกำหนดให้ต้องมีการตรวจสอบภายนอกประจำปีโดยผู้ประเมินอิสระที่ได้รับการรับรอง เหตุใดจึงจำเป็นต้องมี External Audit เพิ่มเติมจากการประเมินภายใน?",
+        "options": {
+          "A": "เพราะทีมภายในถูกห้ามไม่ให้แก้ไขช่องโหว่ที่ตรวจพบเอง",
+          "B": "เพราะผู้ตรวจสอบภายนอกสามารถทดแทนการทำ Continuous Monitoring ตลอดทั้งปีได้ทั้งหมด",
+          "C": "เพราะผู้ประเมินอิสระภายนอกให้การรับรองที่เป็นกลาง ปราศจากผลประโยชน์ทับซ้อนภายในองค์กร ทำให้พันธมิตรและหน่วยงานกำกับดูแลเชื่อมั่นได้",
+          "D": "เพราะการตรวจสอบภายนอกรับประกันได้ว่าจะไม่เกิดการโจมตีไซเบอร์เลยตลอด 12 เดือนถัดไป"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. ผู้ตรวจสอบอิสระภายนอกให้ความน่าเชื่อถือและความเป็นกลางโดยไม่มีผลประโยชน์ทับซ้อนกับฝ่ายบริหารภายใน ทำให้ผู้มีส่วนได้ส่วนเสียและหน่วยงานกำกับดูแลมั่นใจในประสิทธิผลของมาตรการควบคุม ตัวเลือก A ไม่ถูกต้อง เพราะทีมภายในสามารถและควรแก้ไขจุดอ่อนที่พบได้ทันที ตัวเลือก B ไม่ถูกต้อง เพราะ External Audit เป็นการตรวจแบบรายรอบเวลา ไม่สามารถแทนที่ Continuous Monitoring ได้ ตัวเลือก D ไม่ถูกต้อง เพราะไม่มีการตรวจสอบใดรับประกันว่าจะไม่ถูกโจมตีในอนาคตได้ 100%"
+      }
+    }
+  }
+]

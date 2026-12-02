@@ -1,0 +1,827 @@
+[
+  {
+    "source_question_key": "beginner:domain3:001",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Cyber Essentials",
+    "source_url": "https://www.cisa.gov/resources-tools/resources/cyber-essentials",
+    "question_text": "Before typing your password into an online bookstore, you check the browser address bar and see 'https://' instead of 'http://'. What security protection does HTTPS provide?",
+    "options": {
+      "A": "It encrypts the data sent between your browser and the website so eavesdroppers on the network cannot easily read it.",
+      "B": "It guarantees that the website is completely free of scams and owned by a trusted company.",
+      "C": "It automatically removes any viruses already stored on your computer.",
+      "D": "It hides your website visit from your browser history so no one using your computer can see it."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. HTTPS uses encryption to protect data in transit between your browser and the web server, preventing attackers on the same network from reading passwords or payment details. Option B is incorrect because scam or phishing sites can also obtain HTTPS certificates, so HTTPS alone does not prove a site is legitimate. Option C is incorrect because HTTPS secures network communication rather than scanning or cleaning local malware. Option D is incorrect because HTTPS does not erase local browsing history; that is separate browser functionality.",
+    "translations": {
+      "th": {
+        "question_text": "ก่อนพิมพ์รหัสผ่านเข้าสู่ร้านหนังสือออนไลน์ คุณสังเกตที่แถบที่อยู่ของเบราว์เซอร์และเห็นคำว่า 'https://' แทนที่จะเป็น 'http://' HTTPS ช่วยปกป้องความปลอดภัยด้านใด?",
+        "options": {
+          "A": "ช่วยเข้ารหัสข้อมูลที่ส่งระหว่างเบราว์เซอร์ของคุณกับเว็บไซต์ ทำให้ผู้ดักฟังบนเครือข่ายไม่สามารถอ่านข้อมูลได้ง่าย",
+          "B": "รับประกันได้ว่าเว็บไซต์นั้นไม่มีมิจฉาชีพและเป็นของบริษัทที่น่าเชื่อถือแน่นอน",
+          "C": "ช่วยลบไวรัสที่มีอยู่แล้วในเครื่องคอมพิวเตอร์ของคุณโดยอัตโนมัติ",
+          "D": "ช่วยซ่อนประวัติการเข้าชมเว็บไม่ให้แสดงในเบราว์เซอร์เมื่อมีคนอื่นมาใช้เครื่องต่อ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. HTTPS ใช้การเข้ารหัสเพื่อปกป้องข้อมูลระหว่างทางที่ส่งจากเบราว์เซอร์ไปยังเว็บไซต์ ทำให้คนร้ายบนเครือข่ายเดียวกันไม่สามารถดักอ่านรหัสผ่านหรือข้อมูลบัตรได้ ตัวเลือก B ไม่ถูกต้อง เพราะเว็บหลอกลวงหรือฟิชชิ่งก็สามารถมี HTTPS ได้เช่นกัน จึงไม่ได้การันตีความน่าเชื่อถือของเจ้าของเว็บ ตัวเลือก C ไม่ถูกต้อง เพราะ HTTPS คุ้มครองเฉพาะการรับส่งข้อมูล ไม่ใช่โปรแกรมสแกนหรือลบไวรัสในเครื่อง ตัวเลือก D ไม่ถูกต้อง เพราะ HTTPS ไม่ได้ลบประวัติการเข้าชมเว็บในเครื่อง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:002",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "Your family's home Wi-Fi settings page lets you pick a wireless security mode. Which option provides the strongest protection against nearby strangers joining your network or sniffing traffic?",
+    "options": {
+      "A": "Open (No Password) so guests never have to ask for the Wi-Fi key.",
+      "B": "WPA3 (or WPA2 if older home devices do not support WPA3).",
+      "C": "WEP, because it is the oldest and most widely recognized standard.",
+      "D": "Hiding the network name (SSID) while leaving encryption turned off."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. WPA3 is the modern wireless encryption standard (with WPA2 as a widely supported fallback) that strongly protects Wi-Fi logins and traffic from eavesdropping. Option A is incorrect because an open network allows anyone within radio range to connect and monitor unencrypted traffic. Option C is incorrect because WEP has severe, well-known weaknesses and can be cracked in minutes. Option D is incorrect because hiding an SSID without encryption still lets anyone detect the network easily and read all wireless traffic.",
+    "translations": {
+      "th": {
+        "question_text": "หน้าตั้งค่า Wi-Fi ที่บ้านของคุณให้เลือกรูปแบบความปลอดภัยไร้สาย ตัวเลือกใดให้การป้องกันที่แข็งแกร่งที่สุดไม่ให้คนแปลกหน้าแถวบ้านเข้ามาเชื่อมต่อหรือดักจับข้อมูล?",
+        "options": {
+          "A": "เปิดแบบไม่มีรหัสผ่าน (Open) เพื่อให้แขกที่มาบ้านไม่ต้องคอยถามรหัส Wi-Fi",
+          "B": "เลือกใช้ WPA3 (หรือ WPA2 หากอุปกรณ์รุ่นเก่าในบ้านยังไม่รองรับ WPA3)",
+          "C": "เลือกใช้ WEP เพราะเป็นมาตรฐานที่เก่าแก่และเป็นที่รู้จักมากที่สุด",
+          "D": "ซ่อนชื่อเครือข่าย (SSID) เอาไว้แต่ปิดการเข้ารหัสข้อมูล"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. WPA3 เป็นมาตรฐานการเข้ารหัส Wi-Fi รุ่นใหม่ที่ปลอดภัยที่สุด (และใช้ WPA2 รองรับอุปกรณ์เก่าได้) ช่วยป้องกันทั้งการแอบเชื่อมต่อและการดักฟังข้อมูล ตัวเลือก A ไม่ถูกต้อง เพราะเครือข่ายแบบเปิดทำให้ใครก็ตามที่อยู่ในระยะสัญญาณเข้ามาใช้งานและดักข้อมูลได้ ตัวเลือก C ไม่ถูกต้อง เพราะ WEP มีช่องโหว่ร้ายแรงและสามารถถูกเจาะรหัสได้ภายในไม่กี่นาที ตัวเลือก D ไม่ถูกต้อง เพราะการซ่อนชื่อเครือข่ายโดยไม่เข้ารหัสยังสามารถถูกตรวจพบและดักอ่านข้อมูลได้ง่าย"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:003",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Use Strong Passwords",
+    "source_url": "https://www.cisa.gov/secure-our-world/use-strong-passwords",
+    "question_text": "After unboxing a brand-new internet router for your apartment, you notice it comes with the default administrator login 'admin / admin'. Why should you change this administrator password immediately?",
+    "options": {
+      "A": "Because the router will refuse to connect to the internet after 24 hours if you keep it.",
+      "B": "Because changing the admin password automatically doubles your Wi-Fi download speed.",
+      "C": "Because factory default logins are publicly listed online, allowing attackers to take over your router settings.",
+      "D": "Because the Wi-Fi password and the router admin password must always be identical."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Default router administrator credentials are published in manuals and online databases, so leaving them unchanged lets attackers reconfigure DNS, disable security, or spy on home traffic. Option A is incorrect because routers continue working with default credentials, which is why leaving them unchanged is a common risk. Option B is incorrect because password changes improve security and do not affect bandwidth speed. Option D is incorrect because the router admin password should be separate and unique from the everyday Wi-Fi password.",
+    "translations": {
+      "th": {
+        "question_text": "หลังจากแกะกล่องเราเตอร์อินเทอร์เน็ตตัวใหม่สำหรับหอพัก คุณเห็นว่ารหัสผู้ดูแลระบบ (Admin) ค่าเริ่มต้นคือ 'admin / admin' ทำไมคุณจึงควรเปลี่ยนรหัสผ่านผู้ดูแลระบบนี้ทันที?",
+        "options": {
+          "A": "เพราะเราเตอร์จะตัดการเชื่อมต่ออินเทอร์เน็ตหลังผ่านไป 24 ชั่วโมงหากไม่เปลี่ยน",
+          "B": "เพราะการเปลี่ยนรหัสผู้ดูแลระบบจะช่วยเพิ่มความเร็วดาวน์โหลด Wi-Fi เป็นสองเท่า",
+          "C": "เพราะรหัสค่าเริ่มต้นจากโรงงานถูกเผยแพร่อยู่บนอินเทอร์เน็ต ทำให้ผู้ไม่หวังดีเข้ามาควบคุมการตั้งค่าเราเตอร์ได้",
+          "D": "เพราะรหัสผ่านเข้าใช้ Wi-Fi และรหัสผ่านผู้ดูแลระบบเราเตอร์จะต้องเหมือนกันเสมอ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. รหัสผ่านค่าเริ่มต้นของแต่ละรุ่นหาดูได้ง่ายจากคู่มือออนไลน์ หากไม่เปลี่ยน คนร้ายอาจล็อกอินเข้าไปเปลี่ยนค่า DNS ปิดระบบป้องกัน หรือดักจับข้อมูลในบ้านได้ ตัวเลือก A ไม่ถูกต้อง เพราะเราเตอร์ยังทำงานต่อได้แม้ใช้รหัสเดิม ซึ่งนั่นคือสาเหตุที่ทำให้คนมักลืมเปลี่ยนจนเกิดความเสี่ยง ตัวเลือก B ไม่ถูกต้อง เพราะการเปลี่ยนรหัสผ่านเกี่ยวกับความปลอดภัย ไม่ได้เพิ่มความเร็วเน็ต ตัวเลือก D ไม่ถูกต้อง เพราะรหัสผู้ดูแลระบบควรแยกและตั้งให้ต่างจากรหัส Wi-Fi ที่ให้คนอื่นใช้"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:004",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "Your family adds several inexpensive smart-home gadgets—a Wi-Fi light bulb, a smart plug, and a robot vacuum—to the house. What is the safest way to connect them to your home router?",
+    "options": {
+      "A": "Connect them to the same main Wi-Fi network as your laptops and share your banking computer's folders with them.",
+      "B": "Disable the router's firewall so the smart devices can talk freely to any server on the internet.",
+      "C": "Give every smart-home app your email password so all devices stay synced.",
+      "D": "Place the smart-home devices on a separate Guest Wi-Fi network so they are isolated from your personal laptops and phones."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Separating Internet of Things (IoT) gadgets onto a Guest Wi-Fi network limits the blast radius: if a budget smart bulb is compromised, the attacker cannot easily reach your laptops, phones, or shared files. Option A is incorrect because placing IoT devices alongside personal computers increases exposure if an IoT device has unpatched flaws. Option B is incorrect because disabling the firewall exposes your entire home network to external attacks. Option C is incorrect because reusing your email password across IoT apps creates a major account-takeover risk.",
+    "translations": {
+      "th": {
+        "question_text": "ครอบครัวของคุณซื้ออุปกรณ์สมาร์ตโฮมราคาประหยัดมาเพิ่มหลายชิ้น เช่น หลอดไฟ Wi-Fi ปลั๊กอัจฉริยะ และหุ่นยนต์ดูดฝุ่น วิธีเชื่อมต่อกับเราเตอร์ที่บ้านที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "เชื่อมต่อเข้ากับ Wi-Fi หลักวงเดียวกับโน้ตบุ๊กและเปิดแชร์โฟลเดอร์ของเครื่องที่ใช้ทำธุรกรรมธนาคารไว้ด้วย",
+          "B": "ปิดไฟร์วอลล์ (Firewall) ของเราเตอร์เพื่อให้อุปกรณ์สมาร์ตโฮมติดต่อกับเซิร์ฟเวอร์ภายนอกได้สะดวก",
+          "C": "กรอกรหัสผ่านอีเมลของคุณลงในแอปสมาร์ตโฮมทุกตัวเพื่อให้อุปกรณ์ซิงก์กันได้",
+          "D": "แยกอุปกรณ์สมาร์ตโฮมไปเชื่อมต่อกับเครือข่าย Guest Wi-Fi เพื่อกั้นไม่ให้เข้าถึงโน้ตบุ๊กและมือถือส่วนตัว"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การแยกอุปกรณ์ IoT ไปอยู่บนเครือข่าย Guest Wi-Fi เป็นการแบ่งส่วนเครือข่าย หากอุปกรณ์สมาร์ตโฮมตัวใดถูกแฮ็ก คนร้ายจะไม่สามารถข้ามมาเข้าถึงโน้ตบุ๊ก มือถือ หรือไฟล์ส่วนตัวได้ง่าย ตัวเลือก A ไม่ถูกต้อง เพราะการอยู่เครือข่ายเดียวกันเพิ่มความเสี่ยงหากอุปกรณ์ IoT มีช่องโหว่ ตัวเลือก B ไม่ถูกต้อง เพราะการปิดไฟร์วอลล์ทำให้เครือข่ายทั้งบ้านเสี่ยงต่อการโจมตีจากภายนอก ตัวเลือก C ไม่ถูกต้อง เพราะการนำรหัสผ่านอีเมลไปใช้ซ้ำในแอปอื่นเสี่ยงต่อการถูกยึดบัญชีหลัก"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:005",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "You are waiting at a busy coffee shop with free, unencrypted public Wi-Fi and realize you urgently need to transfer money through your mobile banking app. What is the safest connection choice?",
+    "options": {
+      "A": "Switch off the café Wi-Fi and use your own cellular mobile data (4G/5G) to complete the bank transfer.",
+      "B": "Stay on the café Wi-Fi and just lower your phone's screen brightness.",
+      "C": "Ask a stranger at the next table to share their laptop's open Wi-Fi hotspot.",
+      "D": "Disable your phone's lock screen temporarily so the banking app loads faster."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Cellular mobile data (4G/5G) is encrypted and avoids the shared, untrusted local network of a public café Wi-Fi where attackers could attempt eavesdropping or fake-hotspot attacks. Option B is incorrect because screen brightness only helps against shoulder surfing and does nothing to protect network traffic. Option C is incorrect because a stranger's hotspot is completely untrusted and could intercept your traffic. Option D is incorrect because removing the lock screen weakens physical device security and does not speed up banking apps.",
+    "translations": {
+      "th": {
+        "question_text": "คุณกำลังนั่งรออยู่ที่ร้านกาแฟที่มีคนพลุกพล่านและมี Wi-Fi ฟรีแบบไม่เข้ารหัส แล้วนึกขึ้นได้ว่าต้องรีบโอนเงินผ่านแอปธนาคารบนมือถือ วิธีเชื่อมต่อที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "ปิดการเชื่อมต่อ Wi-Fi ของร้าน แล้วสลับไปใช้เน็ตมือถือ (4G/5G) ของตัวเองในการโอนเงิน",
+          "B": "ใช้ Wi-Fi ของร้านต่อไปแต่ลดความสว่างหน้าจอมือถือลง",
+          "C": "ขอให้คนแปลกหน้าโต๊ะข้างๆ แชร์ฮอตสปอตแบบไม่ใส่รหัสจากโน้ตบุ๊กให้ใช้แทน",
+          "D": "ปิดการล็อกหน้าจอมือถือชั่วคราวเพื่อให้แอปธนาคารโหลดได้เร็วขึ้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. เน็ตมือถือ (4G/5G) มีการเข้ารหัสและไม่ต้องใช้เครือข่ายร่วมกับคนแปลกหน้าเหมือน Wi-Fi สาธารณะ จึงปลอดภัยกว่ามากสำหรับการทำธุรกรรมทางการเงิน ตัวเลือก B ไม่ถูกต้อง เพราะการลดแสงหน้าจอช่วยแค่กันคนแอบมอง แต่ไม่ได้ป้องกันการดักข้อมูลบนเครือข่าย ตัวเลือก C ไม่ถูกต้อง เพราะฮอตสปอตของคนแปลกหน้ายิ่งไม่น่าไว้วางใจและอาจใช้ดักจับข้อมูลได้ ตัวเลือก D ไม่ถูกต้อง เพราะการปิดล็อกหน้าจอทำให้เครื่องไม่ปลอดภัยและไม่ได้ช่วยให้แอปเร็วขึ้น"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:006",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST CSRC Computer Security Glossary",
+    "source_url": "https://csrc.nist.gov/glossary",
+    "question_text": "When traveling and working on hotel Wi-Fi, your school recommends turning on a trusted VPN (Virtual Private Network). What is the primary security benefit of a VPN on public Wi-Fi?",
+    "options": {
+      "A": "It makes your laptop immune to phishing emails and fake websites.",
+      "B": "It creates an encrypted tunnel between your device and the VPN server, shielding your traffic from others on the hotel network.",
+      "C": "It backs up all your school documents to an external hard drive automatically.",
+      "D": "It permanently deletes all cookies and saved passwords from your web browser."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. A VPN encrypts all network traffic leaving your device through a secure tunnel to the VPN server, preventing people on the same hotel Wi-Fi from inspecting your activity. Option A is incorrect because a VPN cannot stop you from entering credentials into a phishing site. Option C is incorrect because a VPN secures network connections rather than performing file backups. Option D is incorrect because browser cookies and saved passwords are managed by the browser, not deleted by a VPN.",
+    "translations": {
+      "th": {
+        "question_text": "เมื่อเดินทางและต้องทำงานผ่าน Wi-Fi ของโรงแรม โรงเรียนแนะนำให้เปิดใช้งาน VPN (Virtual Private Network) ที่น่าเชื่อถือ ประโยชน์หลักด้านความปลอดภัยของ VPN บน Wi-Fi สาธารณะคือข้อใด?",
+        "options": {
+          "A": "ทำให้โน้ตบุ๊กของคุณปลอดภัยจากอีเมลฟิชชิ่งและเว็บไซต์ปลอมได้ทั้งหมด",
+          "B": "สร้างช่องทางเชื่อมต่อแบบเข้ารหัสระหว่างอุปกรณ์ของคุณกับเซิร์ฟเวอร์ VPN เพื่อป้องกันคนอื่นบนเครือข่ายโรงแรมแอบดูข้อมูล",
+          "C": "ช่วยสำรองไฟล์เอกสารการเรียนทั้งหมดลงฮาร์ดดิสก์ภายนอกโดยอัตโนมัติ",
+          "D": "ลบคุกกี้และรหัสผ่านที่บันทึกไว้ในเบราว์เซอร์ทั้งหมดอย่างถาวร"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. VPN จะเข้ารหัสข้อมูลทั้งหมดที่ส่งออกจากอุปกรณ์ของคุณผ่านอุโมงค์ที่ปลอดภัยไปยังเซิร์ฟเวอร์ VPN ทำให้คนอื่นที่ใช้ Wi-Fi โรงแรมเดียวกันไม่สามารถดักดูข้อมูลได้ ตัวเลือก A ไม่ถูกต้อง เพราะ VPN ไม่สามารถป้องกันไม่ให้คุณเผลอกรอกรหัสผ่านลงในเว็บฟิชชิ่งได้ ตัวเลือก C ไม่ถูกต้อง เพราะ VPN ใช้ป้องกันการเชื่อมต่อเครือข่าย ไม่ใช่เครื่องมือสำรองไฟล์ ตัวเลือก D ไม่ถูกต้อง เพราะ VPN ไม่ได้ทำหน้าที่ลบคุกกี้หรือรหัสผ่านในเบราว์เซอร์"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:007",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Cyber Essentials",
+    "source_url": "https://www.cisa.gov/resources-tools/resources/cyber-essentials",
+    "question_text": "You are writing a major high-school science project and want to follow the 3-2-1 backup rule so you never lose your work. Which setup matches the 3-2-1 rule?",
+    "options": {
+      "A": "Save three copies in three different folders on the same laptop hard drive.",
+      "B": "Email the file to yourself once and delete it from your laptop to save space.",
+      "C": "Keep 3 total copies of your files across 2 different storage types (such as your laptop and an external USB drive), with 1 copy stored offsite or in the cloud.",
+      "D": "Save the file only on a school computer and memorize the slide text."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. The 3-2-1 backup strategy keeps 3 total copies of important data on 2 different types of storage media, with at least 1 copy stored offsite (such as a secure cloud backup or a drive kept in another location) to survive hardware failure, theft, or fire. Option A is incorrect because all three copies would be lost if the single laptop breaks or is stolen. Option B is incorrect because keeping only one copy in email violates redundancy. Option D is incorrect because relying on a single shared school computer provides no real backup.",
+    "translations": {
+      "th": {
+        "question_text": "คุณกำลังทำโครงงานวิทยาศาสตร์ชิ้นสำคัญและต้องการใช้หลักการสำรองข้อมูลแบบ 3-2-1 เพื่อไม่ให้งานหาย การจัดเก็บแบบใดที่ตรงตามกฎ 3-2-1?",
+        "options": {
+          "A": "บันทึกไฟล์ไว้ 3 ชุดใน 3 โฟลเดอร์ที่ต่างกันบนฮาร์ดดิสก์ของโน้ตบุ๊กเครื่องเดียวกัน",
+          "B": "ส่งไฟล์เข้าอีเมลตัวเอง 1 ครั้งแล้วลบออกจากโน้ตบุ๊กเพื่อประหยัดพื้นที่",
+          "C": "เก็บข้อมูลทั้งหมด 3 ชุด บนสื่อจัดเก็บที่ต่างกัน 2 ชนิด (เช่น โน้ตบุ๊กและแฟลชไดรฟ์) โดยอย่างน้อย 1 ชุดเก็บไว้นอกสถานที่หรือบนคลาวด์",
+          "D": "บันทึกไฟล์ไว้บนคอมพิวเตอร์ของโรงเรียนเพียงเครื่องเดียวแล้วจำเนื้อหาเอาไว้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. กฎการสำรองข้อมูล 3-2-1 คือการมีข้อมูลรวม 3 ชุด เก็บบนสื่อต่างชนิดกัน 2 แบบ และมีอย่างน้อย 1 ชุดอยู่นอกสถานที่หรือบนคลาวด์ เพื่อป้องกันกรณีเครื่องเสีย ถูกขโมย หรือเกิดไฟไหม้ ตัวเลือก A ไม่ถูกต้อง เพราะหากโน้ตบุ๊กพังหรือหาย ไฟล์ทั้ง 3 โฟลเดอร์จะหายพร้อมกันหมด ตัวเลือก B ไม่ถูกต้อง เพราะเหลือไฟล์เพียงชุดเดียว ไม่มีความซ้ำซ้อน ตัวเลือก D ไม่ถูกต้อง เพราะการพึ่งพาคอมพิวเตอร์ส่วนกลางเครื่องเดียวไม่มีความปลอดภัยในการสำรองข้อมูล"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:008",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "Why do security experts recommend unplugging your external USB backup drive from your home computer right after a backup finishes?",
+    "options": {
+      "A": "Because USB drives automatically erase themselves if left plugged in overnight.",
+      "B": "Because leaving a USB drive attached prevents Windows or macOS from installing updates.",
+      "C": "Because unplugging the drive encrypts all your photos automatically.",
+      "D": "Because if your computer is infected with ransomware, an always-connected backup drive can be encrypted and destroyed along with your main files."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Keeping a backup offline (disconnected) prevents ransomware or destructive malware on an infected computer from reaching and encrypting the backup drive as well. Option A is incorrect because USB drives retain stored data whether plugged in or not. Option B is incorrect because attached USB drives do not block operating system updates. Option C is incorrect because physically unplugging a drive does not turn on encryption.",
+    "translations": {
+      "th": {
+        "question_text": "ทำไมผู้เชี่ยวชาญด้านความปลอดภัยจึงแนะนำให้ถอดฮาร์ดดิสก์สำรองข้อมูลแบบ USB ออกจากคอมพิวเตอร์ที่บ้านทันทีหลังจากสำรองข้อมูลเสร็จแล้ว?",
+        "options": {
+          "A": "เพราะไดรฟ์ USB จะลบข้อมูลในตัวเองทิ้งโดยอัตโนมัติหากเสียบทิ้งไว้ข้ามคืน",
+          "B": "เพราะการเสียบไดรฟ์ USB ค้างไว้จะทำให้ Windows หรือ macOS อัปเดตระบบไม่ได้",
+          "C": "เพราะการถอดไดรฟ์ออกจะทำให้รูปภาพทั้งหมดถูกเข้ารหัสโดยอัตโนมัติ",
+          "D": "เพราะหากคอมพิวเตอร์ติดแรนซัมแวร์ (Ransomware) ไดรฟ์สำรองที่เสียบค้างไว้จะถูกเข้ารหัสเรียกค่าไถ่จนเสียหายไปด้วย"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การเก็บไดรฟ์สำรองแบบออฟไลน์ (ถอดสายออก) ช่วยป้องกันไม่ให้แรนซัมแวร์หรือมัลแวร์ที่ติดในเครื่องลุกลามเข้าไปเข้ารหัสไฟล์สำรอง ทำให้ยังสามารถกู้คืนข้อมูลได้ ตัวเลือก A ไม่ถูกต้อง เพราะไดรฟ์ USB ไม่ได้ลบข้อมูลเองเมื่อเสียบค้างไว้ ตัวเลือก B ไม่ถูกต้อง เพราะการเสียบ USB ไม่ได้ขัดขวางการอัปเดตระบบปฏิบัติการ ตัวเลือก C ไม่ถูกต้อง เพราะการถอดสายไม่ได้เปิดระบบเข้ารหัสให้ไฟล์โดยอัตโนมัติ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:009",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST CSRC Computer Security Glossary",
+    "source_url": "https://csrc.nist.gov/glossary",
+    "question_text": "You accidentally leave your laptop on a commuter train. Which built-in security feature best prevents a thief from removing the hard drive and reading your personal files on another computer?",
+    "options": {
+      "A": "Full-disk encryption (such as BitLocker on Windows or FileVault on macOS) protected by a strong login passcode.",
+      "B": "Setting a dark wallpaper on the desktop.",
+      "C": "Turning on Airplane Mode before closing the laptop lid.",
+      "D": "Renaming your 'Private' folder to 'System Files'."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Full-disk encryption scrambles all data stored on the drive so that even if a thief removes the storage drive and connects it to another machine, the files remain unreadable without the unlock key or passcode. Option B is incorrect because wallpaper is purely cosmetic and provides no data protection. Option C is incorrect because Airplane Mode disables wireless radios but does not protect files stored on the disk. Option D is incorrect because renaming a folder only hides it superficially and does not prevent anyone from opening it.",
+    "translations": {
+      "th": {
+        "question_text": "คุณเผลอลืมโน้ตบุ๊กไว้บนรถไฟฟ้า ฟีเจอร์ความปลอดภัยในตัวเครื่องข้อใดช่วยป้องกันได้ดีที่สุดไม่ให้ขโมยถอดฮาร์ดดิสก์ออกไปอ่านไฟล์ส่วนตัวของคุณบนเครื่องอื่นได้?",
+        "options": {
+          "A": "การเข้ารหัสฮาร์ดดิสก์ทั้งลูก (Full-Disk Encryption เช่น BitLocker บน Windows หรือ FileVault บน macOS) ร่วมกับรหัสผ่านที่รัดกุม",
+          "B": "การตั้งภาพพื้นหลังหน้าจอเป็นสีดำสนิท",
+          "C": "การเปิดโหมดเครื่องบิน (Airplane Mode) ก่อนพับหน้าจอโน้ตบุ๊ก",
+          "D": "การเปลี่ยนชื่อโฟลเดอร์ 'ส่วนตัว' เป็น 'ไฟล์ระบบ'"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การเข้ารหัสฮาร์ดดิสก์ทั้งลูกจะแปลงข้อมูลทั้งหมดให้ไม่สามารถอ่านได้หากไม่มีรหัสผ่านหรือคีย์ปลดล็อก แม้ขโมยจะถอดไดรฟ์ไปต่อกับคอมพิวเตอร์เครื่องอื่นก็เปิดอ่านไฟล์ไม่ได้ ตัวเลือก B ไม่ถูกต้อง เพราะภาพพื้นหลังเป็นเพียงความสวยงาม ไม่ได้ป้องกันข้อมูล ตัวเลือก C ไม่ถูกต้อง เพราะโหมดเครื่องบินแค่ปิดสัญญาณไร้สาย ไม่ได้เข้ารหัสไฟล์ในเครื่อง ตัวเลือก D ไม่ถูกต้อง เพราะการเปลี่ยนชื่อโฟลเดอร์ไม่ได้ล็อกหรือป้องกันการเปิดดูไฟล์"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:010",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "A post on social media offers a free 'pro' photo editor if you download an installation file (APK) directly from a file-sharing link and turn on 'Install unknown apps' on your phone. What should you do?",
+    "options": {
+      "A": "Download and install the APK because free links on social media are always tested by your mobile carrier.",
+      "B": "Refuse to sideload the unknown file and install apps only from your device's official app store.",
+      "C": "Install the APK, then grant it SMS and banking permissions so it works properly.",
+      "D": "Turn off your phone's automatic security updates so the app does not get blocked."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Sideloading apps from untrusted links bypasses official app store security screening and is a major way mobile banking trojans and spyware spread; always stick to official stores like Google Play or the Apple App Store. Option A is incorrect because mobile carriers do not scan or verify random links posted on social media. Option C is incorrect because granting SMS and accessibility/banking permissions to a malicious app lets attackers steal OTP codes and drain accounts. Option D is incorrect because disabling security updates removes vital defenses against malware.",
+    "translations": {
+      "th": {
+        "question_text": "โพสต์บนโซเชียลมีเดียแจกแอปแต่งรูปเวอร์ชันโปรฟรี โดยให้ดาวน์โหลดไฟล์ติดตั้ง (.APK) จากลิงก์ฝากไฟล์โดยตรงและให้กดเปิดอนุญาต 'ติดตั้งแอปที่ไม่รู้จัก' บนมือถือ คุณควรทำอย่างไร?",
+        "options": {
+          "A": "ดาวน์โหลดและติดตั้งไฟล์ APK ได้เลย เพราะลิงก์ที่แชร์บนโซเชียลผ่านการตรวจสอบจากค่ายมือถือแล้ว",
+          "B": "ไม่ติดตั้งไฟล์จากแหล่งที่ไม่รู้จัก และเลือกติดตั้งแอปจากสโตร์ทางการของอุปกรณ์เท่านั้น",
+          "C": "ติดตั้งไฟล์ APK แล้วกดอนุญาตสิทธิ์อ่าน SMS และเข้าถึงแอปธนาคารเพื่อให้แอปทำงานได้ครบ",
+          "D": "ปิดการอัปเดตความปลอดภัยอัตโนมัติของมือถือเพื่อไม่ให้ระบบบล็อกแอปนี้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การติดตั้งแอปนอกสโตร์ (Sideloading) จากลิงก์ที่ไม่น่าเชื่อถือเป็นการข้ามระบบคัดกรองความปลอดภัยและเป็นช่องทางหลักของมัลแวร์ดูดเงิน จึงควรดาวน์โหลดจากสโตร์ทางการอย่าง Google Play หรือ App Store เท่านั้น ตัวเลือก A ไม่ถูกต้อง เพราะค่ายมือถือไม่ได้ตรวจสอบลิงก์ตามโซเชียลมีเดีย ตัวเลือก C ไม่ถูกต้อง เพราะการให้สิทธิ์อ่าน SMS กับแอปปลอมทำให้คนร้ายขโมยรหัส OTP ได้ ตัวเลือก D ไม่ถูกต้อง เพราะการปิดอัปเดตความปลอดภัยยิ่งเปิดช่องให้มัลแวร์โจมตีเครื่อง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:011",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "question_text": "Your home Wi-Fi router has worked reliably for three years without anyone logging into its settings page. Why is it important to check for and install router firmware updates?",
+    "options": {
+      "A": "Firmware updates change your Wi-Fi password every week without telling you.",
+      "B": "Firmware updates are only needed if your internet stops working completely.",
+      "C": "Firmware updates patch newly discovered security vulnerabilities that attackers could exploit to hijack your home network.",
+      "D": "Firmware updates erase all saved photos on smartphones connected to the Wi-Fi."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Like phones and computers, routers run software (firmware) that develops known security flaws over time; installing firmware updates closes those holes so attackers cannot compromise your home gateway. Option A is incorrect because firmware updates preserve your configured Wi-Fi credentials. Option B is incorrect because security vulnerabilities exist even when the internet connection appears to work normally. Option D is incorrect because updating router firmware never touches personal files stored on connected phones.",
+    "translations": {
+      "th": {
+        "question_text": "เราเตอร์ Wi-Fi ที่บ้านของคุณใช้งานได้ปกติมาสามปีแล้วโดยไม่เคยมีใครเข้าไปหน้าตั้งค่าเลย ทำไมการตรวจสอบและติดตั้งอัปเดตเฟิร์มแวร์ (Firmware) ของเราเตอร์จึงยังมีความสำคัญ?",
+        "options": {
+          "A": "เพราะอัปเดตเฟิร์มแวร์จะเปลี่ยนรหัสผ่าน Wi-Fi ให้ใหม่ทุกสัปดาห์โดยไม่แจ้งล่วงหน้า",
+          "B": "เพราะอัปเดตเฟิร์มแวร์จำเป็นต้องทำเฉพาะตอนที่อินเทอร์เน็ตใช้งานไม่ได้แล้วเท่านั้น",
+          "C": "เพราะอัปเดตเฟิร์มแวร์ช่วยอุดช่องโหว่ความปลอดภัยที่เพิ่งค้นพบ เพื่อป้องกันคนร้ายเจาะเข้าควบคุมเครือข่ายในบ้าน",
+          "D": "เพราะอัปเดตเฟิร์มแวร์จะช่วยลบรูปภาพที่บันทึกไว้ในมือถือที่เชื่อมต่อ Wi-Fi ทั้งหมด"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. เราเตอร์มีซอฟต์แวร์ควบคุมที่เรียกว่าเฟิร์มแวร์ซึ่งอาจพบช่องโหว่ใหม่ๆ ได้ตลอดเวลา การอัปเดตเฟิร์มแวร์จะช่วยอุดช่องโหว่ไม่ให้คนร้ายยึดเราเตอร์หรือเครือข่ายในบ้านได้ ตัวเลือก A ไม่ถูกต้อง เพราะการอัปเดตเฟิร์มแวร์ไม่ได้สุ่มเปลี่ยนรหัส Wi-Fi ของคุณ ตัวเลือก B ไม่ถูกต้อง เพราะช่องโหว่ความปลอดภัยมีอยู่ได้แม้เน็ตจะยังใช้งานได้ปกติ ตัวเลือก D ไม่ถูกต้อง เพราะการอัปเดตเราเตอร์ไม่เกี่ยวข้องกับไฟล์หรือรูปภาพในมือถือ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:012",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "You install a simple offline calculator app on your smartphone, and it immediately asks for permission to access your contacts, microphone, and precise GPS location. What is the best security response?",
+    "options": {
+      "A": "Allow all permissions so the pop-ups stop appearing.",
+      "B": "Allow the permissions only while you are connected to home Wi-Fi.",
+      "C": "Keep the app installed and share your phone PIN with the developer's support email.",
+      "D": "Deny the unnecessary permissions and uninstall the app in favor of a trustworthy calculator that follows least privilege."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. A basic calculator has no legitimate reason to read your contacts, microphone, or GPS location; denying excessive permissions and removing suspicious apps applies the principle of least privilege. Option A is incorrect because blindly approving permissions exposes your private data to tracking or spyware. Option B is incorrect because an app can still collect and upload private data over home Wi-Fi. Option C is incorrect because you should never share your device PIN with anyone.",
+    "translations": {
+      "th": {
+        "question_text": "คุณติดตั้งแอปเครื่องคิดเลขแบบออฟไลน์ธรรมดาบนมือถือ แต่แอปกลับขอสิทธิ์เข้าถึงรายชื่อผู้ติดต่อ ไมโครโฟน และตำแหน่ง GPS แบบละเอียดทันที วิธีรับมือที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "กดอนุญาตทั้งหมดเพื่อให้หน้าต่างแจ้งเตือนหายไป",
+          "B": "กดอนุญาตสิทธิ์เฉพาะตอนที่เชื่อมต่อ Wi-Fi ที่บ้าน",
+          "C": "เก็บแอปไว้และส่งรหัส PIN มือถือไปถามฝ่ายสนับสนุนของนักพัฒนาแอป",
+          "D": "ปฏิเสธสิทธิ์ที่ไม่จำเป็นและถอนการติดตั้งแอปนั้นออก แล้วเลือกใช้แอปเครื่องคิดเลขที่น่าเชื่อถือซึ่งขอสิทธิ์เท่าที่จำเป็น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. แอปเครื่องคิดเลขธรรมดาไม่มีความจำเป็นต้องเข้าถึงรายชื่อ ไมโครโฟน หรือ GPS การปฏิเสธสิทธิ์ที่เกินความจำเป็นและถอนการติดตั้งแอปที่น่าสงสัยเป็นไปตามหลักการให้สิทธิ์น้อยที่สุดเท่าที่จำเป็น (Least Privilege) ตัวเลือก A ไม่ถูกต้อง เพราะการกดอนุญาตทั้งหมดอาจทำให้ข้อมูลส่วนตัวถูกแอบเก็บหรือส่งออก ตัวเลือก B ไม่ถูกต้อง เพราะแอปยังสามารถส่งข้อมูลส่วนตัวออกผ่าน Wi-Fi ที่บ้านได้ ตัวเลือก C ไม่ถูกต้อง เพราะห้ามเปิดเผยรหัส PIN ของเครื่องให้ผู้อื่นเด็ดขาด"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:013",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "question_text": "Over the school year, you installed a dozen free browser extensions for coupons, custom cursors, and dark themes, many of which request permission to 'read and change all your data on all websites.' What is the best practice for browser security?",
+    "options": {
+      "A": "Remove extensions you do not actively need and keep only reputable extensions with minimal permissions.",
+      "B": "Keep all extensions enabled because browser extensions cannot read passwords or web pages.",
+      "C": "Install five more extensions to balance out the permissions.",
+      "D": "Disable browser automatic updates so older extensions keep running."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Browser extensions with broad permissions can read web pages, inject ads, or steal session cookies; periodically pruning unused extensions and trusting only well-vetted ones shrinks your attack surface. Option B is incorrect because extensions granted 'read and change all data' can indeed inspect sensitive web forms and pages. Option C is incorrect because adding more extensions increases security risk rather than reducing it. Option D is incorrect because disabling browser updates leaves critical security flaws unpatched.",
+    "translations": {
+      "th": {
+        "question_text": "ตลอดปีการศึกษา คุณติดตั้งส่วนขยายเบราว์เซอร์ (Browser Extensions) ฟรีไว้หลายสิบตัว เช่น หาคูปอง เปลี่ยนเคอร์เซอร์ และธีมสีเข้ม ซึ่งหลายตัวขอสิทธิ์ 'อ่านและเปลี่ยนแปลงข้อมูลของคุณบนทุกเว็บไซต์' แนวทางปฏิบัติที่ดีที่สุดเพื่อความปลอดภัยของเบราว์เซอร์คือข้อใด?",
+        "options": {
+          "A": "ลบส่วนขยายที่ไม่ได้ใช้งานออก และเก็บไว้เฉพาะตัวที่มาจากแหล่งน่าเชื่อถือและขอสิทธิ์เท่าที่จำเป็น",
+          "B": "เปิดใช้งานทุกตัวต่อไป เพราะส่วนขยายเบราว์เซอร์ไม่สามารถอ่านรหัสผ่านหรือเนื้อหาหน้าเว็บได้",
+          "C": "ติดตั้งส่วนขยายเพิ่มอีกห้าตัวเพื่อช่วยถ่วงดุลสิทธิ์การใช้งาน",
+          "D": "ปิดการอัปเดตเบราว์เซอร์อัตโนมัติเพื่อให้ส่วนขยายรุ่นเก่ายังทำงานต่อไปได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. ส่วนขยายที่ขอสิทธิ์กว้างสามารถอ่านข้อมูลบนหน้าเว็บ แทรกโฆษณา หรือขโมยคุกกี้เซสชันได้ การหมั่นลบส่วนขยายที่ไม่จำเป็นและใช้เฉพาะตัวที่น่าเชื่อถือจะช่วยลดความเสี่ยงได้มาก ตัวเลือก B ไม่ถูกต้อง เพราะส่วนขยายที่มีสิทธิ์อ่านและแก้ไขข้อมูลทุกเว็บสามารถเข้าถึงข้อมูลสำคัญบนหน้าเว็บได้จริง ตัวเลือก C ไม่ถูกต้อง เพราะการลงส่วนขยายเพิ่มยิ่งเพิ่มจุดเสี่ยงด้านความปลอดภัย ตัวเลือก D ไม่ถูกต้อง เพราะการปิดอัปเดตเบราว์เซอร์ทำให้ช่องโหว่สำคัญไม่ได้รับการแก้ไข"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:014",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "While riding a crowded bus, a stranger's phone keeps trying to send you an unknown file via AirDrop / Quick Share. Which setting best protects your device in public places?",
+    "options": {
+      "A": "Set AirDrop / Quick Share to 'Everyone' permanently so file sharing is always convenient.",
+      "B": "Set AirDrop / Quick Share to 'Receiving Off' or 'Contacts Only', and turn off Bluetooth when you are not using it.",
+      "C": "Accept the file quickly just to see who sent it.",
+      "D": "Turn up your phone's volume so you hear every incoming transfer request."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Restricting nearby wireless sharing to 'Receiving Off' or 'Contacts Only' and disabling unused Bluetooth prevents unsolicited files, spam, and nearby wireless attacks in crowded areas. Option A is incorrect because leaving discovery open to 'Everyone' invites unwanted transfers from strangers. Option C is incorrect because accepting unknown files can expose you to malicious payloads or inappropriate content. Option D is incorrect because volume settings do not block unauthorized wireless transfer requests.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะนั่งรถเมล์ที่มีคนแน่น มือถือของคนแปลกหน้าพยายามส่งไฟล์ที่ไม่รู้จักมาให้คุณผ่าน AirDrop หรือ Quick Share การตั้งค่าใดช่วยปกป้องอุปกรณ์ของคุณในที่สาธารณะได้ดีที่สุด?",
+        "options": {
+          "A": "ตั้งค่า AirDrop / Quick Share เป็น 'ทุกคน' (Everyone) ถาวรเพื่อให้รับส่งไฟล์สะดวกเสมอ",
+          "B": "ตั้งค่า AirDrop / Quick Share เป็น 'ปิดการรับ' (Receiving Off) หรือ 'เฉพาะรายชื่อติดต่อ' (Contacts Only) และปิด Bluetooth เมื่อไม่ใช้งาน",
+          "C": "กดรับไฟล์อย่างรวดเร็วเพื่อดูว่าเป็นไฟล์อะไรและใครส่งมา",
+          "D": "เร่งเสียงมือถือให้ดังขึ้นเพื่อจะได้ยินเสียงเตือนทุกครั้งที่มีคนส่งไฟล์มา"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การจำกัดการรับไฟล์แบบไร้สายให้เป็น 'ปิดการรับ' หรือ 'เฉพาะรายชื่อติดต่อ' และปิด Bluetooth เมื่อไม่ใช้ จะช่วยป้องกันไฟล์ขยะ ไฟล์อันตราย และการโจมตีระยะใกล้ในที่สาธารณะ ตัวเลือก A ไม่ถูกต้อง เพราะการเปิดรับจากทุกคนเปิดช่องให้คนแปลกหน้าส่งไฟล์ไม่พึงประสงค์มาได้ตลอด ตัวเลือก C ไม่ถูกต้อง เพราะการกดรับไฟล์ที่ไม่รู้จักอาจทำให้เครื่องติดมัลแวร์หรือได้รับเนื้อหาไม่เหมาะสม ตัวเลือก D ไม่ถูกต้อง เพราะการเพิ่มเสียงไม่ได้ช่วยบล็อกการส่งไฟล์จากคนแปลกหน้า"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:015",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "When you connect your personal laptop to a public library Wi-Fi network for the first time, Windows asks whether this is a 'Private' or 'Public' network and recommends keeping the built-in firewall turned on. What does the personal firewall do?",
+    "options": {
+      "A": "It physically cools down the laptop battery so it does not overheat.",
+      "B": "It automatically upgrades your Wi-Fi speed to fiber-optic levels.",
+      "C": "It filters network traffic and blocks unauthorized incoming connections from other devices on the shared network.",
+      "D": "It translates foreign-language websites into your local language."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. A host-based personal firewall monitors and filters incoming and outgoing network traffic, blocking unsolicited connection attempts from other computers on untrusted networks like a library Wi-Fi. Option A is incorrect because a firewall is a software security control, not a hardware cooling system. Option B is incorrect because firewalls do not increase internet bandwidth. Option D is incorrect because language translation is a browser feature, not a firewall function.",
+    "translations": {
+      "th": {
+        "question_text": "เมื่อคุณเชื่อมต่อโน้ตบุ๊กส่วนตัวกับ Wi-Fi ของห้องสมุดสาธารณะเป็นครั้งแรก ระบบจะถามว่านี่เป็นเครือข่าย 'ส่วนตัว' หรือ 'สาธารณะ' และแนะนำให้เปิดไฟร์วอลล์ (Firewall) ในตัวเครื่องไว้ ไฟร์วอลล์ส่วนตัวทำหน้าที่อะไร?",
+        "options": {
+          "A": "ช่วยระบายความร้อนแบตเตอรี่โน้ตบุ๊กไม่ให้เครื่องร้อนเกินไป",
+          "B": "ช่วยเพิ่มความเร็ว Wi-Fi ให้เทียบเท่าอินเทอร์เน็ตไฟเบอร์ออปติกโดยอัตโนมัติ",
+          "C": "ช่วยคัดกรองการรับส่งข้อมูลบนเครือข่ายและบล็อกการเชื่อมต่อขาเข้าที่ไม่ได้รับอนุญาตจากอุปกรณ์อื่นในเครือข่ายเดียวกัน",
+          "D": "ช่วยแปลเว็บไซต์ภาษาต่างประเทศเป็นภาษาท้องถิ่นของคุณโดยอัตโนมัติ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. ไฟร์วอลล์ส่วนตัวทำหน้าที่ตรวจสอบและกรองข้อมูลเครือข่ายที่เข้าออกเครื่อง โดยจะช่วยบล็อกความพยายามเชื่อมต่อจากอุปกรณ์อื่นบนเครือข่ายสาธารณะที่ไม่ได้รับอนุญาต ตัวเลือก A ไม่ถูกต้อง เพราะไฟร์วอลล์เป็นซอฟต์แวร์ด้านความปลอดภัย ไม่ใช่ระบบระบายความร้อน ตัวเลือก B ไม่ถูกต้อง เพราะไฟร์วอลล์ไม่ได้เพิ่มความเร็วอินเทอร์เน็ต ตัวเลือก D ไม่ถูกต้อง เพราะการแปลภาษาเป็นฟีเจอร์ของเบราว์เซอร์ ไม่ใช่หน้าที่ของไฟร์วอลล์"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:016",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Cyber Essentials",
+    "source_url": "https://www.cisa.gov/resources-tools/resources/cyber-essentials",
+    "question_text": "Four family members share one desktop computer at home for homework, gaming, and online banking. What is the safest way to set up user accounts on that computer?",
+    "options": {
+      "A": "Have everyone share a single administrator account with no password so switching is fast.",
+      "B": "Give every family member full administrator privileges so anyone can install software anytime.",
+      "C": "Turn off the login screen completely and save all banking passwords in a desktop text file.",
+      "D": "Create a separate standard (non-administrator) account for each person's daily use, and reserve one password-protected administrator account only for installing trusted software and updates."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Giving each person a separate standard account protects personal files and limits what malware can do if someone clicks a bad link, while reserving an administrator account only for deliberate system changes. Option A is incorrect because sharing one passwordless admin account provides zero privacy or malware containment. Option B is incorrect because everyday browsing under admin privileges lets malware install itself system-wide silently. Option C is incorrect because storing passwords in plain text on a shared desktop exposes everyone's accounts.",
+    "translations": {
+      "th": {
+        "question_text": "สมาชิกในครอบครัว 4 คนใช้คอมพิวเตอร์ตั้งโต๊ะเครื่องเดียวกันที่บ้านสำหรับการทำการบ้าน เล่นเกม และทำธุรกรรมธนาคารออนไลน์ วิธีตั้งค่าบัญชีผู้ใช้บนคอมพิวเตอร์เครื่องนั้นที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "ให้ทุกคนใช้บัญชีผู้ดูแลระบบ (Administrator) บัญชีเดียวกันแบบไม่ต้องใส่รหัสผ่านเพื่อความรวดเร็ว",
+          "B": "ให้สิทธิ์ผู้ดูแลระบบเต็มรูปแบบกับทุกคนในบ้านเพื่อให้ใครก็ติดตั้งโปรแกรมได้ทุกเมื่อ",
+          "C": "ปิดหน้าจอล็อกอินทั้งหมดและจดรหัสผ่านธนาคารไว้ในไฟล์ข้อความบนหน้าจอเดสก์ท็อป",
+          "D": "สร้างบัญชีผู้ใช้ทั่วไป (Standard User) แยกให้แต่ละคนสำหรับใช้งานประจำวัน และเก็บแยกบัญชีผู้ดูแลระบบที่มีรหัสผ่านไว้ใช้เฉพาะตอนติดตั้งโปรแกรมหรืออัปเดตที่น่าเชื่อถือ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การแยกบัญชีผู้ใช้ทั่วไปให้แต่ละคนช่วยปกป้องไฟล์ส่วนตัวและจำกัดความเสียหายหากมีใครเผลอติดมัลแวร์ โดยใช้บัญชีผู้ดูแลระบบเฉพาะเวลาต้องเปลี่ยนแปลงระบบจริงๆ เท่านั้น ตัวเลือก A ไม่ถูกต้อง เพราะการใช้บัญชีผู้ดูแลระบบร่วมกันแบบไม่มีรหัสผ่านไม่มีทั้งความเป็นส่วนตัวและการป้องกันมัลแวร์ ตัวเลือก B ไม่ถูกต้อง เพราะการใช้งานประจำวันด้วยสิทธิ์ผู้ดูแลระบบทำให้มัลแวร์ติดตั้งตัวเองลงระบบได้ง่าย ตัวเลือก C ไม่ถูกต้อง เพราะการจดรหัสผ่านไว้ในไฟล์ธรรมดาบนหน้าจอเสี่ยงต่อการถูกขโมยข้อมูลอย่างมาก"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:017",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "Your smartphone battery drops to 5% at an airport gate, and you see both a standard AC electrical wall outlet and a free public USB charging port built into the bench. Which charging method is safer and why?",
+    "options": {
+      "A": "Plug your own wall charger into the AC electrical outlet (or use a personal power bank / USB data blocker), because compromised public USB ports can transfer data or malware.",
+      "B": "Plug directly into the public USB port and tap 'Trust This Computer' if a prompt appears.",
+      "C": "Plug into the public USB port and leave your phone unlocked while charging so it charges faster.",
+      "D": "Borrow an unknown USB cable left plugged into the public bench by a previous traveler."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Public USB ports carry both power and data pins, creating a risk of 'juice jacking' (data theft or malware installation); using your own AC power adapter, a personal power bank, or a charge-only USB data blocker avoids any data connection. Option B is incorrect because tapping 'Trust This Computer' grants an unknown device access to your phone's data. Option C is incorrect because leaving your phone unlocked increases both data and physical theft risk. Option D is incorrect because abandoned cables can be modified with hidden chips to attack connected phones.",
+    "translations": {
+      "th": {
+        "question_text": "แบตเตอรี่มือถือของคุณเหลือ 5% ที่หน้าประตูขึ้นเครื่องสนามบิน และคุณเห็นทั้งปลั๊กไฟบ้านปกติและช่องเสียบชาร์จ USB สาธารณะที่ติดมากับเก้าอี้ วิธีชาร์จแบบใดปลอดภัยกว่าและเพราะเหตุใด?",
+        "options": {
+          "A": "เสียบหัวชาร์จของตัวเองเข้ากับปลั๊กไฟบ้านปกติ (หรือใช้พาวเวอร์แบงก์ส่วนตัว / หัวแปลงกันส่งข้อมูล USB) เพราะช่อง USB สาธารณะที่ถูกดัดแปลงอาจแอบโอนข้อมูลหรือส่งมัลแวร์ได้",
+          "B": "เสียบสายเข้าช่อง USB สาธารณะโดยตรง แล้วกด 'เชื่อถือคอมพิวเตอร์นี้' (Trust This Computer) หากมีข้อความเด้งขึ้นมา",
+          "C": "เสียบช่อง USB สาธารณะและเปิดหน้าจอมือถือทิ้งไว้เพื่อให้ชาร์จไฟเข้าเร็วขึ้น",
+          "D": "ยืมสาย USB ที่ไม่รู้เจ้าของซึ่งมีคนเสียบทิ้งไว้ที่เก้าอี้สาธารณะมาใช้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. ช่อง USB สาธารณะสามารถรับส่งได้ทั้งไฟและข้อมูล จึงมีความเสี่ยงจากภัย Juice Jacking (การขโมยข้อมูลหรือแอบติดตั้งมัลแวร์) การใช้หัวชาร์จของตัวเองเสียบปลั๊กไฟบ้าน ใช้พาวเวอร์แบงก์ หรือใช้ตัวบล็อกข้อมูล USB จึงปลอดภัยกว่า ตัวเลือก B ไม่ถูกต้อง เพราะการกดเชื่อถืออุปกรณ์จะเปิดสิทธิ์ให้เครื่องแปลกปลอมเข้าถึงข้อมูลในมือถือ ตัวเลือก C ไม่ถูกต้อง เพราะการปลดล็อกหน้าจอทิ้งไว้ยิ่งเพิ่มความเสี่ยงทั้งข้อมูลและการถูกขโมยเครื่อง ตัวเลือก D ไม่ถูกต้อง เพราะสายชาร์จที่วางทิ้งไว้อาจถูกฝังชิปอันตรายเอาไว้ได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:018",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Cybersecurity Framework (CSF 2.0)",
+    "source_url": "https://www.nist.gov/cyberframework",
+    "question_text": "You upload a group presentation containing classmates' names and contact details to cloud storage so your three teammates can collaborate. Which sharing permission is safest?",
+    "options": {
+      "A": "Set the folder to 'Anyone on the internet with the link can edit.'",
+      "B": "Set the folder to 'Restricted' and explicitly add only your three teammates' verified email addresses.",
+      "C": "Post the public editing link on your public social media profile so teammates can find it easily.",
+      "D": "Share your personal cloud account username and password with all three teammates."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Restricting access to specific named accounts ensures only authorized teammates can view or edit the file, preventing accidental leaks if the link is forwarded. Option A is incorrect because public edit links allow anyone who obtains the URL to view, alter, or delete the work and harvest classmates' contact details. Option C is incorrect because posting a link publicly exposes private information to the entire internet. Option D is incorrect because sharing your personal account credentials violates account security and exposes all your other cloud files.",
+    "translations": {
+      "th": {
+        "question_text": "คุณอัปโหลดไฟล์งานนำเสนอกลุ่มที่มีชื่อและข้อมูลติดต่อของเพื่อนร่วมชั้นขึ้นคลาวด์เพื่อให้เพื่อนในกลุ่ม 3 คนช่วยกันแก้ไข การตั้งค่าสิทธิ์การแชร์แบบใดปลอดภัยที่สุด?",
+        "options": {
+          "A": "ตั้งค่าโฟลเดอร์เป็น 'ทุกคนที่มีลิงก์สามารถแก้ไขได้'",
+          "B": "ตั้งค่าเป็น 'จำกัดสิทธิ์' (Restricted) แล้วเพิ่มเฉพาะอีเมลที่ยืนยันแล้วของเพื่อนร่วมกลุ่มทั้ง 3 คน",
+          "C": "โพสต์ลิงก์สาธารณะแบบแก้ไขได้ลงบนหน้าโซเชียลมีเดียสาธารณะเพื่อให้เพื่อนหาง่าย",
+          "D": "แชร์ชื่อผู้ใช้และรหัสผ่านบัญชีคลาวด์ส่วนตัวของคุณให้เพื่อนทั้ง 3 คนใช้ร่วมกัน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การจำกัดสิทธิ์และระบุเฉพาะอีเมลของเพื่อนในกลุ่มช่วยให้มั่นใจว่ามีเพียงผู้ได้รับอนุญาตเท่านั้นที่เข้าถึงหรือแก้ไขไฟล์ได้ ช่วยป้องกันข้อมูลรั่วไหลหากลิงก์หลุดออกไป ตัวเลือก A ไม่ถูกต้อง เพราะใครก็ตามที่ได้ลิงก์จะสามารถเปิดดู แก้ไข ลบงาน หรือเก็บข้อมูลส่วนตัวของเพื่อนได้ ตัวเลือก C ไม่ถูกต้อง เพราะการโพสต์ลิงก์สาธารณะทำให้คนทั้งอินเทอร์เน็ตเข้าถึงไฟล์ได้ ตัวเลือก D ไม่ถูกต้อง เพราะการแชร์รหัสผ่านส่วนตัวทำให้ผู้อื่นเข้าถึงไฟล์ส่วนตัวอื่นๆ ทั้งหมดในบัญชีของคุณได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:019",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Turn On Multifactor Authentication",
+    "source_url": "https://www.cisa.gov/secure-our-world/turn-mfa",
+    "question_text": "Your phone automatically backs up all your photos, notes, and messages to a cloud account (such as iCloud or Google Drive). What is the most effective way to protect that cloud account from unauthorized logins?",
+    "options": {
+      "A": "Use the same simple password you use for gaming forums so you remember it easily.",
+      "B": "Turn off cloud backups completely and never back up your phone anywhere.",
+      "C": "Set a strong, unique password and turn on multifactor authentication (MFA) on the cloud account.",
+      "D": "Write your cloud password in your phone's lock-screen emergency note."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Combining a strong unique password with multifactor authentication (MFA) ensures that even if a password is guessed or leaked, an attacker still cannot access your synced photos and cloud backups. Option A is incorrect because reusing a weak password from another site makes your cloud account vulnerable to credential-stuffing attacks. Option B is incorrect because abandoning backups leaves you exposed to permanent data loss if your phone breaks or is lost. Option D is incorrect because displaying your password on the lock screen lets anyone who picks up the phone sign into your account.",
+    "translations": {
+      "th": {
+        "question_text": "มือถือของคุณสำรองรูปภาพ บันทึกย่อ และข้อความทั้งหมดขึ้นบัญชีคลาวด์โดยอัตโนมัติ (เช่น iCloud หรือ Google Drive) วิธีใดมีประสิทธิภาพที่สุดในการปกป้องบัญชีคลาวด์นั้นจากการแอบเข้าสู่ระบบ?",
+        "options": {
+          "A": "ใช้รหัสผ่านง่ายๆ ตัวเดียวกับที่ใช้ในเว็บบอร์ดเกมเพื่อจะได้จำง่าย",
+          "B": "ปิดการสำรองข้อมูลบนคลาวด์ทั้งหมดและไม่ต้องสำรองข้อมูลมือถือไว้ที่ไหนเลย",
+          "C": "ตั้งรหัสผ่านที่รัดกุมและไม่ซ้ำกับที่อื่น พร้อมเปิดการยืนยันตัวตนสองชั้น (MFA) ให้บัญชีคลาวด์",
+          "D": "เขียนรหัสผ่านคลาวด์ไว้ในข้อความฉุกเฉินบนหน้าจอล็อกของมือถือ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การใช้รหัสผ่านที่แข็งแรงไม่ซ้ำใครร่วมกับการยืนยันตัวตนสองชั้น (MFA) ช่วยป้องกันไม่ให้คนร้ายเข้าถึงรูปภาพและข้อมูลสำรองบนคลาวด์ได้ แม้ว่ารหัสผ่านจะรั่วไหลหรือถูกเดาได้ ตัวเลือก A ไม่ถูกต้อง เพราะการใช้รหัสผ่านซ้ำจากเว็บอื่นเสี่ยงต่อการถูกนำรหัสที่หลุดมาลองเข้าสู่ระบบ ตัวเลือก B ไม่ถูกต้อง เพราะการไม่สำรองข้อมูลเลยจะทำให้ข้อมูลหายถาวรหากมือถือพังหรือหาย ตัวเลือก D ไม่ถูกต้อง เพราะการแปะรหัสผ่านไว้บนหน้าจอล็อกทำให้ใครที่หยิบมือถือไปก็เห็นรหัสผ่านทันที"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:020",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "question_text": "An older tablet at home runs an operating system that reached 'End of Life' (EOL), meaning the manufacturer no longer releases security updates for it. Why is it risky to keep using that tablet for online shopping and banking?",
+    "options": {
+      "A": "Because EOL devices automatically delete all installed apps after one month.",
+      "B": "Because EOL tablets can only connect to 5G networks and not home Wi-Fi.",
+      "C": "Because EOL screens become too dim to display bank logos accurately.",
+      "D": "Because newly discovered security vulnerabilities will never be patched, leaving the device permanently exposed to attackers."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Once an operating system reaches End of Life, the vendor stops fixing newly discovered security bugs, making the device an easy target for malware and exploits during sensitive activities like banking. Option A is incorrect because EOL devices do not automatically wipe apps. Option B is incorrect because EOL refers to software support ending, not Wi-Fi hardware compatibility. Option C is incorrect because screen brightness is unrelated to operating system security support.",
+    "translations": {
+      "th": {
+        "question_text": "แท็บเล็ตรุ่นเก่าที่บ้านใช้ระบบปฏิบัติการที่สิ้นสุดระยะเวลาการสนับสนุนแล้ว (End of Life หรือ EOL) ซึ่งหมายความว่าผู้ผลิตไม่ออกอัปเดตความปลอดภัยให้อีกต่อไป ทำไมการยังใช้แท็บเล็ตนี้ซื้อของออนไลน์และทำธุรกรรมธนาคารจึงมีความเสี่ยง?",
+        "options": {
+          "A": "เพราะอุปกรณ์ที่หมดระยะสนับสนุนจะลบแอปที่ติดตั้งไว้ทั้งหมดทิ้งเองหลังผ่านไป 1 เดือน",
+          "B": "เพราะแท็บเล็ต EOL จะเชื่อมต่อได้เฉพาะเครือข่าย 5G และต่อ Wi-Fi บ้านไม่ได้",
+          "C": "เพราะหน้าจอของเครื่อง EOL จะมืดลงจนมองเห็นโลโก้ธนาคารไม่ชัด",
+          "D": "เพราะช่องโหว่ด้านความปลอดภัยที่ค้นพบใหม่จะไม่ได้รับการแก้ไขอีกต่อไป ทำให้เครื่องเสี่ยงต่อการถูกโจมตีอย่างถาวร"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. เมื่อระบบปฏิบัติการสิ้นสุดการสนับสนุน (EOL) ผู้ผลิตจะไม่ออกแพตช์อุดช่องโหว่ใหม่ๆ อีก ทำให้เครื่องตกเป็นเป้าหมายของมัลแวร์และการโจมตีได้ง่าย จึงไม่ควรใช้ทำธุรกรรมสำคัญ ตัวเลือก A ไม่ถูกต้อง เพราะเครื่องที่หมดระยะสนับสนุนไม่ได้ลบแอปทิ้งเอง ตัวเลือก B ไม่ถูกต้อง เพราะ EOL เกี่ยวข้องกับการหยุดอัปเดตซอฟต์แวร์ ไม่ใช่การเชื่อมต่อ Wi-Fi ตัวเลือก C ไม่ถูกต้อง เพราะความสว่างหน้าจอไม่เกี่ยวข้องกับการสนับสนุนด้านความปลอดภัยของระบบ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:021",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "At a shopping mall, your phone shows two similar open Wi-Fi networks: 'Mall_Free_WiFi' and 'Mall_Free_WiFi_Fast'. You suspect one might be a fake ('Evil Twin') hotspot set up by an attacker. What is the best precaution?",
+    "options": {
+      "A": "Turn off 'Auto-Join' for public Wi-Fi networks, verify the exact official Wi-Fi name with mall staff, or use your own mobile data instead.",
+      "B": "Connect to whichever network has the strongest signal bars, because stronger signals are always official.",
+      "C": "Connect to both networks one after the other and log into your email on each to test them.",
+      "D": "Enter your home Wi-Fi password into the mall Wi-Fi login page to verify your identity."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Attackers often create Evil Twin hotspots with convincing names and strong signals to intercept traffic; disabling auto-join, confirming the legitimate SSID with staff, or avoiding public Wi-Fi via cellular data protects you. Option B is incorrect because attackers can sit nearby with a portable hotspot that broadcasts a stronger signal than the real access point. Option C is incorrect because logging into email on a fake hotspot can expose your credentials or session. Option D is incorrect because you should never enter personal or home passwords into a public captive portal.",
+    "translations": {
+      "th": {
+        "question_text": "ที่ห้างสรรพสินค้า มือถือของคุณพบชื่อ Wi-Fi ฟรีที่คล้ายกันสองชื่อคือ 'Mall_Free_WiFi' และ 'Mall_Free_WiFi_Fast' คุณสงสัยว่าอันหนึ่งอาจเป็นฮอตสปอตปลอม (Evil Twin) ที่คนร้ายตั้งขึ้น วิธีป้องกันที่ดีที่สุดคือข้อใด?",
+        "options": {
+          "A": "ปิดการเชื่อมต่ออัตโนมัติ (Auto-Join) สำหรับ Wi-Fi สาธารณะ สอบถามชื่อ Wi-Fi ทางการที่ถูกต้องจากเจ้าหน้าที่ห้าง หรือใช้เน็ตมือถือของตัวเองแทน",
+          "B": "เชื่อมต่อกับเครือข่ายที่มีขีดสัญญาณแรงที่สุด เพราะสัญญาณแรงกว่าแปลว่าเป็นของจริงเสมอ",
+          "C": "ลองเชื่อมต่อทั้งสองเครือข่ายสลับกันแล้วล็อกอินอีเมลเพื่อทดสอบว่าอันไหนใช้ได้",
+          "D": "กรอกรหัสผ่าน Wi-Fi ที่บ้านลงในหน้าล็อกอินของห้างเพื่อยืนยันตัวตน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. คนร้ายมักสร้างฮอตสปอตปลอม (Evil Twin) ที่มีชื่อคล้ายของจริงและปล่อยสัญญาณแรงเพื่อดักจับข้อมูล การปิดเชื่อมต่ออัตโนมัติ ตรวจสอบชื่อทางการกับเจ้าหน้าที่ หรือใช้เน็ตมือถือแทนจะช่วยป้องกันได้อย่างดี ตัวเลือก B ไม่ถูกต้อง เพราะคนร้ายสามารถตั้งอุปกรณ์ใกล้ๆ เพื่อให้สัญญาณแรงกว่าของจริงได้ ตัวเลือก C ไม่ถูกต้อง เพราะการล็อกอินอีเมลบนเครือข่ายปลอมเสี่ยงต่อการถูกขโมยบัญชี ตัวเลือก D ไม่ถูกต้อง เพราะไม่ควรกรอกรหัสผ่านส่วนตัวหรือรหัส Wi-Fi บ้านลงในหน้าล็อกอินสาธารณะ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:022",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST CSRC Computer Security Glossary",
+    "source_url": "https://csrc.nist.gov/glossary",
+    "question_text": "You step away from your table in the school library for two minutes to grab a book, leaving your laptop open. Which device setting best reduces the risk of someone walking up and accessing your open accounts?",
+    "options": {
+      "A": "Setting the screen auto-lock timer to 'Never' so your essay stays visible.",
+      "B": "Configuring a short automatic screen-lock timeout (such as 1–5 minutes) requiring a PIN, password, or biometric unlock, and manually locking the screen before stepping away.",
+      "C": "Minimizing your browser window so only the desktop wallpaper shows.",
+      "D": "Turning off Wi-Fi without locking the screen."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Manually locking your screen when stepping away—backed up by a short automatic lock timeout with a strong PIN, password, or biometric—prevents unauthorized physical walk-up access to your accounts and files. Option A is incorrect because setting auto-lock to 'Never' leaves your session wide open indefinitely. Option C is incorrect because anyone can simply click the minimized browser icon to reopen your accounts. Option D is incorrect because turning off Wi-Fi does not stop someone from reading local files or turning Wi-Fi right back on.",
+    "translations": {
+      "th": {
+        "question_text": "คุณลุกออกจากโต๊ะในห้องสมุดโรงเรียนไปหยิบหนังสือสองนาทีโดยเปิดโน้ตบุ๊กทิ้งไว้ การตั้งค่าอุปกรณ์ใดช่วยลดความเสี่ยงไม่ให้คนเดินผ่านมาเข้าถึงบัญชีที่เปิดค้างไว้ได้ดีที่สุด?",
+        "options": {
+          "A": "ตั้งเวลาล็อกหน้าจออัตโนมัติเป็น 'ไม่เลย' (Never) เพื่อให้หน้าจอเรียงความแสดงค้างไว้ตลอด",
+          "B": "ตั้งเวลาล็อกหน้าจออัตโนมัติให้สั้น (เช่น 1–5 นาที) โดยต้องใช้รหัส PIN รหัสผ่าน หรือสแกนลายนิ้วมือเพื่อปลดล็อก และกดล็อกหน้าจอเองทุกครั้งก่อนลุกไป",
+          "C": "กดย่อหน้าต่างเบราว์เซอร์ลงเพื่อให้เห็นแค่ภาพพื้นหลังเดสก์ท็อป",
+          "D": "ปิด Wi-Fi โดยไม่ต้องล็อกหน้าจอ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การกดล็อกหน้าจอเองทุกครั้งที่ลุกจากโต๊ะ ร่วมกับการตั้งเวลาล็อกอัตโนมัติที่สั้นและมีรหัสผ่านหรือไบโอเมตริกซ์ จะช่วยป้องกันคนแปลกหน้าเข้ามาใช้งานเครื่องและบัญชีของคุณได้ ตัวเลือก A ไม่ถูกต้อง เพราะการไม่ตั้งล็อกหน้าจอเลยจะเปิดเครื่องค้างไว้ให้ใครก็เข้ามาใช้ได้ ตัวเลือก C ไม่ถูกต้อง เพราะคนอื่นแค่กดเปิดหน้าต่างเบราว์เซอร์ที่ย่อไว้กลับขึ้นมาก็เข้าถึงบัญชีได้ทันที ตัวเลือก D ไม่ถูกต้อง เพราะการปิด Wi-Fi ไม่ได้กันคนอื่นเปิดดูไฟล์ในเครื่องหรือกดเปิด Wi-Fi ใหม่"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:023",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Cyber Essentials",
+    "source_url": "https://www.cisa.gov/resources-tools/resources/cyber-essentials",
+    "question_text": "You set up automatic weekly backups of your school projects to an external drive six months ago and have never checked them since. What important step is missing from your backup routine?",
+    "options": {
+      "A": "Deleting your original files right after each backup to free up space.",
+      "B": "Sharing your backup drive with classmates so they can store games on it.",
+      "C": "Periodically testing a file restore from the backup to verify that the backed-up files are complete and readable.",
+      "D": "Formatting the backup drive every week before checking if your laptop works."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Backups can silently fail, become corrupted, or miss important folders; regularly testing a sample restore confirms that your backup actually works before you face a real emergency. Option A is incorrect because deleting the originals leaves you with only a single unverified copy, not a backup. Option B is incorrect because letting others use your backup drive risks accidental deletion or malware infection. Option D is incorrect because formatting wipes all stored backup data.",
+    "translations": {
+      "th": {
+        "question_text": "คุณตั้งค่าระบบสำรองข้อมูลโครงงานโรงเรียนแบบอัตโนมัติรายสัปดาห์ลงฮาร์ดดิสก์ภายนอกไว้เมื่อหกเดือนก่อน และไม่เคยเข้าไปตรวจสอบอีกเลย ขั้นตอนสำคัญใดที่ขาดหายไปจากกิจวัตรการสำรองข้อมูลของคุณ?",
+        "options": {
+          "A": "การลบไฟล์ต้นฉบับในเครื่องทิ้งทันทีหลังสำรองข้อมูลเสร็จเพื่อประหยัดพื้นที่",
+          "B": "การให้เพื่อนร่วมชั้นยืมฮาร์ดดิสก์สำรองไปเก็บไฟล์เกมด้วย",
+          "C": "การทดสอบกู้คืนไฟล์ (Test Restore) จากข้อมูลสำรองเป็นระยะ เพื่อตรวจสอบว่าไฟล์ครบถ้วนและเปิดใช้งานได้จริง",
+          "D": "การฟอร์แมตฮาร์ดดิสก์สำรองใหม่ทุกสัปดาห์ก่อนตรวจสอบว่าโน้ตบุ๊กยังใช้งานได้ไหม"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. ระบบสำรองข้อมูลอาจทำงานผิดพลาด ไฟล์เสียหาย หรือไม่ได้เลือกโฟลเดอร์สำคัญโดยที่เราไม่รู้ตัว การหมั่นทดสอบกู้คืนไฟล์ตัวอย่างจะช่วยให้มั่นใจว่าข้อมูลสำรองใช้งานได้จริงเมื่อเกิดเหตุฉุกเฉิน ตัวเลือก A ไม่ถูกต้อง เพราะการลบไฟล์ต้นฉบับทำให้เหลือไฟล์แค่ชุดเดียว ไม่ใช่การสำรองข้อมูล ตัวเลือก B ไม่ถูกต้อง เพราะการให้ผู้อื่นใช้ไดรฟ์สำรองร่วมกันเสี่ยงต่อการถูกลบข้อมูลหรือติดมัลแวร์ ตัวเลือก D ไม่ถูกต้อง เพราะการฟอร์แมตจะล้างข้อมูลสำรองทั้งหมดทิ้ง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:024",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "While reviewing your home router's settings, you see an option called 'Remote Management' (allowing anyone on the public internet to reach your router's admin login page). You only ever configure the router while sitting at home. What should you do with this setting?",
+    "options": {
+      "A": "Turn it on so your internet provider can change your Wi-Fi name every day.",
+      "B": "Turn it on and post your router's IP address online for troubleshooting.",
+      "C": "Leave it on because disabling it will disconnect your smart TV from home Wi-Fi.",
+      "D": "Keep Remote Management disabled so the router's admin page is only accessible from inside your home network."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Disabling Remote Management reduces your home network's attack surface by preventing automated scanners and attackers anywhere on the internet from trying to log into or exploit your router's admin interface. Option A is incorrect because ISPs do not require you to expose your admin page to change Wi-Fi names daily. Option B is incorrect because publishing your IP address with remote management open invites immediate attack. Option C is incorrect because disabling remote management only blocks external admin access and does not affect devices on your home Wi-Fi.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะตรวจดูหน้าตั้งค่าเราเตอร์ที่บ้าน คุณเห็นตัวเลือกชื่อ 'การจัดการจากระยะไกล' (Remote Management) ซึ่งเปิดให้ใครก็ได้บนอินเทอร์เน็ตเข้ามาที่หน้าล็อกอินผู้ดูแลระบบเราเตอร์ได้ โดยปกติคุณตั้งค่าเราเตอร์เฉพาะตอนอยู่ที่บ้านเท่านั้น คุณควรทำอย่างไรกับตัวเลือกนี้?",
+        "options": {
+          "A": "เปิดใช้งานไว้เพื่อให้ผู้ให้บริการอินเทอร์เน็ตเข้ามาเปลี่ยนชื่อ Wi-Fi ให้ทุกวัน",
+          "B": "เปิดใช้งานไว้แล้วโพสต์หมายเลข IP ของเราเตอร์ลงออนไลน์เผื่อขอความช่วยเหลือ",
+          "C": "เปิดค้างไว้เพราะถ้าปิดจะทำให้สมาร์ตทีวีหลุดจาก Wi-Fi ที่บ้าน",
+          "D": "ปิดการใช้งาน Remote Management เพื่อให้หน้าตั้งค่าผู้ดูแลระบบเข้าถึงได้เฉพาะจากภายในเครือข่ายที่บ้านเท่านั้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การปิด Remote Management ช่วยลดจุดเสี่ยง (Attack Surface) ไม่ให้สแกนเนอร์อัตโนมัติหรือคนร้ายจากทั่วอินเทอร์เน็ตเข้ามาพยายามเจาะหน้าตั้งค่าเราเตอร์ของคุณได้ ตัวเลือก A ไม่ถูกต้อง เพราะผู้ให้บริการอินเทอร์เน็ตไม่ได้ต้องเข้ามาเปลี่ยนชื่อ Wi-Fi ให้คุณทุกวัน ตัวเลือก B ไม่ถูกต้อง เพราะการเผยแพร่ IP พร้อมเปิดการจัดการระยะไกลจะดึงดูดการโจมตีทันที ตัวเลือก C ไม่ถูกต้อง เพราะการปิดตัวเลือกนี้บล็อกแค่การเข้าหน้าตั้งค่าจากภายนอก ไม่ได้กระทบการใช้งาน Wi-Fi ในบ้าน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain3:025",
+    "difficulty_level": "beginner",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "You plan to sell your old smartphone to a secondhand shop after upgrading to a new one. What is the safest way to make sure the buyer cannot recover your personal photos, messages, or logged-in accounts?",
+    "options": {
+      "A": "Simply delete your photo gallery icons from the home screen and hand over the phone.",
+      "B": "Remove only the SIM card while leaving all your apps signed in.",
+      "C": "Back up your data, sign out of cloud and email accounts, remove the SIM/SD cards, and perform a full factory reset.",
+      "D": "Hand the phone to the shop clerk with your passcode written on a sticky note so they can clear it later."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Backing up your files, signing out of cloud/email accounts (such as Apple ID or Google account), removing physical SIM/SD cards, and performing a full factory reset securely erases personal data and unlinks your accounts before transfer. Option A is incorrect because deleting shortcuts or manually deleting a few photos leaves apps, messages, and accounts intact. Option B is incorrect because removing the SIM card does not erase data or logged-in apps stored on the phone's internal storage. Option D is incorrect because giving away your passcode exposes your personal data and linked accounts to a stranger.",
+    "translations": {
+      "th": {
+        "question_text": "คุณวางแผนจะขายมือถือเครื่องเก่าให้ร้านรับซื้อมือสองหลังจากซื้อเครื่องใหม่ วิธีที่ปลอดภัยที่สุดเพื่อให้แน่ใจว่าผู้ซื้อจะไม่สามารถกู้คืนรูปภาพ ข้อความ หรือเข้าถึงบัญชีที่ล็อกอินค้างไว้ของคุณได้คือข้อใด?",
+        "options": {
+          "A": "แค่ลบไอคอนแอปแกลเลอรีออกจากหน้าจอหลักแล้วส่งมอบเครื่องให้ร้าน",
+          "B": "ถอดแค่ซิมการ์ดออกโดยปล่อยให้แอปต่างๆ ล็อกอินค้างไว้เหมือนเดิม",
+          "C": "สำรองข้อมูลให้เรียบร้อย ออกจากระบบบัญชีคลาวด์และอีเมล ถอดซิมการ์ดและเมมโมรีการ์ดออก แล้วทำการรีเซ็ตค่าโรงงาน (Factory Reset) ทั้งหมด",
+          "D": "ส่งเครื่องให้พนักงานร้านพร้อมจดรหัสปลดล็อกแปะกระดาษโน้ตไว้ให้พนักงานช่วยล้างเครื่องให้ทีหลัง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การสำรองข้อมูล ออกจากระบบบัญชีคลาวด์และอีเมลทั้งหมด ถอดซิมการ์ด/SD การ์ด แล้วรีเซ็ตค่าโรงงาน จะช่วยล้างข้อมูลส่วนตัวและยกเลิกการผูกบัญชีอย่างปลอดภัยก่อนส่งต่อเครื่อง ตัวเลือก A ไม่ถูกต้อง เพราะการลบแค่ไอคอนบนหน้าจอไม่ได้ลบข้อมูลหรือบัญชีที่ล็อกอินไว้ ตัวเลือก B ไม่ถูกต้อง เพราะการถอดซิมการ์ดไม่ได้ลบข้อมูลหรือแอปที่อยู่ในหน่วยความจำเครื่อง ตัวเลือก D ไม่ถูกต้อง เพราะการบอกรหัสผ่านเครื่องให้คนแปลกหน้าเสี่ยงต่อการถูกเข้าถึงข้อมูลส่วนตัวและบัญชีต่างๆ"
+      }
+    }
+  }
+]

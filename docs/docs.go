@@ -3785,6 +3785,12 @@ const docTemplate = `{
                     "type": "integer",
                     "example": 2
                 },
+                "source_ref": {
+                    "type": "string"
+                },
+                "source_url": {
+                    "type": "string"
+                },
                 "sub_topic_id": {
                     "type": "string",
                     "example": "1.2"
@@ -4204,6 +4210,14 @@ const docTemplate = `{
                 "question_text": {
                     "type": "string",
                     "example": "Which security control provides non-repudiation?"
+                },
+                "source_ref": {
+                    "type": "string",
+                    "example": "[R11] CISA Secure Our World — Turn On Multifactor Authentication"
+                },
+                "source_url": {
+                    "type": "string",
+                    "example": "https://www.cisa.gov/secure-our-world/turn-mfa"
                 },
                 "sub_topic_id": {
                     "type": "string",
@@ -4964,6 +4978,12 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "question_text": {
+                    "type": "string"
+                },
+                "source_ref": {
+                    "type": "string"
+                },
+                "source_url": {
                     "type": "string"
                 },
                 "submitted_answer": {

@@ -1,0 +1,1157 @@
+[
+  {
+    "source_question_key": "beginner:domain2:001",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+    "source_url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "question_text": "You receive an email claiming to be from your school IT helpdesk saying your mailbox is 99% full and will be deleted today unless you sign in at 'school-mail-verify.net'. What is the safest way to handle this email?",
+    "options": {
+      "A": "Do not click the link; check your storage directly through your official school portal and report the email as phishing.",
+      "B": "Click the link and sign in quickly so you do not lose your assignments.",
+      "C": "Reply to the email with your username and password so IT can expand your mailbox for you.",
+      "D": "Forward the email to all your classmates to warn them to sign in right away."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Threatening sudden account deletion and linking to an unfamiliar external domain are strong signs of email phishing; verifying directly on the official school portal and reporting the message protects your credentials. Option B is incorrect because entering your password on a lookalike site hands your account directly to attackers. Option C is incorrect because legitimate IT staff never ask for your password by email. Option D is incorrect because forwarding phishing links can cause classmates to fall for the same trap.",
+    "translations": {
+      "th": {
+        "question_text": "คุณได้รับอีเมลอ้างว่ามาจากฝ่ายไอทีของโรงเรียน แจ้งว่ากล่องจดหมายเต็ม 99% และจะถูกลบวันนี้หากไม่เข้าสู่ระบบผ่านลิงก์ 'school-mail-verify.net' วิธีจัดการที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "ไม่กดลิงก์ เข้าไปตรวจสอบพื้นที่เก็บข้อมูลผ่านเว็บไซต์ทางการของโรงเรียนโดยตรง และรายงานอีเมลนี้ว่าเป็นฟิชชิ่ง (Phishing)",
+          "B": "รีบกดลิงก์และกรอกรหัสผ่านทันทีเพื่อไม่ให้งานที่ส่งไว้หายไป",
+          "C": "ตอบกลับอีเมลพร้อมชื่อผู้ใช้และรหัสผ่านเพื่อให้ฝ่ายไอทีช่วยเพิ่มพื้นที่ให้",
+          "D": "ส่งต่ออีเมลนี้ให้เพื่อนร่วมชั้นทุกคนเพื่อเตือนให้รีบกดเข้าไปล็อกอิน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การขู่ว่าจะลบบัญชีทันทีพร้อมลิงก์ไปยังโดเมนแปลกปลอมเป็นสัญญาณชัดเจนของอีเมลฟิชชิ่ง (Phishing) การตรวจสอบผ่านเว็บทางการโดยตรงและรายงานอีเมลจะช่วยปกป้องบัญชีของคุณ ตัวเลือก B ไม่ถูกต้อง เพราะการกรอกรหัสผ่านในเว็บปลอมจะทำให้คนร้ายยึดบัญชีได้ทันที ตัวเลือก C ไม่ถูกต้อง เพราะฝ่ายไอทีตัวจริงไม่มีนโยบายขอรหัสผ่านทางอีเมล ตัวเลือก D ไม่ถูกต้อง เพราะการส่งต่อลิงก์ฟิชชิ่งอาจทำให้เพื่อนหลงเชื่อและตกเป็นเหยื่อไปด้วย"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:002",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "You receive a text message (SMS) claiming your bank account has been frozen due to suspicious activity and telling you to tap an embedded link to unlock it immediately. What type of threat is this, and how should you respond?",
+    "options": {
+      "A": "A routine bank update; tap the link and enter your PIN to restore access.",
+      "B": "SMS phishing (smishing); ignore the link and contact your bank using the official phone number on the back of your card or the official banking app.",
+      "C": "A harmless network error; reply 'STOP' and send your account number to clear the alert.",
+      "D": "A mobile virus scan; take a screenshot of your banking app and text it back to verify ownership."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Urgent text messages containing links to unlock bank accounts are classic smishing (SMS phishing) attacks designed to steal credentials; verifying through official banking channels keeps your account safe. Option A is incorrect because banks do not ask customers to unlock accounts via unsolicited SMS links. Option C is incorrect because replying confirms your number is active and sending your account number exposes sensitive information. Option D is incorrect because sharing screenshots of your banking app with an unknown sender risks identity and financial theft.",
+    "translations": {
+      "th": {
+        "question_text": "คุณได้รับข้อความ SMS อ้างว่าบัญชีธนาคารถูกระงับชั่วคราวเนื่องจากพบความผิดปกติ และให้กดลิงก์ที่แนบมาเพื่อปลดล็อกทันที เหตุการณ์นี้คือภัยคุกคามแบบใด และคุณควรรับมืออย่างไร?",
+        "options": {
+          "A": "การแจ้งเตือนปกติของธนาคาร ให้กดลิงก์แล้วกรอกรหัส PIN เพื่อปลดล็อกบัญชี",
+          "B": "การหลอกลวงผ่านข้อความ SMS (Smishing) ให้ไม่กดลิงก์ และติดต่อธนาคารผ่านเบอร์ทางการหลังบัตรหรือแอปธนาคารโดยตรง",
+          "C": "ข้อผิดพลาดของเครือข่าย ให้ตอบกลับคำว่า 'STOP' พร้อมส่งเลขบัญชีเพื่อล้างการแจ้งเตือน",
+          "D": "ระบบสแกนไวรัสของมือถือ ให้แคปหน้าจอแอปธนาคารส่งกลับไปเพื่อยืนยันตัวตน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. ข้อความ SMS ที่เร่งรัดให้กดลิงก์เพื่อปลดล็อกบัญชีธนาคารคือการหลอกลวงแบบ Smishing การติดต่อธนาคารผ่านช่องทางทางการโดยตรงจะช่วยป้องกันการถูกขโมยข้อมูล ตัวเลือก A ไม่ถูกต้อง เพราะธนาคารไม่มีนโยบายส่งลิงก์ผ่าน SMS เพื่อให้ลูกค้ากรอกรหัสปลดล็อก ตัวเลือก C ไม่ถูกต้อง เพราะการตอบกลับเป็นการยืนยันว่าเบอร์ใช้งานจริงและไม่ควรส่งเลขบัญชีให้คนแปลกหน้า ตัวเลือก D ไม่ถูกต้อง เพราะการส่งภาพหน้าจอแอปธนาคารให้ผู้ไม่หวังดีเสี่ยงต่อการถูกขโมยข้อมูลส่วนตัว"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:003",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "A caller claiming to be a police officer says an illegal parcel was found under your name and demands that you stay on the line, keep the call secret, and transfer your savings to a 'verification account' to prove your innocence. What kind of attack is this?",
+    "options": {
+      "A": "A legitimate legal investigation that requires immediate bank transfers.",
+      "B": "A software bug in your phone's caller ID display.",
+      "C": "Voice phishing (vishing) by a call-center scammer using fear and isolation to steal money.",
+      "D": "A standard parcel customs fee that must be paid by personal bank transfer."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Impersonating law enforcement over the phone, creating panic, demanding secrecy, and requesting money transfers are hallmarks of voice phishing (vishing); hang up immediately and verify with official authorities. Option A is incorrect because real police officers never ask citizens to transfer money to prove innocence. Option B is incorrect because this is a human social engineering scam, not a software bug. Option D is incorrect because customs fees are never collected via threatening phone calls to personal accounts.",
+    "translations": {
+      "th": {
+        "question_text": "มีคนโทรมาอ้างว่าเป็นเจ้าหน้าที่ตำรวจ แจ้งว่าพบพัสดุผิดกฎหมายในชื่อของคุณ แล้วสั่งให้ถือสายรอ ห้ามบอกใคร และให้โอนเงินเก็บทั้งหมดไปยัง 'บัญชีตรวจสอบ' เพื่อแสดงความบริสุทธิ์ เหตุการณ์นี้คือการโจมตีรูปแบบใด?",
+        "options": {
+          "A": "การสอบสวนตามกฎหมายตามปกติที่ต้องรีบโอนเงินให้ตรวจสอบ",
+          "B": "ข้อผิดพลาดของระบบแสดงเบอร์โทรเข้าบนมือถือ",
+          "C": "การหลอกลวงทางโทรศัพท์ (Vishing) ของแก๊งคอลเซ็นเตอร์ที่ใช้ความกลัวและการแยกเหยื่อออกจากคนรอบข้างเพื่อหลอกโอนเงิน",
+          "D": "การเก็บค่าภาษีศุลกากรพัสดุตามปกติที่ต้องโอนเข้าบัญชีบุคคล"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การแอบอ้างเป็นเจ้าหน้าที่รัฐทางโทรศัพท์ สร้างความหวาดกลัว สั่งห้ามบอกใคร และให้โอนเงินตรวจสอบ เป็นรูปแบบ Vishing ของแก๊งคอลเซ็นเตอร์ ควรวางสายทันที ตัวเลือก A ไม่ถูกต้อง เพราะตำรวจจริงไม่มีนโยบายให้ประชาชนโอนเงินเพื่อแสดงความบริสุทธิ์ ตัวเลือก B ไม่ถูกต้อง เพราะนี่คือการหลอกลวงทางจิตวิทยา ไม่ใช่บั๊กของมือถือ ตัวเลือก D ไม่ถูกต้อง เพราะการชำระภาษีศุลกากรไม่ใช้วิธีโทรข่มขู่ให้โอนเงินเข้าบัญชีส่วนตัว"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:004",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "Your close friend's chat account suddenly messages you asking to urgently borrow money for an emergency, but the bank account name they send belongs to a complete stranger. What should you do first?",
+    "options": {
+      "A": "Transfer the money right away because the profile picture matches your friend.",
+      "B": "Send half the amount first to test whether the account works.",
+      "C": "Share your banking login so your friend can withdraw the exact amount needed.",
+      "D": "Call your friend directly using their regular phone number to verify whether their chat account was hijacked or impersonated."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Attackers frequently hijack or clone chat accounts and ask contacts to transfer money to mule accounts; calling your friend on an independent channel confirms whether the request is real. Option A is incorrect because scammers easily copy profile photos or take over accounts. Option B is incorrect because sending any money to an unverified stranger still results in financial loss. Option C is incorrect because you must never share your banking credentials with anyone.",
+    "translations": {
+      "th": {
+        "question_text": "บัญชีแชทของเพื่อนสนิทจู่ๆ ทักมาขอยืมเงินด่วนโดยอ้างว่ามีเหตุฉุกเฉิน แต่ชื่อบัญชีธนาคารที่ส่งมาให้กลับเป็นชื่อของคนแปลกหน้า คุณควรทำสิ่งใดเป็นอันดับแรก?",
+        "options": {
+          "A": "รีบโอนเงินให้ทันทีเพราะรูปโปรไฟล์และชื่อบัญชีแชทเป็นของเพื่อน",
+          "B": "โอนไปให้ครึ่งหนึ่งก่อนเพื่อทดสอบว่าบัญชีนั้นใช้งานได้จริงไหม",
+          "C": "ให้รหัสเข้าแอปธนาคารเพื่อให้เพื่อนกดโอนเองตามจำนวนที่ต้องการ",
+          "D": "โทรหาเพื่อนโดยตรงผ่านเบอร์โทรศัพท์ปกติเพื่อตรวจสอบว่าบัญชีแชทถูกแฮกหรือถูกปลอมแปลงหรือไม่"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. มิจฉาชีพมักแฮกหรือสร้างบัญชีแชทปลอมเพื่อหลอกยืมเงินให้โอนเข้าบัญชีม้า การโทรยืนยันกับเพื่อนผ่านเบอร์ปกติโดยตรงจะช่วยป้องกันการถูกหลอกได้ ตัวเลือก A ไม่ถูกต้อง เพราะรูปโปรไฟล์สามารถถูกคัดลอกหรือบัญชีอาจถูกยึดไปแล้ว ตัวเลือก B ไม่ถูกต้อง เพราะแม้จะโอนเพียงครึ่งเดียวก็ยังคงสูญเสียเงินให้คนร้าย ตัวเลือก C ไม่ถูกต้อง เพราะห้ามเปิดเผยข้อมูลเข้าสู่ระบบธนาคารให้ผู้อื่นเด็ดขาด"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:005",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+    "source_url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "question_text": "At a cafe table, you notice a QR code sticker pasted crookedly over the original printed menu QR code. When scanned, it opens a page asking you to log in with your email password to 'claim a free drink'. What threat is this?",
+    "options": {
+      "A": "QR code phishing (quishing) designed to steal your email credentials.",
+      "B": "A normal digital loyalty sign-up required by all cafes.",
+      "C": "A hardware malfunction in your smartphone camera.",
+      "D": "An automatic Wi-Fi security certificate from the cafe router."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Attackers place fraudulent QR stickers over legitimate ones (quishing) to redirect victims to phishing sites that harvest passwords or payment details; close the page and alert the staff. Option B is incorrect because legitimate cafe menus do not require your email account password. Option C is incorrect because the camera simply read the malicious URL encoded in the fake sticker. Option D is incorrect because Wi-Fi routers do not ask for personal email passwords via pasted stickers.",
+    "translations": {
+      "th": {
+        "question_text": "ที่โต๊ะในร้านกาแฟ คุณสังเกตเห็นสติกเกอร์ QR Code แปะทับ QR Code เมนูเดิมแบบเบี้ยวๆ เมื่อสแกนแล้วกลับเปิดหน้าเว็บให้กรอกรหัสผ่านอีเมลเพื่อ 'รับเครื่องดื่มฟรี' เหตุการณ์นี้คือภัยคุกคามแบบใด?",
+        "options": {
+          "A": "การหลอกลวงผ่าน QR Code (Quishing) เพื่อขโมยรหัสผ่านอีเมลของคุณ",
+          "B": "ระบบสมัครสมาชิกสะสมแต้มปกติที่ร้านกาแฟทุกแห่งใช้กัน",
+          "C": "ความผิดปกติของกล้องสมาร์ตโฟนที่อ่านโค้ดเพี้ยน",
+          "D": "ใบรับรองความปลอดภัย Wi-Fi อัตโนมัติจากเราเตอร์ของร้าน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. คนร้ายมักนำสติกเกอร์ QR Code ปลอมมาแปะทับของจริง (Quishing) เพื่อพาเหยื่อไปยังหน้าเว็บฟิชชิ่งและขโมยรหัสผ่าน ควรปิดหน้าเว็บทันทีและแจ้งพนักงานร้าน ตัวเลือก B ไม่ถูกต้อง เพราะร้านกาแฟปกติจะไม่ขอรหัสผ่านอีเมลส่วนตัวของคุณ ตัวเลือก C ไม่ถูกต้อง เพราะกล้องเพียงแค่อ่านลิงก์ที่ซ่อนอยู่ในสติกเกอร์ปลอมเท่านั้น ตัวเลือก D ไม่ถูกต้อง เพราะเราเตอร์ Wi-Fi ไม่ได้ขอรหัสผ่านอีเมลผ่านสติกเกอร์บนโต๊ะ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:006",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "You receive an unexpected email from an unfamiliar online store with an attachment named 'Order_Receipt.pdf.exe' claiming you were charged for an expensive laptop. What is the safest action?",
+    "options": {
+      "A": "Double-click the file to see what was purchased on your account.",
+      "B": "Do not open the attachment; delete or report the email because double extensions like '.pdf.exe' often hide executable malware.",
+      "C": "Rename the file to remove '.exe' and then open it in your browser.",
+      "D": "Save the file to a USB drive and open it on a school computer instead."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Attackers disguise executable malware using double extensions like '.pdf.exe' so users mistake it for a harmless PDF; never open unexpected executable attachments and verify purchases directly on your bank statement. Option A is incorrect because double-clicking runs the hidden program and can infect your computer. Option C is incorrect because renaming a malicious file does not make it safe or turn it into a real PDF. Option D is incorrect because opening suspicious files on a school computer puts the entire school network at risk.",
+    "translations": {
+      "th": {
+        "question_text": "คุณได้รับอีเมลที่ไม่คาดคิดจากร้านค้าออนไลน์ที่ไม่รู้จัก พร้อมไฟล์แนบชื่อ 'Order_Receipt.pdf.exe' โดยอ้างว่าคุณถูกตัดเงินค่าโน้ตบุ๊กราคาแพง วิธีปฏิบัติที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "ดับเบิลคลิกเปิดไฟล์เพื่อดูรายละเอียดว่ามีใครแอบสั่งซื้ออะไร",
+          "B": "ไม่เปิดไฟล์แนบและลบหรือรายงานอีเมลทันที เพราะนามสกุลซ้อนอย่าง '.pdf.exe' มักใช้ซ่อนมัลแวร์ที่รันโปรแกรมได้",
+          "C": "เปลี่ยนชื่อไฟล์โดยลบ '.exe' ออกแล้วลองเปิดในเบราว์เซอร์แทน",
+          "D": "เซฟไฟล์ใส่แฟลชไดรฟ์แล้วนำไปเปิดดูบนคอมพิวเตอร์ของโรงเรียนแทน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. คนร้ายมักใช้นามสกุลไฟล์ซ้อนอย่าง '.pdf.exe' เพื่อหลอกให้ดูเหมือนไฟล์เอกสาร PDF แต่ความจริงคือโปรแกรมอันตราย จึงไม่ควรเปิดและควรลบหรือรายงานทันที ตัวเลือก A ไม่ถูกต้อง เพราะการดับเบิลคลิกจะสั่งรันมัลแวร์เข้าเครื่องทันที ตัวเลือก C ไม่ถูกต้อง เพราะการเปลี่ยนชื่อไฟล์ไม่ได้ทำให้มัลแวร์กลายเป็นไฟล์ PDF ที่ปลอดภัย ตัวเลือก D ไม่ถูกต้อง เพราะการนำไปเปิดบนเครื่องโรงเรียนจะทำให้คอมพิวเตอร์และเครือข่ายโรงเรียนติดเชื้อไปด้วย"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:007",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "Someone in a public chat group shares an Android '.apk' file promising free paid-game items and instructs you to turn on 'Install unknown apps' and grant Accessibility permissions. Why is this extremely dangerous?",
+    "options": {
+      "A": "It only slows down your phone's charging speed.",
+      "B": "It automatically upgrades your phone to the latest official operating system.",
+      "C": "Sideloaded unofficial apps with Accessibility permissions can remotely control your phone, read OTPs, and drain banking apps.",
+      "D": "It prevents you from ever uninstalling the game you already own."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Installing unverified APK files outside official app stores bypasses security screening, and granting Accessibility permissions allows malware to observe screens, intercept OTPs, and tap through banking apps remotely. Option A is incorrect because the real risk is full device takeover and financial theft, not charging speed. Option B is incorrect because official OS updates never come from random chat APK files. Option D is incorrect because the primary danger is unauthorized remote control and data theft rather than just keeping a game installed.",
+    "translations": {
+      "th": {
+        "question_text": "มีคนในกลุ่มแชทสาธารณะส่งไฟล์ '.apk' ของ Android อ้างว่าเป็นแอปแจกไอเทมเกมฟรี พร้อมแนะนำให้เปิดอนุญาต 'ติดตั้งแอปที่ไม่รู้จัก' และเปิดสิทธิ์การเข้าถึง (Accessibility) เหตุใดการทำตามนี้จึงอันตรายอย่างยิ่ง?",
+        "options": {
+          "A": "เพราะจะทำให้มือถือชาร์จแบตเตอรี่ช้าลงเพียงอย่างเดียว",
+          "B": "เพราะจะทำให้มือถืออัปเกรดเป็นระบบปฏิบัติการเวอร์ชันล่าสุดโดยอัตโนมัติ",
+          "C": "เพราะแอปนอกสโตร์ที่ได้สิทธิ์การเข้าถึง (Accessibility) สามารถควบคุมมือถือจากระยะไกล อ่านรหัส OTP และดูดเงินจากแอปธนาคารได้",
+          "D": "เพราะจะทำให้ไม่สามารถถอนการติดตั้งเกมที่มีอยู่เดิมได้เท่านั้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การติดตั้งไฟล์ APK นอกร้านค้าทางการจะข้ามการตรวจสอบความปลอดภัย และสิทธิ์ Accessibility เปิดทางให้มัลแวร์ดูหน้าจอ อ่าน OTP และกดโอนเงินแทนคุณจากระยะไกลได้ ตัวเลือก A ไม่ถูกต้อง เพราะอันตรายที่แท้จริงคือการถูกควบคุมเครื่องและขโมยเงิน ไม่ใช่แค่ชาร์จช้า ตัวเลือก B ไม่ถูกต้อง เพราะการอัปเดตระบบทางการจะไม่ส่งผ่านไฟล์ APK ในกลุ่มแชท ตัวเลือก D ไม่ถูกต้อง เพราะความเสี่ยงหลักคือการถูกยึดเครื่องและขโมยข้อมูลสำคัญ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:008",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA #StopRansomware Guide",
+    "source_url": "https://www.cisa.gov/stopransomware",
+    "question_text": "How does ransomware primarily harm a home user's computer, and which habit provides the strongest protection against losing personal photos and schoolwork to it?",
+    "options": {
+      "A": "It overheats the monitor; turning down screen brightness prevents it.",
+      "B": "It only deletes browser bookmarks; clearing browser history every day prevents it.",
+      "C": "It physically breaks the keyboard; using a wireless keyboard prevents it.",
+      "D": "It encrypts or locks files and demands payment for a key; keeping regular offline backups protects your files from permanent loss."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Ransomware encrypts a victim's files and demands a ransom to restore access; maintaining regular backups stored offline (disconnected from the device) lets you recover your files without paying attackers. Option A is incorrect because ransomware targets digital files, not monitor temperature. Option B is incorrect because ransomware encrypts documents, photos, and system files rather than just clearing bookmarks. Option C is incorrect because ransomware is software malware and does not physically break keyboards.",
+    "translations": {
+      "th": {
+        "question_text": "แรนซัมแวร์ (Ransomware) สร้างความเสียหายต่อคอมพิวเตอร์ของผู้ใช้ทั่วไปอย่างไร และนิสัยใดที่ช่วยป้องกันไม่ให้รูปภาพส่วนตัวหรืองานโรงเรียนสูญหายได้ดีที่สุด?",
+        "options": {
+          "A": "ทำให้หน้าจอร้อนจัด การลดความสว่างหน้าจอจะช่วยป้องกันได้",
+          "B": "ลบเฉพาะบุ๊กมาร์กในเบราว์เซอร์ การล้างประวัติการเข้าเว็บทุกวันจะช่วยป้องกันได้",
+          "C": "ทำให้คีย์บอร์ดพังเสียหายทางกายภาพ การใช้คีย์บอร์ดไร้สายจะช่วยป้องกันได้",
+          "D": "เข้ารหัสหรือล็อกไฟล์ทั้งหมดแล้วเรียกเงินค่าไถ่ การสำรองข้อมูลแบบออฟไลน์ (Offline Backup) เป็นประจำช่วยกู้ไฟล์คืนได้โดยไม่ต้องจ่ายเงิน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. แรนซัมแวร์จะเข้ารหัสไฟล์ในเครื่องเพื่อเรียกค่าไถ่ การสำรองข้อมูลไว้ในอุปกรณ์ที่ถอดเก็บแบบออฟไลน์เป็นประจำจะช่วยให้คุณกู้ไฟล์สำคัญคืนได้โดยไม่ต้องยอมจ่ายเงินให้คนร้าย ตัวเลือก A ไม่ถูกต้อง เพราะแรนซัมแวร์โจมตีไฟล์ข้อมูล ไม่ได้ทำให้จอร้อน ตัวเลือก B ไม่ถูกต้อง เพราะแรนซัมแวร์ล็อกไฟล์งานและรูปภาพทั้งหมด ไม่ใช่แค่บุ๊กมาร์ก ตัวเลือก C ไม่ถูกต้อง เพราะแรนซัมแวร์เป็นซอฟต์แวร์มัลแวร์ ไม่ได้ทำลายคีย์บอร์ดทางกายภาพ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:009",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST CSRC Computer Security Glossary",
+    "source_url": "https://csrc.nist.gov/glossary",
+    "question_text": "After installing a shady 'free battery booster' app, you discover it has been silently recording every keystroke you type and sending your login details to an unknown server. What category of malware is this?",
+    "options": {
+      "A": "Spyware (specifically a keylogger).",
+      "B": "A firewall.",
+      "C": "A password manager.",
+      "D": "Two-factor authentication."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Spyware secretly monitors user activity and collects sensitive information without consent, and a keylogger is a type of spyware that records keystrokes to steal passwords. Option B is incorrect because a firewall is a defensive security tool that filters network traffic. Option C is incorrect because a password manager is a legitimate tool used to securely store and generate passwords. Option D is incorrect because two-factor authentication is a security control that protects logins.",
+    "translations": {
+      "th": {
+        "question_text": "หลังจากติดตั้งแอป 'เพิ่มประสิทธิภาพแบตเตอรี่ฟรี' ที่น่าสงสัย คุณพบว่าแอปนั้นแอบบันทึกทุกตัวอักษรที่คุณพิมพ์และส่งข้อมูลล็อกอินไปยังเซิร์ฟเวอร์ที่ไม่รู้จัก มัลแวร์ประเภทนี้เรียกว่าอะไร?",
+        "options": {
+          "A": "สปายแวร์ (Spyware) โดยเฉพาะกลุ่มคีย์ล็อกเกอร์ (Keylogger)",
+          "B": "ไฟร์วอลล์ (Firewall)",
+          "C": "โปรแกรมจัดการรหัสผ่าน (Password Manager)",
+          "D": "การยืนยันตัวตนสองชั้น (Two-Factor Authentication)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. สปายแวร์ (Spyware) คือมัลแวร์ที่แอบสอดแนมและเก็บข้อมูลผู้ใช้โดยไม่ได้รับอนุญาต ซึ่งคีย์ล็อกเกอร์ (Keylogger) จะเน้นดักบันทึกการกดแป้นพิมพ์เพื่อขโมยรหัสผ่าน ตัวเลือก B ไม่ถูกต้อง เพราะไฟร์วอลล์เป็นเครื่องมือป้องกันและกรองการเชื่อมต่อเครือข่าย ตัวเลือก C ไม่ถูกต้อง เพราะโปรแกรมจัดการรหัสผ่านเป็นเครื่องมือช่วยเก็บรหัสผ่านอย่างปลอดภัย ตัวเลือก D ไม่ถูกต้อง เพราะการยืนยันตัวตนสองชั้นเป็นมาตรการป้องกันบัญชี"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:010",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "While browsing a free streaming website, a bright red pop-up flashes 'WARNING! 19 Viruses Found on Your Device! Click Clean Now!' What is this pop-up most likely, and what should you do?",
+    "options": {
+      "A": "An official scan from your operating system; click 'Clean Now' immediately.",
+      "B": "Scareware/adware designed to trick you into downloading malware; close the browser tab without clicking inside the pop-up.",
+      "C": "A required payment notice; enter your credit card to unlock your browser.",
+      "D": "A helpful warning from your internet provider; download every file it offers."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Fake virus alerts on websites are scareware/adware trying to frighten you into installing malicious software or paying for fake cleanup tools; simply close the browser tab or window safely. Option A is incorrect because web browsers cannot run legitimate operating-system virus scans from a random website. Option C is incorrect because legitimate antivirus warnings never demand credit card details inside a browser pop-up. Option D is incorrect because internet providers do not send virus cleanup downloads through streaming-site pop-ups.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะกำลังเข้าเว็บดูหนังฟรี จู่ๆ มีหน้าต่างป๊อปอัปสีแดงกะพริบขึ้นว่า 'คำเตือน! พบไวรัส 19 ตัวในเครื่องของคุณ! กดล้างไวรัสเดี๋ยวนี้!' หน้าต่างนี้น่าจะเป็นอะไร และคุณควรทำอย่างไร?",
+        "options": {
+          "A": "การสแกนไวรัสอย่างเป็นทางการจากระบบปฏิบัติการ ควรรีบกดปุ่ม 'ล้างไวรัส' ทันที",
+          "B": "โฆษณาหลอกให้ตกใจ (Scareware/Adware) เพื่อหลอกให้ดาวน์โหลดมัลแวร์ ควรปิดแท็บเบราว์เซอร์ทันทีโดยไม่กดปุ่มใดๆ ในป๊อปอัป",
+          "C": "ใบแจ้งค่าบริการที่จำเป็นต้องจ่าย ควรกรอกบัตรเครดิตเพื่อปลดล็อกเบราว์เซอร์",
+          "D": "คำเตือนที่มีประโยชน์จากผู้ให้บริการอินเทอร์เน็ต ควรดาวน์โหลดไฟล์ที่แนะนำทั้งหมด"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. ป๊อปอัปแจ้งเตือนไวรัสปลอมบนเว็บไซต์เป็น Scareware/Adware ที่ใช้ความตกใจหลอกให้ติดตั้งมัลแวร์ วิธีที่ปลอดภัยคือปิดแท็บหรือปิดเบราว์เซอร์ทันทีโดยไม่คลิกในป๊อปอัป ตัวเลือก A ไม่ถูกต้อง เพราะเว็บไซต์ทั่วไปไม่สามารถสแกนไวรัสในเครื่องแทนระบบปฏิบัติการได้ ตัวเลือก C ไม่ถูกต้อง เพราะระบบป้องกันไวรัสจริงจะไม่เรียกเก็บเงินผ่านป๊อปอัปบนเว็บ ตัวเลือก D ไม่ถูกต้อง เพราะผู้ให้บริการอินเทอร์เน็ตไม่ได้ส่งโปรแกรมสแกนไวรัสผ่านป๊อปอัปเว็บดูหนัง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:011",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "A small gaming forum you signed up for two years ago suffers a data breach. Soon afterward, someone logs into your personal email and online shopping accounts because you used the same password everywhere. What is this attack called, and how do you prevent it?",
+    "options": {
+      "A": "Shoulder surfing; prevent it by lowering your screen brightness.",
+      "B": "Ransomware; prevent it by deleting all your emails every week.",
+      "C": "Credential stuffing; prevent it by using a unique strong password for every account and enabling multifactor authentication (MFA).",
+      "D": "Juice jacking; prevent it by avoiding public power outlets."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. In credential stuffing, attackers take leaked email-and-password pairs from one breached site and automatically test them on other services; unique passwords per account plus MFA stop this chain reaction. Option A is incorrect because shoulder surfing involves physically watching someone type nearby. Option B is incorrect because ransomware encrypts files rather than reusing leaked passwords across websites. Option D is incorrect because juice jacking involves malicious USB charging ports, not leaked website databases.",
+    "translations": {
+      "th": {
+        "question_text": "เว็บบอร์ดเกมขนาดเล็กที่คุณเคยสมัครไว้เมื่อสองปีก่อนถูกแฮกข้อมูลหลุด ไม่นานนักมีคนแอบเข้าอีเมลส่วนตัวและบัญชีช้อปปิ้งออนไลน์ของคุณได้เพราะคุณใช้รหัสผ่านเดียวกันทุกเว็บ การโจมตีนี้เรียกว่าอะไร และป้องกันได้อย่างไร?",
+        "options": {
+          "A": "การแอบมองหน้าจอ (Shoulder Surfing) ป้องกันได้โดยการลดความสว่างหน้าจอ",
+          "B": "แรนซัมแวร์ (Ransomware) ป้องกันได้โดยการลบอีเมลทิ้งทุกสัปดาห์",
+          "C": "การนำรหัสผ่านที่รั่วไหลไปลองล็อกอินเว็บอื่น (Credential Stuffing) ป้องกันได้โดยใช้รหัสผ่านที่ไม่ซ้ำกันในแต่ละบัญชีและเปิด MFA",
+          "D": "การโจมตีผ่านช่องชาร์จ USB (Juice Jacking) ป้องกันได้โดยหลีกเลี่ยงปลั๊กไฟสาธารณะ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. Credential Stuffing คือการที่คนร้ายนำคู่ชื่อผู้ใช้และรหัสผ่านที่หลุดจากเว็บหนึ่งไปทดลองเข้าสู่ระบบเว็บอื่นโดยอัตโนมัติ การตั้งรหัสผ่านไม่ซ้ำกันในแต่ละบัญชีและเปิดยืนยันตัวตนสองชั้น (MFA) จะช่วยป้องกันได้ ตัวเลือก A ไม่ถูกต้อง เพราะ Shoulder Surfing คือการแอบดูคนพิมพ์ในระยะใกล้ ตัวเลือก B ไม่ถูกต้อง เพราะแรนซัมแวร์คือมัลแวร์เรียกค่าไถ่ ไม่ใช่การนำรหัสหลุดมาใช้ซ้ำ ตัวเลือก D ไม่ถูกต้อง เพราะ Juice Jacking เกิดจากการเสียบสายชาร์จ USB สาธารณะ ไม่ใช่ข้อมูลรั่วจากเว็บไซต์"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:012",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "question_text": "For six months, a student keeps tapping 'Remind Me Later' on smartphone operating system and browser updates because they take a few minutes to install. What security risk does this create?",
+    "options": {
+      "A": "The phone's battery will instantly stop working.",
+      "B": "The student's phone number will be reassigned to someone else.",
+      "C": "All saved photos will automatically become public on social media.",
+      "D": "Known security vulnerabilities remain unpatched, making it much easier for attackers and malware to compromise the device."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Software updates include security patches that fix publicly known flaws; delaying updates leaves those vulnerabilities open for attackers to exploit. Option A is incorrect because skipping updates does not cause instant battery failure. Option B is incorrect because phone numbers are managed by mobile carriers, not OS updates. Option C is incorrect because skipping updates does not automatically publish photos, though an unpatched device is easier to hack.",
+    "translations": {
+      "th": {
+        "question_text": "นักเรียนคนหนึ่งกด 'เตือนภายหลัง' ทุกครั้งที่มือถือและเบราว์เซอร์แจ้งให้อัปเดตระบบนานถึง 6 เดือน เพราะไม่อยากรอติดตั้งไม่กี่นาที พฤติกรรมนี้สร้างความเสี่ยงด้านความปลอดภัยอย่างไร?",
+        "options": {
+          "A": "แบตเตอรี่มือถือจะพังและใช้งานไม่ได้ทันที",
+          "B": "เบอร์โทรศัพท์จะถูกโอนสิทธิ์ไปให้ผู้อื่นใช้งานแทน",
+          "C": "รูปภาพทั้งหมดในเครื่องจะถูกโพสต์สาธารณะบนโซเชียลมีเดียโดยอัตโนมัติ",
+          "D": "ช่องโหว่ความปลอดภัยที่ถูกค้นพบแล้วจะไม่ได้รับการอุด ทำให้คนร้ายและมัลแวร์เจาะเข้าเครื่องได้ง่ายขึ้นมาก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การอัปเดตซอฟต์แวร์มีแพตช์ความปลอดภัยสำหรับปิดช่องโหว่ที่คนร้ายรู้จักแล้ว การเลื่อนอัปเดตออกไปนานๆ จึงเปิดโอกาสให้มัลแวร์โจมตีเครื่องได้ง่ายขึ้น ตัวเลือก A ไม่ถูกต้อง เพราะการไม่อัปเดตไม่ได้ทำให้แบตเตอรี่พังทันที ตัวเลือก B ไม่ถูกต้อง เพราะการจัดการเบอร์โทรศัพท์ขึ้นอยู่กับผู้ให้บริการเครือข่าย ตัวเลือก C ไม่ถูกต้อง เพราะการไม่อัปเดตไม่ได้โพสต์รูปเองโดยอัตโนมัติ แต่ทำให้เครื่องเสี่ยงถูกแฮกได้ง่ายขึ้น"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:013",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST CSRC Computer Security Glossary",
+    "source_url": "https://csrc.nist.gov/glossary",
+    "question_text": "While you are standing on a crowded train entering your 6-digit banking PIN, a stranger stands very close behind you watching your phone screen. What threat is this, and how can you mitigate it?",
+    "options": {
+      "A": "Shoulder surfing; shield your screen, use biometric unlock or a privacy screen filter, and avoid typing sensitive PINs in crowded places.",
+      "B": "Phishing; change your phone's wallpaper color.",
+      "C": "Ransomware; turn on airplane mode while standing on the train.",
+      "D": "Adware; increase your screen brightness to maximum."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Shoulder surfing is the physical act of looking over someone's shoulder to steal PINs, passwords, or private data; shielding the screen, using a privacy filter, or using biometrics reduces this risk. Option B is incorrect because phishing occurs via deceptive messages or sites, and wallpaper color does not hide a PIN. Option C is incorrect because airplane mode does not stop someone from physically seeing your screen. Option D is incorrect because increasing screen brightness actually makes your screen easier for bystanders to read.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะที่คุณยืนอยู่บนรถไฟฟ้าที่คนแน่นและกำลังกดรหัส PIN 6 หลักเข้าแอปธนาคาร มีคนแปลกหน้ายืนชิดด้านหลังและจ้องมองหน้าจอมือถือของคุณ ภัยคุกคามนี้เรียกว่าอะไร และป้องกันได้อย่างไร?",
+        "options": {
+          "A": "การแอบมองหน้าจอ (Shoulder Surfing) ป้องกันได้โดยบังหน้าจอ ติดฟิล์มกันเผือก ใช้การสแกนนิ้วหรือใบหน้า และหลีกเลี่ยงการกดรหัสในที่แออัด",
+          "B": "ฟิชชิ่ง (Phishing) ป้องกันได้โดยเปลี่ยนสีภาพพื้นหลังหน้าจอ",
+          "C": "แรนซัมแวร์ (Ransomware) ป้องกันได้โดยเปิดโหมดเครื่องบินขณะอยู่บนรถไฟฟ้า",
+          "D": "แอดแวร์ (Adware) ป้องกันได้โดยเร่งความสว่างหน้าจอให้สูงสุด"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Shoulder Surfing คือการแอบมองข้ามไหล่เพื่อขโมยรหัส PIN หรือข้อมูลส่วนตัว การใช้มือบังหน้าจอ ติดฟิล์มกันมองข้าง หรือใช้สแกนใบหน้า/ลายนิ้วมือช่วยลดความเสี่ยงนี้ได้ดี ตัวเลือก B ไม่ถูกต้อง เพราะฟิชชิ่งเป็นการหลอกลวงผ่านข้อความหรือเว็บปลอม และภาพพื้นหลังไม่ได้ช่วยบังรหัส ตัวเลือก C ไม่ถูกต้อง เพราะโหมดเครื่องบินไม่ได้กันคนยืนข้างหลังมองเห็นหน้าจอ ตัวเลือก D ไม่ถูกต้อง เพราะการเร่งความสว่างยิ่งทำให้คนรอบข้างมองเห็นหน้าจอชัดขึ้น"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:014",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "You find an unlabeled USB flash drive lying near the school library entrance with a sticky note saying 'Final Exam Leaks'. What is the safest thing to do?",
+    "options": {
+      "A": "Plug it into your personal laptop to check whose files are inside.",
+      "B": "Do not plug it into any computer; turn it in to school staff or IT because attackers drop infected USB drives as bait (USB baiting).",
+      "C": "Plug it into a friend's laptop first so your own computer stays safe.",
+      "D": "Format it on a school lab computer and keep it for your homework."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. USB baiting exploits curiosity by leaving malware-infected or hardware-tampered drives in public places; never plug an unknown USB drive into any device and hand it to IT or security staff. Option A is incorrect because merely plugging in a malicious USB drive can execute hidden malware or mimic a keyboard to run commands. Option C is incorrect because plugging it into a friend's computer simply infects your friend's device instead. Option D is incorrect because plugging it into a school computer risks infecting the entire school lab.",
+    "translations": {
+      "th": {
+        "question_text": "คุณเจอแฟลชไดรฟ์ USB ตกอยู่หน้าห้องสมุดโรงเรียน โดยมีกระดาษโน้ตแปะไว้ว่า 'ข้อสอบปลายภาครั่ว' สิ่งที่ปลอดภัยที่สุดที่คุณควรทำคือข้อใด?",
+        "options": {
+          "A": "เสียบเข้าโน้ตบุ๊กส่วนตัวเพื่อเปิดดูว่าข้างในเป็นไฟล์ของใคร",
+          "B": "ห้ามเสียบเข้ากับคอมพิวเตอร์เครื่องใดทั้งสิ้น และนำไปส่งให้เจ้าหน้าที่หรือฝ่ายไอทีของโรงเรียน เพราะอาจเป็นกับดักแฟลชไดรฟ์ (USB Baiting)",
+          "C": "ขอยืมโน้ตบุ๊กเพื่อนมาเสียบดูก่อนเพื่อไม่ให้เครื่องตัวเองติดไวรัส",
+          "D": "นำไปเสียบเพื่อฟอร์แมตล้างข้อมูลบนคอมพิวเตอร์ห้องแล็บของโรงเรียนแล้วเก็บไว้ใช้เอง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. USB Baiting คือการวางแฟลชไดรฟ์ที่ฝังมัลแวร์ไว้ในที่สาธารณะเพื่อล่อให้คนอยากรู้อยากเห็นนำไปเสียบ จึงห้ามเสียบกับเครื่องใดๆ และควรส่งให้เจ้าหน้าที่ตรวจสอบ ตัวเลือก A ไม่ถูกต้อง เพราะแค่เสียบแฟลชไดรฟ์อันตรายก็อาจสั่งรันมัลแวร์เข้าเครื่องได้ทันที ตัวเลือก C ไม่ถูกต้อง เพราะเป็นการเอาความเสี่ยงไปทำให้เครื่องของเพื่อนติดมัลแวร์แทน ตัวเลือก D ไม่ถูกต้อง เพราะการเสียบเข้าเครื่องห้องแล็บก่อนฟอร์แมตก็อาจทำให้เครือข่ายโรงเรียนติดเชื้อได้แล้ว"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:015",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+    "source_url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "question_text": "Your laptop browser suddenly goes full-screen with a loud siren sound and a message claiming 'System Security Alert! Call Tech Support at this number immediately or your files will be erased.' What should you do?",
+    "options": {
+      "A": "Call the phone number shown and allow the technician to remotely control your laptop.",
+      "B": "Pay the support fee with a gift card so they stop the countdown timer.",
+      "C": "Recognize it as a tech support scam; do not call the number, press Esc or force-close the browser, and run your legitimate built-in antivirus.",
+      "D": "Leave the page open and unplug your mouse until the alarm stops."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Legitimate software companies never display full-screen browser alarms with phone numbers demanding remote access; force-closing the browser ends the fake alert safely. Option A is incorrect because calling the number connects you to scammers who will install remote-access tools to steal data or money. Option B is incorrect because gift-card payments are a classic scam tactic. Option D is incorrect because unplugging your mouse does nothing to close the deceptive web page.",
+    "translations": {
+      "th": {
+        "question_text": "เบราว์เซอร์บนโน้ตบุ๊กของคุณจู่ๆ ขยายเต็มหน้าจอพร้อมเสียงไซเรนดังและข้อความว่า 'แจ้งเตือนความปลอดภัยระบบ! โทรหาฝ่ายซัพพอร์ตที่เบอร์นี้ทันที มิฉะนั้นไฟล์ทั้งหมดจะถูกลบ' คุณควรทำอย่างไร?",
+        "options": {
+          "A": "รีบโทรไปตามเบอร์ที่แสดงและอนุญาตให้ช่างเข้ามาควบคุมโน้ตบุ๊กจากระยะไกล",
+          "B": "จ่ายค่าบริการซ่อมผ่านบัตรของขวัญ (Gift Card) เพื่อให้ตัวจับเวลาหยุดลง",
+          "C": "รู้เท่าทันว่าเป็นการหลอกลวงแบบ Tech Support Scam ไม่โทรตามเบอร์นั้น กด Esc หรือบังคับปิดเบราว์เซอร์ แล้วสแกนเครื่องด้วยแอนติไวรัสที่น่าเชื่อถือ",
+          "D": "เปิดหน้าเว็บค้างไว้แล้วถอดเมาส์ออกจนกว่าเสียงเตือนจะเงียบไปเอง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. บริษัทซอฟต์แวร์จริงจะไม่แสดงหน้าต่างเตือนเต็มจอพร้อมเสียงไซเรนและเบอร์โทรให้รีโมตเข้าเครื่อง การบังคับปิดเบราว์เซอร์จะหยุดหน้าเว็บหลอกลวงนี้ได้อย่างปลอดภัย ตัวเลือก A ไม่ถูกต้อง เพราะการโทรตามเบอร์นั้นจะพาไปเจอมิจฉาชีพที่หลอกให้ลงโปรแกรมควบคุมเครื่อง ตัวเลือก B ไม่ถูกต้อง เพราะการให้จ่ายเงินด้วยบัตรของขวัญเป็นรูปแบบการโกงที่พบบ่อย ตัวเลือก D ไม่ถูกต้อง เพราะการถอดเมาส์ไม่ได้ช่วยปิดหน้าเว็บหลอกลวง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:016",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "You see a sponsored social media ad featuring a famous celebrity promising a 'guaranteed 30% daily return' or a free flagship smartphone if you click a link and pay a small 'registration fee'. What is the biggest red flag here?",
+    "options": {
+      "A": "The ad uses colorful graphics and emojis.",
+      "B": "The post has many comments from accounts created yesterday saying it works.",
+      "C": "The offer is shown on a weekend rather than a weekday.",
+      "D": "Unrealistic guaranteed high returns and upfront fees to claim a prize are classic hallmarks of online investment and giveaway scams."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Scammers hijack celebrity photos and promise impossible returns or 'free' prizes that require upfront fees or personal details; if an offer sounds too good to be true, avoid clicking and report the ad. Option A is incorrect because visual design alone does not determine legitimacy. Option B is incorrect because fake bot comments are commonly bought by scammers to create false trust, not proof of legitimacy. Option C is incorrect because legitimate and fraudulent ads both run every day of the week.",
+    "translations": {
+      "th": {
+        "question_text": "คุณเห็นโฆษณาบนโซเชียลมีเดียที่ใช้รูปดาราดังรับประกัน 'ผลตอบแทน 30% ทุกวัน' หรือแจกสมาร์ตโฟนรุ่นเรือธงฟรี เพียงแค่กดลิงก์และโอน 'ค่าลงทะเบียน' เล็กน้อย สัญญาณอันตรายที่ชัดเจนที่สุดคือข้อใด?",
+        "options": {
+          "A": "โฆษณาใช้ภาพกราฟิกสีสันสดใสและมีอีโมจิประกอบ",
+          "B": "โพสต์มีคอมเมนต์จากบัญชีที่เพิ่งสร้างเมื่อวานหลายคนมายืนยันว่าได้จริง",
+          "C": "โฆษณาแสดงขึ้นในวันหยุดสุดสัปดาห์แทนที่จะเป็นวันธรรมดา",
+          "D": "การรับประกันผลตอบแทนสูงเกินจริงและการเรียกเก็บค่าธรรมเนียมล่วงหน้าเพื่อรับของรางวัล เป็นรูปแบบมาตรฐานของการหลอกลวงลงทุนและแจกของปลอม"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. มิจฉาชีพมักแอบอ้างรูปคนดังพร้อมเสนอผลตอบแทนที่สูงเกินจริงหรือของรางวัลฟรีที่ต้องโอนเงินก่อน หากข้อเสนอดีเกินจริงควรหลีกเลี่ยงและกดรายงานโฆษณา ตัวเลือก A ไม่ถูกต้อง เพราะสีสันหรืออีโมจิไม่ใช่ตัวตัดสินว่าเป็นของปลอม ตัวเลือก B ไม่ถูกต้อง เพราะคอมเมนต์หน้าม้าจากบัญชีใหม่มักถูกสร้างขึ้นเพื่อหลอกให้หลงเชื่อ ตัวเลือก C ไม่ถูกต้อง เพราะโฆษณาจริงหรือปลอมสามารถแสดงได้ทุกวัน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:017",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+    "source_url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "question_text": "Before entering your password on a payment website, you carefully inspect the address bar and notice the domain is 'paypa1-account-help.com' (using the digit '1' instead of the letter 'l') with a padlock icon. What does this indicate?",
+    "options": {
+      "A": "It is a lookalike (typosquatted) phishing site; a padlock icon only means the connection is encrypted, not that the website is trustworthy.",
+      "B": "It is guaranteed to be genuine because the browser shows a padlock icon (HTTPS).",
+      "C": "It is an official backup server used when the main website is busy.",
+      "D": "It is safe as long as you do not click 'Remember Me'."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Attackers register lookalike domains (typosquatting) and easily obtain HTTPS certificates, so a padlock icon only proves traffic is encrypted—never that the site belongs to the real company. Option B is incorrect because phishing websites routinely use HTTPS to appear legitimate. Option C is incorrect because official payment services do not swap letters for digits on unrelated domains. Option D is incorrect because submitting your password on a fake site compromises your account even without clicking 'Remember Me'.",
+    "translations": {
+      "th": {
+        "question_text": "ก่อนจะกรอกรหัสผ่านบนเว็บชำระเงิน คุณสังเกตแถบที่อยู่เว็บแล้วพบว่าโดเมนคือ 'paypa1-account-help.com' (ใช้เลข '1' แทนตัว 'l') แต่มีไอคอนแม่กุญแจ (HTTPS) แสดงอยู่ สิ่งนี้บ่งบอกถึงอะไร?",
+        "options": {
+          "A": "เป็นเว็บฟิชชิ่งที่เลียนแบบชื่อโดเมน (Typosquatting) เพราะไอคอนแม่กุญแจหมายถึงแค่การเข้ารหัสการเชื่อมต่อ ไม่ได้รับประกันว่าเป็นเว็บจริงที่น่าเชื่อถือ",
+          "B": "รับประกันได้ว่าเป็นเว็บจริงแน่นอนเพราะเบราว์เซอร์แสดงไอคอนแม่กุญแจ (HTTPS)",
+          "C": "เป็นเซิร์ฟเวอร์สำรองอย่างเป็นทางการเมื่อเว็บหลักมีผู้ใช้งานหนาแน่น",
+          "D": "ปลอดภัยตราบใดที่คุณไม่กดติ๊กช่อง 'จดจำฉันไว้ในระบบ'"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. คนร้ายสามารถจดชื่อโดเมนเลียนแบบและขอใบรับรอง HTTPS ได้ไม่ยาก ดังนั้นไอคอนแม่กุญแจจึงไม่ได้แปลว่าเว็บนั้นปลอดภัยหรือเป็นของจริง ควรตรวจสอบชื่อโดเมนให้ถี่ถ้วนเสมอ ตัวเลือก B ไม่ถูกต้อง เพราะเว็บฟิชชิ่งจำนวนมากก็มีไอคอนแม่กุญแจ HTTPS เช่นกัน ตัวเลือก C ไม่ถูกต้อง เพราะบริษัทจริงจะไม่สลับตัวอักษรเป็นตัวเลขบนโดเมนแปลกปลอม ตัวเลือก D ไม่ถูกต้อง เพราะแค่กดส่งรหัสผ่านบนเว็บปลอม คนร้ายก็ได้รหัสผ่านไปแล้ว"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:018",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "question_text": "You want a simple browser extension to change website fonts, but the extension from an unknown developer requests permission to 'Read and change all your data on all websites you visit'. What is the safest decision?",
+    "options": {
+      "A": "Install it anyway because browser extensions cannot see passwords or banking pages.",
+      "B": "Decline to install it because excessive permissions allow a malicious extension to spy on your browsing, steal session cookies, or inject fake forms.",
+      "C": "Install it and disable your antivirus so it runs smoothly.",
+      "D": "Install it only in a secondary browser where you still log into your email."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Malicious or compromised browser extensions with broad permissions can read sensitive data, hijack logged-in sessions, and inject ads or phishing prompts; only install trusted extensions that ask for minimal permissions. Option A is incorrect because extensions with full-site access can read form inputs and pages you view. Option C is incorrect because disabling antivirus weakens your device's protection. Option D is incorrect because logging into email in that browser still exposes your email account to the extension.",
+    "translations": {
+      "th": {
+        "question_text": "คุณต้องการติดตั้งส่วนขยายเบราว์เซอร์ (Browser Extension) เพื่อเปลี่ยนฟอนต์เว็บ แต่ส่วนขยายจากผู้พัฒนาที่ไม่รู้จักกลับขอสิทธิ์ 'อ่านและแก้ไขข้อมูลทั้งหมดของคุณบนทุกเว็บไซต์ที่เข้าชม' การตัดสินใจที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "ติดตั้งได้เลยเพราะส่วนขยายเบราว์เซอร์ไม่สามารถมองเห็นรหัสผ่านหรือหน้าเว็บธนาคารได้",
+          "B": "ปฏิเสธการติดตั้ง เพราะสิทธิ์ที่มากเกินความจำเป็นอาจเปิดทางให้ส่วนขยายอันตรายแอบดักข้อมูล ขโมยคุกกี้เซสชัน หรือแทรกหน้าเว็บปลอมได้",
+          "C": "ติดตั้งและปิดโปรแกรมแอนติไวรัสไว้เพื่อให้ส่วนขยายทำงานได้ลื่นไหล",
+          "D": "ติดตั้งในเบราว์เซอร์สำรองที่ยังใช้ล็อกอินอีเมลส่วนตัวอยู่"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. ส่วนขยายที่ขอสิทธิ์เข้าถึงทุกเว็บไซต์สามารถอ่านข้อมูลที่คุณกรอกและขโมยเซสชันบัญชีได้ จึงควรหลีกเลี่ยงส่วนขยายที่ไม่น่าเชื่อถือและขอสิทธิ์เกินจำเป็น ตัวเลือก A ไม่ถูกต้อง เพราะส่วนขยายที่มีสิทธิ์เต็มสามารถอ่านข้อมูลบนหน้าเว็บที่คุณเปิดได้ ตัวเลือก C ไม่ถูกต้อง เพราะการปิดแอนติไวรัสยิ่งลดความปลอดภัยของเครื่อง ตัวเลือก D ไม่ถูกต้อง เพราะหากยังล็อกอินอีเมลในเบราว์เซอร์นั้น บัญชีอีเมลก็ยังเสี่ยงถูกขโมยข้อมูล"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:019",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST CSRC Computer Security Glossary",
+    "source_url": "https://csrc.nist.gov/glossary",
+    "question_text": "A student downloads a pirated 'cracked' version of a paid video-editing program from an unofficial website. The program seems to open normally, but silently installs hidden remote-access malware in the background. What type of malware is this?",
+    "options": {
+      "A": "A security patch.",
+      "B": "A spam filter.",
+      "C": "A Trojan horse.",
+      "D": "A network router."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. A Trojan horse disguises itself as useful or legitimate software—such as a cracked app or free game—while secretly delivering malicious payloads like remote-access backdoors. Option A is incorrect because a security patch fixes vulnerabilities rather than installing hidden malware. Option B is incorrect because a spam filter blocks unwanted emails. Option D is incorrect because a network router is hardware that directs internet traffic.",
+    "translations": {
+      "th": {
+        "question_text": "นักเรียนดาวน์โหลดโปรแกรมตัดต่อวิดีโอแบบเถื่อน (Crack) จากเว็บไซต์ที่ไม่เป็นทางการ โปรแกรมเปิดใช้งานได้ตามปกติแต่แอบติดตั้งมัลแวร์ควบคุมเครื่องจากระยะไกลไว้เบื้องหลัง มัลแวร์ลักษณะนี้เรียกว่าอะไร?",
+        "options": {
+          "A": "แพตช์ความปลอดภัย (Security Patch)",
+          "B": "ตัวกรองสแปม (Spam Filter)",
+          "C": "ม้าโทรจัน (Trojan Horse)",
+          "D": "เราเตอร์เครือข่าย (Network Router)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. ม้าโทรจัน (Trojan Horse) คือมัลแวร์ที่ปลอมตัวเป็นโปรแกรมปกติหรือซอฟต์แวร์เถื่อนเพื่อหลอกให้ผู้ใช้ติดตั้ง แล้วแอบทำงานอันตรายเบื้องหลัง ตัวเลือก A ไม่ถูกต้อง เพราะแพตช์ความปลอดภัยมีไว้ปิดช่องโหว่ ไม่ใช่ฝังมัลแวร์ ตัวเลือก B ไม่ถูกต้อง เพราะตัวกรองสแปมใช้คัดกรองอีเมลขยะ ตัวเลือก D ไม่ถูกต้อง เพราะเราเตอร์เป็นอุปกรณ์ฮาร์ดแวร์สำหรับจัดการเครือข่าย"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:020",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "You plug your smartphone into a free public USB charging port at an airport, and a pop-up asks 'Trust This Computer?' to allow data transfer. What threat could this be, and what is the safest charging habit?",
+    "options": {
+      "A": "A normal battery calibration prompt; tap 'Trust' so the phone charges faster.",
+      "B": "A Wi-Fi login screen; enter your phone passcode so the airport can identify your device.",
+      "C": "A harmless cable test; tap 'Trust' and leave your phone unlocked.",
+      "D": "Juice jacking; tap 'Don't Trust', unplug immediately, and use your own wall adapter, power bank, or a charge-only cable."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Compromised public USB ports can transfer malware or copy phone data if data connections are trusted (juice jacking); always decline data prompts and charge with your own AC wall adapter, personal power bank, or USB data blocker. Option A is incorrect because charging does not require trusting an unknown computer for data access. Option B is incorrect because USB data prompts have nothing to do with airport Wi-Fi. Option C is incorrect because leaving the phone unlocked and trusting the port gives an attacker direct access to your data.",
+    "translations": {
+      "th": {
+        "question_text": "คุณเสียบสายชาร์จมือถือเข้ากับช่อง USB ฟรีที่สนามบิน แล้วหน้าจอเด้งขึ้นมาถามว่า 'เชื่อถือคอมพิวเตอร์เครื่องนี้หรือไม่? (Trust This Computer?)' เพื่ออนุญาตการถ่ายโอนข้อมูล นี่อาจเป็นภัยคุกคามแบบใด และวิธีชาร์จที่ปลอดภัยที่สุดคือข้อใด?",
+        "options": {
+          "A": "การปรับเทียบแบตเตอรี่ปกติ ควรกด 'เชื่อถือ' เพื่อให้ชาร์จเร็วขึ้น",
+          "B": "หน้าล็อกอิน Wi-Fi สนามบิน ควรกรอกรหัสปลดล็อกเครื่องเพื่อให้ระบบรู้จักอุปกรณ์",
+          "C": "การทดสอบสายชาร์จทั่วไป ควรกด 'เชื่อถือ' และปลดล็อกหน้าจอทิ้งไว้",
+          "D": "การโจมตีผ่านช่องชาร์จสาธารณะ (Juice Jacking) ควรกด 'ไม่เชื่อถือ' รีบถอดสายออก และใช้อะแดปเตอร์ปลั๊กไฟของตัวเอง พาวเวอร์แบงก์ หรือสายแบบชาร์จอย่างเดียว"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. ช่องชาร์จ USB สาธารณะที่ถูกดัดแปลงอาจแอบดึงข้อมูลหรือฝังมัลแวร์ได้หากคุณกดอนุญาตถ่ายโอนข้อมูล (Juice Jacking) จึงควรปฏิเสธและใช้หัวชาร์จของตัวเองหรือพาวเวอร์แบงก์แทน ตัวเลือก A ไม่ถูกต้อง เพราะการชาร์จไฟปกติไม่จำเป็นต้องอนุญาตการเชื่อมต่อข้อมูล ตัวเลือก B ไม่ถูกต้อง เพราะข้อความนี้เป็นการขอเชื่อมต่อข้อมูลผ่านสาย USB ไม่ใช่ Wi-Fi ตัวเลือก C ไม่ถูกต้อง เพราะการปลดล็อกและกดเชื่อถือจะเปิดช่องให้ขโมยข้อมูลในเครื่องได้ทันที"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:021",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "At a shopping mall, you see two open Wi-Fi networks named 'Mall_Free_WiFi' and 'Mall_Free_WiFi_Fast' with no password required. Why is connecting to an unverified free hotspot risky for online banking?",
+    "options": {
+      "A": "One of them may be an 'evil twin' fake hotspot run by an attacker to intercept traffic or redirect you to fake login pages.",
+      "B": "Free Wi-Fi networks automatically delete all banking apps from your phone.",
+      "C": "Public Wi-Fi slows down your phone's camera permanently.",
+      "D": "Any Wi-Fi network without a password is automatically protected by the government."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Attackers can set up rogue 'evil twin' Wi-Fi hotspots with convincing names to eavesdrop on unencrypted traffic or steer users to phishing portals; use mobile cellular data or a trusted VPN for sensitive tasks like banking. Option B is incorrect because Wi-Fi networks cannot automatically uninstall apps on their own. Option C is incorrect because Wi-Fi connections do not damage your phone's camera. Option D is incorrect because open Wi-Fi networks have no wireless encryption and are not automatically verified or protected.",
+    "translations": {
+      "th": {
+        "question_text": "ที่ห้างสรรพสินค้า คุณเห็นเครือข่าย Wi-Fi เปิดฟรี 2 ชื่อคือ 'Mall_Free_WiFi' และ 'Mall_Free_WiFi_Fast' ที่ไม่ต้องใส่รหัสผ่าน เหตุใดการเชื่อมต่อ Wi-Fi ฟรีที่ไม่ได้ตรวจสอบจึงเสี่ยงต่อการทำธุรกรรมธนาคารออนไลน์?",
+        "options": {
+          "A": "หนึ่งในนั้นอาจเป็น Wi-Fi ปลอม (Evil Twin) ที่คนร้ายตั้งขึ้นเพื่อดักจับข้อมูลหรือส่งคุณไปยังหน้าล็อกอินปลอม",
+          "B": "Wi-Fi ฟรีจะลบแอปธนาคารทั้งหมดออกจากมือถือของคุณโดยอัตโนมัติ",
+          "C": "Wi-Fi สาธารณะจะทำให้กล้องมือถือทำงานช้าลงอย่างถาวร",
+          "D": "Wi-Fi ที่ไม่ต้องใส่รหัสผ่านทุกแห่งได้รับการรับรองความปลอดภัยจากหน่วยงานรัฐโดยอัตโนมัติ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. คนร้ายสามารถตั้งจุดกระจายสัญญาณปลอมชื่อคล้ายของจริง (Evil Twin) เพื่อดักจับข้อมูลหรือหลอกให้กรอกรหัสผ่าน หากต้องทำธุรกรรมสำคัญควรใช้เน็ตมือถือ (4G/5G) หรือ VPN ที่เชื่อถือได้ ตัวเลือก B ไม่ถูกต้อง เพราะเครือข่าย Wi-Fi ไม่สามารถลบแอปออกจากเครื่องเองได้ ตัวเลือก C ไม่ถูกต้อง เพราะ Wi-Fi ไม่ได้ทำให้กล้องมือถือเสียหาย ตัวเลือก D ไม่ถูกต้อง เพราะ Wi-Fi สาธารณะที่ไม่มีรหัสผ่านไม่ได้มีการเข้ารหัสและไม่ได้ปลอดภัยโดยอัตโนมัติ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:022",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "A caller claiming to be from your mobile carrier says they are upgrading your 5G signal and asks you to read out the 6-digit OTP code that just arrived by SMS. What is the caller actually trying to do?",
+    "options": {
+      "A": "Measure the signal strength of your smartphone antenna.",
+      "B": "Hijack one of your accounts or authorize a fraudulent transaction using your one-time verification code.",
+      "C": "Send you a free monthly data bonus.",
+      "D": "Verify that your phone's speaker volume works properly."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. One-time passcodes (OTPs) are used to reset passwords, approve logins, or authorize bank transfers; scammers impersonate staff to trick victims into reading them aloud. Never share OTP codes with anyone. Option A is incorrect because signal diagnostics never require SMS verification codes. Option C is incorrect because carriers do not need your private OTP to grant data bonuses. Option D is incorrect because testing speaker volume never involves security codes.",
+    "translations": {
+      "th": {
+        "question_text": "มีคนโทรมาอ้างว่าเป็นพนักงานค่ายมือถือ แจ้งว่ากำลังอัปเกรดสัญญาณ 5G ให้ และขอให้คุณบอกรหัส OTP 6 หลักที่เพิ่งส่งเข้าทาง SMS แท้จริงแล้วคนโทรกำลังพยายามทำอะไร?",
+        "options": {
+          "A": "วัดความแรงของเสาสัญญาณในสมาร์ตโฟนของคุณ",
+          "B": "แอบเข้ายึดบัญชีของคุณหรือยืนยันการโอนเงินโดยใช้รหัสยืนยันตัวตนครั้งเดียว (OTP) ของคุณ",
+          "C": "มอบโบนัสอินเทอร์เน็ตฟรีประจำเดือนให้คุณ",
+          "D": "ทดสอบว่าระดับเสียงลำโพงมือถือของคุณทำงานปกติหรือไม่"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. รหัส OTP ใช้สำหรับยืนยันการเข้าสู่ระบบ เปลี่ยนรหัสผ่าน หรืออนุมัติธุรกรรมการเงิน มิจฉาชีพจึงมักแอบอ้างเป็นเจ้าหน้าที่เพื่อหลอกถามรหัสนี้ ห้ามบอกรหัส OTP ให้ใครเด็ดขาด ตัวเลือก A ไม่ถูกต้อง เพราะการตรวจสอบสัญญาณไม่จำเป็นต้องใช้รหัส OTP ตัวเลือก C ไม่ถูกต้อง เพราะค่ายมือถือไม่ขอรหัส OTP ส่วนตัวเพื่อแจกโบนัส ตัวเลือก D ไม่ถูกต้อง เพราะการทดสอบลำโพงไม่เกี่ยวข้องกับรหัสความปลอดภัย"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:023",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA #StopRansomware Guide",
+    "source_url": "https://www.cisa.gov/stopransomware",
+    "question_text": "You open an unexpected spreadsheet emailed by an unknown sender, and a yellow security warning bar appears saying 'Macros have been disabled' while the document text urges you to click 'Enable Content' to view the hidden table. What should you do?",
+    "options": {
+      "A": "Click 'Enable Content' immediately so the table displays correctly.",
+      "B": "Save the file as a different name and click 'Enable Content' on the copy.",
+      "C": "Do not click 'Enable Content'; close and delete the file because malicious macros can run scripts that download ransomware or other malware.",
+      "D": "Email the spreadsheet to your teacher and ask them to click 'Enable Content'."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Attackers routinely embed malicious macro scripts inside Office documents and use fake blur or 'hidden content' messages to trick users into enabling them; keeping macros disabled blocks this common malware delivery method. Option A is incorrect because enabling macros allows hidden malicious code to execute on your computer. Option B is incorrect because renaming the file does not remove the malicious macro inside it. Option D is incorrect because forwarding an infected document endangers your teacher's computer.",
+    "translations": {
+      "th": {
+        "question_text": "คุณเปิดไฟล์สเปรดชีตที่ส่งมาจากผู้ส่งที่ไม่รู้จัก แล้วมีแถบเตือนสีเหลืองขึ้นว่า 'ปิดใช้งานมาโครไว้ (Macros have been disabled)' ขณะที่เนื้อหาในไฟล์เร่งให้คุณกดปุ่ม 'เปิดใช้งานเนื้อหา (Enable Content)' เพื่อดูตารางที่ซ่อนอยู่ คุณควรทำอย่างไร?",
+        "options": {
+          "A": "รีบกด 'เปิดใช้งานเนื้อหา' ทันทีเพื่อให้ตารางแสดงผลได้อย่างถูกต้อง",
+          "B": "บันทึกไฟล์เป็นชื่อใหม่แล้วค่อยกด 'เปิดใช้งานเนื้อหา' ในไฟล์สำเนา",
+          "C": "ไม่กด 'เปิดใช้งานเนื้อหา' ให้ปิดและลบไฟล์ทันที เพราะมาโครอันตรายสามารถสั่งรันสคริปต์เพื่อดาวน์โหลดแรนซัมแวร์หรือมัลแวร์เข้าเครื่องได้",
+          "D": "ส่งไฟล์นี้ให้คุณครูช่วยเปิดและกด 'เปิดใช้งานเนื้อหา' ให้ดูแทน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. คนร้ายมักซ่อนสคริปต์มัลแวร์ไว้ในมาโครของไฟล์เอกสารและหลอกให้เหยื่อกดเปิดใช้งาน การไม่กด Enable Content จะช่วยป้องกันไม่ให้มัลแวร์ทำงานได้ ตัวเลือก A ไม่ถูกต้อง เพราะการกดเปิดใช้งานจะสั่งรันโค้ดอันตรายทันที ตัวเลือก B ไม่ถูกต้อง เพราะการเปลี่ยนชื่อไฟล์ไม่ได้ลบโค้ดมาโครอันตรายออก ตัวเลือก D ไม่ถูกต้อง เพราะการส่งต่อไฟล์ต้องสงสัยจะทำให้เครื่องของคุณครูเสี่ยงติดมัลแวร์ไปด้วย"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:024",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST CSRC Computer Security Glossary",
+    "source_url": "https://csrc.nist.gov/glossary",
+    "question_text": "Why is choosing a short, common password like '123456' or 'football2024' a major vulnerability even if you never tell anyone what it is?",
+    "options": {
+      "A": "Websites refuse to encrypt passwords that contain numbers.",
+      "B": "Short passwords make your internet connection slower.",
+      "C": "Friends can see your password in your public profile bio.",
+      "D": "Automated brute-force and dictionary attack tools can guess common or short passwords in seconds without needing to trick you."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Attackers use automated scripts that rapidly try millions of common words, patterns, and character combinations (dictionary and brute-force attacks); using long, unique passphrases dramatically increases resistance. Option A is incorrect because websites handle password storage independently of whether numbers are included. Option B is incorrect because password length has no effect on internet speed. Option C is incorrect because passwords are never displayed in public profile bios.",
+    "translations": {
+      "th": {
+        "question_text": "เหตุใดการตั้งรหัสผ่านที่สั้นและพบบ่อยอย่าง '123456' หรือ 'football2024' จึงเป็นช่องโหว่ร้ายแรง แม้ว่าคุณจะไม่เคยบอกรหัสผ่านนี้กับใครเลยก็ตาม?",
+        "options": {
+          "A": "เว็บไซต์จะไม่เข้ารหัสรหัสผ่านที่มีตัวเลขผสมอยู่",
+          "B": "รหัสผ่านที่สั้นทำให้อินเทอร์เน็ตของคุณช้าลง",
+          "C": "เพื่อนสามารถมองเห็นรหัสผ่านของคุณได้จากหน้าโปรไฟล์สาธารณะ",
+          "D": "เครื่องมือโจมตีอัตโนมัติแบบสุ่มเดาและใช้พจนานุกรม (Brute-force / Dictionary Attack) สามารถเดารหัสผ่านสั้นๆ ที่ใช้กันทั่วไปได้ภายในไม่กี่วินาที"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. คนร้ายใช้โปรแกรมอัตโนมัติลองสุ่มคำศัพท์และรหัสยอดนิยมได้หลายล้านครั้งต่อวินาที การตั้งรหัสผ่านที่ยาวและคาดเดายากจึงช่วยป้องกันการถูกเดารหัสได้ดีกว่ามาก ตัวเลือก A ไม่ถูกต้อง เพราะระบบเว็บไซต์ไม่ได้ปฏิเสธการเข้ารหัสรหัสผ่านที่มีตัวเลข ตัวเลือก B ไม่ถูกต้อง เพราะความยาวรหัสผ่านไม่เกี่ยวกับความเร็วอินเทอร์เน็ต ตัวเลือก C ไม่ถูกต้อง เพราะรหัสผ่านไม่ได้ถูกแสดงบนหน้าโปรไฟล์สาธารณะ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:025",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "A newly created social media shop offers popular concert tickets at 70% below retail price and insists you transfer money directly to a personal bank account instead of paying through an official marketplace with buyer protection. What is the safest conclusion?",
+    "options": {
+      "A": "It is likely an online shopping scam; avoid transferring money outside protected platforms and verify seller reputation first.",
+      "B": "It is a rare flash sale; transfer the money immediately before tickets sell out.",
+      "C": "It is safe as long as the seller sends a photo of a random ID card in chat.",
+      "D": "It is trustworthy because the seller replied within one minute."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Unrealistically low prices combined with pressure to pay via irreversible direct bank transfers outside buyer-protected platforms are classic signs of e-commerce fraud. Option B is incorrect because scammers deliberately create false urgency to make buyers skip verification. Option C is incorrect because scammers routinely send stolen photos of other people's ID cards to appear legitimate. Option D is incorrect because fast replies are common for scammers eager to collect money quickly.",
+    "translations": {
+      "th": {
+        "question_text": "ร้านค้าบนโซเชียลมีเดียที่เพิ่งเปิดใหม่ขายบัตรคอนเสิร์ตยอดฮิตในราคาถูกกว่าราคาจริง 70% และยืนยันให้คุณโอนเงินเข้าบัญชีธนาคารส่วนตัวโดยตรงแทนการจ่ายผ่านแพลตฟอร์มที่มีระบบคุ้มครองผู้ซื้อ ข้อสรุปใดปลอดภัยที่สุด?",
+        "options": {
+          "A": "มีความเสี่ยงสูงที่จะเป็นร้านค้าหลอกลวง ไม่ควรโอนเงินนอกระบบคุ้มครองผู้ซื้อและควรตรวจสอบประวัติผู้ขายก่อนเสมอ",
+          "B": "เป็นโปรโมชันลดราคาพิเศษที่หาได้ยาก ควรรีบโอนเงินทันทีก่อนบัตรหมด",
+          "C": "ปลอดภัยแน่นอนตราบใดที่ผู้ขายส่งรูปบัตรประชาชนมาให้ดูในแชท",
+          "D": "เชื่อถือได้เพราะผู้ขายตอบแชทกลับภายในหนึ่งนาที"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. ราคาถูกผิดปกติร่วมกับการเร่งให้โอนเงินเข้าบัญชีส่วนตัวนอกระบบคุ้มครองผู้ซื้อเป็นสัญญาณชัดเจนของการโกงซื้อขายออนไลน์ ตัวเลือก B ไม่ถูกต้อง เพราะมิจฉาชีพจงใจสร้างความเร่งรีบเพื่อให้เหยื่อไม่ทันตรวจสอบ ตัวเลือก C ไม่ถูกต้อง เพราะคนร้ายมักนำรูปบัตรประชาชนที่ขโมยมาจากคนอื่นมาแอบอ้าง ตัวเลือก D ไม่ถูกต้อง เพราะการตอบแชทเร็วไม่ได้เป็นเครื่องยืนยันความน่าเชื่อถือของร้านค้า"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:026",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+    "source_url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "question_text": "A student posts their full birthday, school name, pet's name, and hometown publicly on social media. Later, they receive a convincing email mentioning their school and pet, and someone resets their account using security questions. What threat did oversharing enable?",
+    "options": {
+      "A": "A hardware power surge.",
+      "B": "Targeted spear phishing and password-recovery abuse using publicly harvested personal information.",
+      "C": "A Wi-Fi router firmware update.",
+      "D": "A legitimate automated backup from the social media app."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Attackers gather publicly shared personal details (OSINT) to craft believable spear-phishing messages and guess common account-recovery security questions; limiting public sharing and avoiding guessable recovery answers mitigates this risk. Option A is incorrect because oversharing online does not cause electrical power surges. Option C is incorrect because social media posts have nothing to do with router firmware. Option D is incorrect because apps do not send personalized phishing emails or reset your accounts using your pet's name.",
+    "translations": {
+      "th": {
+        "question_text": "นักเรียนโพสต์วันเดือนปีเกิดเต็ม ชื่อโรงเรียน ชื่อสัตว์เลี้ยง และบ้านเกิดไว้แบบสาธารณะบนโซเชียลมีเดีย ต่อมาได้รับอีเมลหลอกลวงที่ระบุชื่อโรงเรียนและสัตว์เลี้ยงได้อย่างแม่นยำ รวมถึงมีคนแอบรีเซ็ตรหัสผ่านผ่านคำถามกันลืม การแชร์ข้อมูลมากเกินไปนี้เปิดช่องให้เกิดภัยคุกคามใด?",
+        "options": {
+          "A": "ไฟกระชากที่ทำให้ฮาร์ดแวร์เสียหาย",
+          "B": "การโจมตีแบบฟิชชิ่งเจาะจงเป้าหมาย (Spear Phishing) และการเดาคำถามกู้คืนบัญชีจากข้อมูลส่วนตัวที่เปิดเผยเป็นสาธารณะ",
+          "C": "การอัปเดตเฟิร์มแวร์ของเราเตอร์ Wi-Fi",
+          "D": "การสำรองข้อมูลอัตโนมัติตามปกติของแอปโซเชียลมีเดีย"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. คนร้ายสามารถเก็บข้อมูลส่วนตัวที่คุณโพสต์เป็นสาธารณะมาแต่งเรื่องหลอกลวงแบบเจาะจงตัว (Spear Phishing) และใช้ตอบคำถามกู้คืนบัญชีได้ การตั้งค่าความเป็นส่วนตัวและไม่ใช้คำตอบที่เดาง่ายจะช่วยลดความเสี่ยงนี้ ตัวเลือก A ไม่ถูกต้อง เพราะการโพสต์ข้อมูลออนไลน์ไม่ได้ทำให้เกิดไฟกระชาก ตัวเลือก C ไม่ถูกต้อง เพราะไม่เกี่ยวข้องกับเฟิร์มแวร์เราเตอร์ ตัวเลือก D ไม่ถูกต้อง เพราะแอปโซเชียลไม่ได้นำชื่อสัตว์เลี้ยงมารีเซ็ตบัญชีให้เอง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:027",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "question_text": "A family still uses a 10-year-old computer running an unsupported operating system that no longer receives security updates from the manufacturer to pay bills and manage bank accounts. Why is this a serious vulnerability?",
+    "options": {
+      "A": "Old computers cannot display bank logos in color.",
+      "B": "Unsupported operating systems automatically charge extra monthly fees.",
+      "C": "Newly discovered security flaws will never be patched, leaving the computer permanently exposed to malware and account theft.",
+      "D": "Unsupported systems prevent keyboards from typing numbers."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Once an operating system reaches end-of-life (EOL), the vendor stops releasing security patches, meaning any newly discovered vulnerabilities remain open forever; upgrading to a supported OS is essential for sensitive tasks. Option A is incorrect because display colors do not affect security. Option B is incorrect because unsupported OS versions do not automatically charge home users monthly fees. Option D is incorrect because end-of-life software still lets keyboards function normally.",
+    "translations": {
+      "th": {
+        "question_text": "ครอบครัวหนึ่งยังคงใช้คอมพิวเตอร์อายุ 10 ปีที่รันระบบปฏิบัติการรุ่นเก่าซึ่งผู้ผลิตหยุดออกอัปเดตความปลอดภัยแล้ว มาใช้จ่ายบิลและจัดการบัญชีธนาคาร เหตุใดจึงถือเป็นช่องโหว่ที่ร้ายแรง?",
+        "options": {
+          "A": "คอมพิวเตอร์เก่าไม่สามารถแสดงโลโก้ธนาคารเป็นภาพสีได้",
+          "B": "ระบบปฏิบัติการที่หยุดสนับสนุนจะเรียกเก็บค่าธรรมเนียมรายเดือนเพิ่มโดยอัตโนมัติ",
+          "C": "ช่องโหว่ความปลอดภัยใหม่ๆ ที่ถูกค้นพบจะไม่ได้รับการแก้ไขอีกต่อไป ทำให้เครื่องเสี่ยงต่อมัลแวร์และการถูกขโมยบัญชีอย่างถาวร",
+          "D": "ระบบรุ่นเก่าจะทำให้คีย์บอร์ดไม่สามารถพิมพ์ตัวเลขได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. เมื่อระบบปฏิบัติการหมดอายุการสนับสนุน (End-of-Life) ผู้ผลิตจะไม่ออกแพตช์อุดช่องโหว่อีกต่อไป ทำให้เครื่องตกเป็นเป้าหมายของมัลแวร์ได้ง่าย จึงไม่ควรใช้ทำธุรกรรมสำคัญและควรอัปเกรดเป็นระบบที่ยังรองรับการอัปเดต ตัวเลือก A ไม่ถูกต้อง เพราะการแสดงสีของโลโก้ไม่ได้เป็นช่องโหว่ความปลอดภัย ตัวเลือก B ไม่ถูกต้อง เพราะระบบเก่าไม่ได้เก็บค่าบริการรายเดือนอัตโนมัติ ตัวเลือก D ไม่ถูกต้อง เพราะคีย์บอร์ดยังพิมพ์ตัวเลขได้ตามปกติ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:028",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "As you swipe your student keycard to enter a restricted university computer lab, an unfamiliar person carrying a heavy box smiles and asks you to hold the door open for them. What physical security threat is this, and how should you respond?",
+    "options": {
+      "A": "Phishing; let them in if they wear a suit.",
+      "B": "Malvertising; give them your student keycard to keep.",
+      "C": "Ransomware; leave the door propped open for everyone.",
+      "D": "Tailgating (piggybacking); politely decline and ask them to use their own keycard or check in with lab staff."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Tailgating occurs when an unauthorized person follows an authorized user through a secured door by exploiting politeness; requiring each person to badge in or verify with staff protects physical computers and data. Option A is incorrect because phishing is digital deception, and professional clothing does not prove authorization. Option B is incorrect because malvertising refers to malicious online ads, and you must never lend your keycard. Option C is incorrect because propping doors open defeats access control entirely.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะที่คุณแตะบัตรนักศึกษาเพื่อเข้าห้องปฏิบัติการคอมพิวเตอร์ที่จำกัดสิทธิ์เข้าออก มีคนแปลกหน้าถือกล่องใบใหญ่เดินตามมาแล้วยิ้มขอให้คุณช่วยจับประตูเปิดค้างไว้ให้ นี่คือภัยคุกคามทางกายภาพแบบใด และคุณควรรับมืออย่างไร?",
+        "options": {
+          "A": "ฟิชชิ่ง (Phishing) ให้เปิดประตูให้เข้าได้เลยหากเขาแต่งตัวสุภาพ",
+          "B": "โฆษณาอันตราย (Malvertising) ให้ยื่นบัตรนักศึกษาของคุณให้เขาถือไว้",
+          "C": "แรนซัมแวร์ (Ransomware) ให้หาของมาค้ำประตูเปิดทิ้งไว้ให้ทุกคน",
+          "D": "การแอบเดินตามเข้าพื้นที่หวงห้าม (Tailgating) ควรปฏิเสธอย่างสุภาพและแจ้งให้เขาแตะบัตรของตัวเองหรือติดต่อเจ้าหน้าที่ประจำห้อง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. Tailgating คือการอาศัยความเกรงใจเพื่อแอบเดินตามผู้มีสิทธิ์เข้าไปในพื้นที่ควบคุม การขอให้ทุกคนแตะบัตรของตนเองหรือแจ้งเจ้าหน้าที่ช่วยป้องกันการโจรกรรมอุปกรณ์และข้อมูลได้ ตัวเลือก A ไม่ถูกต้อง เพราะฟิชชิ่งเป็นการหลอกลวงทางดิจิทัล และการแต่งกายสุภาพไม่ได้ยืนยันสิทธิ์เข้าห้อง ตัวเลือก B ไม่ถูกต้อง เพราะ Malvertising คือโฆษณาอันตรายบนเว็บและห้ามให้คนอื่นยืมบัตรผ่าน ตัวเลือก C ไม่ถูกต้อง เพราะการเปิดประตูค้างไว้ทำลายระบบควบคุมการเข้าออกทั้งหมด"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:029",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] NCSA Thailand — Public Cyber Hygiene Portal",
+    "source_url": "https://www.ncsa.or.th/",
+    "question_text": "A stranger messages you offering easy part-time money for liking short videos. After paying you a tiny reward the first time, they ask you to transfer your own money into a 'VIP task' to unlock much larger payouts. What is happening?",
+    "options": {
+      "A": "A task-based advance-fee scam that uses a small initial payout to build trust before stealing much larger deposits.",
+      "B": "A standard internship program used by major technology companies.",
+      "C": "A software update required for your banking app.",
+      "D": "A legitimate government youth employment grant."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Fake part-time task scams lure victims with small early payouts to appear genuine, then trap them into depositing larger and larger sums that can never be withdrawn; stop immediately and block the account. Option B is incorrect because legitimate employers never require workers to deposit personal money to receive wages. Option C is incorrect because banking app updates come only from official app stores. Option D is incorrect because government grants never recruit via random chat messages demanding personal transfers.",
+    "translations": {
+      "th": {
+        "question_text": "คนแปลกหน้าทักแชทมาเสนองานพาร์ตไทม์ง่ายๆ แค่กดไลก์คลิปสั้นแล้วได้เงิน หลังโอนค่าตอบแทนเล็กน้อยให้คุณในครั้งแรก เขากลับชวนให้คุณโอนเงินส่วนตัวเข้าไปทำ 'ภารกิจ VIP' เพื่อรับผลตอบแทนที่มากขึ้น เกิดอะไรขึ้นในกรณีนี้?",
+        "options": {
+          "A": "เป็นการหลอกลวงงานออนไลน์แบบให้โอนเงินก่อน โดยยอมจ่ายเงินก้อนเล็กครั้งแรกเพื่อสร้างความไว้ใจก่อนหลอกดูดเงินก้อนใหญ่",
+          "B": "เป็นโครงการฝึกงานมาตรฐานของบริษัทเทคโนโลยีชั้นนำ",
+          "C": "เป็นการอัปเดตซอฟต์แวร์ที่จำเป็นสำหรับแอปธนาคารของคุณ",
+          "D": "เป็นทุนส่งเสริมการจ้างงานเยาวชนอย่างเป็นทางการของภาครัฐ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. มิจฉาชีพหลอกทำงานออนไลน์มักยอมโอนเงินเล็กน้อยให้ก่อนเพื่อให้เหยื่อตายใจ จากนั้นจะหลอกให้โอนเงินสำรองจ่ายมากขึ้นเรื่อยๆ จนถอนคืนไม่ได้ ควรหยุดและบล็อกทันที ตัวเลือก B ไม่ถูกต้อง เพราะงานที่ถูกต้องตามกฎหมายจะไม่ให้ลูกจ้างโอนเงินส่วนตัวไปก่อนเพื่อรับค่าจ้าง ตัวเลือก C ไม่ถูกต้อง เพราะการอัปเดตแอปธนาคารทำผ่านร้านค้าแอปทางการเท่านั้น ตัวเลือก D ไม่ถูกต้อง เพราะหน่วยงานรัฐไม่รับสมัครงานผ่านแชทส่วนตัวและไม่เรียกเก็บเงินโอน"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:030",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA #StopRansomware Guide",
+    "source_url": "https://www.cisa.gov/stopransomware",
+    "question_text": "Why might keeping your only backup on an external hard drive that stays permanently plugged into your laptop fail to save your files during a ransomware attack?",
+    "options": {
+      "A": "External hard drives cannot store documents or photos.",
+      "B": "Ransomware can detect and encrypt files on any connected drive, so at least one backup copy should be kept offline or disconnected.",
+      "C": "Ransomware only attacks external drives and never touches the main laptop.",
+      "D": "Keeping a drive plugged in permanently turns off your Wi-Fi connection."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Modern ransomware searches for and encrypts every attached USB drive and mapped network folder it can reach; unplugging your backup drive after backing up (keeping an offline copy) protects it from being encrypted too. Option A is incorrect because external drives routinely store all types of personal files. Option C is incorrect because ransomware encrypts the main computer as well as connected storage. Option D is incorrect because plugging in a USB drive does not disable Wi-Fi.",
+    "translations": {
+      "th": {
+        "question_text": "เหตุใดการสำรองข้อมูลไว้ในฮาร์ดดิสก์พกพา (External Hard Drive) ที่เสียบคาไว้กับโน้ตบุ๊กตลอดเวลาอาจไม่สามารถช่วยรักษาไฟล์ของคุณได้เมื่อถูกโจมตีด้วยแรนซัมแวร์?",
+        "options": {
+          "A": "ฮาร์ดดิสก์พกพาไม่สามารถเก็บไฟล์เอกสารหรือรูปภาพได้",
+          "B": "แรนซัมแวร์สามารถค้นหาและเข้ารหัสไฟล์ในไดรฟ์ทุกตัวที่เชื่อมต่ออยู่ได้ จึงควรถอดเก็บข้อมูลสำรองอย่างน้อยหนึ่งชุดไว้แบบออฟไลน์",
+          "C": "แรนซัมแวร์โจมตีเฉพาะฮาร์ดดิสก์พกพาและไม่ยุ่งกับโน้ตบุ๊กหลัก",
+          "D": "การเสียบฮาร์ดดิสก์คาไว้จะทำให้สัญญาณ Wi-Fi ปิดตัวลงอย่างถาวร"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. แรนซัมแวร์สมัยใหม่จะไล่เข้ารหัสไฟล์ในทุกไดรฟ์ที่เชื่อมต่ออยู่กับเครื่องในขณะนั้น การถอดฮาร์ดดิสก์สำรองออกหลังแบ็กอัปเสร็จ (Offline Backup) จึงช่วยปกป้องข้อมูลสำรองไม่ให้ถูกล็อกไปด้วย ตัวเลือก A ไม่ถูกต้อง เพราะฮาร์ดดิสก์พกพาเก็บเอกสารและรูปภาพได้ตามปกติ ตัวเลือก C ไม่ถูกต้อง เพราะแรนซัมแวร์เข้ารหัสทั้งเครื่องหลักและไดรฟ์ที่ต่ออยู่ ตัวเลือก D ไม่ถูกต้อง เพราะการเสียบไดรฟ์ไม่ได้ปิดการทำงานของ Wi-Fi"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:031",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST CSRC Computer Security Glossary",
+    "source_url": "https://csrc.nist.gov/glossary",
+    "question_text": "You search online for a free PDF reader and click the very first 'Sponsored' search result without checking the URL, which takes you to a fake download page hosting malware. What is this attack technique called?",
+    "options": {
+      "A": "Tailgating.",
+      "B": "Shoulder surfing.",
+      "C": "Malvertising (malicious advertising).",
+      "D": "Multifactor authentication."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Malvertising uses paid online ads—including sponsored search results—to direct users to fake download sites or phishing pages; always check the real domain or use official vendor websites and bookmarks. Option A is incorrect because tailgating is physically following someone through a locked door. Option B is incorrect because shoulder surfing is physically watching someone's screen nearby. Option D is incorrect because multifactor authentication is a login security control, not an attack.",
+    "translations": {
+      "th": {
+        "question_text": "คุณค้นหาโปรแกรมอ่านไฟล์ PDF ฟรีบนเว็บค้นหา แล้วคลิกผลลัพธ์แรกที่มีคำว่า 'ได้รับการสนับสนุน (Sponsored)' โดยไม่ดูชื่อ URL ทำให้หลุดเข้าไปยังหน้าเว็บดาวน์โหลดปลอมที่มีมัลแวร์ เทคนิคการโจมตีนี้เรียกว่าอะไร?",
+        "options": {
+          "A": "การแอบเดินตามเข้าพื้นที่ (Tailgating)",
+          "B": "การแอบมองหน้าจอ (Shoulder Surfing)",
+          "C": "โฆษณาแฝงมัลแวร์ (Malvertising)",
+          "D": "การยืนยันตัวตนหลายปัจจัย (Multifactor Authentication)"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. Malvertising คือการซื้อโฆษณาออนไลน์หรือผลค้นหาแบบ Sponsored เพื่อล่อผู้ใช้ไปยังเว็บปลอมหรือลิงก์ดาวน์โหลดมัลแวร์ จึงควรตรวจสอบชื่อโดเมนจริงหรือเข้าผ่านบุ๊กมาร์กของเว็บทางการเสมอ ตัวเลือก A ไม่ถูกต้อง เพราะ Tailgating เป็นการแอบตามเข้าประตูทางกายภาพ ตัวเลือก B ไม่ถูกต้อง เพราะ Shoulder Surfing คือการแอบมองหน้าจอในระยะใกล้ ตัวเลือก D ไม่ถูกต้อง เพราะ MFA เป็นมาตรการรักษาความปลอดภัย ไม่ใช่การโจมตี"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:032",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R13",
+    "source_ref": "[R13] ThaiCERT — Cybersecurity Awareness & Incident Advisories",
+    "source_url": "https://www.thaicert.or.th/",
+    "question_text": "Someone you met on a dating app chats warmly with you for weeks, avoids video calls, and then encourages you to invest in a special cryptocurrency app showing huge fake profits—but the app demands a large 'tax fee' whenever you try to withdraw. What scam is this?",
+    "options": {
+      "A": "A standard licensed bank savings account.",
+      "B": "A harmless smartphone display glitch.",
+      "C": "A legitimate government tax portal.",
+      "D": "A romance-investment scam ('pig butchering') that builds emotional trust before stealing money through a fraudulent trading platform."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Romance-investment scams (often called pig butchering) invest weeks in building emotional trust, steer victims to fake trading apps that display fabricated profits, and block withdrawals with endless fake fees. Option A is incorrect because licensed banks are regulated and never recruit via dating apps with fake withdrawal fees. Option B is incorrect because this is a deliberate financial scam, not a screen glitch. Option C is incorrect because official tax agencies never operate inside unregulated chat-recommended crypto apps.",
+    "translations": {
+      "th": {
+        "question_text": "คนที่คุณเพิ่งรู้จักในแอปหาคู่พูดคุยอย่างอบอุ่นกับคุณนานหลายสัปดาห์แต่หลีกเลี่ยงการวิดีโอคอล จากนั้นชวนคุณลงทุนในแอปคริปโตพิเศษที่โชว์ตัวเลขกำไรปลอมมหาศาล แต่พอจะถอนเงินกลับบังคับให้โอน 'ค่าภาษี' ก้อนใหญ่ก่อน เหตุการณ์นี้คือการหลอกลวงแบบใด?",
+        "options": {
+          "A": "บัญชีเงินฝากออมทรัพย์ของธนาคารที่ได้รับอนุญาตตามปกติ",
+          "B": "อาการหน้าจอมือถือแสดงผลผิดพลาดที่ไม่มีอันตราย",
+          "C": "เว็บไซต์ยื่นภาษีอย่างเป็นทางการของรัฐบาล",
+          "D": "การหลอกให้รักแล้วชวนลงทุน (Romance Scam / Pig Butchering) ที่สร้างความไว้ใจทางอารมณ์ก่อนหลอกให้โอนเงินเข้าแพลตฟอร์มเทรดปลอม"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การหลอกให้รักแล้วชวนลงทุน (Romance-Investment Scam) มักใช้เวลาสร้างความสนิทสนมก่อนหลอกให้โอนเงินเข้าแอปปลอมที่แต่งตัวเลขกำไร และอ้างค่าธรรมเนียมหรือภาษีเพื่อไม่ให้ถอนเงินออกได้ ตัวเลือก A ไม่ถูกต้อง เพราะธนาคารที่ถูกต้องตามกฎหมายไม่ชวนลงทุนผ่านแอปหาคู่ ตัวเลือก B ไม่ถูกต้อง เพราะนี่คือการฉ้อโกงที่วางแผนมาอย่างจงใจ ไม่ใช่ปัญหาหน้าจอ ตัวเลือก C ไม่ถูกต้อง เพราะกรมสรรพากรไม่ได้เก็บภาษีผ่านแอปลงทุนที่คนแปลกหน้าแนะนำ"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:033",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Recognize and Report Phishing",
+    "source_url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+    "question_text": "Why do phishing emails and scam calls almost always include extreme urgency such as 'Act within 15 minutes or face legal action'?",
+    "options": {
+      "A": "To trigger panic and pressure you into acting quickly before you pause to check details or ask someone for advice.",
+      "B": "Because email servers automatically delete all messages after 15 minutes.",
+      "C": "Because legitimate companies are legally required to threaten customers.",
+      "D": "Because internet connections only stay active for 15 minutes at a time."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Social engineers deliberately use fear, urgency, and artificial deadlines to override calm judgment and prevent victims from verifying the claim through official channels. Option B is incorrect because email servers do not delete messages after 15 minutes. Option C is incorrect because legitimate organizations do not threaten sudden legal action via unsolicited messages. Option D is incorrect because internet connections do not shut off every 15 minutes.",
+    "translations": {
+      "th": {
+        "question_text": "เหตุใดอีเมลฟิชชิ่งและสายโทรหลอกลวงจึงมักใช้ข้อความเร่งรัดรุนแรง เช่น 'ต้องดำเนินการภายใน 15 นาที มิฉะนั้นจะถูกดำเนินคดี'?",
+        "options": {
+          "A": "เพื่อสร้างความตื่นตระหนกและกดดันให้คุณรีบทำตามก่อนที่จะหยุดคิด ตรวจสอบรายละเอียด หรือปรึกษาคนรอบข้าง",
+          "B": "เพราะเซิร์ฟเวอร์อีเมลจะลบข้อความทั้งหมดทิ้งโดยอัตโนมัติหลังผ่านไป 15 นาที",
+          "C": "เพราะกฎหมายบังคับให้บริษัททั่วไปต้องข่มขู่ลูกค้าเสมอ",
+          "D": "เพราะการเชื่อมต่ออินเทอร์เน็ตจะใช้งานได้ครั้งละ 15 นาทีเท่านั้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. ผู้โจมตีทางจิตวิทยา (Social Engineering) จงใจใช้ความกลัวและความเร่งด่วนเพื่อให้เหยื่อขาดสติและไม่ทันตรวจสอบกับช่องทางทางการ ตัวเลือก B ไม่ถูกต้อง เพราะระบบอีเมลไม่ได้ลบข้อความเองหลัง 15 นาที ตัวเลือก C ไม่ถูกต้อง เพราะองค์กรที่ถูกต้องไม่มีนโยบายข่มขู่ลูกค้าแบบเร่งรัดเช่นนี้ ตัวเลือก D ไม่ถูกต้อง เพราะอินเทอร์เน็ตไม่ได้ตัดการเชื่อมต่อทุก 15 นาที"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:034",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R12",
+    "source_ref": "[R12] NIST Small Business Cybersecurity Corner — Cybersecurity Basics",
+    "source_url": "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics",
+    "question_text": "While sitting in a busy food court, you leave your smartphone's Bluetooth and wireless file-sharing (such as AirDrop or Quick Share) set to 'Everyone'. What risk does this create, and how do you reduce it?",
+    "options": {
+      "A": "It prevents your phone from receiving emergency phone calls; fix it by removing your SIM card.",
+      "B": "Nearby strangers can send unwanted or malicious files or probe your device; set file-sharing to 'Contacts Only' or 'Off' when not in use.",
+      "C": "It automatically shares your saved banking passwords with everyone in the food court; fix it by lowering screen brightness.",
+      "D": "It permanently erases your photo gallery; fix it by turning on the flashlight."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Leaving wireless file-sharing open to 'Everyone' in public lets nearby strangers push unsolicited spam, phishing links, or malicious files to your device; switching it to 'Contacts Only' or 'Off' mitigates this exposure. Option A is incorrect because Bluetooth settings do not block emergency calls and removing your SIM card is unnecessary. Option C is incorrect because AirDrop/Quick Share does not automatically broadcast passwords, and screen brightness does not affect wireless sharing. Option D is incorrect because leaving Bluetooth on does not erase photos.",
+    "translations": {
+      "th": {
+        "question_text": "ขณะนั่งอยู่ในศูนย์อาหารที่มีคนพลุกพล่าน คุณเปิดบลูทูธและระบบแชร์ไฟล์ไร้สาย (เช่น AirDrop หรือ Quick Share) เป็นโหมด 'ทุกคน (Everyone)' ทิ้งไว้ พฤติกรรมนี้สร้างความเสี่ยงใด และลดความเสี่ยงได้อย่างไร?",
+        "options": {
+          "A": "ทำให้มือถือรับสายฉุกเฉินไม่ได้ แก้ไขได้โดยการถอดซิมการ์ดออก",
+          "B": "คนแปลกหน้าที่อยู่ใกล้สามารถส่งไฟล์อันตรายหรือสแปมเข้าเครื่องได้ ควรตั้งค่าเป็น 'เฉพาะรายชื่อผู้ติดต่อ' หรือปิดไว้เมื่อไม่ใช้งาน",
+          "C": "ระบบจะส่งรหัสผ่านธนาคารทั้งหมดให้ทุกคนในศูนย์อาหารโดยอัตโนมัติ แก้ไขได้โดยลดความสว่างหน้าจอ",
+          "D": "รูปภาพทั้งหมดในคลังภาพจะถูกลบอย่างถาวร แก้ไขได้โดยการเปิดไฟฉาย"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การเปิดรับไฟล์จาก 'ทุกคน' ในที่สาธารณะเปิดโอกาสให้คนแปลกหน้าส่งไฟล์หลอกลวง ลิงก์ฟิชชิ่ง หรือสแปมเข้าเครื่องได้ การตั้งค่าเป็นเฉพาะรายชื่อผู้ติดต่อหรือปิดไว้เมื่อไม่ใช้จะช่วยลดความเสี่ยงนี้ ตัวเลือก A ไม่ถูกต้อง เพราะบลูทูธไม่ได้ปิดกั้นการรับสายฉุกเฉิน ตัวเลือก C ไม่ถูกต้อง เพราะระบบแชร์ไฟล์ไม่ได้ส่งรหัสผ่านออกไปเองและการลดแสงหน้าจอไม่เกี่ยวข้อง ตัวเลือก D ไม่ถูกต้อง เพราะการเปิดบลูทูธไม่ได้ลบรูปภาพในเครื่อง"
+      }
+    }
+  },
+  {
+    "source_question_key": "beginner:domain2:035",
+    "difficulty_level": "beginner",
+    "domain_id": "domain2",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 1,
+    "provenance_type": "authored_from_source",
+    "source_id": "R11",
+    "source_ref": "[R11] CISA Secure Our World — Update Software",
+    "source_url": "https://www.cisa.gov/secure-our-world/update-software",
+    "question_text": "Your family installs a new indoor Wi-Fi security camera at home but keeps the factory default login ('admin' / 'admin') and never updates its firmware. What is the main security threat?",
+    "options": {
+      "A": "The camera will only record videos in black and white.",
+      "B": "The camera will stop connecting to the power outlet.",
+      "C": "Attackers can easily log in using known default credentials or exploit unpatched flaws to spy on your home or recruit the camera into a botnet.",
+      "D": "The camera will automatically mail printed photos to your neighbors."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Smart home (IoT) devices left with default passwords and outdated firmware are prime targets for automated scans; attackers can view private camera feeds or hijack the device into a botnet. Changing default passwords and enabling updates mitigates this threat. Option A is incorrect because default passwords do not affect video color. Option B is incorrect because firmware settings do not disconnect electrical power. Option D is incorrect because cameras cannot physically mail printed photos.",
+    "translations": {
+      "th": {
+        "question_text": "ครอบครัวของคุณติดตั้งกล้องวงจรปิด Wi-Fi ใหม่ภายในบ้าน แต่ยังคงใช้ชื่อผู้ใช้และรหัสผ่านเริ่มต้นจากโรงงาน ('admin' / 'admin') และไม่เคยอัปเดตเฟิร์มแวร์เลย ภัยคุกคามหลักที่อาจเกิดขึ้นคือข้อใด?",
+        "options": {
+          "A": "กล้องจะบันทึกภาพได้เฉพาะสีขาวดำเท่านั้น",
+          "B": "กล้องจะไม่สามารถรับไฟฟ้าจากปลั๊กไฟได้",
+          "C": "ผู้ไม่หวังดีสามารถล็อกอินด้วยรหัสผ่านค่าเริ่มต้นหรือเจาะช่องโหว่ที่ไม่ได้อัปเดต เพื่อแอบดูภาพในบ้านหรือนำกล้องไปใช้เป็นส่วนหนึ่งของบอตเน็ต (Botnet)",
+          "D": "กล้องจะพิมพ์รูปภาพแล้วส่งไปรษณีย์ไปให้เพื่อนบ้านโดยอัตโนมัติ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. อุปกรณ์สมาร์ตโฮม (IoT) ที่ไม่เปลี่ยนรหัสผ่านค่าเริ่มต้นและไม่อัปเดตเฟิร์มแวร์มักถูกสแกนเจาะได้ง่าย ทำให้คนร้ายแอบดูกล้องหรือยึดไปใช้โจมตีผู้อื่นในเครือข่ายบอตเน็ตได้ การเปลี่ยนรหัสผ่านและอัปเดตสม่ำเสมอจะช่วยป้องกันได้ ตัวเลือก A ไม่ถูกต้อง เพราะรหัสผ่านเริ่มต้นไม่ได้ทำให้ภาพเป็นขาวดำ ตัวเลือก B ไม่ถูกต้อง เพราะเฟิร์มแวร์ไม่ได้ตัดไฟจากปลั๊ก ตัวเลือก D ไม่ถูกต้อง เพราะกล้องไม่สามารถส่งรูปทางไปรษณีย์ได้"
+      }
+    }
+  }
+]

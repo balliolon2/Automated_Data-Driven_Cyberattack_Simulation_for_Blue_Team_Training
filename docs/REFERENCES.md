@@ -18,7 +18,7 @@ This document is documentation only. It does not change the database schema or t
 |---|---|
 | Status | Active — used as the project's primary registry |
 | Date created | 2026-10-20 |
-| Last updated | 2026-11-25 |
+| Last updated | 2026-12-02 |
 | Document owner | Project Owner |
 | Scope | Content sources and data ingested into the database |
 
@@ -50,6 +50,12 @@ Example:
 | R8 | (Lewis, 1995, 2018) | Peer-Reviewed Psychometric Usability Instrument (CSUQ v3) | Post-Test Evaluation Questionnaire usability items (`q1`–`q16`) & subscales (`SYSUSE`, `INFOQUAL`, `INTERQUAL`, `OVERALL`) | Active |
 | R9 | (Hart & Staveland, 1988; Hart, 2006) | Peer-Reviewed Cognitive Workload Instrument (NASA-TLX / Raw TLX) | Post-Test Evaluation Questionnaire 6-dimension workload assessment (`nasa_tlx_scores`) & Paper Statistics methodology guide | Active |
 | R10 | (ISO/IEC, 2023) | International Software Quality Standard (SQuaRE — ISO/IEC 25010:2023; superseding 25010:2011) | 10-dimension System-Level Non-Functional Requirement (NFR) Evaluation Matrix & IEEE engineering report (`/admin/nfr`, Issue #15) | Active |
+| R11 | (CISA, 2024) | U.S. Federal Agency Website — *Secure Our World* & *Cyber Essentials* | Beginner Track Pre-Test / Post-Test bilingual question bank (`examination/beginner/`, Domains 1–5; Issue #108) | Active |
+| R12 | (NIST, 2024) | U.S. Federal Agency Website — *Small Business Cybersecurity Corner* & *CSF 2.0* | Beginner Track Pre-Test / Post-Test bilingual question bank (`examination/beginner/`, Domains 1–5; Issue #108) | Active |
+| R13 | (NCSA Thailand, 2024) | Thai National Cybersecurity Agency Website — *NCSA / ThaiCERT Cyber Hygiene Guides* | Beginner Track Pre-Test / Post-Test bilingual question bank (`examination/beginner/`, Domains 1–5; Issue #108) | Active |
+| R14 | (ISC2, 2024) | Professional Certification Body Website — *Certified in Cybersecurity (CC) Official Exam Outline* | Intermediate Track Pre-Test / Post-Test bilingual question bank (`examination/intermediate/`, Domains 1–5; Issue #108) | Active |
+| R15 | (OWASP Foundation, 2021–2024) | Open Web Security Standard Website — *OWASP Top 10:2021* & *OWASP Cheat Sheet Series* | Intermediate Track Pre-Test / Post-Test bilingual question bank (`examination/intermediate/`, Domains 1–5; Issue #108) | Active |
+| R16 | (NIST, 2020–2025; The MITRE Corporation, 2024) | Federal Technical Standards & Threat Knowledge Base Websites — *NIST CSRC (SP 800-53r5/61r3/207/30r1), NICE Framework, & MITRE ATT&CK®* | Intermediate Track Pre-Test / Post-Test bilingual question bank (`examination/intermediate/`, Domains 1–5; Issue #108) | Active |
 
 `R-ID` codes are permanent. They must never be reused or redefined, even after the reference is retired.
 
@@ -290,7 +296,76 @@ To ground all **28 granular SY0-701 Sub-Topic Markdown modules** (`theory/domain
 - **Mapping**: Grounds the 10-dimension Non-Functional Requirement (NFR) evaluation matrix (`Performance`, `Availability`, `Scalability`, `Reliability`, `Security`, `Data Integrity`, `Reproducibility`, `Usability`, `Maintainability`, `Safety`), metric rubric (`nfr-rubric-v1`), and Admin paper-ready LaTeX/Markdown/Narrative reporting on `/admin/nfr` (Issue #15).
 - **Usage & Copyright**: Official international standard citation referenced via standard metadata and APA 7th attribution (`[R10]`); no copyrighted ISO standard text is reproduced.
 
-## 17. Revision History
+## 17. Beginner & Intermediate Question Bank Provenance (R11–R16)
+
+All **Beginner** (`examination/beginner/domain{1..5}.json`, 150 questions: `20/35/25/40/30`) and **Intermediate** (`examination/intermediate/domain{1..5}.json`, 150 questions: `20/35/25/40/30`) bilingual (EN + TH) assessment items are **originally authored from registered official public websites** (`provenance_type: "authored_from_source"`, schema also supporting `"public_qa"` when open-licensed public Q&A items are adopted). No copyrighted exam dumps or third-party question banks are scraped or reproduced. Every question carries both a human-readable `source_ref` (`[Rxx] <Document / Topic>`) and a live-verified clickable `source_url` (`https://...`) validated against `scripts/reference_sources.json`.
+
+### R11 — CISA Secure Our World & Cyber Essentials (Beginner Track)
+
+1. Cybersecurity and Infrastructure Security Agency (CISA). (2024). *Secure our world*. U.S. Department of Homeland Security. [https://www.cisa.gov/secure-our-world](https://www.cisa.gov/secure-our-world)
+   - Strong Passwords: [https://www.cisa.gov/secure-our-world/use-strong-passwords](https://www.cisa.gov/secure-our-world/use-strong-passwords)
+   - Multifactor Authentication (MFA): [https://www.cisa.gov/secure-our-world/turn-mfa](https://www.cisa.gov/secure-our-world/turn-mfa)
+   - Recognize and Report Phishing: [https://www.cisa.gov/secure-our-world/recognize-and-report-phishing](https://www.cisa.gov/secure-our-world/recognize-and-report-phishing)
+   - Update Software: [https://www.cisa.gov/secure-our-world/update-software](https://www.cisa.gov/secure-our-world/update-software)
+2. Cybersecurity and Infrastructure Security Agency (CISA). (2024). *Cyber essentials* & *#StopRansomware*. [https://www.cisa.gov/resources-tools/resources/cyber-essentials](https://www.cisa.gov/resources-tools/resources/cyber-essentials) | [https://www.cisa.gov/stopransomware](https://www.cisa.gov/stopransomware)
+
+- **BibTeX key**: `cisa2024secureourworld`
+- **Allowed hostnames**: `www.cisa.gov`, `cisa.gov`
+- **Domain Mapping**: Beginner `domain1`–`domain5` (everyday password/MFA hygiene, phishing awareness, software updates, ransomware recovery, and basic security habits).
+- **Usage & Copyright**: U.S. federal government publication in the public domain; unrestricted educational use with attribution.
+
+### R12 — NIST Small Business Cybersecurity Corner & CSF 2.0 (Beginner Track)
+
+1. National Institute of Standards and Technology (NIST). (2024). *Small business cybersecurity corner — Cybersecurity basics*. U.S. Department of Commerce. [https://www.nist.gov/itl/smallbusinesscyber](https://www.nist.gov/itl/smallbusinesscyber) | [https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics](https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics)
+2. National Institute of Standards and Technology (NIST). (2024). *NIST cybersecurity framework (CSF 2.0)* & *CSRC glossary*. [https://www.nist.gov/cyberframework](https://www.nist.gov/cyberframework) | [https://csrc.nist.gov/glossary](https://csrc.nist.gov/glossary)
+
+- **BibTeX key**: `nist2024smallbusinesscyber`
+- **Allowed hostnames**: `www.nist.gov`, `csrc.nist.gov`
+- **Domain Mapping**: Beginner `domain1`–`domain5` (core CIA concepts, device/Wi-Fi protection, backups, incident reporting, and basic risk/governance hygiene).
+- **Usage & Copyright**: U.S. federal government public domain; unrestricted educational use with attribution.
+
+### R13 — NCSA Thailand (สกมช.) & ThaiCERT Cyber Hygiene Resources (Beginner Track)
+
+1. National Cyber Security Agency (NCSA Thailand / สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ). (2024). *Public cybersecurity awareness and cyber hygiene portal*. [https://www.ncsa.or.th/](https://www.ncsa.or.th/)
+2. ThaiCERT (ศูนย์ประสานการรักษาความมั่นคงปลอดภัยระบบคอมพิวเตอร์ประเทศไทย). (2024). *Public cybersecurity advisories and awareness resources*. [https://www.thaicert.or.th/](https://www.thaicert.or.th/)
+
+- **BibTeX key**: `ncsa2024cyberhygiene`
+- **Allowed hostnames**: `www.ncsa.or.th`, `ncsa.or.th`, `www.thaicert.or.th`, `thaicert.or.th`
+- **Domain Mapping**: Beginner `domain1`–`domain5` (Thai-context SMS/LINE/call-center scams, personal data & PDPA awareness, safe social media/device usage, and incident reporting channels).
+- **Usage & Copyright**: Official Thai public agency educational portals; original scenario questions authored with explicit attribution and clickable URLs.
+
+### R14 — ISC2 Certified in Cybersecurity (CC) Official Exam Outline (Intermediate Track)
+
+1. ISC2, Inc. (2024). *Certified in Cybersecurity (CC) certification & official exam outline*. [https://www.isc2.org/certifications/cc](https://www.isc2.org/certifications/cc) | [https://www.isc2.org/certifications/cc/cc-certification-exam-outline](https://www.isc2.org/certifications/cc/cc-certification-exam-outline)
+
+- **BibTeX key**: `isc22024cc`
+- **Allowed hostnames**: `www.isc2.org`, `isc2.org`
+- **Domain Mapping**: Intermediate `domain1`–`domain5` (security principles, access controls, network security, incident response/BC/DR, and security operations fundamentals).
+- **Usage & Copyright**: Publicly published official exam syllabus/outline; used strictly as a domain concept taxonomy for originally authored questions (zero copyrighted ISC2 exam questions reproduced).
+
+### R15 — OWASP Top 10:2021 & OWASP Cheat Sheet Series (Intermediate Track)
+
+1. OWASP Foundation. (2021). *OWASP Top 10:2021 — The ten most critical web application security risks*. [https://owasp.org/Top10/](https://owasp.org/Top10/)
+2. OWASP Foundation. (2024). *OWASP cheat sheet series*. [https://cheatsheetseries.owasp.org/](https://cheatsheetseries.owasp.org/)
+   - Verified topic pages: [Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html), [XSS Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html), [Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [Logging](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html), [Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), [Cryptographic Storage](https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html), [Transport Layer Security (TLS)](https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html).
+
+- **BibTeX key**: `owasp2024cheatsheets`
+- **Allowed hostnames**: `owasp.org`, `www.owasp.org`, `cheatsheetseries.owasp.org`
+- **Domain Mapping**: Intermediate `domain1`–`domain4` (applied web/API vulnerabilities, authentication/session/authorization controls, cryptography/TLS, and security logging).
+- **Usage & Copyright**: Licensed under CC BY-SA 4.0; original questions authored with explicit attribution and clickable URLs.
+
+### R16 — NIST CSRC, NICE Cybersecurity Workforce Framework & MITRE ATT&CK® (Intermediate Track)
+
+1. National Institute of Standards and Technology (NIST). (2024). *NICE cybersecurity workforce framework resource center*. [https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center](https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center)
+2. National Institute of Standards and Technology (NIST). *SP 800-61 Rev. 3* ([https://csrc.nist.gov/pubs/sp/800/61/r3/final](https://csrc.nist.gov/pubs/sp/800/61/r3/final)), *SP 800-53 Rev. 5* ([https://csrc.nist.gov/pubs/sp/800/53/r5/final](https://csrc.nist.gov/pubs/sp/800/53/r5/final)), *SP 800-207* ([https://csrc.nist.gov/pubs/sp/800/207/final](https://csrc.nist.gov/pubs/sp/800/207/final)), *SP 800-30 Rev. 1* ([https://csrc.nist.gov/pubs/sp/800/30/r1/final](https://csrc.nist.gov/pubs/sp/800/30/r1/final)).
+3. The MITRE Corporation. (2024). *MITRE ATT&CK® Enterprise Matrix*. [https://attack.mitre.org/](https://attack.mitre.org/) | [https://attack.mitre.org/matrices/enterprise/](https://attack.mitre.org/matrices/enterprise/)
+
+- **BibTeX key**: `nist2024niceframework`
+- **Allowed hostnames**: `csrc.nist.gov`, `www.nist.gov`, `attack.mitre.org`
+- **Domain Mapping**: Intermediate `domain1`–`domain5` (SOC triage, incident handling lifecycle, Zero Trust & defense-in-depth architecture, risk assessment, and ATT&CK adversary tactics).
+- **Usage & Copyright**: NIST publications are U.S. government public domain; MITRE ATT&CK® is openly accessible under the MITRE ATT&CK Terms of Use with attribution.
+
+## 18. Revision History
 
 | Date | Item |
 |---|---|
@@ -299,3 +374,4 @@ To ground all **28 granular SY0-701 Sub-Topic Markdown modules** (`theory/domain
 | 2026-11-16 | Registered reference R7 covering verified NIST CSRC SPs (`800-88r1`, `800-40r4`, `800-63-3`, `800-161r1`, `800-86`, `800-115`, `800-50r1`) and Wikipedia encyclopedia articles for all 28 SY0-701 Sub-topic Markdown files (`theory/domain1/*.md`–`theory/domain5/*.md`). |
 | 2026-11-25 | Registered permanent references **R8** (CSUQ v3 — Lewis, 1995; 2018) and **R9** (NASA-TLX / Raw TLX — Hart & Staveland, 1988; Hart, 2006) for Spec 14 Post-Test Evaluation Questionnaire and Paper Statistics (`#13`). |
 | 2026-11-25 | Registered permanent reference **R10** (ISO/IEC 25010:2023 / 2011 SQuaRE Product Quality Model) for Spec 15 System-Level Non-Functional Requirement Evaluation Portal (`#15`). |
+| 2026-12-02 | Registered permanent references **R11–R16** (CISA Secure Our World/Cyber Essentials, NIST Small Business Cyber/CSF 2.0, NCSA Thailand/ThaiCERT, ISC2 CC Exam Outline, OWASP Top 10 & Cheat Sheet Series, and NIST CSRC/NICE/MITRE ATT&CK) with live-verified official website URLs for Beginner and Intermediate bilingual question banks (`#108` / `#128`). |

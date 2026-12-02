@@ -368,6 +368,8 @@ export const en = {
     explanationTitle: "Explanation",
     studySubtopicCta: "Study Sub-Topic {{id}} in Learning Hub",
     studyDomainFallbackCta: "Study {{domain}} in Learning Hub",
+    sourceLabel: "Source:",
+    openSourceAria: "Open reference source: {{source}}",
     preCtaPrimary: "Go to Evaluation & Skill Gap",
     preCtaSecondary: "Go to Learning Hub",
     postCtaPrimary: "Back to Evaluation Summary",

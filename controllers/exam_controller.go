@@ -291,6 +291,8 @@ func (s *gormExamStore) queryDetailedResults(db *gorm.DB, sessionID string) ([]d
 			CorrectAnswer: r.CorrectAnswer,
 			Explanation:   r.Explanation,
 			Translations:  services.SanitizeQuestionTranslations(r.Translations, true),
+			SourceRef:     r.SourceRef,
+			SourceURL:     r.SourceURL,
 			MitreRef:      r.MitreRef,
 			OrderIndex:    r.OrderIndex,
 			UserAnswer:    r.UserAnswer,

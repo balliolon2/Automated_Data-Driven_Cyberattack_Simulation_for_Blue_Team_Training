@@ -67,6 +67,8 @@ type DetailedExamResultDTO struct {
 	CorrectAnswer string  `json:"correct_answer" example:"A"`
 	Explanation   string  `json:"explanation" example:"Correct Answer: A. Digital signatures ensure non-repudiation."`
 	Translations  any     `json:"translations,omitempty"`
+	SourceRef     *string `json:"source_ref,omitempty" example:"[R11] CISA Secure Our World — Turn On Multifactor Authentication"`
+	SourceURL     *string `json:"source_url,omitempty" example:"https://www.cisa.gov/secure-our-world/turn-mfa"`
 	MitreRef      *string `json:"mitre_ref,omitempty" example:"T1078"`
 	OrderIndex    int     `json:"order_index" example:"0"`
 	UserAnswer    string  `json:"user_answer" example:"A"`

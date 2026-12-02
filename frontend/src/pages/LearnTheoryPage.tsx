@@ -22,6 +22,7 @@ import {
   XCircle,
 } from "lucide-react";
 import MarkdownView from "../components/MarkdownView";
+import QuestionCitationBadge from "../components/QuestionCitationBadge";
 import QuestionTranslationToggle from "../components/QuestionTranslationToggle";
 import { cn } from "../lib/utils";
 import { useI18n } from "../i18n/index.tsx";
@@ -80,6 +81,8 @@ interface LearnSampleQuestion {
   answered_at?: string;
   correct_answer?: string;
   explanation?: string;
+  source_ref?: string | null;
+  source_url?: string | null;
   translations?: QuestionTranslationsMap | null;
 }
 
@@ -108,6 +111,8 @@ interface AttemptSampleResponse {
   is_correct: boolean;
   correct_answer: string;
   explanation: string;
+  source_ref?: string | null;
+  source_url?: string | null;
   translations?: QuestionTranslationsMap | null;
   attempted_count: number;
   required_count: number;
@@ -466,6 +471,8 @@ export default function LearnTheoryPage() {
                   is_correct: result.is_correct,
                   correct_answer: result.correct_answer,
                   explanation: result.explanation,
+                  source_ref: result.source_ref ?? q.source_ref,
+                  source_url: result.source_url ?? q.source_url,
                   translations: result.translations ?? q.translations,
                   answered_at: q.answered_at || new Date().toISOString(),
                 }
@@ -1456,6 +1463,12 @@ export default function LearnTheoryPage() {
                                 <p className="text-base text-graphite-200 leading-relaxed">
                                   {localizedSample.explanation}
                                 </p>
+                                <div className="pt-2">
+                                  <QuestionCitationBadge
+                                    sourceRef={q.source_ref}
+                                    sourceUrl={q.source_url}
+                                  />
+                                </div>
                               </div>
                             )
                           )}

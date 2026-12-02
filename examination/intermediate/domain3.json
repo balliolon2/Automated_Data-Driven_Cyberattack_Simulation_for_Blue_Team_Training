@@ -1,0 +1,827 @@
+[
+  {
+    "source_question_key": "intermediate:domain3:001",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "An engineering team is deploying a public-facing three-tier web application consisting of web servers, an application tier, and a PostgreSQL database. Which network architecture best prevents an attacker who compromises a web server from directly reaching the database subnet?",
+    "options": {
+      "A": "Place the web servers in a DMZ (screened subnet), move the application and database tiers into separate internal subnets, and restrict firewall rules so only the application tier can reach the database port.",
+      "B": "Place all three tiers in the same flat subnet and rely on changing PostgreSQL from port 5432 to port 54320.",
+      "C": "Assign public IPv4 addresses to both the web servers and the database server so the web tier can query the database over the internet.",
+      "D": "Disable internal firewall filtering between the web tier and database tier to reduce query latency."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Placing internet-facing web servers in a DMZ and isolating the database in a private subnet reachable only from the application tier enforces defense-in-depth and limits lateral movement. Option B is incorrect because security through obscurity via non-standard ports does not stop port scanning or lateral movement on a flat network. Option C is incorrect because exposing the database to the public internet dramatically expands the attack surface. Option D is incorrect because removing inter-tier firewall rules allows a compromised web host to connect directly to the database.",
+    "translations": {
+      "th": {
+        "question_text": "ทีมวิศวกรกำลังติดตั้งเว็บแอปพลิเคชันแบบ Three-Tier ที่เปิดให้ภายนอกใช้งาน ประกอบด้วย Web Servers, Application Tier และฐานข้อมูล PostgreSQL สถาปัตยกรรมเครือข่ายแบบใดช่วยป้องกันไม่ให้ผู้โจมตีที่ยึด Web Server ได้เข้าถึง Subnet ของฐานข้อมูลโดยตรงได้ดีที่สุด?",
+        "options": {
+          "A": "วาง Web Servers ไว้ใน DMZ (Screened Subnet) แยก Application และ Database ไว้คนละ Internal Subnet และตั้งกฎ Firewall ให้เฉพาะ Application Tier เท่านั้นที่เชื่อมต่อพอร์ตฐานข้อมูลได้",
+          "B": "วางทั้งสามชั้นไว้ใน Flat Subnet เดียวกันแล้วเปลี่ยนพอร์ต PostgreSQL จาก 5432 เป็น 54320",
+          "C": "กำหนด Public IPv4 ให้ทั้ง Web Servers และ Database Server เพื่อให้เชื่อมต่อกันผ่านอินเทอร์เน็ต",
+          "D": "ปิดการกรองของ Internal Firewall ระหว่างชั้น Web และ Database เพื่อลดค่า Latency ของ Query"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การแยก Web Server ไว้ใน DMZ และจำกัดให้เฉพาะ Application Tier เข้าถึง Private Subnet ของฐานข้อมูลได้ช่วยสร้าง Defense-in-Depth และจำกัดการเคลื่อนที่แบบ Lateral Movement ตัวเลือก B ไม่ถูกต้อง เพราะการเปลี่ยนพอร์ตเป็นเพียง Security through Obscurity ไม่สามารถกันการสแกนพอร์ตในเครือข่ายแบนได้ ตัวเลือก C ไม่ถูกต้อง เพราะการเปิด Public IP ให้ฐานข้อมูลเพิ่มพื้นผิวการโจมตีโดยไม่จำเป็น ตัวเลือก D ไม่ถูกต้อง เพราะการปิด Firewall ภายในทำให้ Web Server ที่ถูกยึดเข้าถึงฐานข้อมูลได้โดยตรง"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:002",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Transport Layer Security (TLS)",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html",
+    "question_text": "A public banking portal still supports TLS 1.0 and responds to initial requests over HTTP before redirecting to HTTPS. Which server-side configuration change best mitigates protocol downgrade and SSL-stripping attacks?",
+    "options": {
+      "A": "Keep TLS 1.0 enabled alongside TLS 1.3 and remove the HTTP-to-HTTPS redirect so browsers choose the protocol.",
+      "B": "Disable TLS 1.0 and TLS 1.1, enforce TLS 1.2/1.3 with strong AEAD cipher suites, and send a Strict-Transport-Security (HSTS) header with a long max-age.",
+      "C": "Replace the CA-signed certificate with a self-signed certificate using RSA-1024 keys.",
+      "D": "Allow plaintext HTTP on login pages and enable HTTPS only after authentication completes."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Disabling deprecated TLS 1.0/1.1 prevents downgrade to weak ciphers, while HSTS instructs browsers to use HTTPS exclusively, mitigating SSL-stripping attacks on subsequent visits. Option A is incorrect because retaining TLS 1.0 leaves downgrade vectors open and removing redirects allows plaintext HTTP connections. Option C is incorrect because self-signed certificates and weak RSA-1024 keys undermine server authentication and key strength. Option D is incorrect because serving the login page over HTTP exposes credentials in cleartext during submission.",
+    "translations": {
+      "th": {
+        "question_text": "เว็บพอร์ทัลธนาคารยังคงรองรับ TLS 1.0 และตอบรับคำขอเริ่มต้นผ่าน HTTP ก่อน Redirect ไปยัง HTTPS การปรับตั้งค่าฝั่งเซิร์ฟเวอร์ข้อใดช่วยลดความเสี่ยงจาก Protocol Downgrade และ SSL-Stripping Attack ได้ดีที่สุด?",
+        "options": {
+          "A": "เปิดใช้ TLS 1.0 ควบคู่กับ TLS 1.3 และลบ HTTP-to-HTTPS Redirect เพื่อให้เบราว์เซอร์เลือกโปรโตคอลเอง",
+          "B": "ปิด TLS 1.0 และ TLS 1.1 บังคับใช้ TLS 1.2/1.3 ร่วมกับ AEAD Cipher Suites ที่แข็งแรง และส่ง Header `Strict-Transport-Security` (HSTS) ที่มีค่า `max-age` เหมาะสม",
+          "C": "เปลี่ยนใบรับรองจาก CA เป็น Self-Signed Certificate ที่ใช้คีย์ RSA-1024",
+          "D": "เปิดใช้ HTTP แบบไม่เข้ารหัสในหน้าล็อกอิน แล้วค่อยเปิด HTTPS หลังจากยืนยันตัวตนเสร็จสิ้น"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การปิดโปรโตคอลรุ่นเก่าอย่าง TLS 1.0/1.1 ช่วยกันการบังคับลดระดับการเข้ารหัส ส่วน HSTS จะสั่งให้เบราว์เซอร์เชื่อมต่อผ่าน HTTPS เท่านั้นจึงลดโอกาสเกิด SSL Stripping ตัวเลือก A ไม่ถูกต้อง เพราะการคง TLS 1.0 และลบ Redirect ยังเปิดช่องให้ดักจับและลดระดับการเชื่อมต่อ ตัวเลือก C ไม่ถูกต้อง เพราะ Self-Signed Certificate และคีย์ RSA-1024 ไม่ปลอดภัยและไม่น่าเชื่อถือ ตัวเลือก D ไม่ถูกต้อง เพราะหน้าล็อกอินแบบ HTTP ทำให้รหัสผ่านถูกส่งแบบ Plaintext"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:003",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-207 — Zero Trust Architecture",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "question_text": "Under NIST SP 800-207 Zero Trust Architecture, which logical component is directly responsible for enabling, monitoring, and terminating connections between a subject and an enterprise resource based on decisions from the Policy Engine?",
+    "options": {
+      "A": "The external DNS resolver that translates hostnames into IP addresses.",
+      "B": "The perimeter NAT gateway that masks private source IP addresses.",
+      "C": "The Policy Enforcement Point (PEP), operating in coordination with the Policy Administrator (PA).",
+      "D": "The corporate DHCP server that leases IP addresses to internal laptops."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. In NIST SP 800-207, the Policy Enforcement Point (PEP) sits on the data plane to establish, monitor, and terminate subject-to-resource connections as instructed by the Policy Administrator (PA) and Policy Engine (PE). Option A is incorrect because DNS resolves names and does not enforce per-session access control decisions. Option B is incorrect because NAT translates network addresses rather than enforcing Zero Trust session policies. Option D is incorrect because DHCP assigns IP configuration and does not mediate resource access.",
+    "translations": {
+      "th": {
+        "question_text": "ตามแนวคิด NIST SP 800-207 Zero Trust Architecture องค์ประกอบเชิงตรรกะใดมีหน้าที่โดยตรงในการเปิด เฝ้าติดตาม และตัดการเชื่อมต่อระหว่าง Subject กับทรัพยากรขององค์กรตามคำตัดสินของ Policy Engine?",
+        "options": {
+          "A": "External DNS Resolver ที่แปลงชื่อโฮสต์เป็น IP Address",
+          "B": "Perimeter NAT Gateway ที่ซ่อน Private Source IP Address",
+          "C": "Policy Enforcement Point (PEP) ซึ่งทำงานประสานกับ Policy Administrator (PA)",
+          "D": "Corporate DHCP Server ที่แจก IP Address ให้โน้ตบุ๊กภายในองค์กร"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. ใน NIST SP 800-207 ส่วน Policy Enforcement Point (PEP) อยู่บน Data Plane เพื่อเปิด เฝ้าระวัง และยุติการเชื่อมต่อตามคำสั่งของ Policy Administrator (PA) และ Policy Engine (PE) ตัวเลือก A ไม่ถูกต้อง เพราะ DNS ทำหน้าที่แปลงชื่อโดเมนเท่านั้น ไม่ได้บังคับใช้นโยบายสิทธิ์ ตัวเลือก B ไม่ถูกต้อง เพราะ NAT ทำหน้าที่แปลงที่อยู่เครือข่าย ไม่ได้ตัดสินใจหรือควบคุมเซสชันแบบ Zero Trust ตัวเลือก D ไม่ถูกต้อง เพราะ DHCP มีหน้าที่แจกค่าเครือข่าย ไม่ใช่การควบคุมการเข้าถึงทรัพยากร"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:004",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A university campus network currently connects IP security cameras, student Wi-Fi devices, and finance workstations on the same broadcast domain. Which architectural change best limits the blast radius if an IP camera is compromised?",
+    "options": {
+      "A": "Assign static IP addresses to every IP camera within the same subnet as the finance workstations.",
+      "B": "Enable hub-mode forwarding on access switches so all devices can inspect each other's traffic.",
+      "C": "Increase the DHCP lease duration from 1 day to 30 days on the shared subnet.",
+      "D": "Segment IP cameras, student Wi-Fi, and finance workstations into separate VLANs with deny-by-default inter-VLAN firewall ACLs."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Separating device groups into dedicated VLANs with default-deny inter-VLAN ACLs isolates broadcast domains and blocks compromised IoT cameras from pivoting to finance workstations. Option A is incorrect because static IPs on the same subnet provide no Layer 2 or Layer 3 isolation. Option B is incorrect because flooding traffic across ports increases eavesdropping risk rather than containing compromise. Option C is incorrect because DHCP lease time does not restrict lateral network reachability.",
+    "translations": {
+      "th": {
+        "question_text": "เครือข่ายวิทยาเขตของมหาวิทยาลัยเชื่อมต่อกล้องวงจรปิด IP, อุปกรณ์ Wi-Fi นักศึกษา และเครื่องฝ่ายการเงินไว้ใน Broadcast Domain เดียวกัน การปรับสถาปัตยกรรมใดช่วยจำกัดผลกระทบได้ดีที่สุดหากกล้อง IP ถูกบุกรุก?",
+        "options": {
+          "A": "กำหนด Static IP ให้กล้อง IP ทุกตัวภายใน Subnet เดียวกับเครื่องฝ่ายการเงิน",
+          "B": "เปิดโหมดส่งต่อแบบ Hub บน Access Switch เพื่อให้อุปกรณ์ตรวจสอบทราฟฟิกกันเองได้",
+          "C": "เพิ่มระยะเวลา DHCP Lease จาก 1 วันเป็น 30 วันบน Subnet ที่ใช้ร่วมกัน",
+          "D": "แยกกล้อง IP, Wi-Fi นักศึกษา และเครื่องฝ่ายการเงินออกเป็นคนละ VLAN พร้อมกำหนด Inter-VLAN Firewall ACL แบบ Deny-by-Default"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การแบ่ง VLAN แยกตามกลุ่มอุปกรณ์ร่วมกับ Inter-VLAN ACL แบบ Deny-by-Default ช่วยแยก Broadcast Domain และป้องกันไม่ให้กล้อง IoT ที่ถูกยึดเคลื่อนที่ไปยังเครื่องฝ่ายการเงินได้ ตัวเลือก A ไม่ถูกต้อง เพราะการตั้ง Static IP ใน Subnet เดิมไม่ได้สร้างการแยกเครือข่าย ตัวเลือก B ไม่ถูกต้อง เพราะการส่งทราฟฟิกแบบ Hub ยิ่งเพิ่มความเสี่ยงในการดักฟังข้อมูล ตัวเลือก C ไม่ถูกต้อง เพราะระยะเวลา DHCP Lease ไม่ได้จำกัดการเชื่อมต่อข้ามเครื่อง"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:005",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Session Management",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+    "question_text": "A web application assigns a pre-authentication session ID before login and reuses that same identifier after the user authenticates, while logout only clears the cookie in the browser without updating server state. Which architectural fix addresses both weaknesses?",
+    "options": {
+      "A": "Regenerate a new cryptographically random session ID upon authentication or privilege change, enforce idle and absolute timeouts, and invalidate the session record server-side on logout.",
+      "B": "Pass the session ID in the URL query string so the server can track it without cookies.",
+      "C": "Encode the username and role in Base64 as the session ID so the server never needs a session store.",
+      "D": "Remove the logout button so users keep a single permanent session ID per browser."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Regenerating the session ID on login defeats session fixation, while server-side invalidation and timeouts ensure stolen or logged-out tokens cannot be replayed. Option B is incorrect because session IDs in URLs leak through browser history, proxy logs, and Referer headers. Option C is incorrect because Base64 is trivial to decode and forge without cryptographic integrity. Option D is incorrect because permanent sessions increase exposure if a token is ever compromised.",
+    "translations": {
+      "th": {
+        "question_text": "เว็บแอปพลิเคชันสร้าง Session ID ตั้งแต่ก่อนล็อกอินและนำค่าเดิมมาใช้ต่อหลังยืนยันตัวตน ส่วนปุ่ม Logout ลบเพียง Cookie บนเบราว์เซอร์โดยไม่ล้างสถานะฝั่งเซิร์ฟเวอร์ การแก้ไขเชิงสถาปัตยกรรมใดแก้ช่องโหว่ทั้งสองจุดได้ถูกต้อง?",
+        "options": {
+          "A": "สร้าง Session ID ใหม่แบบสุ่มเชิงรหัสลับทุกครั้งเมื่อล็อกอินหรือเปลี่ยนสิทธิ์ บังคับใช้ Idle และ Absolute Timeout และยกเลิกข้อมูลเซสชันฝั่งเซิร์ฟเวอร์เมื่อกด Logout",
+          "B": "ส่ง Session ID ผ่าน URL Query String เพื่อให้เซิร์ฟเวอร์ติดตามได้โดยไม่ต้องใช้ Cookie",
+          "C": "นำชื่อผู้ใช้และบทบาทมาแปลงเป็น Base64 เพื่อใช้เป็น Session ID จะได้ไม่ต้องมี Session Store ฝั่งเซิร์ฟเวอร์",
+          "D": "ลบปุ่ม Logout ออกเพื่อให้ผู้ใช้ใช้ Session ID เดียวแบบถาวรต่อหนึ่งเบราว์เซอร์"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การสร้าง Session ID ใหม่หลังล็อกอินช่วยป้องกัน Session Fixation และการยกเลิกสถานะฝั่งเซิร์ฟเวอร์ร่วมกับ Timeout ช่วยกันการนำโทเค็นเก่ามาใช้ซ้ำ ตัวเลือก B ไม่ถูกต้อง เพราะ Session ID ใน URL จะรั่วไหลผ่านประวัติเบราว์เซอร์, Proxy Log และ Referer Header ตัวเลือก C ไม่ถูกต้อง เพราะ Base64 ถอดรหัสและปลอมแปลงได้ง่าย ตัวเลือก D ไม่ถูกต้อง เพราะเซสชันถาวรเพิ่มความเสี่ยงหากโทเค็นรั่วไหล"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:006",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "A company already operates a Layer 3/4 stateful perimeter firewall allowing only TCP port 443 to its public web portal, yet attackers still deliver malicious SQL and script payloads in HTTP POST bodies. Which architectural control complements the stateful firewall to inspect and filter these Layer 7 requests?",
+    "options": {
+      "A": "A Layer 2 unmanaged Ethernet switch placed in front of the perimeter router.",
+      "B": "A Web Application Firewall (WAF) positioned inline with TLS termination to inspect HTTP headers, parameters, and request bodies.",
+      "C": "A static ARP entry configured on the web server's network interface.",
+      "D": "An ICMP rate limiter applied on the external border router."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. A stateful L3/L4 firewall permits legitimate TCP 443 flows without inspecting decrypted HTTP payloads; a WAF with TLS inspection analyzes Layer 7 HTTP structures to detect and block web application attack patterns. Option A is incorrect because an unmanaged L2 switch only forwards frames by MAC address. Option C is incorrect because static ARP addresses Layer 2 spoofing, not HTTP payload attacks. Option D is incorrect because ICMP rate limiting does not inspect TCP port 443 application traffic.",
+    "translations": {
+      "th": {
+        "question_text": "องค์กรมี Stateful Perimeter Firewall ระดับ Layer 3/4 ที่เปิดเฉพาะ TCP พอร์ต 443 ให้เว็บพอร์ทัลสาธารณะ แต่ผู้โจมตียังส่ง Payload อันตรายผ่าน HTTP POST Body ได้ มาตรการเชิงสถาปัตยกรรมใดช่วยเสริมเพื่อตรวจสอบและกรองคำขอระดับ Layer 7 เหล่านี้?",
+        "options": {
+          "A": "Unmanaged Ethernet Switch ระดับ Layer 2 ที่วางไว้หน้า Perimeter Router",
+          "B": "Web Application Firewall (WAF) แบบ Inline ที่ทำ TLS Termination เพื่อตรวจสอบ HTTP Header, Parameter และ Request Body",
+          "C": "การตั้งค่า Static ARP Entry บน Network Interface ของ Web Server",
+          "D": "การจำกัดอัตรา ICMP บน External Border Router"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. Stateful Firewall ระดับ L3/L4 ตรวจสอบเพียง IP, พอร์ต และสถานะ TCP จึงไม่เห็นเนื้อหา HTTP ที่เข้ารหัส การวาง WAF ที่ถอดรหัส TLS ได้จะช่วยตรวจจับและบล็อกรูปแบบการโจมตีระดับ Layer 7 ได้ ตัวเลือก A ไม่ถูกต้อง เพราะ Unmanaged Switch ส่งต่อเฟรมตาม MAC Address เท่านั้น ตัวเลือก C ไม่ถูกต้อง เพราะ Static ARP ป้องกันการปลอมแปลงระดับ L2 ไม่ได้ตรวจเนื้อหา HTTP ตัวเลือก D ไม่ถูกต้อง เพราะการจำกัด ICMP ไม่เกี่ยวข้องกับทราฟฟิกเว็บพอร์ต 443"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:007",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "System administrators currently SSH directly from the internet into 40 production Linux servers that each have a public IP address. Which architectural redesign best hardens remote administrative access?",
+    "options": {
+      "A": "Keep all 40 public IPs active and enable root password login so emergency access is faster.",
+      "B": "Open TCP port 22 to `0.0.0.0/0` only on weekends when fewer users are online.",
+      "C": "Remove public IPs from production servers and require administrators to authenticate with MFA through a hardened bastion (jump) host or zero-trust access proxy with centralized session logging.",
+      "D": "Switch from SSH to Telnet on an alternate TCP port to simplify packet inspection."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Removing public IPs eliminates direct internet exposure on production hosts, while routing administration through a hardened bastion host or access proxy enforces MFA, strict source filtering, and centralized audit logging. Option A is incorrect because root password login over public IPs invites automated credential brute-forcing. Option B is incorrect because automated scanners probe `0.0.0.0/0` continuously regardless of day of week. Option D is incorrect because Telnet transmits credentials and commands in plaintext.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้ดูแลระบบปัจจุบันเชื่อมต่อ SSH จากอินเทอร์เน็ตตรงเข้าสู่ Production Linux Server ทั้ง 40 เครื่องที่มี Public IP ทุกเครื่อง การออกแบบสถาปัตยกรรมใหม่แบบใดช่วยเสริมความมั่นคงให้การเข้าถึงเพื่อดูแลระบบได้ดีที่สุด?",
+        "options": {
+          "A": "คง Public IP ทั้ง 40 เครื่องไว้และเปิดให้ล็อกอินด้วยรหัสผ่าน root เพื่อให้แก้ไขเหตุฉุกเฉินได้เร็วขึ้น",
+          "B": "เปิด TCP พอร์ต 22 ให้ `0.0.0.0/0` เฉพาะวันหยุดสุดสัปดาห์ที่มีผู้ใช้งานน้อย",
+          "C": "ถอด Public IP ออกจาก Production Server ทั้งหมด และบังคับให้ผู้ดูแลระบบยืนยันตัวตนด้วย MFA ผ่าน Bastion (Jump) Host หรือ Access Proxy ที่ปรับแต่งความปลอดภัยพร้อมบันทึก Session Log ส่วนกลาง",
+          "D": "เปลี่ยนจาก SSH เป็น Telnet บนพอร์ตอื่นเพื่อให้ง่ายต่อการตรวจสอบแพ็กเก็ต"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การถอด Public IP ลดการถูกสแกนและโจมตีจากอินเทอร์เน็ตโดยตรง ส่วน Bastion Host หรือ Access Proxy ช่วยบังคับใช้ MFA และรวมศูนย์การบันทึก Log การดูแลระบบ ตัวเลือก A ไม่ถูกต้อง เพราะการเปิด root login ผ่าน Public IP เสี่ยงต่อการสุ่มเดารหัสผ่านอัตโนมัติ ตัวเลือก B ไม่ถูกต้อง เพราะบอตสแกนพอร์ตทำงานตลอดเวลาไม่เว้นวันหยุด ตัวเลือก D ไม่ถูกต้อง เพราะ Telnet ส่งรหัสผ่านและคำสั่งเป็น Plaintext"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:008",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Cryptographic Storage",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
+    "question_text": "A backend microservice currently embeds its database password and data-encryption key inside a `.env` file committed to a private Git repository and baked into the Docker image. Which secrets architecture is most secure?",
+    "options": {
+      "A": "Rename the `.env` file to `config.bak` inside the repository so automated scanners ignore it.",
+      "B": "Move the plaintext secrets into a shared team wiki page and copy them manually during builds.",
+      "C": "Encrypt the `.env` file with a symmetric key stored in the same Git repository.",
+      "D": "Remove secrets from Git and images, store master keys in a managed KMS, and inject short-lived credentials at runtime from a dedicated secrets manager."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Keeping secrets out of version control and container images while retrieving short-lived credentials at runtime from a secrets manager backed by a KMS supports least privilege, auditing, and seamless key rotation. Option A is incorrect because renaming a file does not remove secrets from Git history or image layers. Option B is incorrect because storing plaintext secrets in a wiki broadens unauthorized access and lacks auditability. Option C is incorrect because storing the decryption key alongside the encrypted file provides no real confidentiality.",
+    "translations": {
+      "th": {
+        "question_text": "Backend Microservice ปัจจุบันฝังรหัสผ่านฐานข้อมูลและคีย์เข้ารหัสข้อมูลไว้ในไฟล์ `.env` ที่ Commit ขึ้น Private Git Repository และถูกฝังลงใน Docker Image สถาปัตยกรรมการจัดการความลับ (Secrets Management) แบบใดปลอดภัยที่สุด?",
+        "options": {
+          "A": "เปลี่ยนชื่อไฟล์ `.env` เป็น `config.bak` ใน Repository เพื่อไม่ให้ตัวสแกนอัตโนมัติตรวจพบ",
+          "B": "ย้ายความลับแบบ Plaintext ไปเก็บไว้บนหน้า Wiki ของทีมแล้วคัดลอกมาใส่ตอน Build",
+          "C": "เข้ารหัสไฟล์ `.env` ด้วย Symmetric Key ที่เก็บไว้ใน Git Repository เดียวกัน",
+          "D": "นำความลับออกจาก Git และ Image เก็บ Master Key ไว้ใน Managed KMS และดึงข้อมูลรับรองอายุสั้นตอน Runtime จาก Secrets Manager เฉพาะทาง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การไม่เก็บความลับในโค้ดหรือ Image และดึง Short-Lived Credentials ตอน Runtime จาก Secrets Manager ที่ทำงานร่วมกับ KMS ช่วยควบคุมสิทธิ์ ตรวจสอบย้อนหลัง และหมุนเวียนคีย์ได้ง่าย ตัวเลือก A ไม่ถูกต้อง เพราะการเปลี่ยนชื่อไฟล์ไม่ได้ลบความลับออกจากประวัติ Git หรือ Image Layer ตัวเลือก B ไม่ถูกต้อง เพราะการเก็บ Plaintext บน Wiki ขยายวงผู้เข้าถึงและควบคุมสิทธิ์ได้ยาก ตัวเลือก C ไม่ถูกต้อง เพราะการเก็บคีย์ถอดรหัสไว้ที่เดียวกับไฟล์เข้ารหัสไม่ได้ช่วยรักษาความลับ"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:009",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-207 — Zero Trust Architecture",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "question_text": "Inside a Kubernetes cluster, a compromised front-end pod is able to open TCP connections to every internal billing and HR microservice in the same VPC. Which Zero Trust network design control best restricts this east-west traffic?",
+    "options": {
+      "A": "Implement micro-segmentation using default-deny NetworkPolicies and mutual TLS (mTLS) service-identity authorization so pods only communicate with explicitly permitted peers.",
+      "B": "Add a second external perimeter firewall between the VPC and the public internet.",
+      "C": "Disable DNS logging inside the cluster so attackers cannot see service names.",
+      "D": "Place all pods into a single shared namespace with cluster-admin service accounts."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Micro-segmentation with default-deny NetworkPolicies and mTLS enforces per-workload identity and least-privilege east-west communication, blocking unauthorized pod-to-pod pivoting. Option B is incorrect because an external perimeter firewall only inspects north-south traffic, not internal east-west traffic between pods. Option C is incorrect because disabling DNS logs blinds SOC detection without blocking network reachability. Option D is incorrect because shared namespaces and cluster-admin privileges expand lateral movement and blast radius.",
+    "translations": {
+      "th": {
+        "question_text": "ภายใน Kubernetes Cluster พบว่า Front-End Pod ที่ถูกบุกรุกสามารถเชื่อมต่อ TCP ไปยัง Microservice ของระบบบัญชีและ HR ภายใน VPC เดียวกันได้ทั้งหมด มาตรการออกแบบเครือข่ายแบบ Zero Trust ข้อใดช่วยจำกัดทราฟฟิกแบบ East-West นี้ได้ดีที่สุด?",
+        "options": {
+          "A": "ทำ Micro-Segmentation ด้วย NetworkPolicy แบบ Default-Deny ร่วมกับ Mutual TLS (mTLS) เพื่อยืนยันตัวตนระหว่าง Service ให้สื่อสารได้เฉพาะคู่ที่อนุญาตชัดเจน",
+          "B": "เพิ่ม Perimeter Firewall ภายนอกอีกหนึ่งตัวระหว่าง VPC กับอินเทอร์เน็ตสาธารณะ",
+          "C": "ปิด DNS Logging ภายใน Cluster เพื่อไม่ให้ผู้โจมตีเห็นชื่อ Service",
+          "D": "รวมทุก Pod ไว้ใน Namespace เดียวกันและให้สิทธิ์ `cluster-admin` กับทุก Service Account"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Micro-Segmentation ด้วย NetworkPolicy แบบ Default-Deny และ mTLS ช่วยจำกัดการสื่อสารแบบ East-West ตามตัวตนของ Workload และป้องกันการลุกลามระหว่าง Pod ตัวเลือก B ไม่ถูกต้อง เพราะ Perimeter Firewall ภายนอกควบคุมเฉพาะทราฟฟิก North-South ไม่ได้กรองทราฟฟิกภายใน Cluster ตัวเลือก C ไม่ถูกต้อง เพราะการปิด DNS Log ลดความสามารถในการตรวจจับของ SOC โดยไม่ได้ปิดกั้นการเชื่อมต่อ ตัวเลือก D ไม่ถูกต้อง เพราะการให้สิทธิ์ `cluster-admin` ใน Namespace เดียวกันยิ่งเพิ่มขอบเขตความเสียหาย"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:010",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "An organization terminates client HTTPS connections at a cloud load balancer/reverse proxy and forwards requests over a shared cloud network to backend API instances. Which architectural practice maintains confidentiality across the entire request path?",
+    "options": {
+      "A": "Forward traffic from the load balancer to backend instances over plaintext HTTP because the outer hop is already encrypted.",
+      "B": "Re-encrypt traffic from the load balancer to the backend instances using TLS (or mTLS) with verified backend certificates while retaining proxy security controls.",
+      "C": "Disable certificate validation on the client browser to avoid proxy handshake errors.",
+      "D": "Expose the backend API instances directly to the internet and remove the reverse proxy."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Re-encrypting traffic between the reverse proxy and backend servers over TLS/mTLS protects data in transit across shared or multi-tenant cloud networks while still enabling centralized WAF, rate limiting, and routing at the proxy. Option A is incorrect because plaintext internal hops leave sensitive payloads exposed to sniffing or misrouted traffic on shared networks. Option C is incorrect because disabling client certificate validation enables man-in-the-middle attacks. Option D is incorrect because removing the reverse proxy exposes backend servers directly to internet attacks and removes centralized traffic filtering.",
+    "translations": {
+      "th": {
+        "question_text": "องค์กรทำ TLS Termination สำหรับการเชื่อมต่อ HTTPS ของผู้ใช้ที่ Cloud Load Balancer/Reverse Proxy แล้วส่งต่อคำขอผ่านเครือข่ายคลาวด์ที่ใช้ร่วมกันไปยัง Backend API แนวทางเชิงสถาปัตยกรรมใดช่วยรักษาความลับของข้อมูลตลอดเส้นทางได้ดีที่สุด?",
+        "options": {
+          "A": "ส่งทราฟฟิกจาก Load Balancer ไปยัง Backend ผ่าน HTTP แบบไม่เข้ารหัส เพราะช่วงภายนอกเข้ารหัสไว้แล้ว",
+          "B": "เข้ารหัสทราฟฟิกซ้ำ (Re-Encrypt) จาก Load Balancer ไปยัง Backend ด้วย TLS (หรือ mTLS) พร้อมตรวจสอบใบรับรองของ Backend โดยยังคงมาตรการป้องกันที่ Proxy ไว้",
+          "C": "ปิดการตรวจสอบใบรับรองบนเบราว์เซอร์ของผู้ใช้เพื่อหลีกเลี่ยงปัญหา Handshake",
+          "D": "เปิด Backend API สู่สาธารณะโดยตรงและถอด Reverse Proxy ออก"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การทำ TLS/mTLS Re-Encryption ระหว่าง Proxy กับ Backend ช่วยคุ้มครองข้อมูลระหว่างทางบนเครือข่ายคลาวด์ร่วม โดยยังได้ประโยชน์จาก WAF และ Rate Limiting ที่ Reverse Proxy ตัวเลือก A ไม่ถูกต้อง เพราะการส่งแบบ Plaintext ภายในยังเสี่ยงต่อการดักจับบนเครือข่ายร่วม ตัวเลือก C ไม่ถูกต้อง เพราะการปิดตรวจใบรับรองฝั่ง Client เปิดช่องให้โจมตีแบบ Man-in-the-Middle ตัวเลือก D ไม่ถูกต้อง เพราะการถอด Reverse Proxy ทำให้ Backend เผชิญหน้ากับอินเทอร์เน็ตโดยตรง"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:011",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Authorization",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+    "question_text": "A REST API endpoint `GET /api/invoices/{invoice_id}` returns an invoice as long as the caller presents any valid login token, allowing one customer to read another customer's invoice by incrementing the ID. Which architectural design pattern properly fixes this Broken Object Level Authorization (BOLA/IDOR) flaw?",
+    "options": {
+      "A": "Hide the invoice ID inside a client-side JavaScript variable instead of showing it in the browser address bar.",
+      "B": "Switch the HTTP method from `GET` to `POST` without changing backend access checks.",
+      "C": "Enforce server-side object-level authorization on every request by verifying that the requested invoice belongs to the authenticated user's identity or permitted tenant role.",
+      "D": "Require users to enter a CAPTCHA before viewing any invoice."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Every API handler must verify server-side that the authenticated principal is authorized to access the specific requested object (e.g., matching `invoice.owner_id == session.user_id` or an authorized role). Option A is incorrect because attackers can inspect and modify HTTP requests directly regardless of client-side UI hiding. Option B is incorrect because changing `GET` to `POST` does not prevent unauthorized callers from submitting another user's invoice ID in the request body. Option D is incorrect because CAPTCHA slows bots but does not stop an authenticated user from accessing another customer's record.",
+    "translations": {
+      "th": {
+        "question_text": "REST API ปลายทาง `GET /api/invoices/{invoice_id}` คืนข้อมูลใบแจ้งหนี้ให้ทันทีเมื่อมี Login Token ที่ถูกต้อง ทำให้ลูกค้าคนหนึ่งสามารถเปลี่ยนเลข ID เพื่อดูใบแจ้งหนี้ของคนอื่นได้ แนวทางออกแบบใดแก้ไขช่องโหว่ Broken Object Level Authorization (BOLA/IDOR) ได้ถูกต้อง?",
+        "options": {
+          "A": "ซ่อนค่า Invoice ID ไว้ในตัวแปร JavaScript ฝั่ง Client แทนการแสดงบนแถบที่อยู่ของเบราว์เซอร์",
+          "B": "เปลี่ยน HTTP Method จาก `GET` เป็น `POST` โดยไม่ต้องแก้ตรรกะตรวจสิทธิ์ฝั่ง Backend",
+          "C": "บังคับตรวจสอบสิทธิ์ระดับวัตถุ (Object-Level Authorization) ฝั่งเซิร์ฟเวอร์ทุกคำขอ โดยยืนยันว่าใบแจ้งหนี้นั้นเป็นของผู้ใช้ที่ยืนยันตัวตนอยู่หรือบทบาทที่ได้รับอนุญาต",
+          "D": "บังคับให้ผู้ใช้กรอก CAPTCHA ก่อนเปิดดูใบแจ้งหนี้ทุกครั้ง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. เซิร์ฟเวอร์ต้องตรวจสอบสิทธิ์การเป็นเจ้าของหรือบทบาทของผู้ใช้กับข้อมูลเป้าหมายทุกครั้ง (เช่น ตรวจ `invoice.owner_id == session.user_id`) เพื่อป้องกัน IDOR/BOLA ตัวเลือก A ไม่ถูกต้อง เพราะผู้โจมตีสามารถดักแก้คำขอ HTTP ได้โดยตรงไม่ว่า UI จะซ่อนค่าไว้หรือไม่ ตัวเลือก B ไม่ถูกต้อง เพราะการเปลี่ยนเป็น `POST` ยังสามารถส่ง ID ของผู้อื่นใน Request Body ได้ ตัวเลือก D ไม่ถูกต้อง เพราะ CAPTCHA ไม่ได้ตรวจสอบว่าผู้ใช้มีสิทธิ์เข้าถึงข้อมูลนั้นหรือไม่"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:012",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "A web platform stores confidential student transcript PDFs in a cloud object storage bucket and needs authorized students to download their own files. Which storage architecture prevents unintended public data exposure?",
+    "options": {
+      "A": "Set the bucket policy to public-read and rely on random 8-character filenames to keep URLs secret.",
+      "B": "Grant `Everyone` read access to the bucket but disable directory listing.",
+      "C": "Store the bucket's static access keys inside the frontend React bundle so the browser downloads directly.",
+      "D": "Enable Block Public Access on the bucket, enforce encryption at rest and TLS in transit, and have the authenticated backend generate short-lived pre-signed URLs per authorized request."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Keeping the bucket strictly private with Block Public Access, encrypting data at rest and in transit, and issuing short-lived pre-signed URLs only after backend authorization prevents mass exposure and unauthorized downloads. Option A is incorrect because public-read buckets with short filenames can be leaked via logs, Referer headers, or enumeration. Option B is incorrect because disabling listing still lets anyone with or guessing an object key download the file. Option C is incorrect because embedding cloud keys in a frontend bundle exposes full credentials to every browser user.",
+    "translations": {
+      "th": {
+        "question_text": "แพลตฟอร์มเว็บเก็บไฟล์ PDF ใบแสดงผลการเรียนของนักศึกษาไว้ใน Cloud Object Storage Bucket และต้องการให้นักศึกษาที่ได้รับสิทธิ์ดาวน์โหลดไฟล์ของตนเองได้ สถาปัตยกรรมจัดเก็บข้อมูลแบบใดป้องกันข้อมูลรั่วไหลสู่สาธารณะได้ดีที่สุด?",
+        "options": {
+          "A": "ตั้งนโยบาย Bucket เป็น Public-Read แล้วอาศัยการตั้งชื่อไฟล์แบบสุ่ม 8 ตัวอักษรเพื่อซ่อน URL",
+          "B": "อนุญาตให้ `Everyone` อ่านไฟล์ใน Bucket ได้แต่ปิดการแสดงรายการไฟล์ (Directory Listing)",
+          "C": "ฝัง Static Access Keys ของ Bucket ไว้ในชุดโค้ด React ฝั่ง Frontend เพื่อให้เบราว์เซอร์โหลดโดยตรง",
+          "D": "เปิด Block Public Access บน Bucket บังคับเข้ารหัสทั้ง At Rest และ TLS ในการส่งข้อมูล และให้ Backend ที่ตรวจสิทธิ์แล้วสร้าง Pre-Signed URL อายุสั้นให้เฉพาะคำขอที่ได้รับอนุญาต"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การตั้ง Bucket เป็นแบบส่วนตัวทั้งหมดร่วมกับ Block Public Access, การเข้ารหัส และการออก Pre-Signed URL อายุสั้นหลังตรวจสิทธิ์ฝั่ง Backend ช่วยป้องกันการเข้าถึงโดยไม่ได้รับอนุญาตได้ดีที่สุด ตัวเลือก A ไม่ถูกต้อง เพราะ Public-Read เสี่ยงต่อการรั่วไหลของ URL และการเดาชื่อไฟล์ ตัวเลือก B ไม่ถูกต้อง เพราะการปิด Listing ไม่ได้ป้องกันการดาวน์โหลดไฟล์โดยตรง ตัวเลือก C ไม่ถูกต้อง เพราะคีย์ที่ฝังใน Frontend สามารถถูกดึงออกมาใช้งานได้ทันทีจากเบราว์เซอร์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:013",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A security architect is comparing full-tunnel VPN versus split-tunnel VPN for remote employees handling regulated financial data on corporate laptops. What is the primary security risk introduced by enabling split-tunneling?",
+    "options": {
+      "A": "Internet-bound traffic exits directly through the employee's local network, bypassing corporate egress filtering, web proxies, and DLP inspection while the laptop remains connected to the internal network.",
+      "B": "Split-tunneling disables encryption on the VPN tunnel carrying traffic to internal corporate servers.",
+      "C": "Split-tunneling prevents employees from resolving internal corporate DNS hostnames.",
+      "D": "Split-tunneling forces all video-conferencing traffic through the corporate data center, causing bandwidth saturation."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. With split-tunneling, non-corporate internet traffic bypasses enterprise security gateways (web proxies, DNS filtering, DLP), creating a potential bridge between an untrusted local/internet path and the internal corporate network. Option B is incorrect because traffic routed to corporate subnets still travels inside the encrypted VPN tunnel. Option C is incorrect because split-tunnel VPN clients can still route internal domain queries to corporate DNS servers. Option D is incorrect because routing all internet traffic through headquarters is a characteristic of full-tunnel VPN, not split-tunnel VPN.",
+    "translations": {
+      "th": {
+        "question_text": "สถาปนิกความปลอดภัยกำลังเปรียบเทียบ Full-Tunnel VPN กับ Split-Tunnel VPN สำหรับพนักงานที่ทำงานระยะไกลและจัดการข้อมูลการเงินที่อยู่ภายใต้ข้อกำกับดูแล ความเสี่ยงด้านความปลอดภัยหลักจากการเปิดใช้ Split-Tunneling คือข้อใด?",
+        "options": {
+          "A": "ทราฟฟิกที่ออกสู่อินเทอร์เน็ตจะออกผ่านเครือข่ายท้องถิ่นของพนักงานโดยตรง ทำให้ข้ามระบบ Egress Filtering, Web Proxy และ DLP ขององค์กรในขณะที่เครื่องยังเชื่อมต่อเครือข่ายภายในอยู่",
+          "B": "Split-Tunneling จะปิดการเข้ารหัสของท่อ VPN ที่ส่งข้อมูลไปยังเซิร์ฟเวอร์ภายในองค์กร",
+          "C": "Split-Tunneling ทำให้พนักงานไม่สามารถแปลงชื่อโดเมน DNS ภายในองค์กรได้",
+          "D": "Split-Tunneling บังคับให้ทราฟฟิกวิดีโอคอลทั้งหมดวิ่งผ่านศูนย์ข้อมูลขององค์กรจนแบนด์วิดท์เต็ม"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Split-Tunneling ทำให้ทราฟฟิกอินเทอร์เน็ตทั่วไปไม่ต้องผ่านระบบคัดกรองและ DLP ขององค์กร จึงอาจเกิดช่องทางรั่วไหลหรือการบุกรุกจากภายนอกเข้าสู่เครือข่ายภายในผ่านเครื่องลูกข่าย ตัวเลือก B ไม่ถูกต้อง เพราะทราฟฟิกที่ส่งไปยังเครือข่ายองค์กรยังคงถูกเข้ารหัสในท่อ VPN ตัวเลือก C ไม่ถูกต้อง เพราะระบบ Split-Tunnel ยังสามารถกำหนดให้ส่งคำขอ DNS ภายในไปยังเซิร์ฟเวอร์องค์กรได้ ตัวเลือก D ไม่ถูกต้อง เพราะการดึงทราฟฟิกทั้งหมดกลับศูนย์ข้อมูลเป็นลักษณะของ Full-Tunnel VPN"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:014",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Cross-Site Scripting (XSS) Prevention",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+    "question_text": "A web engineering team already applies context-aware output encoding across its templates and wants a browser-enforced defense-in-depth layer to block unauthorized inline scripts and untrusted third-party script execution if an XSS bug slips into production. Which HTTP response header design provides this protection?",
+    "options": {
+      "A": "`Access-Control-Allow-Origin: *` to allow all external scripts to load cleanly.",
+      "B": "A strict `Content-Security-Policy` (CSP) header using cryptographic nonces or hashes for approved scripts and disallowing `unsafe-inline` and `unsafe-eval`.",
+      "C": "`X-Powered-By: Express` so the browser knows which backend framework rendered the page.",
+      "D": "`Cache-Control: public, max-age=86400` to cache HTML templates on CDN edge nodes."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. A strict Content Security Policy (CSP) with per-response nonces or script hashes and without `unsafe-inline` or `unsafe-eval` instructs the browser to refuse executing injected inline scripts or unauthorized external scripts. Option A is incorrect because wildcard CORS headers relax cross-origin read restrictions rather than blocking XSS execution. Option C is incorrect because exposing `X-Powered-By` leaks technology stack details without preventing script injection. Option D is incorrect because `Cache-Control` governs HTTP caching, not script execution policies.",
+    "translations": {
+      "th": {
+        "question_text": "ทีมพัฒนาเว็บใช้ Context-Aware Output Encoding ในเทมเพลตแล้ว และต้องการชั้นป้องกันเสริม (Defense-in-Depth) ที่บังคับใช้โดยเบราว์เซอร์เพื่อบล็อก Inline Script ที่ไม่ได้รับอนุญาตและสคริปต์จากภายนอกหากเกิดบั๊ก XSS ขึ้นจริง ควรออกแบบ HTTP Response Header ใด?",
+        "options": {
+          "A": "`Access-Control-Allow-Origin: *` เพื่อให้สคริปต์ภายนอกโหลดทำงานได้อย่างราบรื่น",
+          "B": "`Content-Security-Policy` (CSP) ที่เข้มงวดโดยใช้ Cryptographic Nonce หรือ Hash สำหรับสคริปต์ที่อนุญาต และไม่อนุญาต `unsafe-inline` รวมถึง `unsafe-eval`",
+          "C": "`X-Powered-By: Express` เพื่อให้เบราว์เซอร์ทราบว่า Backend Framework ใดเป็นตัวสร้างหน้าเว็บ",
+          "D": "`Cache-Control: public, max-age=86400` เพื่อแคชเทมเพลต HTML บน CDN Edge Nodes"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. CSP ที่เข้มงวดพร้อม Nonce หรือ Hash และตัด `unsafe-inline`/`unsafe-eval` ออก จะสั่งให้เบราว์เซอร์ปฏิเสธการรันสคริปต์ที่ถูกฉีดเข้ามา ตัวเลือก A ไม่ถูกต้อง เพราะการเปิด CORS แบบ Wildcard เป็นการผ่อนคลายสิทธิ์ข้ามโดเมน ไม่ได้กัน XSS ตัวเลือก C ไม่ถูกต้อง เพราะ `X-Powered-By` เป็นเพียงการเปิดเผยข้อมูลเทคโนโลยีเซิร์ฟเวอร์ ตัวเลือก D ไม่ถูกต้อง เพราะ `Cache-Control` ควบคุมการแคช ไม่ใช่การรันสคริปต์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:015",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "A DevSecOps engineer is hardening a containerized Go API before deploying it to a shared Kubernetes cluster. Which container runtime configuration best follows the principle of least privilege and reduces container-escape risk?",
+    "options": {
+      "A": "Run the container with `--privileged` and mount the host's `/var/run/docker.sock` inside the pod.",
+      "B": "Run the application process as `root` (UID 0) with a writable root filesystem so binaries can self-modify at runtime.",
+      "C": "Run the container as a non-root user, drop all unnecessary Linux capabilities, mount the root filesystem as read-only, and use a minimal base image.",
+      "D": "Share the host network and PID namespaces (`hostNetwork: true`, `hostPID: true`) so monitoring tools require less configuration."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Running as a non-root UID, dropping Linux capabilities, using a read-only root filesystem, and minimizing image packages sharply limit post-exploitation actions and container-escape vectors. Option A is incorrect because `--privileged` and mounting `docker.sock` effectively grant root control over the host node. Option B is incorrect because running as root with a writable rootfs eases persistence and privilege escalation. Option D is incorrect because sharing host network and PID namespaces breaks container isolation.",
+    "translations": {
+      "th": {
+        "question_text": "วิศวกร DevSecOps กำลังเสริมความมั่นคงให้ Go API ในคอนเทนเนอร์ก่อนนำไปรันบน Kubernetes Cluster ที่ใช้ร่วมกัน การตั้งค่า Container Runtime ข้อใดสอดคล้องกับหลัก Least Privilege และลดความเสี่ยง Container Escape ได้ดีที่สุด?",
+        "options": {
+          "A": "รันคอนเทนเนอร์ด้วย `--privileged` และ Mount `/var/run/docker.sock` ของโฮสต์เข้าไปใน Pod",
+          "B": "รันโปรเซสแอปพลิเคชันด้วย `root` (UID 0) พร้อม Root Filesystem แบบเขียนทับได้เพื่อให้ไบนารีแก้ไขตัวเองได้ตอนทำงาน",
+          "C": "รันคอนเทนเนอร์ด้วย Non-Root User, ตัด Linux Capabilities ที่ไม่จำเป็นทั้งหมด, Mount Root Filesystem แบบ Read-Only และใช้ Minimal Base Image",
+          "D": "แชร์ Network และ PID Namespace ของโฮสต์ (`hostNetwork: true`, `hostPID: true`) เพื่อลดขั้นตอนตั้งค่าระบบเฝ้าระวัง"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การรันด้วย Non-Root User, ตัด Capabilities ที่ไม่จำเป็น, ใช้ Read-Only Root Filesystem และ Base Image ขนาดเล็กช่วยลดโอกาสยกระดับสิทธิ์และหลุดออกไปยังโฮสต์ ตัวเลือก A ไม่ถูกต้อง เพราะ `--privileged` และการ Mount `docker.sock` แทบจะให้สิทธิ์ควบคุมโฮสต์เต็มรูปแบบ ตัวเลือก B ไม่ถูกต้อง เพราะการรันเป็น `root` บนระบบไฟล์ที่เขียนได้ทำให้ฝังมัลแวร์ได้ง่าย ตัวเลือก D ไม่ถูกต้อง เพราะการแชร์ Host Namespace ทำลายการแยกตัวของคอนเทนเนอร์"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:016",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "A financial institution is designing its internet perimeter firewall architecture. It requires that a firewall crash must never allow uninspected traffic into the internal network, while also avoiding a single point of failure for availability. Which design meets both requirements?",
+    "options": {
+      "A": "Deploy a single firewall configured to fail-open so traffic continues flowing if the appliance crashes.",
+      "B": "Deploy a single firewall configured to fail-closed with no standby hardware.",
+      "C": "Remove the perimeter firewall and rely solely on host antivirus software.",
+      "D": "Deploy a high-availability (HA) active-passive firewall pair where each node is configured to fail-closed and state synchronizes automatically on failover."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Configuring each firewall to fail-closed guarantees uninspected traffic is never passed during a failure, while an active-passive HA pair with state synchronization eliminates the single point of failure to preserve availability. Option A is incorrect because fail-open violates the requirement to block uninspected traffic during a crash. Option B is incorrect because a single node leaves a single point of failure that causes an outage when it fails. Option C is incorrect because removing perimeter filtering weakens defense-in-depth and exposes internal services directly.",
+    "translations": {
+      "th": {
+        "question_text": "สถาบันการเงินกำลังออกแบบสถาปัตยกรรม Perimeter Firewall โดยกำหนดว่าหาก Firewall ล่มจะต้องไม่ปล่อยให้ทราฟฟิกที่ไม่ผ่านการตรวจสอบไหลเข้าเครือข่ายภายใน และต้องไม่มี Single Point of Failure ด้านความพร้อมใช้งาน การออกแบบใดตอบโจทย์ทั้งสองข้อ?",
+        "options": {
+          "A": "ติดตั้ง Firewall ตัวเดียวแบบ Fail-Open เพื่อให้ทราฟฟิกยังวิ่งผ่านได้เมื่ออุปกรณ์ขัดข้อง",
+          "B": "ติดตั้ง Firewall ตัวเดียวแบบ Fail-Closed โดยไม่มีอุปกรณ์สำรอง",
+          "C": "ถอด Perimeter Firewall ออกแล้วอาศัยเพียงโปรแกรม Antivirus บนเครื่องลูกข่าย",
+          "D": "ติดตั้ง Firewall คู่แบบ High-Availability (HA) Active-Passive ที่ตั้งค่าเป็น Fail-Closed และซิงก์สถานะการเชื่อมต่ออัตโนมัติเมื่อสลับเครื่องทำงาน"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การตั้งค่า Fail-Closed รับประกันว่าจะไม่มีทราฟฟิกหลุดรอดโดยไม่ตรวจเมื่อเกิดเหตุขัดข้อง ขณะที่คู่ HA Active-Passive ช่วยรักษา Availability ไม่ให้เกิด Single Point of Failure ตัวเลือก A ไม่ถูกต้อง เพราะ Fail-Open จะปล่อยทราฟฟิกที่ไม่ได้กรองเข้าสู่ระบบเมื่อเครื่องล่ม ตัวเลือก B ไม่ถูกต้อง เพราะเครื่องเดียวยังคงเป็น Single Point of Failure ตัวเลือก C ไม่ถูกต้อง เพราะการถอด Perimeter Firewall ทำให้ขาดแนวป้องกันระดับเครือข่าย"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:017",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — Authentication",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+    "question_text": "A Single-Page Application (SPA) authenticates users against an Identity Provider using OAuth 2.0 / OpenID Connect and sends JWT access tokens to a backend API. Which architectural practice best prevents token interception and signature-forgery attacks?",
+    "options": {
+      "A": "Use Authorization Code Flow with PKCE, issue short-lived tokens, and validate the cryptographic signature, allowed algorithm, `iss`, `aud`, and `exp` claims server-side on every API call.",
+      "B": "Use the legacy Implicit Flow returning access tokens in URL fragments and accept JWTs with `alg: none` for faster API throughput.",
+      "C": "Store long-lived admin JWTs permanently in `localStorage` without expiration claims.",
+      "D": "Trust the `role` claim decoded from the JWT payload without verifying its cryptographic signature."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Authorization Code Flow with PKCE protects public SPA clients against authorization code interception, while strict server-side verification of signature, algorithm allowlist, issuer, audience, and expiration prevents forged or replayed tokens. Option B is incorrect because Implicit Flow leaks tokens via URLs and accepting `alg: none` allows trivial token forgery. Option C is incorrect because non-expiring admin tokens in `localStorage` are vulnerable to permanent theft via XSS. Option D is incorrect because anyone can modify an unverified JWT payload to escalate privileges.",
+    "translations": {
+      "th": {
+        "question_text": "Single-Page Application (SPA) ยืนยันตัวตนผู้ใช้ผ่าน Identity Provider ด้วย OAuth 2.0 / OpenID Connect และส่ง JWT Access Token ไปยัง Backend API แนวทางเชิงสถาปัตยกรรมใดป้องกันการดักขโมยโทเค็นและการปลอมแปลงลายเซ็นได้ดีที่สุด?",
+        "options": {
+          "A": "ใช้ Authorization Code Flow ร่วมกับ PKCE ออกโทเค็นอายุสั้น และตรวจสอบลายเซ็นเชิงรหัสลับ, อัลกอริทึมที่อนุญาต รวมถึงค่า `iss`, `aud` และ `exp` ฝั่งเซิร์ฟเวอร์ทุกครั้งที่เรียก API",
+          "B": "ใช้ Implicit Flow แบบเก่าที่ส่ง Access Token ผ่าน URL Fragment และยอมรับ JWT ที่มี `alg: none` เพื่อเพิ่มความเร็วของ API",
+          "C": "เก็บ Admin JWT แบบไม่มีวันหมดอายุไว้ถาวรใน `localStorage`",
+          "D": "เชื่อถือค่า `role` ที่ถอดรหัสจาก Payload ของ JWT โดยไม่ต้องตรวจสอบลายเซ็นเชิงรหัสลับ"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Authorization Code Flow + PKCE ป้องกันการดักขโมย Authorization Code สำหรับ SPA ส่วนการตรวจลายเซ็น, อัลกอริทึม และ Claim สำคัญฝั่งเซิร์ฟเวอร์ทุกครั้งช่วยกันการปลอมแปลงและการใช้ซ้ำ ตัวเลือก B ไม่ถูกต้อง เพราะ Implicit Flow เสี่ยงโทเค็นรั่วผ่าน URL และการรับ `alg: none` ทำให้ปลอมโทเค็นได้ทันที ตัวเลือก C ไม่ถูกต้อง เพราะโทเค็นไม่มีวันหมดอายุใน `localStorage` เสี่ยงถูกขโมยถาวรผ่าน XSS ตัวเลือก D ไม่ถูกต้อง เพราะหากไม่ตรวจลายเซ็น ผู้โจมตีสามารถแก้ `role` ใน Payload เองได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:018",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "A cloud virtual machine needs to read daily telemetry files from a single cloud storage bucket. Which IAM architecture best implements least privilege and minimizes credential-leakage impact?",
+    "options": {
+      "A": "Generate static access keys for the cloud root account and save them in `/etc/profile` on the VM.",
+      "B": "Attach a scoped IAM instance role to the VM granting read-only permission exclusively to that specific bucket via automatically rotated temporary credentials.",
+      "C": "Attach an IAM policy with `*:*` administrator privileges to all VMs in the account for consistency.",
+      "D": "Share one personal developer IAM key across all production VMs and disable CloudTrail/audit logging."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. An attached IAM instance role issues short-lived, automatically rotated credentials scoped strictly to read access on the single required bucket, enforcing least privilege without storing long-lived keys on disk. Option A is incorrect because root access keys grant unrestricted account control and should never be placed on workloads. Option C is incorrect because wildcard `*:*` policies violate least privilege and maximize blast radius if any VM is compromised. Option D is incorrect because shared developer keys destroy attribution and disabling audit logs blinds incident response.",
+    "translations": {
+      "th": {
+        "question_text": "Cloud Virtual Machine จำเป็นต้องอ่านไฟล์ Telemetry รายวันจาก Cloud Storage Bucket เพียงตัวเดียว สถาปัตยกรรม IAM แบบใดสอดคล้องกับหลัก Least Privilege และลดผลกระทบหากข้อมูลรับรองรั่วไหลได้ดีที่สุด?",
+        "options": {
+          "A": "สร้าง Static Access Key ของบัญชี Root ของคลาวด์แล้วบันทึกไว้ใน `/etc/profile` บน VM",
+          "B": "ผูก IAM Instance Role ที่จำกัดขอบเขตสิทธิ์ให้ VM อ่านได้เฉพาะ Bucket นั้นเท่านั้น โดยใช้ Temporary Credentials ที่หมุนเวียนอัตโนมัติ",
+          "C": "ผูกนโยบาย IAM ที่มีสิทธิ์ผู้ดูแลระบบ `*:*` ให้ VM ทุกเครื่องในบัญชีเพื่อความสะดวกในการจัดการ",
+          "D": "ใช้ IAM Key ส่วนตัวของนักพัฒนาคนเดียวร่วมกันทุก Production VM และปิด Audit Logging"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. IAM Instance Role มอบ Temporary Credentials ที่หมุนเวียนอัตโนมัติและจำกัดสิทธิ์เฉพาะการอ่าน Bucket เป้าหมาย จึงไม่ต้องเก็บคีย์ถาวรบนดิสก์และลดความเสียหายหาก VM ถูกยึด ตัวเลือก A ไม่ถูกต้อง เพราะคีย์บัญชี Root มีสิทธิ์สูงสุดทั่วทั้งบัญชีและไม่ควรนำมาใช้กับ Workload ตัวเลือก C ไม่ถูกต้อง เพราะสิทธิ์ `*:*` ขัดต่อหลัก Least Privilege อย่างรุนแรง ตัวเลือก D ไม่ถูกต้อง เพราะการใช้คีย์ร่วมกันและปิด Log ทำให้ตรวจสอบย้อนหลังไม่ได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:019",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "Visitors occasionally plug unauthorized laptops into open Ethernet wall jacks in conference rooms and immediately gain internal LAN access. Which network access architecture best prevents rogue devices from reaching internal subnets?",
+    "options": {
+      "A": "Rely solely on MAC address allowlisting without any cryptographic authentication.",
+      "B": "Leave unused switch ports active on the corporate VLAN but hide the wall jacks behind furniture.",
+      "C": "Deploy IEEE 802.1X port-based Network Access Control (NAC) backed by a RADIUS server using certificate authentication, shutting down unused ports and placing unauthenticated devices into a restricted VLAN.",
+      "D": "Disable Spanning Tree Protocol (STP) on conference-room switches so new ports fail to forward traffic."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. IEEE 802.1X with RADIUS and device/user certificates cryptographically authenticates endpoints before granting corporate VLAN access, while disabling unused ports and quarantining unauthenticated devices blocks rogue hardware. Option A is incorrect because MAC addresses can be trivially spoofed to bypass MAC-only filtering. Option B is incorrect because physical concealment does not stop someone from plugging into an active port. Option D is incorrect because disabling STP does not block rogue devices and instead introduces Layer 2 switching-loop outages.",
+    "translations": {
+      "th": {
+        "question_text": "ผู้มาเยือนบางครั้งเสียบโน้ตบุ๊กที่ไม่ได้รับอนุญาตเข้ากับช่องเสียบสาย LAN ในห้องประชุมและเข้าถึงเครือข่ายภายในได้ทันที สถาปัตยกรรมการควบคุมการเข้าถึงเครือข่ายแบบใดป้องกันอุปกรณ์แปลกปลอมเข้าถึง Subnet ภายในได้ดีที่สุด?",
+        "options": {
+          "A": "พึ่งพาเฉพาะการทำ MAC Address Allowlisting โดยไม่มีการยืนยันตัวตนเชิงรหัสลับ",
+          "B": "เปิดพอร์ต Switch ที่ไม่ได้ใช้งานไว้บน Corporate VLAN แต่ซ่อนช่องเสียบไว้หลังเฟอร์นิเจอร์",
+          "C": "ติดตั้ง IEEE 802.1X Port-Based Network Access Control (NAC) ร่วมกับ RADIUS Server โดยใช้การยืนยันตัวตนด้วยใบรับรอง ปิดพอร์ตที่ไม่ได้ใช้ และส่งอุปกรณ์ที่ไม่ผ่านการยืนยันตัวตนไปยัง VLAN ที่จำกัดสิทธิ์",
+          "D": "ปิด Spanning Tree Protocol (STP) บน Switch ห้องประชุมเพื่อไม่ให้พอร์ตใหม่ส่งต่อทราฟฟิกได้"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. IEEE 802.1X ร่วมกับ RADIUS และใบรับรองช่วยยืนยันตัวตนอุปกรณ์ก่อนเปิดสิทธิ์เข้า Corporate VLAN และการปิดพอร์ตว่างพร้อมแยก VLAN กักกันช่วยสกัดอุปกรณ์แปลกปลอมได้อย่างมีประสิทธิภาพ ตัวเลือก A ไม่ถูกต้อง เพราะ MAC Address สามารถปลอมแปลง (Spoof) ได้ง่าย ตัวเลือก B ไม่ถูกต้อง เพราะการซ่อนจุดเสียบทางกายภาพไม่ได้ป้องกันการเชื่อมต่อจริง ตัวเลือก D ไม่ถูกต้อง เพราะการปิด STP ไม่ได้กันอุปกรณ์แปลกปลอมแต่กลับเสี่ยงทำให้เกิด Switching Loop จนเครือข่ายล่ม"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:020",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — CSRF Prevention",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+    "question_text": "An internal HR web application uses session cookies to authenticate users and processes salary-bank updates via a `POST /profile/bank` form. Which defense architecture best prevents Cross-Site Request Forgery (CSRF) attacks?",
+    "options": {
+      "A": "Change the endpoint to accept `GET /profile/bank?acct=...` so browsers cache the request.",
+      "B": "Rely exclusively on the `Content-Type: application/x-www-form-urlencoded` header.",
+      "C": "Set `SameSite=None` on the session cookie so cross-origin forms always include credentials.",
+      "D": "Require a unique, unpredictable server-validated anti-CSRF synchronizer token on every state-changing request in combination with `SameSite=Lax` or `Strict` session cookies."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Pairing unpredictable, per-session server-validated anti-CSRF tokens with `SameSite=Lax` or `Strict` cookies prevents malicious third-party sites from forging authenticated state-changing requests. Option A is incorrect because `GET` endpoints are even easier to trigger via embedded images or links and violate HTTP safe-method semantics. Option B is incorrect because standard HTML forms send `application/x-www-form-urlencoded` cross-site without triggering a CORS preflight. Option C is incorrect because `SameSite=None` explicitly allows cookies to be sent on cross-site requests, enabling CSRF.",
+    "translations": {
+      "th": {
+        "question_text": "เว็บแอปพลิเคชัน HR ภายในใช้ Session Cookie ยืนยันตัวตนและอัปเดตบัญชีรับเงินเดือนผ่านฟอร์ม `POST /profile/bank` สถาปัตยกรรมการป้องกันใดช่วยป้องกันการโจมตี Cross-Site Request Forgery (CSRF) ได้ดีที่สุด?",
+        "options": {
+          "A": "เปลี่ยนปลายทางให้รับคำขอแบบ `GET /profile/bank?acct=...` เพื่อให้เบราว์เซอร์แคชคำขอได้",
+          "B": "อาศัยเฉพาะ Header `Content-Type: application/x-www-form-urlencoded` ในการตรวจสอบ",
+          "C": "ตั้งค่า `SameSite=None` ให้ Session Cookie เพื่อให้ฟอร์มข้ามโดเมนส่งข้อมูลรับรองได้เสมอ",
+          "D": "บังคับส่ง Anti-CSRF Synchronizer Token ที่สุ่มและคาดเดาไม่ได้ซึ่งตรวจสอบฝั่งเซิร์ฟเวอร์ทุกคำขอที่มีการเปลี่ยนสถานะ ร่วมกับการตั้งค่า Session Cookie เป็น `SameSite=Lax` หรือ `Strict`"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. การใช้ Anti-CSRF Token ที่ตรวจสอบฝั่งเซิร์ฟเวอร์ร่วมกับ `SameSite=Lax/Strict` ช่วยป้องกันไม่ให้เว็บไซต์ภายนอกแอบส่งคำขอเปลี่ยนสถานะโดยอาศัยคุกกี้ของผู้ใช้ ตัวเลือก A ไม่ถูกต้อง เพราะการใช้ `GET` สำหรับการเปลี่ยนสถานะยิ่งทำให้ถูกโจมตี CSRF ได้ง่ายขึ้น ตัวเลือก B ไม่ถูกต้อง เพราะฟอร์ม HTML ทั่วไปส่ง `application/x-www-form-urlencoded` ข้ามโดเมนได้โดยไม่ติด CORS Preflight ตัวเลือก C ไม่ถูกต้อง เพราะ `SameSite=None` เปิดให้ส่งคุกกี้ข้ามโดเมนซึ่งเอื้อต่อ CSRF"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:021",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-207 — Zero Trust Architecture",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "question_text": "An employee authenticated successfully at 08:30 AM from a corporate laptop, but at 11:00 AM their endpoint security agent detects that disk encryption was disabled and an unpatched critical vulnerability exists. How should a Zero Trust Architecture respond when the employee requests access to a sensitive HR database at 11:05 AM?",
+    "options": {
+      "A": "Re-evaluate real-time device posture alongside user identity in the Policy Engine and deny or restrict access until the endpoint returns to a compliant state.",
+      "B": "Grant full access until 08:30 AM the next day because the morning authentication token has not expired yet.",
+      "C": "Allow access unconditionally as long as the laptop's IP address belongs to the corporate office subnet.",
+      "D": "Log the event silently and wait for the next quarterly compliance audit before restricting access."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Zero Trust requires continuous evaluation of both user identity and real-time device posture per access request, dynamically revoking or restricting access when compliance drops. Option B is incorrect because static trust for a 24-hour window ignores mid-session posture degradation. Option C is incorrect because Zero Trust explicitly rejects implicit trust based on network location or IP subnet. Option D is incorrect because delaying enforcement until a quarterly audit leaves sensitive data exposed to a non-compliant or compromised host.",
+    "translations": {
+      "th": {
+        "question_text": "พนักงานยืนยันตัวตนสำเร็จตอน 08:30 น. จากโน้ตบุ๊กองค์กร แต่ตอน 11:00 น. Endpoint Security Agent ตรวจพบว่าการเข้ารหัสดิสก์ถูกปิดและมีช่องโหว่วิกฤตที่ยังไม่ได้แพตช์ เมื่อพนักงานขอเข้าถึงฐานข้อมูล HR ที่อ่อนไหวตอน 11:05 น. ระบบ Zero Trust Architecture ควรตอบสนองอย่างไร?",
+        "options": {
+          "A": "ประเมินสถานะความปลอดภัยของอุปกรณ์ (Device Posture) แบบเรียลไทม์ร่วมกับตัวตนผู้ใช้ใน Policy Engine และปฏิเสธหรือจำกัดสิทธิ์จนกว่าเครื่องจะกลับมาเป็นไปตามเกณฑ์",
+          "B": "อนุญาตให้เข้าถึงเต็มรูปแบบต่อไปจนถึง 08:30 น. วันถัดไปเพราะโทเค็นที่ล็อกอินตอนเช้ายังไม่หมดอายุ",
+          "C": "อนุญาตให้เข้าถึงได้โดยไม่มีเงื่อนไขตราบใดที่ IP Address ของโน้ตบุ๊กอยู่ใน Subnet ของสำนักงาน",
+          "D": "บันทึก Log ไว้เงียบๆ แล้วรอการตรวจสอบ Compliance รายไตรมาสก่อนจึงค่อยจำกัดสิทธิ์"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. Zero Trust ต้องประเมินทั้งตัวตนผู้ใช้และสถานะอุปกรณ์แบบต่อเนื่องในทุกคำขอ และปรับลดหรือปฏิเสธสิทธิ์ทันทีเมื่ออุปกรณ์ไม่ผ่านเกณฑ์ความปลอดภัย ตัวเลือก B ไม่ถูกต้อง เพราะการเชื่อใจโทเค็นยาวตลอดวันละเลยความเสี่ยงที่เกิดขึ้นระหว่างเซสชัน ตัวเลือก C ไม่ถูกต้อง เพราะ Zero Trust ไม่ให้ความเชื่อใจโดยปริยายจากตำแหน่งเครือข่ายหรือ IP ตัวเลือก D ไม่ถูกต้อง เพราะการรอตรวจรายไตรมาสปล่อยให้ข้อมูลอ่อนไหวเสี่ยงต่อการรั่วไหลทันที"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:022",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R14",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "question_text": "Core network switches, firewalls, and server IPMI/iLO consoles are currently reachable from the general employee workstation subnet. Which architectural practice best protects these infrastructure management planes?",
+    "options": {
+      "A": "Enable SNMPv1 with the default `public` community string across all employee subnets for easy monitoring.",
+      "B": "Isolate all device management interfaces onto a dedicated Out-of-Band (OOB) management network reachable only from hardened admin jump hosts using encrypted protocols such as SSH and SNMPv3.",
+      "C": "Expose the switch web-management interfaces to the guest Wi-Fi VLAN so contractors can troubleshoot outages.",
+      "D": "Disable logging on management interfaces so attackers cannot fill up device flash storage."
+    },
+    "correct_answer": "B",
+    "explanation": "Correct Answer: B. Separating management interfaces onto an isolated Out-of-Band (OOB) network restricted to authorized admin jump hosts and encrypted protocols (SSH, SNMPv3) prevents compromised user workstations from targeting network infrastructure. Option A is incorrect because SNMPv1 transmits community strings in plaintext and default strings are widely known. Option C is incorrect because exposing management interfaces to guest Wi-Fi gives untrusted devices direct access to core infrastructure. Option D is incorrect because disabling management logs removes visibility into unauthorized configuration changes.",
+    "translations": {
+      "th": {
+        "question_text": "ปัจจุบันหน้าจัดการของ Core Switch, Firewall และคอนโซล IPMI/iLO ของเซิร์ฟเวอร์สามารถเข้าถึงได้จาก Subnet เครื่องพนักงานทั่วไป แนวทางเชิงสถาปัตยกรรมใดปกป้อง Management Plane ของโครงสร้างพื้นฐานเหล่านี้ได้ดีที่สุด?",
+        "options": {
+          "A": "เปิดใช้ SNMPv1 ด้วย Community String ค่าเริ่มต้น `public` ทุก Subnet ของพนักงานเพื่อให้ง่ายต่อการมอนิเตอร์",
+          "B": "แยก Management Interface ทั้งหมดไว้ในเครือข่าย Out-of-Band (OOB) Management เฉพาะทางที่เข้าถึงได้จาก Admin Jump Host เท่านั้น และใช้โปรโตคอลเข้ารหัสอย่าง SSH และ SNMPv3",
+          "C": "เปิดหน้าเว็บจัดการ Switch ให้ Guest Wi-Fi VLAN เข้าถึงได้เพื่อให้ผู้รับเหมาช่วยแก้ปัญหาได้เร็วขึ้น",
+          "D": "ปิดการบันทึก Log บน Management Interface เพื่อไม่ให้ผู้โจมตีทำให้พื้นที่ Flash เต็ม"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: B. การแยก Management Plane ไว้บนเครือข่าย Out-of-Band ที่เข้าถึงได้เฉพาะจาก Jump Host ด้วยโปรโตคอลเข้ารหัสช่วยป้องกันไม่ให้เครื่องพนักงานที่ถูกยึดเข้ามาควบคุมอุปกรณ์เครือข่ายได้ ตัวเลือก A ไม่ถูกต้อง เพราะ SNMPv1 ไม่เข้ารหัสและค่า `public` เป็นค่าเริ่มต้นที่คาดเดาได้ง่าย ตัวเลือก C ไม่ถูกต้อง เพราะการเปิดให้ Guest Wi-Fi เข้าถึงหน้าจัดการเพิ่มความเสี่ยงอย่างมาก ตัวเลือก D ไม่ถูกต้อง เพราะการปิด Log ทำให้ตรวจจับการแก้ไขค่าโดยไม่ได้รับอนุญาตไม่ได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:023",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "question_text": "A cloud-hosted microservice fetches preview images from user-supplied URLs. A penetration tester supplies a URL targeting the cloud instance metadata service (`169.254.169.254`) and retrieves temporary IAM credentials. Which architectural combination best prevents this Server-Side Request Forgery (SSRF) exploit?",
+    "options": {
+      "A": "Block only the literal string `169.254.169.254` in the input field while allowing HTTP redirects and alternative IP encodings.",
+      "B": "Allow the microservice to query any internal IP address as long as the URL starts with `https://`.",
+      "C": "Enforce IMDSv2 (session-oriented metadata requests), validate resolved destination IPs against a strict egress allowlist that denies private and link-local ranges, and disable automatic redirects.",
+      "D": "Move the URL check solely to the frontend browser while leaving the backend fetcher unrestricted."
+    },
+    "correct_answer": "C",
+    "explanation": "Correct Answer: C. Enforcing IMDSv2 blocks simple GET-based metadata theft, while validating post-DNS resolved IPs against a strict allowlist (blocking link-local/private CIDR ranges) and disabling redirects prevents SSRF bypasses. Option A is incorrect because string blocklists are trivially bypassed via DNS rebinding, hex/decimal IP representations, or HTTP 302 redirects. Option B is incorrect because attackers can still pivot to internal HTTPS services or redirect to internal targets. Option D is incorrect because attackers can call the backend API directly, bypassing frontend checks.",
+    "translations": {
+      "th": {
+        "question_text": "Microservice บนคลาวด์ดึงภาพตัวอย่างจาก URL ที่ผู้ใช้ระบุ ผู้ทดสอบเจาะระบบส่ง URL ชี้ไปยัง Cloud Instance Metadata Service (`169.254.169.254`) และดึง Temporary IAM Credentials ออกมาได้ ชุดมาตรการเชิงสถาปัตยกรรมใดป้องกันช่องโหว่ Server-Side Request Forgery (SSRF) นี้ได้ดีที่สุด?",
+        "options": {
+          "A": "บล็อกเฉพาะข้อความ `169.254.169.254` ในช่องรับค่า โดยยังคงอนุญาต HTTP Redirect และการเขียน IP รูปแบบอื่น",
+          "B": "อนุญาตให้ Microservice เรียก Internal IP ใดก็ได้ตราบใดที่ URL ขึ้นต้นด้วย `https://`",
+          "C": "บังคับใช้ IMDSv2 (คำขอ Metadata แบบต้องมี Session Token), ตรวจสอบ IP ปลายทางหลัง DNS Resolution กับ Egress Allowlist ที่ปฏิเสธช่วง Private และ Link-Local IP และปิดการทำ Automatic Redirect",
+          "D": "ย้ายการตรวจสอบ URL ไปทำที่เบราว์เซอร์ฝั่ง Frontend เท่านั้นโดยไม่จำกัดฝั่ง Backend"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: C. การบังคับ IMDSv2 ช่วยกันการดึง Metadata ด้วยคำขอ GET ทั่วไป ส่วนการตรวจ IP หลังแปลง DNS เพื่อบล็อก Private/Link-Local Range และปิด Redirect ช่วยป้องกันการหลบเลี่ยง SSRF ได้ครบถ้วน ตัวเลือก A ไม่ถูกต้อง เพราะการบล็อกข้อความตรงๆ ถูกหลบได้ด้วย Redirect, DNS หรือรูปแบบ IP อื่น ตัวเลือก B ไม่ถูกต้อง เพราะยังคงเปิดทางให้โจมตีบริการภายในผ่าน HTTPS หรือการ Redirect ตัวเลือก D ไม่ถูกต้อง เพราะผู้โจมตีเรียก Backend API โดยตรงข้ามการตรวจฝั่ง Frontend ได้"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:024",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 3,
+    "provenance_type": "authored_from_source",
+    "source_id": "R16",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "question_text": "A cloud operations team frequently SSHs into live production servers to apply ad-hoc firewall edits and package upgrades, leading to inconsistent security baselines and undetected persistence after an incident. Which architectural approach best eliminates configuration drift and strengthens recovery?",
+    "options": {
+      "A": "Allow every engineer to keep personal bash scripts on production servers for faster manual patching.",
+      "B": "Disable automated CI/CD deployments so all firewall rules are typed manually into the cloud console.",
+      "C": "Turn off security-group drift alerts to reduce operational noise.",
+      "D": "Adopt immutable infrastructure provisioned via version-controlled, policy-scanned Infrastructure as Code (IaC) and hardened golden images, replacing instances rather than modifying live hosts."
+    },
+    "correct_answer": "D",
+    "explanation": "Correct Answer: D. Immutable infrastructure deployed from peer-reviewed, policy-scanned IaC and hardened golden images prevents configuration drift, removes ad-hoc SSH changes, and ensures rapid, clean replacement of compromised hosts. Option A is incorrect because personal ad-hoc scripts increase drift and bypass peer review. Option B is incorrect because manual console edits are error-prone and unversioned. Option C is incorrect because silencing drift alerts hides unauthorized infrastructure tampering.",
+    "translations": {
+      "th": {
+        "question_text": "ทีมปฏิบัติการคลาวด์มัก SSH เข้าเครื่อง Production ที่กำลังทำงานอยู่เพื่อแก้กฎ Firewall และอัปเกรดแพ็กเกจด้วยมือ ส่งผลให้ค่า Baseline ไม่สม่ำเสมอและตรวจพบการฝังตัว (Persistence) ได้ยาก แนวทางเชิงสถาปัตยกรรมใดช่วยขจัด Configuration Drift และเสริมการกู้คืนระบบได้ดีที่สุด?",
+        "options": {
+          "A": "อนุญาตให้วิศวกรแต่ละคนเก็บ Bash Script ส่วนตัวไว้บนเครื่อง Production เพื่อให้แพตช์ด้วยมือได้เร็วขึ้น",
+          "B": "ปิดระบบ CI/CD อัตโนมัติเพื่อให้พิมพ์กฎ Firewall ด้วยมือผ่าน Cloud Console ทุกครั้ง",
+          "C": "ปิดการแจ้งเตือน Security-Group Drift เพื่อลดเสียงรบกวนในการทำงาน",
+          "D": "นำแนวคิด Immutable Infrastructure มาใช้ผ่าน Infrastructure as Code (IaC) ที่ควบคุมเวอร์ชันและสแกนนโยบายความปลอดภัย ร่วมกับ Hardened Golden Image โดยสร้างเครื่องใหม่แทนการแก้เครื่องที่กำลังรันอยู่"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: D. Immutable Infrastructure ร่วมกับ IaC ที่ผ่านการตรวจสอบและ Golden Image ช่วยป้องกัน Configuration Drift ลดการแก้ด้วยมือ และทำให้แทนที่เครื่องที่ถูกบุกรุกด้วยเครื่องที่สะอาดได้อย่างรวดเร็ว ตัวเลือก A ไม่ถูกต้อง เพราะสคริปต์ส่วนตัวเพิ่มความไม่สม่ำเสมอและขาดการตรวจสอบ ตัวเลือก B ไม่ถูกต้อง เพราะการตั้งค่าด้วยมือบน Console เกิดข้อผิดพลาดได้ง่ายและไม่มีประวัติเวอร์ชัน ตัวเลือก C ไม่ถูกต้อง เพราะการปิดแจ้งเตือน Drift ทำให้มองไม่เห็นการแก้ไขโครงสร้างพื้นฐานโดยไม่ได้รับอนุญาต"
+      }
+    }
+  },
+  {
+    "source_question_key": "intermediate:domain3:025",
+    "difficulty_level": "intermediate",
+    "domain_id": "domain3",
+    "sub_topic_id": null,
+    "type": "multiple_choice",
+    "difficulty": 2,
+    "provenance_type": "authored_from_source",
+    "source_id": "R15",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — SQL Injection Prevention",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    "question_text": "An e-commerce backend currently connects to PostgreSQL using the database `postgres` superuser role. Alongside using parameterized queries in the data-access layer, which database architecture change provides defense-in-depth against SQL injection blast radius?",
+    "options": {
+      "A": "Create a dedicated application database role with least-privilege grants (only `SELECT`, `INSERT`, `UPDATE` on required tables) and revoke schema-modification and superuser privileges.",
+      "B": "Grant `SUPERUSER` to a second service account so the app can fail over between two admin accounts.",
+      "C": "Store raw SQL queries in client-side cookies so the backend only forwards them to PostgreSQL.",
+      "D": "Disable database TLS and authentication on the internal subnet to simplify connection pooling."
+    },
+    "correct_answer": "A",
+    "explanation": "Correct Answer: A. Combining parameterized queries with a least-privilege database service account limits what an attacker can read, modify, or execute (blocking `DROP TABLE`, OS-level extensions, or cross-schema reads) if an injection flaw occurs. Option B is incorrect because using another superuser account does not reduce privilege or blast radius. Option C is incorrect because trusting client-supplied SQL gives attackers arbitrary database control. Option D is incorrect because disabling database authentication and TLS exposes data to any host on the internal network.",
+    "translations": {
+      "th": {
+        "question_text": "ระบบ Backend อีคอมเมิร์ซปัจจุบันเชื่อมต่อ PostgreSQL ด้วยบทบาท Superuser `postgres` นอกจากการใช้ Parameterized Queries ในชั้น Data-Access แล้ว การปรับสถาปัตยกรรมฐานข้อมูลข้อใดช่วยสร้าง Defense-in-Depth เพื่อจำกัดผลกระทบหากเกิด SQL Injection?",
+        "options": {
+          "A": "สร้าง Database Role เฉพาะสำหรับแอปพลิเคชันตามหลัก Least Privilege (ให้เฉพาะสิทธิ์ `SELECT`, `INSERT`, `UPDATE` บนตารางที่จำเป็น) และเพิกถอนสิทธิ์แก้ไขโครงสร้างและสิทธิ์ Superuser",
+          "B": "ให้สิทธิ์ `SUPERUSER` แก่ Service Account ตัวที่สองเพื่อให้แอปสลับใช้งานระหว่างสองบัญชีแอดมินได้",
+          "C": "เก็บคำสั่ง SQL ดิบไว้ใน Cookie ฝั่ง Client แล้วให้ Backend ส่งต่อไปรันบน PostgreSQL โดยตรง",
+          "D": "ปิด TLS และการยืนยันตัวตนของฐานข้อมูลบน Internal Subnet เพื่อให้ง่ายต่อการทำ Connection Pooling"
+        },
+        "explanation": "คำตอบที่ถูกต้อง: A. การใช้ Parameterized Queries ร่วมกับบัญชีฐานข้อมูลแบบ Least Privilege ช่วยจำกัดความเสียหายไม่ให้ผู้โจมตีลบตาราง เรียกฟังก์ชันระดับระบบ หรืออ่านข้อมูลข้าม Schema ได้ ตัวเลือก B ไม่ถูกต้อง เพราะบัญชี Superuser ตัวที่สองไม่ได้ลดระดับสิทธิ์หรือขอบเขตความเสียหาย ตัวเลือก C ไม่ถูกต้อง เพราะการรัน SQL จากฝั่ง Client เปิดให้ผู้โจมตีควบคุมฐานข้อมูลได้อิสระ ตัวเลือก D ไม่ถูกต้อง เพราะการปิด TLS และการยืนยันตัวตนทำให้เครื่องอื่นในเครือข่ายภายในเข้าถึงข้อมูลได้โดยตรง"
+      }
+    }
+  }
+]

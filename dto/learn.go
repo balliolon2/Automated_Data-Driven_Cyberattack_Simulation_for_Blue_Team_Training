@@ -105,6 +105,8 @@ type LearnSubtopicSampleQuestionDTO struct {
 	AnsweredAt      *time.Time `json:"answered_at,omitempty"`
 	CorrectAnswer   *string    `json:"correct_answer,omitempty"`
 	Explanation     *string    `json:"explanation,omitempty"`
+	SourceRef       *string    `json:"source_ref,omitempty"`
+	SourceURL       *string    `json:"source_url,omitempty"`
 }
 
 // LearnSubtopicDetailResponse delivers one SY0-701 Sub-topic lesson and its 2 formative sample questions.
@@ -140,6 +142,8 @@ type AttemptSampleQuestionResponse struct {
 	CorrectAnswer    string `json:"correct_answer" example:"B"`
 	Explanation      string `json:"explanation"`
 	Translations     any    `json:"translations,omitempty"`
+	SourceRef        *string `json:"source_ref,omitempty"`
+	SourceURL        *string `json:"source_url,omitempty"`
 	AttemptedCount   int    `json:"attempted_count" example:"2"`
 	RequiredCount    int    `json:"required_count" example:"2"`
 	ReadyToComplete  bool   `json:"ready_to_complete" example:"true"`
