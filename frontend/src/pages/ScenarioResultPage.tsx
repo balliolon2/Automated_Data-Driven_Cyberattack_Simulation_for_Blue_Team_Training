@@ -2,7 +2,8 @@ import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import axios from "axios";
 import { CheckCircle2, XCircle, ChevronRight, Award, ShieldAlert, ShieldCheck, Loader2, MessageSquare, Plus, Search, BookOpen } from "lucide-react";
-import DomainBreakdown from "../components/DomainBreakdown";
+import DomainBreakdown, { type DomainStatus } from "../components/DomainBreakdown";
+import type { DomainProficiencyDelta } from "../lib/proficiencyHistory";
 import ScenarioProgress from "../components/ScenarioProgress";
 import { useI18n } from "../i18n";
 import { resolveScenarioLocale } from "../i18n/format";
@@ -40,14 +41,6 @@ interface ResponseActionResult {
   points: number;
   earned: number;
   explanation: string;
-}
-
-interface DomainStatus {
-  domain_id: string;
-  domain_name: string;
-  proficiency_score: number;
-  threshold: number;
-  passed: boolean;
 }
 
 interface SimulationSession {
@@ -217,7 +210,24 @@ export default function ScenarioResultPage() {
         }
         setSession(res.data.session);
         setScenario(res.data.scenario);
-        setDomainProficiencies(res.data.domain_proficiencies);
+        const rawDeltas: DomainProficiencyDelta[] | undefined = Array.isArray(res.data.domain_deltas)
+          ? res.data.domain_deltas
+          : undefined;
+        if (rawDeltas && rawDeltas.length > 0) {
+          setDomainProficiencies(
+            rawDeltas.map((d) => ({
+              domain_id: d.domain_id,
+              domain_name: d.domain_name,
+              proficiency_score: d.score_after,
+              threshold: d.threshold,
+              passed: d.passed,
+              score_before: d.score_before,
+              delta: d.delta,
+            })),
+          );
+        } else {
+          setDomainProficiencies(res.data.domain_proficiencies || []);
+        }
         setResult(res.data.result);
         setResultProgress({
           completed_scenarios:

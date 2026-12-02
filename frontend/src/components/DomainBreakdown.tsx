@@ -3,14 +3,17 @@ import { Link } from "react-router-dom";
 import { cn } from "../lib/utils";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveDomainName } from "../i18n/format.ts";
+import { computeDeltaBarSegments } from "../lib/proficiencyHistory.ts";
 
-interface DomainStatus {
+export interface DomainStatus {
   domain_id: string;
   domain_name: string;
   proficiency_score: number;
   threshold: number;
   passed: boolean;
   score_meta?: string;
+  score_before?: number | null;
+  delta?: number;
 }
 
 interface DomainBreakdownProps {
@@ -31,10 +34,17 @@ export default function DomainBreakdown({ domains, title, showThresholdLine = tr
       </h3>
       <div className="space-y-4">
         {domains.map((domain) => {
-          const percentage = Math.min(100, Math.max(0, domain.proficiency_score));
           const thresholdPercent = domain.threshold;
           const domainName = resolveDomainName(domain.domain_id, domain.domain_name, locale);
-          
+          const seg = computeDeltaBarSegments(
+            domain.score_before,
+            domain.proficiency_score,
+            domain.delta,
+          );
+          const showDeltaMode = seg.hasDelta && seg.direction !== "flat";
+          const solidStatusBar = domain.passed ? "bg-emerald-500" : "bg-amber-500";
+          const mutedStatusBar = domain.passed ? "bg-emerald-500/45" : "bg-amber-500/45";
+
           return (
             <div key={domain.domain_id} className="space-y-2 group">
               <div className="flex items-start justify-between gap-3 text-sm">
@@ -61,41 +71,90 @@ export default function DomainBreakdown({ domains, title, showThresholdLine = tr
                       {t("evaluation.studyTheory")}
                     </Link>
                   )}
-                  <div className="flex items-baseline gap-1.5">
+                  <div className="flex items-baseline gap-1.5 flex-wrap justify-end">
                     {domain.score_meta && (
                       <span className="text-xs text-graphite-400 mr-1">
                         ({domain.score_meta})
                       </span>
                     )}
+                    {showDeltaMode && (
+                      <>
+                        <span className="text-xs text-graphite-400">
+                          {seg.beforeText}
+                        </span>
+                        <span className="text-xs text-graphite-400" aria-hidden="true">
+                          →
+                        </span>
+                      </>
+                    )}
                     <span className={cn(
                       "text-base font-bold",
                       domain.passed ? "text-emerald-400" : "text-amber-400"
                     )}>
-                      {domain.proficiency_score.toFixed(1)}%
+                      {seg.afterText}
                     </span>
-                    <span className="text-xs text-graphite-400">/ {domain.threshold}%</span>
+                    {showDeltaMode ? (
+                      <span
+                        className={cn(
+                          "px-1.5 py-0.5 rounded text-xs font-mono font-semibold border",
+                          seg.direction === "up"
+                            ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+                            : "bg-rose-500/15 text-rose-300 border-rose-500/30"
+                        )}
+                      >
+                        ({seg.deltaText})
+                      </span>
+                    ) : (
+                      <span className="text-xs text-graphite-400">/ {domain.threshold}%</span>
+                    )}
                   </div>
                 </div>
               </div>
-              
-              <div className="relative h-2 w-full bg-graphite-950 rounded overflow-hidden border border-graphite-800/80">
+
+              <div className="relative h-2.5 w-full bg-graphite-950 rounded overflow-hidden border border-graphite-800/80">
                 {/* Threshold Marker Line */}
                 {showThresholdLine && (
-                  <div 
-                    className="absolute top-0 bottom-0 w-0.5 bg-graphite-800 z-10"
+                  <div
+                    className="absolute top-0 bottom-0 w-0.5 bg-graphite-700 z-20"
                     style={{ left: `${thresholdPercent}%` }}
                     title={t("evaluation.thresholdTooltip", { threshold: thresholdPercent })}
                   />
                 )}
-                
-                {/* Progress Bar (Flat) */}
-                <div 
-                  className={cn(
-                    "h-full rounded-sm transition-all duration-1000 ease-out",
-                    domain.passed ? "bg-emerald-500" : "bg-amber-500"
-                  )}
-                  style={{ width: `${percentage}%` }}
-                />
+
+                {showDeltaMode ? (
+                  <>
+                    {/* Base / Retained Segment */}
+                    <div
+                      className={cn(
+                        "absolute top-0 bottom-0 left-0 transition-all duration-700 ease-out",
+                        seg.direction === "up" ? mutedStatusBar : solidStatusBar
+                      )}
+                      style={{ width: `${seg.baseWidthPct}%` }}
+                    />
+                    {/* Delta Segment */}
+                    <div
+                      className={cn(
+                        "absolute top-0 bottom-0 z-10 transition-all duration-700 ease-out",
+                        seg.direction === "up"
+                          ? "bg-emerald-400"
+                          : "bg-rose-500/80 border-l border-rose-300/80"
+                      )}
+                      style={{
+                        left: `${seg.deltaLeftPct}%`,
+                        width: `${seg.deltaWidthPct}%`,
+                      }}
+                    />
+                  </>
+                ) : (
+                  /* Progress Bar (Flat) */
+                  <div
+                    className={cn(
+                      "h-full rounded-sm transition-all duration-1000 ease-out",
+                      solidStatusBar
+                    )}
+                    style={{ width: `${seg.baseWidthPct}%` }}
+                  />
+                )}
               </div>
             </div>
           );

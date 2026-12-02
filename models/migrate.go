@@ -270,6 +270,21 @@ func RunMigrations(db *gorm.DB) error {
 		)`,
 		`CREATE INDEX IF NOT EXISTS idx_nfr_evaluation_runs_created_at ON nfr_evaluation_runs(created_at DESC)`,
 		`CREATE INDEX IF NOT EXISTS idx_nfr_evaluation_runs_source ON nfr_evaluation_runs(source)`,
+		`CREATE TABLE IF NOT EXISTS user_proficiency_history (
+			history_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+			user_id UUID NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+			domain_id VARCHAR(32) NOT NULL REFERENCES security_domains(domain_id),
+			event_type VARCHAR(16) NOT NULL CHECK (event_type IN ('pre_test', 'scenario')),
+			session_id UUID NOT NULL,
+			step_index INT NOT NULL CHECK (step_index >= 0),
+			score_before DOUBLE PRECISION,
+			score_after DOUBLE PRECISION NOT NULL,
+			delta DOUBLE PRECISION NOT NULL DEFAULT 0,
+			recorded_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+			CONSTRAINT uq_user_proficiency_history_user_session_domain UNIQUE (user_id, session_id, domain_id)
+		)`,
+		`CREATE INDEX IF NOT EXISTS idx_user_proficiency_history_user_step ON user_proficiency_history(user_id, step_index, domain_id)`,
+		`CREATE INDEX IF NOT EXISTS idx_user_proficiency_history_session ON user_proficiency_history(session_id)`,
 	}
 
 	for _, stmt := range ddl {

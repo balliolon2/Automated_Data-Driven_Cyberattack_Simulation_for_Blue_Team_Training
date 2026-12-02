@@ -10,6 +10,7 @@ import (
 	"testing"
 	"time"
 
+	"cybersim/dto"
 	"cybersim/models"
 	"cybersim/services"
 )
@@ -748,12 +749,26 @@ func TestBuildSimulationResultPayload(t *testing.T) {
 		Status:     "completed",
 	}
 
+	before1 := 45.0
+	deltas := []dto.DomainProficiencyDeltaDTO{
+		{
+			DomainID:    "domain1",
+			DomainName:  "General Security Concepts",
+			ScoreBefore: &before1,
+			ScoreAfter:  52.0,
+			Delta:       7.0,
+			Threshold:   70,
+			Passed:      false,
+		},
+	}
+
 	payload := buildSimulationResultPayload(
 		session,
 		scenario,
 		nil,
 		models.ScenarioResult{TotalScore: 85},
 		nil,
+		deltas,
 		5,
 		10,
 		2,
@@ -767,5 +782,9 @@ func TestBuildSimulationResultPayload(t *testing.T) {
 	}
 	if payload["scenario_order_number"] != 2 {
 		t.Fatalf("scenario_order_number = %v, want 2", payload["scenario_order_number"])
+	}
+	gotDeltas, ok := payload["domain_deltas"].([]dto.DomainProficiencyDeltaDTO)
+	if !ok || len(gotDeltas) != 1 || gotDeltas[0].Delta != 7.0 {
+		t.Fatalf("unexpected domain_deltas: %#v", payload["domain_deltas"])
 	}
 }

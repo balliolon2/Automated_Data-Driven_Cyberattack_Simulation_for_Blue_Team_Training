@@ -596,6 +596,31 @@
     - Runs autonomously with zero blocking mid-flight human checkpoints and delivers a concise Verification Brief after passing Go tests/build, Vitest (`scenarioProgress`, `postTestUnlock`, `i18n`, `typography`), `npm run build`, Swagger sync, and live `test_integration.py` (when available).
     - See `workflows/scenario_progress_counter.md`.
 
+## Canonical Terms (Issue #104: Domain Proficiency History, Delta Bars & Trend Graph)
+
+- **Proficiency History Ledger (`user_proficiency_history`)**: Append-only per-step snapshot table persisting all 5 CompTIA Security+ domains (`domain1`–`domain5`) at `step_index = 0` (`event_type = 'pre_test'`) and `step_index = 1..N` (`event_type = 'scenario'`), with `score_before`, `score_after`, `delta`, and `UNIQUE (user_id, session_id, domain_id)`; Post-Test never writes to this table (ADR-0004 Proficiency Invariance).
+- **Point-in-Time Domain Delta (`domain_deltas`)**: The exact `score_before → score_after (delta)` snapshot recorded for a specific scenario `session_id`, returned by `GET /api/simulation/result/:sessionId` so revisiting older scenarios displays their historical delta rather than live `user_skill_profiles`.
+- **Affected Domains (`affected_domain_ids`)**: Canonically sorted (`domain1`–`domain5`) union of a scenario's `targeted_domain_id` and every domain with `delta != 0` at that step, used to emphasize practiced domain lines in `ProficiencyHistoryChart` on `ScenarioResultPage`.
+- **Segmented Delta Progress Bar (`DomainBreakdown` delta mode)**: Upgraded Graphite dark-theme progress bar visually splitting base score from positive emerald gains (`0 → before` + emerald `before → after`) or coral/rose drops (`0 → after` + rose `after → before`) with `font-mono` transition badges (`45.0% → 52.0% (+7.0%)`), while leaving `EvaluationPage` bars flat.
+- **Historical Proficiency Trend Chart (`ProficiencyHistoryChart`)**: Reusable Recharts multi-series `LineChart` (`Pre-Test → S1 → ... → SN`, 70% dashed threshold, clickable domain legend toggles + Show All, bilingual EN/TH tooltip, vertical `activeStepIndex` marker, and fixed 5-domain palette) embedded on `ScenarioResultPage` and `EvaluationPage` and shared with Issue `#105` (`/admin/learners`).
+
+## Settled Decisions (Issue #104: Proficiency History & Delta Visualizations — `/loop-me` Q1–Q11)
+
+77. **Schema, Transactional Snapshots & Idempotent Startup Backfill (`Q1–Q3, Q11`)**:
+    - Adds `user_proficiency_history` in `init.sql` + idempotent `models/migrate.go` (`CHECK (event_type IN ('pre_test', 'scenario'))`, `UNIQUE (user_id, session_id, domain_id)`, index `(user_id, step_index, domain_id)`).
+    - Records all 5 domains atomically inside Pre-Test finalization (`step_index = 0`, `score_before = NULL`, `delta = 0`) and Scenario submission (`step_index = MAX(step_index)+1`, `score_before` captured prior to `CalculateUpdatedProficiency`, `delta = round2(score_after - score_before)`); Post-Test never writes rows.
+    - `services.BackfillProficiencyHistory(db)` runs automatically and idempotently on backend startup (after `RunMigrations`) using `ON CONFLICT DO NOTHING`, reading `skill_gap.domain_scores` (fallback `ReconstructFromActions`), ordering sessions by `COALESCE(completed_at, started_at) ASC, started_at ASC, session_id ASC`, handling no-Pre-Test legacy users (`step_index = 1`, `score_before = 0`, `score_after = newScore`), and never mutating `user_skill_profiles`.
+
+78. **Shared Service Contract & Point-in-Time Result Deltas (`Q1, Q8–Q10`)**:
+    - Extracts `services.GetUserProficiencyHistory(db, userID)` powering `GET /api/simulation/proficiency-history` (and reusable by `#105` `/admin/learners`), returning `200 OK` with `{ user_id, threshold: 70, steps: [] }` on empty history, canonical `domain1`–`domain5` ordering, inline bilingual `scenario_title` + `scenario_title_th`, and `affected_domain_ids`.
+    - Adds point-in-time `domain_deltas` to `GET /api/simulation/result/:sessionId` while preserving `domain_proficiencies` for backward compatibility, keeping `dto/simulation.go` and Swagger docs in sync.
+
+79. **Delta Bars, Trend Chart UX & Autonomous Delivery (`Q4–Q9`)**:
+    - `DomainBreakdown` renders segmented `+Δ` (emerald) / `-Δ` (rose/coral) / `0` (flat) bars on `ScenarioResultPage`, while `EvaluationPage` keeps flat current-proficiency bars.
+    - `ProficiencyHistoryChart` uses a fixed 5-domain palette (`D1 #38bdf8`, `D2 #a78bfa`, `D3 #fbbf24`, `D4 #34d399`, `D5 #fb7185`), renders baseline dots + hint when only `Pre-Test` exists, supports clickable legend toggles + `Show All`, highlights all `affected_domain_ids` and marks `activeStepIndex` on `ScenarioResultPage` (showing the full timeline even when viewing older scenarios), and sits below `DomainBreakdown` on `ScenarioResultPage` and below the Summary + `DomainBreakdown` grid on `EvaluationPage`.
+    - Runs autonomously with zero blocking human checkpoints, verified by Go tests/build, Swagger sync, and frontend Vitest (`proficiencyHistory`, `typography`, `i18n`) + `npm run build`.
+    - See `workflows/proficiency_history_and_deltas.md`.
+
 ## Proposed / Deferred Loops (Updated)
 
 - **Training Level-Up / Multi-Run Loop (Issue #111, blocked by `#102`, `#106`)**: Once Multi-Level Training Tracks (`Beginner` / `Intermediate` / `Advanced`, `#106`–`#110`) are shipped, upgrade `PreTestLevelUpCallout` so learners who pass Pre-Test `>= 70%` across all 5 domains on `beginner` or `intermediate` can opt in to promote to the next training level (`beginner → intermediate → advanced`) and start a fresh level-scoped run while preserving prior run history.

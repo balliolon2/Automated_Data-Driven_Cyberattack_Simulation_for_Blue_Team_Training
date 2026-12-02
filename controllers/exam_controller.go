@@ -368,6 +368,9 @@ func (s *gormExamStore) finalizeSessionInternal(session *models.ExamSession, use
 					}
 				}
 			}
+			if histErr := services.RecordPreTestProficiencyHistory(tx, userID, locked.SessionID, reviewData.DomainScores, now); histErr != nil {
+				return histErr
+			}
 		}
 
 		return nil

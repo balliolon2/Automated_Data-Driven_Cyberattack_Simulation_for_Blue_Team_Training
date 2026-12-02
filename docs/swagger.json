@@ -3197,6 +3197,39 @@
                 }
             }
         },
+        "dto.DomainProficiencyDeltaDTO": {
+            "type": "object",
+            "properties": {
+                "delta": {
+                    "type": "number",
+                    "example": 7
+                },
+                "domain_id": {
+                    "type": "string",
+                    "example": "domain1"
+                },
+                "domain_name": {
+                    "type": "string",
+                    "example": "General Security Concepts"
+                },
+                "passed": {
+                    "type": "boolean",
+                    "example": false
+                },
+                "score_after": {
+                    "type": "number",
+                    "example": 52
+                },
+                "score_before": {
+                    "type": "number",
+                    "example": 45
+                },
+                "threshold": {
+                    "type": "number",
+                    "example": 70
+                }
+            }
+        },
         "dto.DomainScoreDTO": {
             "type": "object",
             "properties": {
@@ -5293,6 +5326,12 @@
                 "completed_scenarios": {
                     "type": "integer",
                     "example": 5
+                },
+                "domain_deltas": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.DomainProficiencyDeltaDTO"
+                    }
                 },
                 "domain_proficiencies": {
                     "type": "array",

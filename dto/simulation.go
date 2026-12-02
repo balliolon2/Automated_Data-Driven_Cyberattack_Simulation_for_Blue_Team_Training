@@ -104,16 +104,28 @@ type SubmitScenarioResponse struct {
 	Eligible         bool   `json:"eligible" example:"false"`
 }
 
+// DomainProficiencyDeltaDTO captures a single domain's before/after transition at a step
+type DomainProficiencyDeltaDTO struct {
+	DomainID    string   `json:"domain_id" example:"domain1"`
+	DomainName  string   `json:"domain_name" example:"General Security Concepts"`
+	ScoreBefore *float64 `json:"score_before" example:"45.0"`
+	ScoreAfter  float64  `json:"score_after" example:"52.0"`
+	Delta       float64  `json:"delta" example:"7.0"`
+	Threshold   float64  `json:"threshold" example:"70"`
+	Passed      bool     `json:"passed" example:"false"`
+}
+
 // SimulationResultResponse contains the detailed retrospective review for a completed scenario
 type SimulationResultResponse struct {
-	Session             any               `json:"session"`
-	Scenario            any               `json:"scenario"`
-	Actions             any               `json:"actions"`
-	Result              any               `json:"result"`
-	DomainProficiencies []DomainStatusDTO `json:"domain_proficiencies"`
-	CompletedScenarios  int               `json:"completed_scenarios" example:"5"`
-	MaxScenarios        int               `json:"max_scenarios" example:"15"`
-	ScenarioOrderNumber int               `json:"scenario_order_number" example:"5"`
+	Session             any                         `json:"session"`
+	Scenario            any                         `json:"scenario"`
+	Actions             any                         `json:"actions"`
+	Result              any                         `json:"result"`
+	DomainProficiencies []DomainStatusDTO           `json:"domain_proficiencies"`
+	DomainDeltas        []DomainProficiencyDeltaDTO `json:"domain_deltas,omitempty"`
+	CompletedScenarios  int                         `json:"completed_scenarios" example:"5"`
+	MaxScenarios        int                         `json:"max_scenarios" example:"15"`
+	ScenarioOrderNumber int                         `json:"scenario_order_number" example:"5"`
 }
 
 // ResearchSummaryResponse provides experimental analytics across pre-test, scenarios, and post-test

@@ -1,0 +1,125 @@
+package services
+
+import (
+	"testing"
+	"time"
+
+	"cybersim/dto"
+	"cybersim/models"
+)
+
+func TestBuildPreTestHistoryRows_AllFiveDomainsBaseline(t *testing.T) {
+	now := time.Date(2026, 12, 2, 8, 30, 0, 0, time.UTC)
+	scores := []dto.DomainScoreDTO{
+		{DomainID: "domain3", Percentage: 60.123},
+		{DomainID: "domain1", Percentage: 45.0},
+		{DomainID: "domain5", Percentage: 83.336},
+	}
+
+	rows := BuildPreTestHistoryRows("user-1", "exam-sess-1", scores, now)
+	if len(rows) != 5 {
+		t.Fatalf("expected 5 rows, got %d", len(rows))
+	}
+
+	wantOrder := []string{"domain1", "domain2", "domain3", "domain4", "domain5"}
+	wantScores := map[string]float64{
+		"domain1": 45.0,
+		"domain2": 0.0,
+		"domain3": 60.12,
+		"domain4": 0.0,
+		"domain5": 83.34,
+	}
+
+	for i, row := range rows {
+		if row.DomainID != wantOrder[i] {
+			t.Errorf("row[%d].DomainID = %q, want %q", i, row.DomainID, wantOrder[i])
+		}
+		if row.EventType != "pre_test" {
+			t.Errorf("row[%d].EventType = %q, want pre_test", i, row.EventType)
+		}
+		if row.StepIndex != 0 {
+			t.Errorf("row[%d].StepIndex = %d, want 0", i, row.StepIndex)
+		}
+		if row.ScoreBefore != nil {
+			t.Errorf("row[%d].ScoreBefore = %v, want nil", i, *row.ScoreBefore)
+		}
+		if row.ScoreAfter != wantScores[row.DomainID] {
+			t.Errorf("row[%d] (%s) ScoreAfter = %v, want %v", i, row.DomainID, row.ScoreAfter, wantScores[row.DomainID])
+		}
+		if row.Delta != 0 {
+			t.Errorf("row[%d].Delta = %v, want 0", i, row.Delta)
+		}
+	}
+}
+
+func TestBuildScenarioHistoryRows_PositiveNegativeAndUntouchedDeltas(t *testing.T) {
+	now := time.Date(2026, 12, 2, 9, 0, 0, 0, time.UTC)
+	before := map[string]float64{
+		"domain1": 45.0,
+		"domain2": 60.0,
+		"domain3": 70.0,
+		"domain4": 50.0,
+		"domain5": 80.0,
+	}
+	after := map[string]float64{
+		"domain1": 52.0,  // +7.0
+		"domain2": 56.5,  // -3.5
+		"domain3": 70.0,  // 0.0
+		"domain4": 50.0,  // 0.0
+		"domain5": 80.0,  // 0.0
+	}
+
+	rows := BuildScenarioHistoryRows("user-1", "sim-sess-1", 1, before, after, now)
+	if len(rows) != 5 {
+		t.Fatalf("expected 5 rows, got %d", len(rows))
+	}
+
+	wantDeltas := map[string]float64{
+		"domain1": 7.0,
+		"domain2": -3.5,
+		"domain3": 0.0,
+		"domain4": 0.0,
+		"domain5": 0.0,
+	}
+
+	for i, row := range rows {
+		if row.EventType != "scenario" {
+			t.Errorf("row[%d].EventType = %q, want scenario", i, row.EventType)
+		}
+		if row.StepIndex != 1 {
+			t.Errorf("row[%d].StepIndex = %d, want 1", i, row.StepIndex)
+		}
+		if row.ScoreBefore == nil || *row.ScoreBefore != before[row.DomainID] {
+			t.Errorf("row[%d].ScoreBefore = %v, want %v", i, row.ScoreBefore, before[row.DomainID])
+		}
+		if row.ScoreAfter != after[row.DomainID] {
+			t.Errorf("row[%d].ScoreAfter = %v, want %v", i, row.ScoreAfter, after[row.DomainID])
+		}
+		if row.Delta != wantDeltas[row.DomainID] {
+			t.Errorf("row[%d] (%s) Delta = %v, want %v", i, row.DomainID, row.Delta, wantDeltas[row.DomainID])
+		}
+	}
+}
+
+func TestMapHistoryRowsToDomainDeltas_CanonicalOrderAndThreshold(t *testing.T) {
+	b1 := 45.0
+	b2 := 72.0
+	rows := []models.UserProficiencyHistory{
+		{DomainID: "domain2", ScoreBefore: &b2, ScoreAfter: 68.5, Delta: -3.5},
+		{DomainID: "domain1", ScoreBefore: &b1, ScoreAfter: 70.0, Delta: 25.0},
+	}
+
+	deltas := MapHistoryRowsToDomainDeltas(rows, 70.0)
+	if len(deltas) != 2 {
+		t.Fatalf("expected 2 deltas, got %d", len(deltas))
+	}
+	if deltas[0].DomainID != "domain1" || !deltas[0].Passed || deltas[0].Delta != 25.0 {
+		t.Errorf("unexpected deltas[0]: %+v", deltas[0])
+	}
+	if deltas[1].DomainID != "domain2" || deltas[1].Passed || deltas[1].Delta != -3.5 {
+		t.Errorf("unexpected deltas[1]: %+v", deltas[1])
+	}
+	if deltas[0].DomainName == "" || deltas[1].DomainName == "" {
+		t.Errorf("expected canonical domain names to be populated: %+v", deltas)
+	}
+}

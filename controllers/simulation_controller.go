@@ -564,11 +564,12 @@ func buildSimulationResultPayload(
 	actions []models.SessionAction,
 	evalResult models.ScenarioResult,
 	domainProficiencies []DomainStatus,
+	domainDeltas []dto.DomainProficiencyDeltaDTO,
 	completedCount int,
 	maxScenarios int,
 	orderNumber int,
 ) gin.H {
-	return gin.H{
+	payload := gin.H{
 		"session":               session,
 		"scenario":              scenario,
 		"actions":               actions,
@@ -578,6 +579,10 @@ func buildSimulationResultPayload(
 		"max_scenarios":         maxScenarios,
 		"scenario_order_number": orderNumber,
 	}
+	if len(domainDeltas) > 0 {
+		payload["domain_deltas"] = domainDeltas
+	}
+	return payload
 }
 
 func buildActiveSimulationPayload(
@@ -1418,6 +1423,20 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 	session.TotalActions = findingsAction.StepOrder
 	session.ElapsedSeconds = int(time.Since(session.StartedAt).Seconds())
 
+	// Snapshot pre-update domain proficiency scores for history ledger
+	var existingProfiles []models.UserSkillProfile
+	if err := tx.Where("user_id = ?", userID).Find(&existingProfiles).Error; err != nil {
+		tx.Rollback()
+		writeSimError(c, http.StatusInternalServerError, "SIM_PROFILE_UPDATE_FAILED", "Failed to update skill profile")
+		return
+	}
+	beforeScores := make(map[string]float64, len(existingProfiles))
+	afterScores := make(map[string]float64, len(existingProfiles))
+	for _, p := range existingProfiles {
+		beforeScores[p.DomainID] = p.ProficiencyScore
+		afterScores[p.DomainID] = p.ProficiencyScore
+	}
+
 	// Update user_skill_profiles with weighted average
 	for domainID, newScore := range result.DomainScoreMap {
 		var profile models.UserSkillProfile
@@ -1449,6 +1468,13 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 				return
 			}
 		}
+		afterScores[domainID] = profile.ProficiencyScore
+	}
+
+	if err := services.RecordScenarioProficiencyHistory(tx, userID.(string), session.SessionID, beforeScores, afterScores, now); err != nil {
+		tx.Rollback()
+		writeSimError(c, http.StatusInternalServerError, "SIM_PROFILE_UPDATE_FAILED", "Failed to record proficiency history")
+		return
 	}
 
 	// Re-evaluate full domain profiles after updates using the consolidated eligibility seam
@@ -1583,6 +1609,11 @@ func (sc *SimulationController) GetResult(c *gin.Context) {
 		})
 	}
 
+	domainDeltas, deltaErr := services.GetSessionDomainDeltas(sc.DB, userID.(string), session.SessionID, ProficiencyThreshold)
+	if deltaErr != nil {
+		log.Printf("Failed to load domain deltas for session %s: %v", sessionID, deltaErr)
+	}
+
 	completedCount, orderNumber := sc.resolveScenarioOrderNumber(userID, session.SessionID)
 	maxScenarios := services.ResolveEffectiveMaxScenarios()
 
@@ -1592,6 +1623,7 @@ func (sc *SimulationController) GetResult(c *gin.Context) {
 		actions,
 		evalResult,
 		domainProficiencies,
+		domainDeltas,
 		completedCount,
 		maxScenarios,
 		orderNumber,
