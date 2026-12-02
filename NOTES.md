@@ -577,6 +577,25 @@
     - Runs autonomously with zero blocking human checkpoints (P0 hotfix) and reports Verification Brief on completion.
     - See `workflows/post_test_max_scenarios_unlock.md`.
 
+## Canonical Terms (Issue #103: Scenario Progress Counter Across Simulation Workflow)
+
+- **Effective Max Scenarios Seam (`services.ResolveEffectiveMaxScenarios`)**: Single backend lookup currently wrapping `services.ResolveMaxScenariosCap()` (`MAX_SCENARIOS_CAP`), shared across `status`, `session`, `start`, and `result/:sessionId` so `#107` can substitute per-learner `selected_max_scenarios` in one place.
+- **Scenario Order Number (`scenario_order_number`)**: Deterministic Zero-DDL 1-based chronological rank of a completed `simulation_sessions` row within the learner's completed sessions (`ORDER BY COALESCE(completed_at, started_at) ASC, started_at ASC, session_id ASC`), surfaced as a secondary `Scenario #N` badge on `ScenarioResultPage` only during historical review (`scenario_order_number !== completed_scenarios`).
+- **Two-Segment Active Progress Bar (`ScenarioProgress`)**: Reusable Graphite-themed component (`compact` and `card` variants, `rem`-only typography with `text-xs` 12px floor and `font-mono` numeric counters) where active investigation renders solid emerald fill for `completed / max` plus a subtle translucent/pulsing active-step segment for the in-progress scenario, paired with truthful `Scenario X / Max` text and zero hardcoded `15` fallbacks.
+
+## Settled Decisions (Issue #103: Scenario Progress Counter — `/loop-me` Q1–Q7)
+
+75. **Canonical Backend Endpoints, Zero-DDL Rank & Zero Hardcoded `15` (`Q1–Q3`)**:
+    - Enriches existing canonical routes (`GET /api/simulation/status`, `GET /api/simulation/session`, `POST /api/simulation/start`, `GET /api/simulation/result/:sessionId`) via a single `services.ResolveEffectiveMaxScenarios` / `BuildActiveScenarioProgress` seam without adding a duplicate `/api/simulation/active` alias; keeps `dto/simulation.go` and Swagger docs synchronized.
+    - Computes `scenario_order_number` dynamically (Zero-DDL) over the learner's `completed` sessions in chronological order; shows a secondary `Scenario #N` badge on `ScenarioResultPage` only when reviewing an older session (`scenario_order_number !== completed_scenarios`).
+    - Displays truthful un-clamped counter numbers (`current = completed + 1`, even if cap lowered mid-run) while clamping progress bar widths to `0–100%`; removes every `?? 15` fallback across `EvaluationPage`, `SimulationPage`, `ScenarioResultPage`, `SimulationCompletePage`, and `postTestUnlock.ts` (falling back to `"—"` / omitted denominator instead of inventing `15`).
+
+76. **Reusable `ScenarioProgress` UX, Strict 4-Screen Scope & Autonomous Delivery (`Q4–Q7`)**:
+    - Creates `frontend/src/lib/scenarioProgress.ts` + `frontend/src/components/ScenarioProgress.tsx` (`compact` + `card` variants) using solid `completed / max` fill + subtle active-step segment on `SimulationPage` (`Scenario X / Max` / `สถานการณ์ที่ X / Max`).
+    - Placed strictly across the 4 learner workflow screens: `SimulationPage` (right top header, removing redundant `/api/simulation/status` fetch on active refresh), `EvaluationPage` (left Summary Card below Average Proficiency % + cleaner non-duplicate CTA copy), `ScenarioResultPage` (left Main Score Card with remaining quota or Post-Test unlocked state + conditional `Scenario #N`), and `SimulationCompletePage` (upgraded `Scenarios Completed` row in Metrics Card). `ProfilePage`, `SpecialistReviewPage`, and `/admin/learners` remain out of scope.
+    - Runs autonomously with zero blocking mid-flight human checkpoints and delivers a concise Verification Brief after passing Go tests/build, Vitest (`scenarioProgress`, `postTestUnlock`, `i18n`, `typography`), `npm run build`, Swagger sync, and live `test_integration.py` (when available).
+    - See `workflows/scenario_progress_counter.md`.
+
 ## Proposed / Deferred Loops (Updated)
 
 - **Training Level-Up / Multi-Run Loop (Issue #111, blocked by `#102`, `#106`)**: Once Multi-Level Training Tracks (`Beginner` / `Intermediate` / `Advanced`, `#106`–`#110`) are shipped, upgrade `PreTestLevelUpCallout` so learners who pass Pre-Test `>= 70%` across all 5 domains on `beginner` or `intermediate` can opt in to promote to the next training level (`beginner → intermediate → advanced`) and start a fresh level-scoped run while preserving prior run history.
