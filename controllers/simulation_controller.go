@@ -2048,41 +2048,47 @@ func (sc *SimulationController) loadLearnSubtopicTelemetry(userID any) dto.Learn
 	_ = sc.DB.Where("user_id = ?", userID).Find(&subProg).Error
 	var sampleRows []models.UserTheorySampleQuestion
 	_ = sc.DB.Where("user_id = ?", userID).Find(&sampleRows).Error
-	return BuildLearnSubtopicTelemetry(subProg, sampleRows)
+	return BuildLearnSubtopicTelemetryForLevel(sc.userTrainingLevel(userID), subProg, sampleRows)
 }
 
 // BuildLearnSubtopicTelemetry computes Sub-topic completion and formative sample-question
 // engagement/accuracy metrics across the canonical 28 SY0-701 objectives.
 func BuildLearnSubtopicTelemetry(subProgress []models.UserTheorySubtopicProgress, sampleRows []models.UserTheorySampleQuestion) dto.LearnSubtopicTelemetryDTO {
-	completedSubtopics, doneBySubID := buildOrderedCompletedSubtopics(subProgress)
+	return BuildLearnSubtopicTelemetryForLevel(models.DifficultyAdvanced, subProgress, sampleRows)
+}
 
-	subToDomain := make(map[string]string, len(services.OrderedTheorySubtopics))
-	for _, spec := range services.OrderedTheorySubtopics {
+// BuildLearnSubtopicTelemetryForLevel computes Sub-topic completion and formative sample-question
+// engagement/accuracy metrics scoped to difficultyLevel.
+func BuildLearnSubtopicTelemetryForLevel(difficultyLevel string, subProgress []models.UserTheorySubtopicProgress, sampleRows []models.UserTheorySampleQuestion) dto.LearnSubtopicTelemetryDTO {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
+	levelSpecs := services.OrderedTheorySubtopicsForLevel(level)
+	completedSubtopics, doneBySubID := buildOrderedCompletedSubtopicsForLevel(subProgress, level)
+
+	subToDomain := make(map[string]string, len(levelSpecs))
+	for _, spec := range levelSpecs {
 		subToDomain[spec.SubTopicID] = spec.DomainID
 	}
 
 	assignedByDomain := make(map[string]int, len(services.OrderedTheoryDomains))
 	attemptedByDomain := make(map[string]int, len(services.OrderedTheoryDomains))
 	correctByDomain := make(map[string]int, len(services.OrderedTheoryDomains))
-	totalAssigned := len(sampleRows)
+	totalAssigned := 0
 	totalAttempted := 0
 	totalCorrect := 0
 
 	for _, r := range sampleRows {
 		domID := subToDomain[r.SubTopicID]
-		if domID != "" {
-			assignedByDomain[domID]++
+		if domID == "" {
+			continue
 		}
+		totalAssigned++
+		assignedByDomain[domID]++
 		if isSampleAnswered(r.SubmittedAnswer) {
 			totalAttempted++
-			if domID != "" {
-				attemptedByDomain[domID]++
-			}
+			attemptedByDomain[domID]++
 			if r.IsCorrect != nil && *r.IsCorrect {
 				totalCorrect++
-				if domID != "" {
-					correctByDomain[domID]++
-				}
+				correctByDomain[domID]++
 			}
 		}
 	}
@@ -2094,7 +2100,7 @@ func BuildLearnSubtopicTelemetry(subProgress []models.UserTheorySubtopicProgress
 
 	breakdown := make([]dto.LearnDomainBreakdownDTO, 0, len(services.OrderedTheoryDomains))
 	for _, dom := range services.OrderedTheoryDomains {
-		subs := services.SubtopicsForDomain(dom.DomainID)
+		subs := services.SubtopicsForDomainAndLevel(level, dom.DomainID)
 		doneInDom := 0
 		for _, sp := range subs {
 			if _, ok := doneBySubID[sp.SubTopicID]; ok {
@@ -2113,7 +2119,7 @@ func BuildLearnSubtopicTelemetry(subProgress []models.UserTheorySubtopicProgress
 
 	return dto.LearnSubtopicTelemetryDTO{
 		CompletedSubtopicsCount:  len(completedSubtopics),
-		TotalSubtopics:           len(services.OrderedTheorySubtopics),
+		TotalSubtopics:           len(levelSpecs),
 		CompletedSubtopics:       completedSubtopics,
 		SampleQuestionsAssigned:  totalAssigned,
 		SampleQuestionsAttempted: totalAttempted,
@@ -2127,15 +2133,16 @@ func (sc *SimulationController) getUserTheoryProgressSummary(userID any) ([]stri
 	if sc.DB == nil {
 		return []string{}, []string{}, false, nil
 	}
+	level := sc.userTrainingLevel(userID)
 	var domProgress []models.UserTheoryProgress
-	if err := sc.DB.Where("user_id = ?", userID).Find(&domProgress).Error; err != nil {
+	if err := sc.DB.Where("user_id = ? AND difficulty_level = ?", userID, level).Find(&domProgress).Error; err != nil {
 		return []string{}, []string{}, false, nil
 	}
 	var subProgress []models.UserTheorySubtopicProgress
 	if err := sc.DB.Where("user_id = ?", userID).Find(&subProgress).Error; err != nil {
 		return []string{}, []string{}, false, nil
 	}
-	completedSubtopics, _ := buildOrderedCompletedSubtopics(subProgress)
+	completedSubtopics, _ := buildOrderedCompletedSubtopicsForLevel(subProgress, level)
 	completedDomains, byDom := buildEffectiveCompletedDomains(domProgress)
 	theoryCompleted := services.IsTheoryGateSatisfied(completedDomains)
 	var completedAt *time.Time

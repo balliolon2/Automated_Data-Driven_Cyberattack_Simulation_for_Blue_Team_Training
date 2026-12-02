@@ -25,11 +25,11 @@ var (
 // HTTP layer can be tested cleanly without a live PostgreSQL instance.
 type LearnStore interface {
 	GetUserSkillProfiles(userID string) ([]models.UserSkillProfile, error)
-	GetTheoryProgress(userID string) ([]models.UserTheoryProgress, error)
+	GetTheoryProgress(userID, difficultyLevel string) ([]models.UserTheoryProgress, error)
 	GetSubtopicProgress(userID string) ([]models.UserTheorySubtopicProgress, error)
 	GetSubtopicSampleProgress(userID string) (map[string]int, map[string]int, error)
-	MarkTheoryCompleted(userID, domainID string) error
-	CompleteSubtopic(userID, role, subTopicID, domainID string) (dto.CompleteSubtopicResponse, error)
+	MarkTheoryCompleted(userID, domainID, difficultyLevel string) error
+	CompleteSubtopic(userID, role, subTopicID, domainID, difficultyLevel string) (dto.CompleteSubtopicResponse, error)
 	LoadModules() ([]services.TheoryModuleContent, error)
 	LoadSubtopics() ([]services.TheorySubtopicContent, error)
 	LoadModulesByLocale(locale string) ([]services.TheoryModuleContent, error)
@@ -54,22 +54,25 @@ func (s *gormLearnStore) GetUserSkillProfiles(userID string) ([]models.UserSkill
 	return profiles, nil
 }
 
-func (s *gormLearnStore) GetTheoryProgress(userID string) ([]models.UserTheoryProgress, error) {
+func (s *gormLearnStore) GetTheoryProgress(userID, difficultyLevel string) ([]models.UserTheoryProgress, error) {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	var progress []models.UserTheoryProgress
-	if err := s.DB.Where("user_id = ?", userID).Find(&progress).Error; err != nil {
+	if err := s.DB.Where("user_id = ? AND difficulty_level = ?", userID, level).Find(&progress).Error; err != nil {
 		return nil, err
 	}
 	return progress, nil
 }
 
-func (s *gormLearnStore) MarkTheoryCompleted(userID, domainID string) error {
+func (s *gormLearnStore) MarkTheoryCompleted(userID, domainID, difficultyLevel string) error {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	row := models.UserTheoryProgress{
-		UserID:      userID,
-		DomainID:    domainID,
-		CompletedAt: time.Now(),
+		UserID:          userID,
+		DomainID:        domainID,
+		DifficultyLevel: level,
+		CompletedAt:     time.Now(),
 	}
 	return s.DB.Clauses(clause.OnConflict{
-		Columns:   []clause.Column{{Name: "user_id"}, {Name: "domain_id"}},
+		Columns:   []clause.Column{{Name: "user_id"}, {Name: "domain_id"}, {Name: "difficulty_level"}},
 		DoNothing: true,
 	}).Create(&row).Error
 }
@@ -219,29 +222,39 @@ func (s *gormLearnStore) GetOrAssignSampleQuestions(userID, role, subTopicID, do
 		exclusionQuery := BuildPostTestExclusionQuery(tx, userID)
 
 		var primary []models.Question
-		if qErr := tx.Where(
-			"domain_id = ? AND sub_topic_id = ? AND difficulty_level = ? AND is_active = true AND question_id NOT IN (?)",
-			domainID, subTopicID, level, exclusionQuery,
-		).Order("RANDOM()").Limit(2).Find(&primary).Error; qErr != nil {
-			return qErr
-		}
-
 		var fallback []models.Question
-		if len(primary) < 2 {
-			needed := 2 - len(primary)
-			fbQuery := tx.Where(
+		if level != models.DifficultyAdvanced {
+			// Beginner & Intermediate draw directly from the level+domain pool with is_fallback=false.
+			if qErr := tx.Where(
 				"domain_id = ? AND difficulty_level = ? AND is_active = true AND question_id NOT IN (?)",
 				domainID, level, exclusionQuery,
-			)
-			if len(primary) > 0 {
-				primaryIDs := make([]string, 0, len(primary))
-				for _, pq := range primary {
-					primaryIDs = append(primaryIDs, pq.QuestionID)
-				}
-				fbQuery = fbQuery.Where("question_id NOT IN ?", primaryIDs)
+			).Order("RANDOM()").Limit(2).Find(&primary).Error; qErr != nil {
+				return qErr
 			}
-			if fbErr := fbQuery.Order("RANDOM()").Limit(needed).Find(&fallback).Error; fbErr != nil {
-				return fbErr
+		} else {
+			if qErr := tx.Where(
+				"domain_id = ? AND sub_topic_id = ? AND difficulty_level = ? AND is_active = true AND question_id NOT IN (?)",
+				domainID, subTopicID, level, exclusionQuery,
+			).Order("RANDOM()").Limit(2).Find(&primary).Error; qErr != nil {
+				return qErr
+			}
+
+			if len(primary) < 2 {
+				needed := 2 - len(primary)
+				fbQuery := tx.Where(
+					"domain_id = ? AND difficulty_level = ? AND is_active = true AND question_id NOT IN (?)",
+					domainID, level, exclusionQuery,
+				)
+				if len(primary) > 0 {
+					primaryIDs := make([]string, 0, len(primary))
+					for _, pq := range primary {
+						primaryIDs = append(primaryIDs, pq.QuestionID)
+					}
+					fbQuery = fbQuery.Where("question_id NOT IN ?", primaryIDs)
+				}
+				if fbErr := fbQuery.Order("RANDOM()").Limit(needed).Find(&fallback).Error; fbErr != nil {
+					return fbErr
+				}
 			}
 		}
 
@@ -289,20 +302,29 @@ func (s *gormLearnStore) GetOrAssignSampleQuestions(userID, role, subTopicID, do
 func (s *gormLearnStore) loadStaffPreviewSampleQuestions(subTopicID, domainID, difficultyLevel string) ([]models.UserTheorySampleQuestionDetail, error) {
 	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	var primary []models.Question
-	if err := s.DB.Where("domain_id = ? AND sub_topic_id = ? AND difficulty_level = ? AND is_active = true", domainID, subTopicID, level).
-		Order("question_id ASC").
-		Limit(2).
-		Find(&primary).Error; err != nil {
-		return nil, err
-	}
 	var fallback []models.Question
-	if len(primary) < 2 {
-		fbQ := s.DB.Where("domain_id = ? AND difficulty_level = ? AND is_active = true", domainID, level)
-		if len(primary) > 0 {
-			fbQ = fbQ.Where("question_id <> ?", primary[0].QuestionID)
-		}
-		if err := fbQ.Order("question_id ASC").Limit(2 - len(primary)).Find(&fallback).Error; err != nil {
+	if level != models.DifficultyAdvanced {
+		if err := s.DB.Where("domain_id = ? AND difficulty_level = ? AND is_active = true", domainID, level).
+			Order("question_id ASC").
+			Limit(2).
+			Find(&primary).Error; err != nil {
 			return nil, err
+		}
+	} else {
+		if err := s.DB.Where("domain_id = ? AND sub_topic_id = ? AND difficulty_level = ? AND is_active = true", domainID, subTopicID, level).
+			Order("question_id ASC").
+			Limit(2).
+			Find(&primary).Error; err != nil {
+			return nil, err
+		}
+		if len(primary) < 2 {
+			fbQ := s.DB.Where("domain_id = ? AND difficulty_level = ? AND is_active = true", domainID, level)
+			if len(primary) > 0 {
+				fbQ = fbQ.Where("question_id <> ?", primary[0].QuestionID)
+			}
+			if err := fbQ.Order("question_id ASC").Limit(2 - len(primary)).Find(&fallback).Error; err != nil {
+				return nil, err
+			}
 		}
 	}
 	details := make([]models.UserTheorySampleQuestionDetail, 0, len(primary)+len(fallback))
@@ -427,8 +449,10 @@ func (s *gormLearnStore) SubmitSampleQuestionAttempt(userID, role, subTopicID, q
 	return resp, err
 }
 
-func (s *gormLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID string) (dto.CompleteSubtopicResponse, error) {
-	domainSubs := services.SubtopicsForDomain(domainID)
+func (s *gormLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID, difficultyLevel string) (dto.CompleteSubtopicResponse, error) {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
+	domainSubs := services.SubtopicsForDomainAndLevel(level, domainID)
+	allLevelSubs := services.OrderedTheorySubtopicsForLevel(level)
 	if isStaffRole(role) {
 		return dto.CompleteSubtopicResponse{
 			SubTopicID:                 subTopicID,
@@ -438,7 +462,7 @@ func (s *gormLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID str
 			CompletedSubtopicsInDomain: len(domainSubs),
 			TotalSubtopicsInDomain:     len(domainSubs),
 			CompletedSubtopicCount:     0,
-			TotalSubtopics:             len(services.OrderedTheorySubtopics),
+			TotalSubtopics:             len(allLevelSubs),
 			CompletedSubtopics:         []string{},
 			CompletedDomains:           []string{},
 			CompletedCount:             0,
@@ -480,7 +504,7 @@ func (s *gormLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID str
 		if err := tx.Where("user_id = ?", userID).Find(&allSubProg).Error; err != nil {
 			return err
 		}
-		completedSubtopics, subByID := buildOrderedCompletedSubtopics(allSubProg)
+		completedSubtopics, subByID := buildOrderedCompletedSubtopicsForLevel(allSubProg, level)
 
 		completedInDomain := 0
 		for _, sp := range domainSubs {
@@ -492,7 +516,7 @@ func (s *gormLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID str
 		domainAutoCompleted := false
 		if len(domainSubs) > 0 && completedInDomain == len(domainSubs) {
 			conflict := clause.OnConflict{
-				Columns:   []clause.Column{{Name: "user_id"}, {Name: "domain_id"}},
+				Columns:   []clause.Column{{Name: "user_id"}, {Name: "domain_id"}, {Name: "difficulty_level"}},
 				DoNothing: true,
 			}
 			if subNewlyCompleted {
@@ -501,9 +525,10 @@ func (s *gormLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID str
 				conflict.DoUpdates = clause.AssignmentColumns([]string{"completed_at"})
 			}
 			domRes := tx.Clauses(conflict).Create(&models.UserTheoryProgress{
-				UserID:      userID,
-				DomainID:    domainID,
-				CompletedAt: time.Now(),
+				UserID:          userID,
+				DomainID:        domainID,
+				DifficultyLevel: level,
+				CompletedAt:     time.Now(),
 			})
 			if domRes.Error != nil {
 				return domRes.Error
@@ -512,7 +537,7 @@ func (s *gormLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID str
 		}
 
 		var domProg []models.UserTheoryProgress
-		if err := tx.Where("user_id = ?", userID).Find(&domProg).Error; err != nil {
+		if err := tx.Where("user_id = ? AND difficulty_level = ?", userID, level).Find(&domProg).Error; err != nil {
 			return err
 		}
 		completedDomains, _ := buildEffectiveCompletedDomains(domProg)
@@ -525,7 +550,7 @@ func (s *gormLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID str
 			CompletedSubtopicsInDomain: completedInDomain,
 			TotalSubtopicsInDomain:     len(domainSubs),
 			CompletedSubtopicCount:     len(completedSubtopics),
-			TotalSubtopics:             len(services.OrderedTheorySubtopics),
+			TotalSubtopics:             len(allLevelSubs),
 			CompletedSubtopics:         completedSubtopics,
 			CompletedDomains:           completedDomains,
 			CompletedCount:             len(completedDomains),
@@ -574,12 +599,17 @@ func buildEffectiveCompletedDomains(progress []models.UserTheoryProgress) ([]str
 }
 
 func buildOrderedCompletedSubtopics(progress []models.UserTheorySubtopicProgress) ([]string, map[string]models.UserTheorySubtopicProgress) {
+	return buildOrderedCompletedSubtopicsForLevel(progress, models.DifficultyAdvanced)
+}
+
+func buildOrderedCompletedSubtopicsForLevel(progress []models.UserTheorySubtopicProgress, difficultyLevel string) ([]string, map[string]models.UserTheorySubtopicProgress) {
+	specs := services.OrderedTheorySubtopicsForLevel(difficultyLevel)
 	byID := make(map[string]models.UserTheorySubtopicProgress, len(progress))
 	for _, item := range progress {
 		byID[item.SubTopicID] = item
 	}
-	ordered := make([]string, 0, len(services.OrderedTheorySubtopics))
-	for _, spec := range services.OrderedTheorySubtopics {
+	ordered := make([]string, 0, len(specs))
+	for _, spec := range specs {
 		if _, ok := byID[spec.SubTopicID]; ok {
 			ordered = append(ordered, spec.SubTopicID)
 		}
@@ -665,7 +695,7 @@ func (lc *LearnController) GetDomains(c *gin.Context) {
 		return
 	}
 
-	progress, err := lc.Store.GetTheoryProgress(userID)
+	progress, err := lc.Store.GetTheoryProgress(userID, level)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "Failed to load theory progress", Code: "INTERNAL_SERVER_ERROR"})
 		return
@@ -683,7 +713,7 @@ func (lc *LearnController) GetDomains(c *gin.Context) {
 		return
 	}
 
-	completedSubtopics, subCompletedByID := buildOrderedCompletedSubtopics(subProgress)
+	completedSubtopics, subCompletedByID := buildOrderedCompletedSubtopicsForLevel(subProgress, level)
 	completedDomains, completedByDomain := buildEffectiveCompletedDomains(progress)
 
 	subDTOsByDomain := make(map[string][]dto.TheorySubtopicSummaryDTO, len(services.OrderedTheoryDomains))
@@ -754,6 +784,7 @@ func (lc *LearnController) GetDomains(c *gin.Context) {
 
 	c.JSON(http.StatusOK, dto.LearnDomainsResponse{
 		Unlocked:               true,
+		TrainingLevel:          level,
 		TheoryCompleted:        services.IsTheoryGateSatisfied(completedDomains),
 		CompletedCount:         completedCount,
 		TotalDomains:           totalDomains,
@@ -805,12 +836,14 @@ func (lc *LearnController) CompleteDomain(c *gin.Context) {
 		return
 	}
 
-	if err := lc.Store.MarkTheoryCompleted(userID, domainID); err != nil {
+	level := lc.Store.ResolveLearnLevel(userID, role, c.Query("level"))
+
+	if err := lc.Store.MarkTheoryCompleted(userID, domainID, level); err != nil {
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "Failed to record domain completion", Code: "INTERNAL_SERVER_ERROR"})
 		return
 	}
 
-	progress, err := lc.Store.GetTheoryProgress(userID)
+	progress, err := lc.Store.GetTheoryProgress(userID, level)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, dto.ErrorResponse{Error: "Failed to load updated theory progress", Code: "INTERNAL_SERVER_ERROR"})
 		return
@@ -856,7 +889,10 @@ func (lc *LearnController) GetSubTopic(c *gin.Context) {
 	locale := resolveRequestLocale(c, func() string {
 		return lc.Store.GetUserPreferredLanguage(userID)
 	})
-	level := lc.Store.ResolveLearnLevel(userID, role, c.Query("level"))
+	level, _, okSpec := lc.resolveLevelAndSubtopicSpec(c, userID, role, subTopicID)
+	if !okSpec {
+		return
+	}
 
 	subtopics, err := lc.Store.LoadSubtopicsByLocaleForLevel(locale, level)
 	if err != nil {
@@ -940,6 +976,7 @@ func (lc *LearnController) GetSubTopic(c *gin.Context) {
 	c.JSON(http.StatusOK, dto.LearnSubtopicDetailResponse{
 		SubTopicID:         matchedSub.SubTopicID,
 		DomainID:           matchedSub.DomainID,
+		TrainingLevel:      level,
 		OrderIndex:         matchedSub.OrderIndex,
 		Title:              matchedSub.Title,
 		Content:            matchedSub.Content,
@@ -973,18 +1010,27 @@ func (lc *LearnController) GetSubTopic(c *gin.Context) {
 // @Failure 404 {object} dto.ErrorResponse
 // @Failure 500 {object} dto.ErrorResponse
 // @Router /learn/subtopics/{subTopicId}/sample-questions/{questionId}/attempt [post]
+func (lc *LearnController) resolveLevelAndSubtopicSpec(c *gin.Context, userID, role, subTopicID string) (string, services.TheorySubtopicSpec, bool) {
+	level := lc.Store.ResolveLearnLevel(userID, role, c.Query("level"))
+	spec, okSpec := services.GetSubtopicSpecForLevel(level, subTopicID)
+	if !okSpec {
+		c.JSON(http.StatusNotFound, dto.ErrorResponse{Error: "Unknown sub_topic_id", Code: "LEARN_SUBTOPIC_NOT_FOUND"})
+		return "", services.TheorySubtopicSpec{}, false
+	}
+	return level, spec, true
+}
+
 func (lc *LearnController) AttemptSampleQuestion(c *gin.Context) {
 	subTopicID := c.Param("subTopicId")
-	if _, okSpec := services.GetSubtopicSpec(subTopicID); !okSpec {
-		c.JSON(http.StatusNotFound, dto.ErrorResponse{Error: "Unknown sub_topic_id", Code: "LEARN_SUBTOPIC_NOT_FOUND"})
-		return
-	}
 
 	userID, _, ok := lc.requireStage1Access(c)
 	if !ok {
 		return
 	}
 	role := c.GetString("role")
+	if _, _, okSpec := lc.resolveLevelAndSubtopicSpec(c, userID, role, subTopicID); !okSpec {
+		return
+	}
 
 	var req dto.AttemptSampleQuestionRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -1031,19 +1077,18 @@ func (lc *LearnController) AttemptSampleQuestion(c *gin.Context) {
 // @Router /learn/subtopics/{subTopicId}/complete [post]
 func (lc *LearnController) CompleteSubTopic(c *gin.Context) {
 	subTopicID := c.Param("subTopicId")
-	spec, okSpec := services.GetSubtopicSpec(subTopicID)
-	if !okSpec {
-		c.JSON(http.StatusNotFound, dto.ErrorResponse{Error: "Unknown sub_topic_id", Code: "LEARN_SUBTOPIC_NOT_FOUND"})
-		return
-	}
 
 	userID, _, ok := lc.requireStage1Access(c)
 	if !ok {
 		return
 	}
 	role := c.GetString("role")
+	level, spec, okSpec := lc.resolveLevelAndSubtopicSpec(c, userID, role, subTopicID)
+	if !okSpec {
+		return
+	}
 
-	resp, err := lc.Store.CompleteSubtopic(userID, role, subTopicID, spec.DomainID)
+	resp, err := lc.Store.CompleteSubtopic(userID, role, subTopicID, spec.DomainID, level)
 	if err != nil {
 		if errors.Is(err, errSampleIncomplete) {
 			c.JSON(http.StatusBadRequest, dto.TheoryGateErrorResponse{

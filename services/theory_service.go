@@ -259,9 +259,69 @@ func LoadTheoryModulesForLevel(db *gorm.DB, difficultyLevel string) ([]TheoryMod
 	}
 
 	if level != models.DifficultyAdvanced {
-		return []TheoryModuleContent{}, nil
+		return loadTheoryModulesForLevelFromFS(level), nil
 	}
 	return loadTheoryModulesFromFS()
+}
+
+func theoryLevelSubdir(level string) string {
+	switch models.NormalizeDifficultyLevel(&level) {
+	case models.DifficultyBeginner:
+		return "beginner"
+	case models.DifficultyIntermediate:
+		return "intermediate"
+	default:
+		return ""
+	}
+}
+
+func readLevelTheoryMarkdown(emb fs.FS, level, locale, filename string) (string, error) {
+	parts := []string{"theory"}
+	if sub := theoryLevelSubdir(level); sub != "" {
+		parts = append(parts, sub)
+	}
+	if norm := NormalizeLocale(locale); norm != "en" {
+		parts = append(parts, norm)
+	}
+	parts = append(parts, filename)
+	rel := filepath.Join(parts...)
+	relSlash := filepath.ToSlash(rel)
+
+	if emb != nil {
+		if data, err := fs.ReadFile(emb, relSlash); err == nil {
+			return string(data), nil
+		}
+	}
+	candidates := []string{
+		rel,
+		filepath.Join("..", rel),
+	}
+	for _, path := range candidates {
+		if data, err := os.ReadFile(path); err == nil {
+			return string(data), nil
+		}
+	}
+	return "", fmt.Errorf("theory markdown file %s not found", relSlash)
+}
+
+func loadTheoryModulesForLevelFromFS(level string) []TheoryModuleContent {
+	emb := getEmbeddedTheoryFS()
+	out := make([]TheoryModuleContent, 0, len(OrderedTheoryDomains))
+	for _, spec := range OrderedTheoryDomains {
+		raw, err := readLevelTheoryMarkdown(emb, level, "en", spec.Filename)
+		if err != nil || strings.TrimSpace(raw) == "" {
+			continue
+		}
+		normalized := strings.ReplaceAll(raw, "\r\n", "\n")
+		out = append(out, TheoryModuleContent{
+			DomainID:   spec.DomainID,
+			DomainName: spec.DomainName,
+			Title:      ExtractMarkdownHeadingTitle(normalized, spec.Title),
+			Content:    normalized,
+			SourceURL:  spec.SourceURL,
+		})
+	}
+	return out
 }
 
 func loadTheoryModulesFromFS() ([]TheoryModuleContent, error) {
@@ -361,6 +421,77 @@ func ValidateTheorySubtopicContent(subTopicID, content string) error {
 		return fmt.Errorf("%s: missing clickable https:// reference links", subTopicID)
 	}
 	return nil
+}
+
+// BeginnerTheorySubtopics defines the 10 curated Optional Deep Dive sub-topics for the Beginner track.
+var BeginnerTheorySubtopics = []TheorySubtopicSpec{
+	{SubTopicID: "b1.1", DomainID: "domain1", OrderIndex: 1, Title: "Everyday Security Basics & The CIA Triad", Filename: "domain1/b1_1_cia_and_security_basics.md", SourceURL: "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics"},
+	{SubTopicID: "b1.2", DomainID: "domain1", OrderIndex: 2, Title: "Strong Passwords, Passkeys & Multi-Factor Authentication (MFA)", Filename: "domain1/b1_2_passwords_and_mfa.md", SourceURL: "https://www.cisa.gov/secure-our-world/turn-mfa"},
+	{SubTopicID: "b2.1", DomainID: "domain2", OrderIndex: 1, Title: "Spotting Phishing Emails, Fake SMS & Call-Center Scams", Filename: "domain2/b2_1_phishing_and_scams.md", SourceURL: "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"},
+	{SubTopicID: "b2.2", DomainID: "domain2", OrderIndex: 2, Title: "Malware Popups, Fake Downloads & Keeping Apps Updated", Filename: "domain2/b2_2_malware_and_updates.md", SourceURL: "https://www.cisa.gov/secure-our-world/update-software"},
+	{SubTopicID: "b3.1", DomainID: "domain3", OrderIndex: 1, Title: "Safe Home & Public Wi-Fi, HTTPS & Device Locks", Filename: "domain3/b3_1_safe_wifi_and_devices.md", SourceURL: "https://www.nist.gov/itl/smallbusinesscyber/cybersecurity-basics"},
+	{SubTopicID: "b3.2", DomainID: "domain3", OrderIndex: 2, Title: "Protecting Personal Files & Smart Backups (3-2-1 Rule)", Filename: "domain3/b3_2_backups_and_file_safety.md", SourceURL: "https://www.cisa.gov/stopransomware"},
+	{SubTopicID: "b4.1", DomainID: "domain4", OrderIndex: 1, Title: "Recognizing Account Takeover & Unusual Device Signs", Filename: "domain4/b4_1_spotting_account_takeover.md", SourceURL: "https://www.cisa.gov/secure-our-world"},
+	{SubTopicID: "b4.2", DomainID: "domain4", OrderIndex: 2, Title: "First Steps When Hacked: Disconnect, Change Passwords & Report", Filename: "domain4/b4_2_what_to_do_when_hacked.md", SourceURL: "https://www.ncsa.or.th/"},
+	{SubTopicID: "b5.1", DomainID: "domain5", OrderIndex: 1, Title: "Personal Data Privacy, Social Media & Basic PDPA Awareness", Filename: "domain5/b5_1_privacy_and_pdpa.md", SourceURL: "https://www.ncsa.or.th/"},
+	{SubTopicID: "b5.2", DomainID: "domain5", OrderIndex: 2, Title: "Building Safe Daily Cyber Habits & Reporting Channels", Filename: "domain5/b5_2_safe_habits_and_reporting.md", SourceURL: "https://www.cisa.gov/resources-tools/resources/cyber-essentials"},
+}
+
+// IntermediateTheorySubtopics defines the 10 curated Optional Deep Dive sub-topics for the Intermediate track.
+var IntermediateTheorySubtopics = []TheorySubtopicSpec{
+	{SubTopicID: "i1.1", DomainID: "domain1", OrderIndex: 1, Title: "Security Principles, Access Control Models & Zero Trust", Filename: "domain1/i1_1_security_principles_and_access_control.md", SourceURL: "https://csrc.nist.gov/pubs/sp/800/207/final"},
+	{SubTopicID: "i1.2", DomainID: "domain1", OrderIndex: 2, Title: "Applied Cryptography: Hashing, AES/RSA & TLS/PKI", Filename: "domain1/i1_2_applied_cryptography_and_tls.md", SourceURL: "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"},
+	{SubTopicID: "i2.1", DomainID: "domain2", OrderIndex: 1, Title: "Web & Application Attacks (OWASP Top 10: SQLi, XSS, CSRF, IDOR)", Filename: "domain2/i2_1_owasp_web_vulnerabilities.md", SourceURL: "https://owasp.org/Top10/"},
+	{SubTopicID: "i2.2", DomainID: "domain2", OrderIndex: 2, Title: "Threat Vectors, Credential Attacks & ATT&CK Tactics", Filename: "domain2/i2_2_threat_vectors_and_attack_tactics.md", SourceURL: "https://attack.mitre.org/matrices/enterprise/"},
+	{SubTopicID: "i3.1", DomainID: "domain3", OrderIndex: 1, Title: "Network Segmentation, Firewalls, DMZ & Cloud Shared Responsibility", Filename: "domain3/i3_1_network_and_cloud_architecture.md", SourceURL: "https://www.isc2.org/certifications/cc"},
+	{SubTopicID: "i3.2", DomainID: "domain3", OrderIndex: 2, Title: "Data Protection, Cryptographic Storage & Resilience (RPO/RTO)", Filename: "domain3/i3_2_data_protection_and_resilience.md", SourceURL: "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"},
+	{SubTopicID: "i4.1", DomainID: "domain4", OrderIndex: 1, Title: "SIEM Log Triage, Basic KQL Filtering & Alert Validation", Filename: "domain4/i4_1_siem_triage_and_kql.md", SourceURL: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"},
+	{SubTopicID: "i4.2", DomainID: "domain4", OrderIndex: 2, Title: "Incident Response Lifecycle (NIST SP 800-61) & Containment Basics", Filename: "domain4/i4_2_incident_response_lifecycle.md", SourceURL: "https://csrc.nist.gov/pubs/sp/800/61/r3/final"},
+	{SubTopicID: "i5.1", DomainID: "domain5", OrderIndex: 1, Title: "Risk Assessment (NIST SP 800-30), Vulnerability Prioritization & CVSS", Filename: "domain5/i5_1_risk_and_vulnerability_management.md", SourceURL: "https://csrc.nist.gov/pubs/sp/800/30/r1/final"},
+	{SubTopicID: "i5.2", DomainID: "domain5", OrderIndex: 2, Title: "Security Governance, Policies, Compliance & Third-Party Risk", Filename: "domain5/i5_2_governance_compliance_and_vendor_risk.md", SourceURL: "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center"},
+}
+
+// OrderedTheorySubtopicsForLevel returns the canonical sub-topic specs for difficultyLevel.
+func OrderedTheorySubtopicsForLevel(difficultyLevel string) []TheorySubtopicSpec {
+	switch models.NormalizeDifficultyLevel(&difficultyLevel) {
+	case models.DifficultyBeginner:
+		return BeginnerTheorySubtopics
+	case models.DifficultyIntermediate:
+		return IntermediateTheorySubtopics
+	default:
+		return OrderedTheorySubtopics
+	}
+}
+
+// GetSubtopicSpecForLevel returns canonical metadata for subTopicID within difficultyLevel.
+func GetSubtopicSpecForLevel(difficultyLevel, subTopicID string) (TheorySubtopicSpec, bool) {
+	for _, spec := range OrderedTheorySubtopicsForLevel(difficultyLevel) {
+		if spec.SubTopicID == subTopicID {
+			return spec, true
+		}
+	}
+	return TheorySubtopicSpec{}, false
+}
+
+// SubtopicsForDomainAndLevel returns canonical sub-topic specs belonging to domainID within difficultyLevel.
+func SubtopicsForDomainAndLevel(difficultyLevel, domainID string) []TheorySubtopicSpec {
+	var out []TheorySubtopicSpec
+	for _, spec := range OrderedTheorySubtopicsForLevel(difficultyLevel) {
+		if spec.DomainID == domainID {
+			out = append(out, spec)
+		}
+	}
+	return out
+}
+
+// TranslationDomainOverviewEntityID returns the namespaced theory_translations.entity_id
+// for domain overviews so Beginner and Intermediate never collide with Advanced.
+func TranslationDomainOverviewEntityID(difficultyLevel, domainID string) string {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
+	if level == models.DifficultyAdvanced {
+		return domainID
+	}
+	return level + ":" + domainID
 }
 
 // GetSubtopicSpec returns canonical metadata for a Sub-topic ID if valid.
@@ -508,9 +639,31 @@ func LoadTheorySubtopicsForLevel(db *gorm.DB, difficultyLevel string) ([]TheoryS
 	}
 
 	if level != models.DifficultyAdvanced {
-		return []TheorySubtopicContent{}, nil
+		return loadTheorySubtopicsForLevelFromFS(level), nil
 	}
 	return loadTheorySubtopicsFromFS()
+}
+
+func loadTheorySubtopicsForLevelFromFS(level string) []TheorySubtopicContent {
+	emb := getEmbeddedTheoryFS()
+	specs := OrderedTheorySubtopicsForLevel(level)
+	out := make([]TheorySubtopicContent, 0, len(specs))
+	for _, spec := range specs {
+		raw, err := readLevelTheoryMarkdown(emb, level, "en", spec.Filename)
+		if err != nil || strings.TrimSpace(raw) == "" {
+			continue
+		}
+		normalized := strings.ReplaceAll(raw, "\r\n", "\n")
+		out = append(out, TheorySubtopicContent{
+			SubTopicID: spec.SubTopicID,
+			DomainID:   spec.DomainID,
+			OrderIndex: spec.OrderIndex,
+			Title:      ExtractMarkdownHeadingTitle(normalized, spec.Title),
+			Content:    normalized,
+			SourceURL:  spec.SourceURL,
+		})
+	}
+	return out
 }
 
 func loadTheorySubtopicsFromFS() ([]TheorySubtopicContent, error) {
@@ -743,7 +896,8 @@ func LoadTheoryModulesByLocale(db *gorm.DB, locale string) ([]TheoryModuleConten
 
 // LoadTheoryModulesByLocaleForLevel returns Domain Overviews for difficultyLevel localized to locale.
 func LoadTheoryModulesByLocaleForLevel(db *gorm.DB, locale, difficultyLevel string) ([]TheoryModuleContent, error) {
-	modules, err := LoadTheoryModulesForLevel(db, difficultyLevel)
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
+	modules, err := LoadTheoryModulesForLevel(db, level)
 	if err != nil {
 		return nil, err
 	}
@@ -757,7 +911,8 @@ func LoadTheoryModulesByLocaleForLevel(db *gorm.DB, locale, difficultyLevel stri
 
 	for i := range modules {
 		id := modules[i].DomainID
-		if tr, ok := dbTranslations[id]; ok {
+		trKey := TranslationDomainOverviewEntityID(level, id)
+		if tr, ok := dbTranslations[trKey]; ok {
 			if strings.TrimSpace(tr.Title) != "" {
 				modules[i].Title = tr.Title
 			}
@@ -772,7 +927,7 @@ func LoadTheoryModulesByLocaleForLevel(db *gorm.DB, locale, difficultyLevel stri
 			}
 		}
 		if filename != "" {
-			if raw, readErr := readLocalizedTheoryMarkdown(emb, normLocale, filename); readErr == nil && strings.TrimSpace(raw) != "" {
+			if raw, readErr := readLevelTheoryMarkdown(emb, level, normLocale, filename); readErr == nil && strings.TrimSpace(raw) != "" {
 				normalized := strings.ReplaceAll(raw, "\r\n", "\n")
 				modules[i].Title = ExtractMarkdownHeadingTitle(normalized, modules[i].Title)
 				modules[i].Content = normalized
@@ -789,7 +944,8 @@ func LoadTheorySubtopicsByLocale(db *gorm.DB, locale string) ([]TheorySubtopicCo
 
 // LoadTheorySubtopicsByLocaleForLevel returns Sub-topics for difficultyLevel localized to locale.
 func LoadTheorySubtopicsByLocaleForLevel(db *gorm.DB, locale, difficultyLevel string) ([]TheorySubtopicContent, error) {
-	subtopics, err := LoadTheorySubtopicsForLevel(db, difficultyLevel)
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
+	subtopics, err := LoadTheorySubtopicsForLevel(db, level)
 	if err != nil {
 		return nil, err
 	}
@@ -810,8 +966,8 @@ func LoadTheorySubtopicsByLocaleForLevel(db *gorm.DB, locale, difficultyLevel st
 			subtopics[i].Content = strings.ReplaceAll(tr.Content, "\r\n", "\n")
 			continue
 		}
-		if spec, ok := GetSubtopicSpec(id); ok {
-			if raw, readErr := readLocalizedTheoryMarkdown(emb, normLocale, spec.Filename); readErr == nil && strings.TrimSpace(raw) != "" {
+		if spec, ok := GetSubtopicSpecForLevel(level, id); ok {
+			if raw, readErr := readLevelTheoryMarkdown(emb, level, normLocale, spec.Filename); readErr == nil && strings.TrimSpace(raw) != "" {
 				normalized := strings.ReplaceAll(raw, "\r\n", "\n")
 				subtopics[i].Title = ExtractMarkdownHeadingTitle(normalized, subtopics[i].Title)
 				subtopics[i].Content = normalized

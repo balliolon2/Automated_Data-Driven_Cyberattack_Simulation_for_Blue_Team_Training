@@ -337,6 +337,36 @@ func RunMigrations(db *gorm.DB) error {
 		`CREATE INDEX IF NOT EXISTS idx_exam_sessions_user_level ON exam_sessions(user_id, difficulty_level, exam_type)`,
 		`ALTER TABLE simulation_sessions ADD COLUMN IF NOT EXISTS difficulty_level difficulty_level NOT NULL DEFAULT 'advanced'`,
 		`CREATE INDEX IF NOT EXISTS idx_simulation_sessions_user_level ON simulation_sessions(user_id, difficulty_level, status)`,
+		`DO $$ DECLARE
+			pk_name text;
+			has_level_in_pk boolean;
+		BEGIN
+			IF NOT EXISTS (
+				SELECT 1 FROM information_schema.columns
+				WHERE table_name = 'user_theory_progress' AND column_name = 'difficulty_level'
+			) THEN
+				ALTER TABLE user_theory_progress ADD COLUMN difficulty_level difficulty_level NOT NULL DEFAULT 'advanced';
+			END IF;
+
+			SELECT con.conname,
+			       EXISTS (
+			           SELECT 1
+			           FROM unnest(con.conkey) AS k(attnum)
+			           JOIN pg_attribute a ON a.attrelid = con.conrelid AND a.attnum = k.attnum
+			           WHERE a.attname = 'difficulty_level'
+			       )
+			INTO pk_name, has_level_in_pk
+			FROM pg_constraint con
+			WHERE con.conrelid = 'user_theory_progress'::regclass
+			  AND con.contype = 'p'
+			LIMIT 1;
+
+			IF pk_name IS NOT NULL AND NOT COALESCE(has_level_in_pk, false) THEN
+				EXECUTE format('ALTER TABLE user_theory_progress DROP CONSTRAINT %I', pk_name);
+				ALTER TABLE user_theory_progress ADD PRIMARY KEY (user_id, domain_id, difficulty_level);
+			END IF;
+		END $$`,
+		`CREATE INDEX IF NOT EXISTS idx_user_theory_progress_user_level ON user_theory_progress(user_id, difficulty_level)`,
 		`CREATE TABLE IF NOT EXISTS training_settings (
 			id INT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
 			default_max_scenarios INT NOT NULL DEFAULT 10 CHECK (default_max_scenarios BETWEEN 1 AND 50),

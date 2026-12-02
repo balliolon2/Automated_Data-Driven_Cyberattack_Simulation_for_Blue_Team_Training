@@ -4888,6 +4888,10 @@ const docTemplate = `{
                     "type": "integer",
                     "example": 28
                 },
+                "training_level": {
+                    "type": "string",
+                    "example": "beginner"
+                },
                 "unlocked": {
                     "type": "boolean",
                     "example": true
@@ -4947,6 +4951,10 @@ const docTemplate = `{
                 },
                 "title": {
                     "type": "string"
+                },
+                "training_level": {
+                    "type": "string",
+                    "example": "beginner"
                 }
             }
         },

@@ -36,6 +36,7 @@ type TheoryDomainDTO struct {
 // LearnDomainsResponse returns all five ordered Theory Modules and completion summary.
 type LearnDomainsResponse struct {
 	Unlocked               bool              `json:"unlocked" example:"true"`
+	TrainingLevel          string            `json:"training_level" example:"beginner"`
 	TheoryCompleted        bool              `json:"theory_completed" example:"false"`
 	CompletedCount         int               `json:"completed_count" example:"2"`
 	TotalDomains           int               `json:"total_domains" example:"5"`
@@ -109,10 +110,11 @@ type LearnSubtopicSampleQuestionDTO struct {
 	SourceURL       *string    `json:"source_url,omitempty"`
 }
 
-// LearnSubtopicDetailResponse delivers one SY0-701 Sub-topic lesson and its 2 formative sample questions.
+// LearnSubtopicDetailResponse delivers one Theory Sub-topic lesson and its 2 formative sample questions.
 type LearnSubtopicDetailResponse struct {
 	SubTopicID         string                           `json:"sub_topic_id" example:"1.1"`
 	DomainID           string                           `json:"domain_id" example:"domain1"`
+	TrainingLevel      string                           `json:"training_level" example:"beginner"`
 	OrderIndex         int                              `json:"order_index" example:"1"`
 	Title              string                           `json:"title"`
 	Content            string                           `json:"content"`

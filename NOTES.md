@@ -705,3 +705,28 @@
 ## Proposed / Deferred Loops (Updated)
 
 - **Training Level-Up / Multi-Run Loop (Issue #111, blocked by `#102`, `#106`)**: Once Multi-Level Training Tracks (`Beginner` / `Intermediate` / `Advanced`, `#106`–`#110`) are shipped, upgrade `PreTestLevelUpCallout` so learners who pass Pre-Test `>= 70%` across all 5 domains on `beginner` or `intermediate` can opt in to promote to the next training level (`beginner → intermediate → advanced`) and start a fresh level-scoped run while preserving prior run history.
+
+## Canonical Terms (Issue #109: Multi-Level Learning Theory Hub & Stage 2 Theory Gate)
+
+- **Level-Differentiated Theory Track (`theory/{beginner,intermediate}/`)**: Dedicated bilingual (EN + TH) Learning Theory curricula for `beginner` (high school / non-technical, citing `R11–R13`) and `intermediate` (CS/CPE undergraduate, citing `R14–R16`) alongside the preserved `advanced` SY0-701 curriculum (`theory/` & `theory/th/`).
+- **Compact Deep-Dive Sub-Topics (`b1.1`–`b5.2`, `i1.1`–`i5.2`)**: The **2 curated Optional Deep Dive sub-topics per domain (`10` per track)** authored for Beginner and Intermediate learners (total **60 new Markdown files** across Essentials + Sub-topics in EN/TH), keeping max Domain 1 sample draw at `4/12` spare questions for Zero-Overlap safety.
+- **Level-Scoped Stage 2 Theory Gate (`user_theory_progress.difficulty_level`)**: Uniform `5/5` Domain Essentials completion gate scoped strictly to `(user_id, difficulty_level)` so each learner must complete the 5 Domain Essentials of their own `training_level` before unlocking `/simulation` (and future-proofed for `#111` Level-Up).
+- **Namespaced Domain Translation Key (`<level>:domain{1..5}`)**: Zero-DDL keying convention in `theory_translations` (`beginner:domain1`..`beginner:domain5`, `intermediate:domain1`..`intermediate:domain5`, preserving `domain1`..`domain5` for `advanced`) preventing primary-key collisions without altering `theory_translations` DDL.
+
+## Settled Decisions (Issue #109: Multi-Level Learning Theory Hub & Stage 2 Theory Gate — `/loop-me` Q1–Q10)
+
+89. **Curriculum Architecture, Templates & Registered Citations (`Q1, Q3, Q4, Q7`)**:
+    - Authors **5 Domain Essentials** (~3-minute reading budget) plus **10 Optional Deep Dive Sub-topics** (`2 per domain`: `b1.1`–`b5.2` Beginner, `i1.1`–`i5.2` Intermediate) in both EN and TH (**60 new Markdown files** under `theory/beginner/{,th/}` and `theory/intermediate/{,th/}`), leaving `advanced` (`theory/` & `theory/th/`) completely untouched.
+    - Uses level-tailored Markdown validators: **Beginner** (`<= 550` EN words / `<= 3,500` TH chars, 4 everyday sections, no mandatory KQL/SOC jargon); **Intermediate** (`<= 620` EN words / `<= 4,000` TH chars, 4 applied CS/CPE sections with KQL + TP/FP triage); **Advanced** unchanged.
+    - Reuses registered `R11–R13` (Beginner) and `R14–R16` (Intermediate) from `docs/REFERENCES.md` (updating provenance notes, zero new `R-ID`s) and validates all embedded `https://` citations against `scripts/reference_sources.json`.
+
+90. **Database Scoping, Idempotent Seeding & Sample Question Allocation (`Q2, Q8, Q10`)**:
+    - Keeps `theory_translations` Zero-DDL via namespaced Domain Overview keys (`beginner:domain1..5`, `intermediate:domain1..5`, `advanced` unchanged) and adds `difficulty_level difficulty_level NOT NULL DEFAULT 'advanced'` to `user_theory_progress` with PK `(user_id, domain_id, difficulty_level)` (`init.sql` + idempotent `models/migrate.go`).
+    - Upserts all 3 tracks idempotently in `scripts/load_theory_to_db.py`: `rag_documents` by `(domain_id, difficulty_level)` (`15` rows), `theory_subtopics` (`48` rows), and `theory_translations` (`63` TH rows), verified in CI (`--validate-only --require-all-th` + `scripts/test_theory_seeding.py`).
+    - Draws 2 Formative Sample Questions for Beginner/Intermediate sub-topics directly from `(domain_id, difficulty_level)` excluding `Pre-Test ∪ Learn Seen` with `is_fallback = false` (preserving Zero-Overlap per level and `#108` JSON files untouched), while retaining `sub_topic_id` primary + fallback for `advanced`.
+
+91. **Backend Isolation, Embedded FS Fallback, Header UX & Push-Right Checkpoint (`Q5, Q6, Q9`)**:
+    - Adds `training_level` to `LearnDomainsResponse` and `LearnSubtopicDetailResponse` (+ Swagger regen), registers `OrderedTheorySubtopicsForLevel(level)` with full embedded FS fallback (`//go:embed theory`) across all 3 tracks (EN + TH), and enforces strict cross-level sub-topic isolation (`404` on foreign track IDs) plus level-scoped Stage 2 Theory Gate (`5/5` Domain Essentials in `GET /api/simulation/status` and `POST /api/simulation/start`).
+    - Renders a read-only **Active Track Badge** (`Beginner` / `Intermediate` / `Advanced`) in `/learn` header for Learners and an interactive **Track Switcher (`Beginner | Intermediate | Advanced`)** wired to `?level=` for `specialist` and `admin`.
+    - Uses **1 Push-Right Checkpoint** after authoring **Domain 1** (Beginner + Intermediate, EN + TH = 12 files) to confirm tone and depth before scaling to Domains 2–5 and finishing implementation autonomously.
+    - See `workflows/multilevel_learning_theory_hub.md`.

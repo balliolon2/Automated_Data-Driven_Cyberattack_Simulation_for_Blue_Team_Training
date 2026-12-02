@@ -19,11 +19,13 @@ func (RagDocument) TableName() string {
 	return "rag_documents"
 }
 
-// UserTheoryProgress records each domain Theory Module a learner has completed.
+// UserTheoryProgress records each domain Theory Module a learner has completed,
+// scoped per training difficulty level.
 type UserTheoryProgress struct {
-	UserID      string    `gorm:"type:uuid;primaryKey" json:"user_id"`
-	DomainID    string    `gorm:"type:varchar;primaryKey" json:"domain_id"`
-	CompletedAt time.Time `gorm:"default:now()" json:"completed_at"`
+	UserID          string    `gorm:"type:uuid;primaryKey" json:"user_id"`
+	DomainID        string    `gorm:"type:varchar;primaryKey" json:"domain_id"`
+	DifficultyLevel string    `gorm:"type:difficulty_level;primaryKey;not null;default:'advanced'" json:"difficulty_level"`
+	CompletedAt     time.Time `gorm:"default:now()" json:"completed_at"`
 }
 
 func (UserTheoryProgress) TableName() string {

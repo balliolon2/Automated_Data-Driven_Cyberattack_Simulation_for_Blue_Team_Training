@@ -181,3 +181,15 @@ func TestBuildEffectiveCompletedDomains_HonorsDirectAndAutoCompletions(t *testin
 		t.Fatalf("uncompleted domain2 should not appear in effective domain map")
 	}
 }
+
+func TestBuildLearnSubtopicTelemetryForLevel(t *testing.T) {
+	now := time.Now()
+	subProgress := []models.UserTheorySubtopicProgress{
+		{UserID: "u-beg", SubTopicID: "b1.1", CompletedAt: now},
+		{UserID: "u-beg", SubTopicID: "i1.1", CompletedAt: now}, // foreign level must be ignored
+	}
+	tel := BuildLearnSubtopicTelemetryForLevel(models.DifficultyBeginner, subProgress, nil)
+	if tel.CompletedSubtopicsCount != 1 || tel.TotalSubtopics != 10 {
+		t.Fatalf("expected 1/10 completed beginner subtopics, got %d/%d", tel.CompletedSubtopicsCount, tel.TotalSubtopics)
+	}
+}

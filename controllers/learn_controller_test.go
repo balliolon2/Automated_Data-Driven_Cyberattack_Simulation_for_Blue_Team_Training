@@ -26,6 +26,7 @@ type fakeLearnStore struct {
 	sampleByDomain    map[string][]models.Question
 	sampleAssignments map[string]map[string][]models.UserTheorySampleQuestionDetail
 	preferredLangs    map[string]string
+	userLevels        map[string]string
 }
 
 func newFakeLearnStore() *fakeLearnStore {
@@ -36,6 +37,7 @@ func newFakeLearnStore() *fakeLearnStore {
 		sampleBySubtopic:  make(map[string][]models.Question),
 		sampleByDomain:    make(map[string][]models.Question),
 		sampleAssignments: make(map[string]map[string][]models.UserTheorySampleQuestionDetail),
+		userLevels:        make(map[string]string),
 	}
 }
 
@@ -53,11 +55,14 @@ func (f *fakeLearnStore) GetUserSkillProfiles(userID string) ([]models.UserSkill
 	return f.profiles[userID], nil
 }
 
-func (f *fakeLearnStore) GetTheoryProgress(userID string) ([]models.UserTheoryProgress, error) {
+func (f *fakeLearnStore) GetTheoryProgress(userID, difficultyLevel string) ([]models.UserTheoryProgress, error) {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	m := f.progress[userID]
 	out := make([]models.UserTheoryProgress, 0, len(m))
 	for _, v := range m {
-		out = append(out, v)
+		if models.NormalizeDifficultyLevel(&v.DifficultyLevel) == level {
+			out = append(out, v)
+		}
 	}
 	return out, nil
 }
@@ -85,23 +90,28 @@ func (f *fakeLearnStore) GetSubtopicSampleProgress(userID string) (map[string]in
 	return attempted, total, nil
 }
 
-func (f *fakeLearnStore) MarkTheoryCompleted(userID, domainID string) error {
+func (f *fakeLearnStore) MarkTheoryCompleted(userID, domainID, difficultyLevel string) error {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	if _, ok := f.progress[userID]; !ok {
 		f.progress[userID] = make(map[string]models.UserTheoryProgress)
 	}
-	if _, exists := f.progress[userID][domainID]; exists {
+	key := level + "|" + domainID
+	if _, exists := f.progress[userID][key]; exists {
 		return nil // idempotent
 	}
-	f.progress[userID][domainID] = models.UserTheoryProgress{
-		UserID:      userID,
-		DomainID:    domainID,
-		CompletedAt: time.Now(),
+	f.progress[userID][key] = models.UserTheoryProgress{
+		UserID:          userID,
+		DomainID:        domainID,
+		DifficultyLevel: level,
+		CompletedAt:     time.Now(),
 	}
 	return nil
 }
 
-func (f *fakeLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID string) (dto.CompleteSubtopicResponse, error) {
-	specList := services.SubtopicsForDomain(domainID)
+func (f *fakeLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID, difficultyLevel string) (dto.CompleteSubtopicResponse, error) {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
+	specList := services.SubtopicsForDomainAndLevel(level, domainID)
+	allSpecs := services.OrderedTheorySubtopicsForLevel(level)
 	if role != "learner" {
 		return dto.CompleteSubtopicResponse{
 			SubTopicID:                 subTopicID,
@@ -110,7 +120,7 @@ func (f *fakeLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID str
 			DomainAutoCompleted:        false,
 			TotalSubtopicsInDomain:     len(specList),
 			CompletedSubtopicCount:     0,
-			TotalSubtopics:             len(services.OrderedTheorySubtopics),
+			TotalSubtopics:             len(allSpecs),
 			CompletedSubtopics:         []string{},
 			CompletedDomains:           []string{},
 			TotalDomains:               len(services.OrderedTheoryDomains),
@@ -150,30 +160,32 @@ func (f *fakeLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID str
 		}
 	}
 	domainAutoCompleted := false
+	key := level + "|" + domainID
 	if len(specList) > 0 && completedSubInDomain == len(specList) {
 		if subNewlyCompleted {
 			if _, ok := f.progress[userID]; !ok {
 				f.progress[userID] = make(map[string]models.UserTheoryProgress)
 			}
-			f.progress[userID][domainID] = models.UserTheoryProgress{
-				UserID:      userID,
-				DomainID:    domainID,
-				CompletedAt: time.Now(),
+			f.progress[userID][key] = models.UserTheoryProgress{
+				UserID:          userID,
+				DomainID:        domainID,
+				DifficultyLevel: level,
+				CompletedAt:     time.Now(),
 			}
 			domainAutoCompleted = true
-		} else if _, exists := f.progress[userID][domainID]; !exists {
-			_ = f.MarkTheoryCompleted(userID, domainID)
+		} else if _, exists := f.progress[userID][key]; !exists {
+			_ = f.MarkTheoryCompleted(userID, domainID, level)
 			domainAutoCompleted = true
 		}
 	}
 
 	completedSub := make([]string, 0, len(f.subProgress[userID]))
-	for _, s := range services.OrderedTheorySubtopics {
+	for _, s := range allSpecs {
 		if _, ok := f.subProgress[userID][s.SubTopicID]; ok {
 			completedSub = append(completedSub, s.SubTopicID)
 		}
 	}
-	progRows, _ := f.GetTheoryProgress(userID)
+	progRows, _ := f.GetTheoryProgress(userID, level)
 	completedDomains, _ := buildEffectiveCompletedDomains(progRows)
 
 	return dto.CompleteSubtopicResponse{
@@ -184,7 +196,7 @@ func (f *fakeLearnStore) CompleteSubtopic(userID, role, subTopicID, domainID str
 		CompletedSubtopicsInDomain: completedSubInDomain,
 		TotalSubtopicsInDomain:     len(specList),
 		CompletedSubtopicCount:     len(completedSub),
-		TotalSubtopics:             len(services.OrderedTheorySubtopics),
+		TotalSubtopics:             len(allSpecs),
 		CompletedSubtopics:         completedSub,
 		CompletedDomains:           completedDomains,
 		CompletedCount:             len(completedDomains),
@@ -221,6 +233,9 @@ func (f *fakeLearnStore) LoadSubtopicsByLocaleForLevel(locale, difficultyLevel s
 func (f *fakeLearnStore) ResolveLearnLevel(userID, role, queryLevel string) string {
 	if (role == "specialist" || role == "admin") && models.IsValidDifficultyLevel(queryLevel) {
 		return queryLevel
+	}
+	if lvl, ok := f.userLevels[userID]; ok && models.IsValidDifficultyLevel(lvl) {
+		return lvl
 	}
 	return models.DifficultyAdvanced
 }
@@ -1079,6 +1094,73 @@ func TestLearnController_LevelIsolationAndStaffPreview(t *testing.T) {
 		_ = json.Unmarshal(w.Body.Bytes(), &resp)
 		if resp.TotalSubtopics != 28 || len(resp.Domains) != 5 {
 			t.Fatalf("expected 5 advanced domains and 28 subtopics, got domains=%d totalSubtopics=%d", len(resp.Domains), resp.TotalSubtopics)
+		}
+	})
+}
+
+func TestLearnController_MultiLevelIsolationAndProgressScoping(t *testing.T) {
+	store := newFakeLearnStore()
+	store.userLevels["beg-1"] = models.DifficultyBeginner
+	store.profiles["beg-1"] = []models.UserSkillProfile{{UserID: "beg-1", DomainID: "domain1", ProficiencyScore: 55}}
+	store.userLevels["int-1"] = models.DifficultyIntermediate
+	store.profiles["int-1"] = []models.UserSkillProfile{{UserID: "int-1", DomainID: "domain1", ProficiencyScore: 65}}
+
+	lc := NewLearnControllerWithStore(store)
+
+	t.Run("GET /learn/domains returns active training_level", func(t *testing.T) {
+		rBeg := setupLearnRouter(lc, "beg-1", "learner")
+		w := httptest.NewRecorder()
+		req, _ := http.NewRequest("GET", "/api/learn/domains", nil)
+		rBeg.ServeHTTP(w, req)
+		if w.Code != http.StatusOK {
+			t.Fatalf("expected 200 OK, got %d: %s", w.Code, w.Body.String())
+		}
+		var resp dto.LearnDomainsResponse
+		_ = json.Unmarshal(w.Body.Bytes(), &resp)
+		if resp.TrainingLevel != models.DifficultyBeginner {
+			t.Fatalf("expected training_level=beginner, got %q", resp.TrainingLevel)
+		}
+	})
+
+	t.Run("cross-level subtopic access, attempt, and complete return 404", func(t *testing.T) {
+		rBeg := setupLearnRouter(lc, "beg-1", "learner")
+		endpoints := []struct {
+			method string
+			path   string
+			body   string
+		}{
+			{"GET", "/api/learn/subtopics/i1.1", ""},
+			{"GET", "/api/learn/subtopics/1.1", ""},
+			{"POST", "/api/learn/subtopics/i1.1/sample-questions/00000000-0000-0000-0000-000000000001/attempt", `{"answer":"A"}`},
+			{"POST", "/api/learn/subtopics/1.1/complete", ""},
+		}
+		for _, ep := range endpoints {
+			w := httptest.NewRecorder()
+			var req *http.Request
+			if ep.body != "" {
+				req, _ = http.NewRequest(ep.method, ep.path, bytes.NewBufferString(ep.body))
+				req.Header.Set("Content-Type", "application/json")
+			} else {
+				req, _ = http.NewRequest(ep.method, ep.path, nil)
+			}
+			rBeg.ServeHTTP(w, req)
+			if w.Code != http.StatusNotFound {
+				t.Errorf("%s %s expected 404 for beginner learner, got %d: %s", ep.method, ep.path, w.Code, w.Body.String())
+			}
+		}
+	})
+
+	t.Run("domain completion is strictly scoped by difficulty_level", func(t *testing.T) {
+		if err := store.MarkTheoryCompleted("beg-1", "domain1", models.DifficultyBeginner); err != nil {
+			t.Fatalf("MarkTheoryCompleted failed: %v", err)
+		}
+		begProg, _ := store.GetTheoryProgress("beg-1", models.DifficultyBeginner)
+		intProg, _ := store.GetTheoryProgress("beg-1", models.DifficultyIntermediate)
+		if len(begProg) != 1 {
+			t.Fatalf("expected 1 beginner progress row, got %d", len(begProg))
+		}
+		if len(intProg) != 0 {
+			t.Fatalf("expected 0 intermediate progress rows for same user, got %d", len(intProg))
 		}
 	})
 }

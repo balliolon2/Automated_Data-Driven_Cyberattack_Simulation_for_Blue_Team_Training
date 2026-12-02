@@ -1317,6 +1317,9 @@ definitions:
       total_subtopics:
         example: 28
         type: integer
+      training_level:
+        example: beginner
+        type: string
       unlocked:
         example: true
         type: boolean
@@ -1357,6 +1360,9 @@ definitions:
         example: "1.1"
         type: string
       title:
+        type: string
+      training_level:
+        example: beginner
         type: string
     type: object
   dto.LearnSubtopicSampleQuestionDTO:

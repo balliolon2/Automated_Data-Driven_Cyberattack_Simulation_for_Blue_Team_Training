@@ -247,10 +247,12 @@ CREATE INDEX idx_user_proficiency_history_session ON user_proficiency_history(se
 CREATE TABLE user_theory_progress (
   user_id UUID REFERENCES users(user_id) ON DELETE CASCADE,
   domain_id VARCHAR REFERENCES security_domains(domain_id) ON DELETE CASCADE,
+  difficulty_level difficulty_level NOT NULL DEFAULT 'advanced',
   completed_at TIMESTAMP DEFAULT now(),
-  PRIMARY KEY (user_id, domain_id)
+  PRIMARY KEY (user_id, domain_id, difficulty_level)
 );
 CREATE INDEX idx_user_theory_progress_user ON user_theory_progress(user_id);
+CREATE INDEX idx_user_theory_progress_user_level ON user_theory_progress(user_id, difficulty_level);
 
 CREATE TABLE theory_subtopics (
   sub_topic_id VARCHAR(16) PRIMARY KEY,
