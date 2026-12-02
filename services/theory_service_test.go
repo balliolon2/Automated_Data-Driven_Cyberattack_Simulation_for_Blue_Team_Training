@@ -338,31 +338,31 @@ func TestMultiLevelTheoryEmbeddedFSFallback_ENAndTH(t *testing.T) {
 	if err != nil {
 		t.Fatalf("LoadTheoryModulesByLocaleForLevel(beginner, en) failed: %v", err)
 	}
-	if len(begEN) != 1 || begEN[0].DomainID != "domain1" || !strings.Contains(begEN[0].Content, "Simple analogy") {
-		t.Fatalf("unexpected beginner EN modules: %+v", begEN)
+	if len(begEN) != 5 || begEN[0].DomainID != "domain1" || !strings.Contains(begEN[0].Content, "Simple analogy") {
+		t.Fatalf("unexpected beginner EN modules: len=%d", len(begEN))
 	}
 
 	begTH, err := LoadTheoryModulesByLocaleForLevel(nil, "th", "beginner")
 	if err != nil {
 		t.Fatalf("LoadTheoryModulesByLocaleForLevel(beginner, th) failed: %v", err)
 	}
-	if len(begTH) != 1 || !containsThaiScript(begTH[0].Title) || !containsThaiScript(begTH[0].Content) {
-		t.Fatalf("unexpected beginner TH modules: %+v", begTH)
+	if len(begTH) != 5 || !containsThaiScript(begTH[0].Title) || !containsThaiScript(begTH[0].Content) {
+		t.Fatalf("unexpected beginner TH modules: len=%d", len(begTH))
 	}
 
 	begSubsTH, err := LoadTheorySubtopicsByLocaleForLevel(nil, "th", "beginner")
 	if err != nil {
 		t.Fatalf("LoadTheorySubtopicsByLocaleForLevel(beginner, th) failed: %v", err)
 	}
-	if len(begSubsTH) < 1 || begSubsTH[0].SubTopicID != "b1.1" || !containsThaiScript(begSubsTH[0].Content) {
-		t.Fatalf("unexpected beginner TH subtopics: %+v", begSubsTH)
+	if len(begSubsTH) != 10 || begSubsTH[0].SubTopicID != "b1.1" || !containsThaiScript(begSubsTH[0].Content) {
+		t.Fatalf("unexpected beginner TH subtopics: len=%d", len(begSubsTH))
 	}
 
 	intTH, err := LoadTheoryModulesByLocaleForLevel(nil, "th", "intermediate")
 	if err != nil {
 		t.Fatalf("LoadTheoryModulesByLocaleForLevel(intermediate, th) failed: %v", err)
 	}
-	if len(intTH) != 1 || !containsThaiScript(intTH[0].Title) {
-		t.Fatalf("unexpected intermediate TH modules: %+v", intTH)
+	if len(intTH) != 5 || !containsThaiScript(intTH[0].Title) {
+		t.Fatalf("unexpected intermediate TH modules: len=%d", len(intTH))
 	}
 }

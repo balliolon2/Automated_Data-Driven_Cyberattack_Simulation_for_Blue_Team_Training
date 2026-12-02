@@ -220,19 +220,25 @@ Compare suspicious texts with official apps.
         url_errs = load_theory_to_db.validate_level_citations("domain1", bad_host_doc, "beginner")
         self.assertTrue(any("evil.example.com" in e for e in url_errs))
 
-    def test_domain1_pilot_beginner_and_intermediate_pass_validation(self):
+    def test_all_three_tracks_full_curriculum_passes_validation(self):
         repo_theory_dir = os.path.join(SCRIPT_DIR, "..", "theory")
         for level in ("beginner", "intermediate"):
             mods, subs, trs = load_theory_to_db.load_and_validate_level_curriculum(
-                repo_theory_dir, level, require_all=False, require_pilot=True
+                repo_theory_dir, level, require_all=True, require_pilot=True
             )
-            self.assertEqual([m["domain_id"] for m in mods], ["domain1"])
-            self.assertEqual(len(subs), 2)
-            self.assertEqual(mods[0]["difficulty_level"], level)
+            self.assertEqual(
+                [m["domain_id"] for m in mods],
+                ["domain1", "domain2", "domain3", "domain4", "domain5"],
+            )
+            self.assertEqual(len(subs), 10)
+            self.assertEqual(len(trs), 15)
+            self.assertTrue(all(m["difficulty_level"] == level for m in mods))
             self.assertTrue(all(s["difficulty_level"] == level for s in subs))
             domain_trs = [t for t in trs if t["entity_type"] == "domain_overview"]
-            self.assertEqual(len(domain_trs), 1)
-            self.assertEqual(domain_trs[0]["entity_id"], f"{level}:domain1")
+            self.assertEqual(
+                [t["entity_id"] for t in domain_trs],
+                [f"{level}:domain{i}" for i in range(1, 6)],
+            )
 
 
 if __name__ == "__main__":
