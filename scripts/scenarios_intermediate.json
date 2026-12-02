@@ -1,0 +1,2572 @@
+[
+  {
+    "title": "Privileged IAM Role Escalation Without Change Ticket",
+    "description": "As a Junior SOC Analyst, you are reviewing a cloud identity alert on IAM-GW01.\n\nTelemetry shows CI/CD service account svc_ci assumed a role from unfamiliar external IP 198.51.100.14, created a new user temp_ops, and attached AdministratorAccess outside any approved change window.\n\nIf an attacker compromised svc_ci, they now hold full cloud admin control; however, if DevOps triggered an emergency hotfix, revoking svc_ci abruptly could halt deployments—verify the logs first.",
+    "domain_id": "domain1",
+    "difficulty": 2,
+    "difficulty_level": "intermediate",
+    "mitre_technique": "T1078",
+    "is_true_positive": true,
+    "tp_fp_explanation": "This is a True Positive because svc_ci connected from external IP 198.51.100.14, created temp_ops without a change ticket, and granted AdministratorAccess.",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T08:00:00Z",
+        "source": "okta",
+        "severity": "info",
+        "host": "AUTH-GW01",
+        "src_ip": "10.20.1.12",
+        "user": "mchen",
+        "message": "SSO token refreshed cleanly for developer mchen on AUTH-GW01"
+      },
+      {
+        "timestamp": "2026-12-01T08:01:10Z",
+        "source": "iam_audit",
+        "severity": "warning",
+        "host": "IAM-GW01",
+        "src_ip": "198.51.100.14",
+        "user": "svc_ci",
+        "message": "AssumeRole API call by svc_ci from external IP 198.51.100.14"
+      },
+      {
+        "timestamp": "2026-12-01T08:02:00Z",
+        "source": "dns_server",
+        "severity": "info",
+        "host": "DNS-01",
+        "src_ip": "10.20.1.25",
+        "user": "system",
+        "message": "Internal DNS query api.internal.corp resolved cleanly from 10.20.1.25"
+      },
+      {
+        "timestamp": "2026-12-01T08:03:05Z",
+        "source": "iam_audit",
+        "severity": "high",
+        "host": "IAM-GW01",
+        "src_ip": "198.51.100.14",
+        "user": "svc_ci",
+        "message": "CreateUser temp_ops executed by svc_ci without change ticket on IAM-GW01"
+      },
+      {
+        "timestamp": "2026-12-01T08:03:45Z",
+        "source": "proxy_gateway",
+        "severity": "info",
+        "host": "PROXY-01",
+        "src_ip": "10.20.2.30",
+        "user": "kpatel",
+        "message": "HTTPS GET packages.ubuntu.com completed for kpatel via PROXY-01"
+      },
+      {
+        "timestamp": "2026-12-01T08:04:30Z",
+        "source": "iam_audit",
+        "severity": "critical",
+        "host": "IAM-GW01",
+        "src_ip": "198.51.100.14",
+        "user": "svc_ci",
+        "message": "AttachUserPolicy AdministratorAccess to temp_ops from 198.51.100.14"
+      },
+      {
+        "timestamp": "2026-12-01T08:05:15Z",
+        "source": "itsm_ticketing",
+        "severity": "warning",
+        "host": "ITSM-01",
+        "src_ip": "10.20.1.40",
+        "user": "system",
+        "message": "Change verification failed: zero approved CR tickets for temp_ops"
+      },
+      {
+        "timestamp": "2026-12-01T08:06:00Z",
+        "source": "edr",
+        "severity": "info",
+        "host": "WS-DEV04",
+        "src_ip": "10.20.3.14",
+        "user": "rlee",
+        "message": "Scheduled EDR signature update applied cleanly on WS-DEV04"
+      },
+      {
+        "timestamp": "2026-12-01T08:07:00Z",
+        "source": "vpn_gateway",
+        "severity": "info",
+        "host": "VPN-01",
+        "src_ip": "10.20.4.18",
+        "user": "asinha",
+        "message": "VPN session keepalive acknowledged for asinha on VPN-01"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "i1_f1",
+          "description": "Service account svc_ci assumed a role from external IP 198.51.100.14 and created temp_ops",
+          "domain_id": "domain1",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            3
+          ],
+          "verdict_support": "malicious",
+          "explanation": "External IP usage by an internal CI/CD account followed by user creation indicates key compromise."
+        },
+        {
+          "id": "i1_f2",
+          "description": "AdministratorAccess attached to temp_ops with zero approved change tickets",
+          "domain_id": "domain1",
+          "points": 10,
+          "evidence_log_indices": [
+            5,
+            6
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Unapproved privilege escalation to AdministratorAccess confirms unauthorized IAM takeover."
+        }
+      ],
+      "noise_log_indices": [
+        0,
+        2,
+        4,
+        7,
+        8
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "i1_c1",
+          "label": "Revoke active IAM tokens for svc_ci and temp_ops on IAM-GW01 and block 198.51.100.14.",
+          "is_correct": true,
+          "domain_id": "domain1",
+          "points": 10,
+          "explanation": "Immediately cuts off attacker access from 198.51.100.14."
+        },
+        {
+          "id": "i1_c2",
+          "label": "Leave temp_ops active on IAM-GW01 until the next weekly security review during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Allowing an unapproved admin account to persist risks full cloud compromise."
+        },
+        {
+          "id": "i1_c3",
+          "label": "Disable SSO authentication for all developers on AUTH-GW01 across the organization during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Halting developer SSO disrupts legitimate work without isolating svc_ci."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "i1_e1",
+          "label": "Delete unauthorized user temp_ops, rotate svc_ci API keys, and enforce MFA as part of incident remediation.",
+          "is_correct": true,
+          "domain_id": "domain1",
+          "points": 10,
+          "explanation": "Removes attacker persistence and invalidates compromised credentials."
+        },
+        {
+          "id": "i1_e2",
+          "label": "Purge IAM-GW01 audit logs from CloudTrail so the alert queue clears as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Deleting audit logs destroys forensic evidence without removing temp_ops."
+        },
+        {
+          "id": "i1_e3",
+          "label": "Restart the internal DNS server DNS-01 without rotating svc_ci credentials as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Restarting DNS does not revoke compromised IAM keys."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "i1_r1",
+          "label": "Restore least-privilege IAM policies on IAM-GW01 and monitor API calls from 198.51.100.14.",
+          "is_correct": true,
+          "domain_id": "domain1",
+          "points": 10,
+          "explanation": "Re-establishes least privilege and verifies no repeat intrusion attempts."
+        },
+        {
+          "id": "i1_r2",
+          "label": "Grant wildcard AdministratorAccess to all CI/CD accounts to prevent future errors before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Wildcard admin access violates least-privilege principles."
+        },
+        {
+          "id": "i1_r3",
+          "label": "Disable IAM privilege-escalation alerts on IAM-GW01 for service accounts before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Suppressing privilege-escalation alerts blinds the SOC to future attacks."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การยกระดับสิทธิ์ IAM Role โดยไม่มีใบคำขอเปลี่ยนแปลง",
+        "description": "ในฐานะ Junior SOC Analyst คุณกำลังตรวจสอบแจ้งเตือนบน IAM-GW01\n\nข้อมูลระบุว่าบัญชี svc_ci เรียกใช้งานจาก IP ภายนอก 198.51.100.14 สร้างผู้ใช้ temp_ops และแนบสิทธิ์ AdministratorAccess นอกรอบการเปลี่ยนแปลง\n\nหากผู้โจมตียึดคีย์ svc_ci ได้จะควบคุมคลาวด์ทั้งหมดได้ แต่หากเป็นการแก้ไขฉุกเฉินของ DevOps การสั่งปิด svc_ci ทันทีอาจกระทบการ deploy—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น True Positive เนื่องจาก svc_ci เชื่อมต่อจาก 198.51.100.14 สร้าง temp_ops โดยไม่มี Change Ticket และมอบสิทธิ์ AdministratorAccess",
+        "findings": {
+          "i1_f1": {
+            "description": "บัญชี svc_ci ใช้งานจาก 198.51.100.14 และสร้างบัญชี temp_ops",
+            "explanation": "การเรียกใช้บัญชีบริการจาก IP ภายนอกร่วมกับการสร้างผู้ใช้ใหม่บ่งชี้ว่าคีย์รั่วไหล"
+          },
+          "i1_f2": {
+            "description": "แนบสิทธิ์ AdministratorAccess ให้ temp_ops โดยไม่มี Change Ticket",
+            "explanation": "การยกระดับสิทธิ์ระดับสูงโดยไม่ได้รับอนุมัติยืนยันการบุกรุก IAM"
+          }
+        },
+        "playbook_steps": {
+          "i1_c1": {
+            "label": "เพิกถอนโทเค็น IAM ของ svc_ci และ temp_ops บน IAM-GW01 พร้อมบล็อก 198.51.100.14",
+            "explanation": "ตัดการเข้าถึงของผู้โจมตีจาก 198.51.100.14 ทันที"
+          },
+          "i1_c2": {
+            "label": "ปล่อยให้ temp_ops ใช้งานบน IAM-GW01 ต่อจนถึงรอบตรวจประจำสัปดาห์",
+            "explanation": "เปิดโอกาสให้ผู้โจมตีควบคุมระบบคลาวด์ได้เต็มที่"
+          },
+          "i1_c3": {
+            "label": "ปิดระบบ SSO สำหรับนักพัฒนาทุกคนบน AUTH-GW01 ทั้งองค์กร",
+            "explanation": "กระทบงานทั้งหมดโดยไม่ได้แยกบัญชี svc_ci"
+          },
+          "i1_e1": {
+            "label": "ลบบัญชี temp_ops หมุนเวียนคีย์ svc_ci และบังคับใช้ MFA",
+            "explanation": "ลบช่องทางฝังตัวและยกเลิกคีย์ที่รั่วไหล"
+          },
+          "i1_e2": {
+            "label": "ลบบันทึก IAM-GW01 ออกจากระบบตรวจสอบเพื่อเคลียร์คิวแจ้งเตือน",
+            "explanation": "ทำลายหลักฐานโดยไม่กำจัดบัญชีแอบแฝง"
+          },
+          "i1_e3": {
+            "label": "รีสตาร์ตเซิร์ฟเวอร์ DNS-01 โดยไม่เปลี่ยนคีย์ของ svc_ci",
+            "explanation": "ไม่ช่วยเพิกถอนสิทธิ์ IAM ที่ถูกขโมย"
+          },
+          "i1_r1": {
+            "label": "กู้คืนสิทธิ์ least-privilege บน IAM-GW01 และเฝ้าระวังทราฟฟิกจาก 198.51.100.14",
+            "explanation": "คืนสิทธิ์ตามความจำเป็นและเฝ้าระวังการโจมตีซ้ำ"
+          },
+          "i1_r2": {
+            "label": "มอบสิทธิ์ AdministratorAccess แบบ wildcard ให้บัญชี CI/CD ทุกตัว",
+            "explanation": "ขัดต่อหลักการ least privilege อย่างร้ายแรง"
+          },
+          "i1_r3": {
+            "label": "ปิดการแจ้งเตือนการยกระดับสิทธิ์ IAM สำหรับบัญชีบริการบน IAM-GW01",
+            "explanation": "ทำให้ SOC มองไม่เห็นการโจมตี IAM ในอนาคต"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Scheduled Service Account Key Rotation and TLS Renewal",
+    "description": "As a Junior SOC Analyst, you are triaging a certificate and key-modification alert on PKI-GW01.\n\nLogs show automated account svc_vault updating TLS certificates and rotating service keys from internal subnet 10.20.5.10.\n\nIf an attacker swapped the TLS certificate, traffic could be intercepted; however, if this is a planned quarterly rotation, blocking svc_vault could break HTTPS across internal APIs—verify the logs first.",
+    "domain_id": "domain1",
+    "difficulty": 2,
+    "difficulty_level": "intermediate",
+    "mitre_technique": "T1078",
+    "is_true_positive": false,
+    "tp_fp_explanation": "This is a False Positive because change ticket CR-4412 authorized svc_vault to perform scheduled TLS certificate renewal and key rotation from 10.20.5.10.",
+    "source_ref": "[R16] NIST SP 800-53 Rev. 5 — Security and Privacy Controls",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/53/r5/final",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T02:00:00Z",
+        "source": "change_management",
+        "severity": "info",
+        "host": "PKI-GW01",
+        "src_ip": "10.20.5.10",
+        "user": "svc_vault",
+        "message": "Approved change CR-4412: quarterly TLS renewal and key rotation by svc_vault"
+      },
+      {
+        "timestamp": "2026-12-01T02:01:00Z",
+        "source": "iam_audit",
+        "severity": "warning",
+        "host": "PKI-GW01",
+        "src_ip": "10.20.5.10",
+        "user": "svc_vault",
+        "message": "Service key rotated for svc_api_prod on PKI-GW01"
+      },
+      {
+        "timestamp": "2026-12-01T02:02:00Z",
+        "source": "nginx",
+        "severity": "info",
+        "host": "PKI-GW01",
+        "src_ip": "10.20.5.10",
+        "user": "svc_vault",
+        "message": "Signed TLS 1.3 certificate installed and verified on PKI-GW01"
+      },
+      {
+        "timestamp": "2026-12-01T02:03:00Z",
+        "source": "dns_server",
+        "severity": "info",
+        "host": "DNS-01",
+        "src_ip": "10.20.1.25",
+        "user": "system",
+        "message": "Internal PTR lookup completed cleanly on DNS-01"
+      },
+      {
+        "timestamp": "2026-12-01T02:04:00Z",
+        "source": "edr",
+        "severity": "info",
+        "host": "APP-01",
+        "src_ip": "10.20.6.11",
+        "user": "system",
+        "message": "Routine EDR telemetry heartbeat received from APP-01"
+      },
+      {
+        "timestamp": "2026-12-01T02:05:00Z",
+        "source": "vpn_gateway",
+        "severity": "info",
+        "host": "VPN-01",
+        "src_ip": "10.20.4.22",
+        "user": "jdoe",
+        "message": "Split-tunnel VPN keepalive acknowledged for jdoe"
+      },
+      {
+        "timestamp": "2026-12-01T02:06:00Z",
+        "source": "sysmon",
+        "severity": "info",
+        "host": "DB-02",
+        "src_ip": "10.20.7.15",
+        "user": "system",
+        "message": "Scheduled backup agent health check passed on DB-02"
+      },
+      {
+        "timestamp": "2026-12-01T02:07:00Z",
+        "source": "proxy_gateway",
+        "severity": "info",
+        "host": "PROXY-01",
+        "src_ip": "10.20.2.19",
+        "user": "system",
+        "message": "OCSP certificate status check succeeded via PROXY-01"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "i2_f1",
+          "description": "Approved change ticket CR-4412 authorized svc_vault for quarterly rotation",
+          "domain_id": "domain1",
+          "points": 10,
+          "evidence_log_indices": [
+            0
+          ],
+          "verdict_support": "benign",
+          "explanation": "Change management record CR-4412 confirms scheduled, approved maintenance."
+        },
+        {
+          "id": "i2_f2",
+          "description": "Key rotation and signed TLS 1.3 certificate install originated from 10.20.5.10",
+          "domain_id": "domain1",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2
+          ],
+          "verdict_support": "benign",
+          "explanation": "Both actions originated from the authorized internal automation host and passed TLS verification."
+        }
+      ],
+      "noise_log_indices": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "i2_c1",
+          "label": "Verify change ticket CR-4412 on PKI-GW01 and keep svc_vault active during active Junior SOC triage.",
+          "is_correct": true,
+          "domain_id": "domain1",
+          "points": 10,
+          "explanation": "Confirming CR-4412 prevents service disruption during planned key rotation."
+        },
+        {
+          "id": "i2_c2",
+          "label": "Revoke svc_vault tokens immediately and isolate PKI-GW01 from the production network during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Isolating PKI-GW01 disrupts internal HTTPS services unnecessarily."
+        },
+        {
+          "id": "i2_c3",
+          "label": "Block internal subnet 10.20.5.0/24 on the perimeter firewall right away during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Blocking an authorized internal automation subnet breaks production APIs."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "i2_e1",
+          "label": "Close the alert as a False Positive referencing approved ticket CR-4412 as part of incident remediation.",
+          "is_correct": true,
+          "domain_id": "domain1",
+          "points": 10,
+          "explanation": "Accurately documents the benign maintenance event."
+        },
+        {
+          "id": "i2_e2",
+          "label": "Delete the newly installed TLS 1.3 certificate on PKI-GW01 immediately as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Removing the valid certificate causes TLS outages."
+        },
+        {
+          "id": "i2_e3",
+          "label": "Disable svc_vault automated key rotation schedules across all servers as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Disabling key rotation weakens long-term cryptographic hygiene."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "i2_r1",
+          "label": "Confirm TLS 1.3 health checks pass on PKI-GW01 and tune CR-window correlation.",
+          "is_correct": true,
+          "domain_id": "domain1",
+          "points": 10,
+          "explanation": "Verifies clean service continuity and reduces future alert fatigue."
+        },
+        {
+          "id": "i2_r2",
+          "label": "Disable all PKI and certificate-change alerts on PKI-GW01 permanently before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Turning off all PKI alerts blinds the SOC to real certificate tampering."
+        },
+        {
+          "id": "i2_r3",
+          "label": "Revert PKI-GW01 back to deprecated TLS 1.0 ciphers for compatibility before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain1",
+          "points": 0,
+          "explanation": "Downgrading to TLS 1.0 introduces known cryptographic weaknesses."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การหมุนเวียนคีย์บัญชีบริการและต่ออายุใบรับรอง TLS ตามกำหนด",
+        "description": "ในฐานะ Junior SOC Analyst คุณกำลังตรวจสอบแจ้งเตือนการแก้ไขอินเทอร์เฟซใบรับรองบน PKI-GW01\n\nLog แสดงว่าบัญชี svc_vault อัปเดตใบรับรอง TLS และหมุนเวียนคีย์จากเครือข่ายภายใน 10.20.5.10\n\nหากผู้โจมตีสับเปลี่ยนใบรับรองอาจดักฟังทราฟฟิกได้ แต่หากเป็นรอบหมุนเวียนตามแผน การบล็อก svc_vault จะทำให้ API ภายในล่ม—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น False Positive เนื่องจากใบคำขอ CR-4412 อนุมัติให้ svc_vault ต่ออายุ TLS และหมุนเวียนคีย์จาก 10.20.5.10",
+        "findings": {
+          "i2_f1": {
+            "description": "ใบคำขอ CR-4412 อนุมัติให้ svc_vault ดำเนินการหมุนเวียนคีย์ตามกำหนด",
+            "explanation": "บันทึกการเปลี่ยนแปลงยืนยันว่าเป็นงานบำรุงรักษาที่ได้รับอนุญาต"
+          },
+          "i2_f2": {
+            "description": "การหมุนเวียนคีย์และติดตั้งใบรับรอง TLS 1.3 มาจาก 10.20.5.10",
+            "explanation": "ต้นทางภายในที่ถูกต้องและการตรวจสอบลายเซ็นผ่านยืนยันความปลอดภัย"
+          }
+        },
+        "playbook_steps": {
+          "i2_c1": {
+            "label": "ตรวจสอบยืนยันใบคำขอ CR-4412 บน PKI-GW01 และปล่อยให้ svc_vault ทำงานต่อ",
+            "explanation": "ป้องกันผลกระทบต่อบริการ HTTPS ภายในระหว่างการต่ออายุ"
+          },
+          "i2_c2": {
+            "label": "เพิกถอนโทเค็น svc_vault ทันทีและตัด PKI-GW01 ออกจากเครือข่าย",
+            "explanation": "ทำให้ระบบภายในล่มโดยไม่จำเป็น"
+          },
+          "i2_c3": {
+            "label": "บล็อกเครือข่ายย่อย 10.20.5.0/24 บนไฟร์วอลล์ทันที",
+            "explanation": "กระทบระบบอัตโนมัติที่ได้รับอนุญาต"
+          },
+          "i2_e1": {
+            "label": "ปิดแจ้งเตือนเป็น False Positive โดยอ้างอิงใบคำขอ CR-4412",
+            "explanation": "บันทึกเหตุการณ์ที่ถูกต้องในระบบ"
+          },
+          "i2_e2": {
+            "label": "ลบใบรับรอง TLS 1.3 ที่เพิ่งติดตั้งบน PKI-GW01 ทิ้งทันที",
+            "explanation": "ทำให้การเชื่อมต่อ HTTPS ขัดข้อง"
+          },
+          "i2_e3": {
+            "label": "ปิดตารางหมุนเวียนคีย์อัตโนมัติของ svc_vault ทุกเครื่อง",
+            "explanation": "ลดความปลอดภัยด้านการเข้ารหัสในระยะยาว"
+          },
+          "i2_r1": {
+            "label": "ยืนยันสถานะ TLS 1.3 บน PKI-GW01 และปรับกฎแจ้งเตือนช่วง CR",
+            "explanation": "มั่นใจว่าบริการปกติและลดแจ้งเตือนลวงในอนาคต"
+          },
+          "i2_r2": {
+            "label": "ปิดการแจ้งเตือนการเปลี่ยนแปลงใบรับรองทั้งหมดบน PKI-GW01 ถาวร",
+            "explanation": "ทำให้ไม่เห็นการปลอมแปลงใบรับรองจริง"
+          },
+          "i2_r3": {
+            "label": "ถอยกลับไปใช้ TLS 1.0 บน PKI-GW01 เพื่อความเข้ากันได้",
+            "explanation": "เปิดช่องโหว่ด้านการเข้ารหัส"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Web Application SQL Injection Probe and Database Dump Attempt",
+    "description": "As a Junior SOC Analyst, you are investigating a WAF alert on storefront server APP-WEB02.\n\nLogs show external IP 203.0.113.77 sending UNION SELECT payloads to /api/login followed by PostgreSQL syntax errors.\n\nIf SQLi succeeds, customer credentials could be dumped; however, if it is a malformed client bug, blocking 203.0.113.77 hastily might drop a partner integration—check the logs first.",
+    "domain_id": "domain2",
+    "difficulty": 2,
+    "difficulty_level": "intermediate",
+    "mitre_technique": "T1190",
+    "is_true_positive": true,
+    "tp_fp_explanation": "This is a True Positive because 203.0.113.77 sent UNION SELECT SQLi payloads to APP-WEB02 that triggered PostgreSQL information_schema errors.",
+    "source_ref": "[R15] OWASP Cheat Sheet Series — SQL Injection Prevention",
+    "source_url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T09:10:00Z",
+        "source": "nginx",
+        "severity": "info",
+        "host": "APP-WEB02",
+        "src_ip": "10.20.8.15",
+        "user": "www-data",
+        "message": "HTTP GET /healthz returned 200 OK on APP-WEB02"
+      },
+      {
+        "timestamp": "2026-12-01T09:11:00Z",
+        "source": "nginx",
+        "severity": "warning",
+        "host": "APP-WEB02",
+        "src_ip": "203.0.113.77",
+        "user": "www-data",
+        "message": "HTTP POST /api/login payload contains UNION SELECT 1,table_name from 203.0.113.77"
+      },
+      {
+        "timestamp": "2026-12-01T09:11:30Z",
+        "source": "waf",
+        "severity": "high",
+        "host": "APP-WEB02",
+        "src_ip": "203.0.113.77",
+        "user": "www-data",
+        "message": "WAF SQLi rule 942100 triggered by 203.0.113.77 on APP-WEB02"
+      },
+      {
+        "timestamp": "2026-12-01T09:12:00Z",
+        "source": "postgresql",
+        "severity": "critical",
+        "host": "APP-WEB02",
+        "src_ip": "203.0.113.77",
+        "user": "www-data",
+        "message": "PostgreSQL error near information_schema.tables executed via APP-WEB02"
+      },
+      {
+        "timestamp": "2026-12-01T09:13:00Z",
+        "source": "dns_server",
+        "severity": "info",
+        "host": "DNS-01",
+        "src_ip": "10.20.1.25",
+        "user": "system",
+        "message": "DNS query cdn.example.com resolved cleanly from 10.20.1.25"
+      },
+      {
+        "timestamp": "2026-12-01T09:14:00Z",
+        "source": "edr",
+        "severity": "info",
+        "host": "WS-OPS02",
+        "src_ip": "10.20.3.22",
+        "user": "tnguyen",
+        "message": "Routine browser update completed on WS-OPS02"
+      },
+      {
+        "timestamp": "2026-12-01T09:15:00Z",
+        "source": "nginx",
+        "severity": "info",
+        "host": "APP-WEB01",
+        "src_ip": "10.20.8.10",
+        "user": "www-data",
+        "message": "HTTP GET /assets/app.js returned 200 OK on APP-WEB01"
+      },
+      {
+        "timestamp": "2026-12-01T09:16:00Z",
+        "source": "vpn_gateway",
+        "severity": "info",
+        "host": "VPN-01",
+        "src_ip": "10.20.4.11",
+        "user": "akumar",
+        "message": "VPN session authenticated cleanly for akumar"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "i3_f1",
+          "description": "External IP 203.0.113.77 sent UNION SELECT SQLi payloads to /api/login",
+          "domain_id": "domain2",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2
+          ],
+          "verdict_support": "malicious",
+          "explanation": "WAF signature 942100 and UNION SELECT syntax prove active SQL injection probing."
+        },
+        {
+          "id": "i3_f2",
+          "description": "Payload reached PostgreSQL and triggered information_schema.tables error on APP-WEB02",
+          "domain_id": "domain2",
+          "points": 10,
+          "evidence_log_indices": [
+            3
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Database syntax error confirms unsanitized user input reached the SQL parser."
+        }
+      ],
+      "noise_log_indices": [
+        0,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "i3_c1",
+          "label": "Block 203.0.113.77 at the WAF and enable blocking mode on APP-WEB02 during active Junior SOC triage.",
+          "is_correct": true,
+          "domain_id": "domain2",
+          "points": 10,
+          "explanation": "Stops ongoing SQLi probes from reaching PostgreSQL."
+        },
+        {
+          "id": "i3_c2",
+          "label": "Whitelist 203.0.113.77 on the WAF so /api/login requests pass faster during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Whitelisting an attacker IP allows unrestricted database probing."
+        },
+        {
+          "id": "i3_c3",
+          "label": "Drop the production PostgreSQL user database on APP-WEB02 immediately during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Dropping the database causes severe data loss."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "i3_e1",
+          "label": "Patch /api/login on APP-WEB02 using parameterized queries and rotate DB credentials as part of incident remediation.",
+          "is_correct": true,
+          "domain_id": "domain2",
+          "points": 10,
+          "explanation": "Eliminates the SQLi flaw at the code level and secures DB access."
+        },
+        {
+          "id": "i3_e2",
+          "label": "Hide PostgreSQL error logs without fixing the vulnerable /api/login query as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Hiding logs leaves blind SQL injection exploitable."
+        },
+        {
+          "id": "i3_e3",
+          "label": "Reboot APP-WEB02 once without deploying a parameterized query patch as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Rebooting does not fix insecure SQL string concatenation."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "i3_r1",
+          "label": "Verify parameterized queries on APP-WEB02 and monitor WAF alerts for 203.0.113.77 before closing the incident ticket.",
+          "is_correct": true,
+          "domain_id": "domain2",
+          "points": 10,
+          "explanation": "Confirms the fix works and tracks any repeat attack attempts."
+        },
+        {
+          "id": "i3_r2",
+          "label": "Disable WAF SQLi rule 942100 permanently to reduce alert volume before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Disabling WAF SQLi rules removes defense-in-depth."
+        },
+        {
+          "id": "i3_r3",
+          "label": "Enable verbose SQL stack traces in production HTTP responses for debugging before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Verbose SQL errors leak schema details to attackers."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การโจมตี SQL Injection และพยายามดึงข้อมูลฐานข้อมูลเว็บ",
+        "description": "ในฐานะ Junior SOC Analyst คุณกำลังตรวจสอบแจ้งเตือน WAF บนเซิร์ฟเวอร์ APP-WEB02\n\nLog แสดงว่า IP 203.0.113.77 ส่งเพย์โหลด UNION SELECT มายัง /api/login ตามด้วยข้อผิดพลาด PostgreSQL\n\nหาก SQLi สำเร็จ ข้อมูลลูกค้าอาจรั่วไหลได้ แต่หากเป็นบั๊กจากฝั่งไคลเอนต์ การบล็อก 203.0.113.77 อาจกระทบพาร์ตเนอร์—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น True Positive เนื่องจาก 203.0.113.77 ส่งเพย์โหลด UNION SELECT มายัง APP-WEB02 จนทะลุถึง PostgreSQL",
+        "findings": {
+          "i3_f1": {
+            "description": "IP 203.0.113.77 ส่งเพย์โหลด UNION SELECT มายัง /api/login",
+            "explanation": "กฎ WAF 942100 และคำสั่ง UNION SELECT ยืนยันการโจมตี SQL Injection"
+          },
+          "i3_f2": {
+            "description": "เพย์โหลดส่งถึง PostgreSQL และเกิด error ที่ information_schema.tables",
+            "explanation": "ยืนยันว่าข้อมูลที่ผู้ใช้ป้อนไม่ได้ถูกกรองและส่งถึงตัวประมวลผล SQL"
+          }
+        },
+        "playbook_steps": {
+          "i3_c1": {
+            "label": "บล็อก IP 203.0.113.77 ที่ WAF และเปิดโหมดป้องกันบน APP-WEB02",
+            "explanation": "หยุดการส่งคำสั่ง SQLi มายังฐานข้อมูลทันที"
+          },
+          "i3_c2": {
+            "label": "เพิ่ม 203.0.113.77 ในรายการอนุญาตของ WAF เพื่อลดความหน่วง",
+            "explanation": "เปิดทางให้ผู้โจมตีเจาะฐานข้อมูลได้โดยตรง"
+          },
+          "i3_c3": {
+            "label": "สั่งลบฐานข้อมูลลูกค้าใน PostgreSQL บน APP-WEB02 ทันที",
+            "explanation": "ทำให้ข้อมูลระบบจริงสูญหายอย่างรุนแรง"
+          },
+          "i3_e1": {
+            "label": "แก้ไข /api/login บน APP-WEB02 ให้ใช้ parameterized queries และหมุนเวียนรหัส DB",
+            "explanation": "ปิดช่องโหว่ SQLi ที่ต้นเหตุและปกป้องสิทธิ์ฐานข้อมูล"
+          },
+          "i3_e2": {
+            "label": "ปิดการบันทึก error ของ PostgreSQL โดยไม่แก้โค้ด /api/login",
+            "explanation": "ช่องโหว่ blind SQLi ยังคงถูกโจมตีได้"
+          },
+          "i3_e3": {
+            "label": "รีสตาร์ต APP-WEB02 ครั้งเดียวโดยไม่อัปเดตโค้ด",
+            "explanation": "ไม่สามารถแก้ไขการต่อสตริง SQL ที่ไม่ปลอดภัย"
+          },
+          "i3_r1": {
+            "label": "ทดสอบ parameterized queries บน APP-WEB02 และเฝ้าระวัง WAF สำหรับ 203.0.113.77",
+            "explanation": "ยืนยันการแก้ไขและติดตามความพยายามโจมตีซ้ำ"
+          },
+          "i3_r2": {
+            "label": "ปิดกฎ WAF SQLi 942100 ถาวรเพื่อลดจำนวนแจ้งเตือน",
+            "explanation": "ลดชั้นป้องกันสำคัญของเว็บแอปพลิเคชัน"
+          },
+          "i3_r3": {
+            "label": "เปิดแสดง SQL stack trace ในหน้าเว็บจริงเพื่อช่วยดีบัก",
+            "explanation": "เป็นการเปิดเผยโครงสร้างฐานข้อมูลให้ผู้โจมตี"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "SSH Brute-Force Spray Followed by Successful Admin Login",
+    "description": "As a Junior SOC Analyst, you are triaging an authentication alert on bastion host BASTION-01.\n\nTelemetry shows repeated failed SSH password attempts from 198.51.100.33 followed by a successful root login.\n\nIf the attacker guessed the password, they now have root shell access on BASTION-01; however, if an admin mistyped their key passphrase, locking root could block emergency access—verify the logs first.",
+    "domain_id": "domain2",
+    "difficulty": 2,
+    "difficulty_level": "intermediate",
+    "mitre_technique": "T1110",
+    "is_true_positive": true,
+    "tp_fp_explanation": "This is a True Positive because 198.51.100.33 ran a multi-user SSH brute-force spray against BASTION-01 and achieved a successful root login followed by /etc/shadow access.",
+    "source_ref": "[R16] MITRE ATT&CK Enterprise Matrix",
+    "source_url": "https://attack.mitre.org/matrices/enterprise/",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T10:00:00Z",
+        "source": "sshd",
+        "severity": "info",
+        "host": "BASTION-02",
+        "src_ip": "10.20.4.15",
+        "user": "sops",
+        "message": "Accepted publickey for sops on BASTION-02 from 10.20.4.15"
+      },
+      {
+        "timestamp": "2026-12-01T10:01:00Z",
+        "source": "sshd",
+        "severity": "warning",
+        "host": "BASTION-01",
+        "src_ip": "198.51.100.33",
+        "user": "admin",
+        "message": "Failed password for admin from 198.51.100.33 port 51204 ssh2"
+      },
+      {
+        "timestamp": "2026-12-01T10:01:20Z",
+        "source": "sshd",
+        "severity": "warning",
+        "host": "BASTION-01",
+        "src_ip": "198.51.100.33",
+        "user": "deploy",
+        "message": "Failed password for deploy from 198.51.100.33 port 51218 ssh2"
+      },
+      {
+        "timestamp": "2026-12-01T10:01:50Z",
+        "source": "sshd",
+        "severity": "high",
+        "host": "BASTION-01",
+        "src_ip": "198.51.100.33",
+        "user": "root",
+        "message": "Accepted password for root from 198.51.100.33 port 51290 ssh2"
+      },
+      {
+        "timestamp": "2026-12-01T10:02:30Z",
+        "source": "auditd",
+        "severity": "critical",
+        "host": "BASTION-01",
+        "src_ip": "198.51.100.33",
+        "user": "root",
+        "message": "Suspicious read of /etc/shadow by root session from 198.51.100.33"
+      },
+      {
+        "timestamp": "2026-12-01T10:03:00Z",
+        "source": "dns_server",
+        "severity": "info",
+        "host": "DNS-01",
+        "src_ip": "10.20.1.25",
+        "user": "system",
+        "message": "Internal DNS lookup ntp.corp resolved cleanly"
+      },
+      {
+        "timestamp": "2026-12-01T10:04:00Z",
+        "source": "edr",
+        "severity": "info",
+        "host": "APP-03",
+        "src_ip": "10.20.6.13",
+        "user": "system",
+        "message": "Routine EDR health check passed on APP-03"
+      },
+      {
+        "timestamp": "2026-12-01T10:05:00Z",
+        "source": "proxy_gateway",
+        "severity": "info",
+        "host": "PROXY-01",
+        "src_ip": "10.20.2.40",
+        "user": "lchen",
+        "message": "HTTPS GET docs.python.org completed cleanly for lchen"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "i4_f1",
+          "description": "External IP 198.51.100.33 sprayed multiple usernames before logging in as root",
+          "domain_id": "domain2",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2,
+            3
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Multiple failed accounts followed by root password login from 198.51.100.33 confirms brute-force compromise."
+        },
+        {
+          "id": "i4_f2",
+          "description": "Root session from 198.51.100.33 accessed /etc/shadow on BASTION-01",
+          "domain_id": "domain2",
+          "points": 10,
+          "evidence_log_indices": [
+            4
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Reading /etc/shadow immediately after login indicates credential dumping."
+        }
+      ],
+      "noise_log_indices": [
+        0,
+        5,
+        6,
+        7
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "i4_c1",
+          "label": "Kill active root SSH sessions from 198.51.100.33 and block 198.51.100.33 on BASTION-01.",
+          "is_correct": true,
+          "domain_id": "domain2",
+          "points": 10,
+          "explanation": "Immediately evicts the attacker from the bastion host."
+        },
+        {
+          "id": "i4_c2",
+          "label": "Allow the root session from 198.51.100.33 to remain open for observation during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Leaving an attacker root shell open risks lateral movement."
+        },
+        {
+          "id": "i4_c3",
+          "label": "Block all internal SSH traffic from 10.20.4.0/24 instead of 198.51.100.33 during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Blocking internal admins does not stop external IP 198.51.100.33."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "i4_e1",
+          "label": "Disable SSH password login and root SSH on BASTION-01, and rotate all local passwords.",
+          "is_correct": true,
+          "domain_id": "domain2",
+          "points": 10,
+          "explanation": "Eliminates brute-force risk and invalidates any hashes read from /etc/shadow."
+        },
+        {
+          "id": "i4_e2",
+          "label": "Clear /var/log/auth.log on BASTION-01 so failed SSH attempts disappear as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Clearing logs removes evidence without securing SSH."
+        },
+        {
+          "id": "i4_e3",
+          "label": "Reboot BASTION-01 without disabling SSH password authentication as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Password brute-forcing can resume immediately after reboot."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "i4_r1",
+          "label": "Enforce key-based SSH with MFA on BASTION-01 and monitor sshd logs for 198.51.100.33.",
+          "is_correct": true,
+          "domain_id": "domain2",
+          "points": 10,
+          "explanation": "Hardens bastion access and ensures clean monitoring."
+        },
+        {
+          "id": "i4_r2",
+          "label": "Re-enable PermitRootLogin yes with password auth for admin convenience before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Re-exposes root to password spraying."
+        },
+        {
+          "id": "i4_r3",
+          "label": "Open TCP port 22 directly to the public internet without rate limiting.",
+          "is_correct": false,
+          "domain_id": "domain2",
+          "points": 0,
+          "explanation": "Exposing SSH publicly invites continuous brute-force attacks."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การสุ่มเดารหัสผ่าน SSH Brute-Force ตามด้วยการเข้าสู่ระบบ Admin สำเร็จ",
+        "description": "ในฐานะ Junior SOC Analyst คุณกำลังตรวจสอบแจ้งเตือนบนเครื่อง BASTION-01\n\nข้อมูลพบความพยายามล็อกอิน SSH ผิดพลาดซ้ำๆ จาก 198.51.100.33 ตามด้วยการล็อกอิน root สำเร็จ\n\nหากผู้โจมตีเดารหัสผ่านถูก จะได้สิทธิ์ root บน BASTION-01 แต่หากแอดมินพิมพ์รหัสผิด การล็อกบัญชี root อาจกระทบงานฉุกเฉิน—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น True Positive เนื่องจาก 198.51.100.33 สุ่มเดารหัสผ่านหลายบัญชีและล็อกอิน root สำเร็จพร้อมเปิดอ่าน /etc/shadow",
+        "findings": {
+          "i4_f1": {
+            "description": "IP 198.51.100.33 สุ่มรหัสหลายบัญชีก่อนล็อกอิน root สำเร็จ",
+            "explanation": "การล้มเหลวหลายบัญชีตามด้วยการล็อกอิน root ยืนยันการเจาะระบบแบบ brute-force"
+          },
+          "i4_f2": {
+            "description": "เซสชัน root จาก 198.51.100.33 เข้าถึงไฟล์ /etc/shadow บน BASTION-01",
+            "explanation": "การอ่าน /etc/shadow ทันทีหลังล็อกอินบ่งชี้การดึงแฮชรหัสผ่าน"
+          }
+        },
+        "playbook_steps": {
+          "i4_c1": {
+            "label": "ตัดเซสชัน root SSH จาก 198.51.100.33 และบล็อก IP 198.51.100.33 บน BASTION-01",
+            "explanation": "ขับผู้โจมตีออกจากเครื่อง bastion ทันที"
+          },
+          "i4_c2": {
+            "label": "ปล่อยให้เซสชัน root จาก 198.51.100.33 เปิดค้างไว้เพื่อสังเกตการณ์",
+            "explanation": "เสี่ยงต่อการเคลื่อนย้ายเข้าสู่ระบบภายในเพิ่มเติม"
+          },
+          "i4_c3": {
+            "label": "บล็อกทราฟฟิก SSH ภายในจาก 10.20.4.0/24 แทน 198.51.100.33",
+            "explanation": "ไม่ช่วยหยุดผู้โจมตีจากภายนอก"
+          },
+          "i4_e1": {
+            "label": "ปิด SSH password login และ root SSH บน BASTION-01 พร้อมเปลี่ยนรหัสผ่านทั้งหมด",
+            "explanation": "ป้องกันการสุ่มรหัสผ่านและยกเลิกแฮชที่อาจรั่วไหล"
+          },
+          "i4_e2": {
+            "label": "ล้างไฟล์ /var/log/auth.log บน BASTION-01 เพื่อให้แจ้งเตือนหายไป",
+            "explanation": "ทำลายหลักฐานโดยไม่แก้ปัญหา"
+          },
+          "i4_e3": {
+            "label": "รีสตาร์ต BASTION-01 โดยไม่ปิด SSH password authentication",
+            "explanation": "ผู้โจมตีสามารถกลับมาสุ่มรหัสใหม่ได้ทันที"
+          },
+          "i4_r1": {
+            "label": "บังคับใช้ SSH key ร่วมกับ MFA บน BASTION-01 และเฝ้าระวัง 198.51.100.33",
+            "explanation": "เพิ่มความแข็งแกร่งให้เครื่อง bastion และติดตามต่อเนื่อง"
+          },
+          "i4_r2": {
+            "label": "เปิด PermitRootLogin yes แบบใช้รหัสผ่านเพื่อความสะดวกของแอดมิน",
+            "explanation": "เปิดช่องให้สุ่มรหัสผ่าน root ซ้ำ"
+          },
+          "i4_r3": {
+            "label": "เปิดพอร์ต 22 สู่สาธารณะโดยไม่จำกัดอัตราการเชื่อมต่อ",
+            "explanation": "เชิญชวนให้เกิดการโจมตี brute-force ต่อเนื่อง"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Misconfigured Cloud Storage Bucket and Over-Permissive Security Group",
+    "description": "As a Junior SOC Analyst, you are reviewing a cloud posture guardrail alert on STORAGE-S3-PROD.\n\nCloudTrail logs show devops_temp changed the bucket ACL to public-read and opened an internal security group to 0.0.0.0/0, followed by downloads from 198.51.100.55.\n\nIf backups are exposed publicly, sensitive archives are at risk; however, if it is a static asset bucket, locking it could break images—verify the logs first.",
+    "domain_id": "domain3",
+    "difficulty": 2,
+    "difficulty_level": "intermediate",
+    "mitre_technique": "T1530",
+    "is_true_positive": true,
+    "tp_fp_explanation": "This is a True Positive because STORAGE-S3-PROD was set to public-read and external IP 198.51.100.55 downloaded backup-2026.tar.gz.",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T11:00:00Z",
+        "source": "aws_cloudtrail",
+        "severity": "info",
+        "host": "VPC-PROD",
+        "src_ip": "10.20.9.10",
+        "user": "terraform_bot",
+        "message": "DescribeSecurityGroups read-only sync completed on VPC-PROD"
+      },
+      {
+        "timestamp": "2026-12-01T11:01:10Z",
+        "source": "aws_cloudtrail",
+        "severity": "warning",
+        "host": "STORAGE-S3-PROD",
+        "src_ip": "198.51.100.55",
+        "user": "devops_temp",
+        "message": "PutBucketAcl public-read applied to STORAGE-S3-PROD by devops_temp"
+      },
+      {
+        "timestamp": "2026-12-01T11:02:00Z",
+        "source": "aws_cloudtrail",
+        "severity": "high",
+        "host": "VPC-PROD",
+        "src_ip": "198.51.100.55",
+        "user": "devops_temp",
+        "message": "AuthorizeSecurityGroupIngress 0.0.0.0/0 port 5432 added by devops_temp"
+      },
+      {
+        "timestamp": "2026-12-01T11:03:00Z",
+        "source": "s3_access",
+        "severity": "critical",
+        "host": "STORAGE-S3-PROD",
+        "src_ip": "198.51.100.55",
+        "user": "anonymous",
+        "message": "Anonymous GetObject backup-2026.tar.gz downloaded by 198.51.100.55"
+      },
+      {
+        "timestamp": "2026-12-01T11:04:00Z",
+        "source": "dns_server",
+        "severity": "info",
+        "host": "DNS-01",
+        "src_ip": "10.20.1.25",
+        "user": "system",
+        "message": "DNS query s3.amazonaws.com resolved cleanly"
+      },
+      {
+        "timestamp": "2026-12-01T11:05:00Z",
+        "source": "edr",
+        "severity": "info",
+        "host": "APP-02",
+        "src_ip": "10.20.6.12",
+        "user": "system",
+        "message": "Routine EDR heartbeat received from APP-02"
+      },
+      {
+        "timestamp": "2026-12-01T11:06:00Z",
+        "source": "proxy_gateway",
+        "severity": "info",
+        "host": "PROXY-01",
+        "src_ip": "10.20.2.15",
+        "user": "mchen",
+        "message": "HTTPS GET github.com completed cleanly for mchen"
+      },
+      {
+        "timestamp": "2026-12-01T11:07:00Z",
+        "source": "vpn_gateway",
+        "severity": "info",
+        "host": "VPN-01",
+        "src_ip": "10.20.4.18",
+        "user": "asinha",
+        "message": "VPN keepalive acknowledged for asinha"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "i5_f1",
+          "description": "devops_temp set STORAGE-S3-PROD to public-read and opened port 5432 to 0.0.0.0/0",
+          "domain_id": "domain3",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Exposing both a production bucket and database port publicly creates critical exposure."
+        },
+        {
+          "id": "i5_f2",
+          "description": "External IP 198.51.100.55 anonymously downloaded backup-2026.tar.gz",
+          "domain_id": "domain3",
+          "points": 10,
+          "evidence_log_indices": [
+            3
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Anonymous download of a backup archive confirms unauthorized data access."
+        }
+      ],
+      "noise_log_indices": [
+        0,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "i5_c1",
+          "label": "Enable Block Public Access on STORAGE-S3-PROD, close 0.0.0.0/0 port 5432, and block 198.51.100.55.",
+          "is_correct": true,
+          "domain_id": "domain3",
+          "points": 10,
+          "explanation": "Immediately closes both public cloud exposures."
+        },
+        {
+          "id": "i5_c2",
+          "label": "Leave STORAGE-S3-PROD public until devops_temp finishes troubleshooting tomorrow during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Leaving backups public invites further exfiltration."
+        },
+        {
+          "id": "i5_c3",
+          "label": "Delete the entire STORAGE-S3-PROD bucket immediately without verifying backups during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Deleting production storage causes irreversible data loss."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "i5_e1",
+          "label": "Revoke devops_temp cloud keys, rotate secrets in backup-2026.tar.gz, and enforce KMS encryption.",
+          "is_correct": true,
+          "domain_id": "domain3",
+          "points": 10,
+          "explanation": "Secures the compromised account and exposed backup contents."
+        },
+        {
+          "id": "i5_e2",
+          "label": "Disable S3 access logging on STORAGE-S3-PROD to cut cloud storage costs as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Removing S3 logging destroys visibility into object downloads."
+        },
+        {
+          "id": "i5_e3",
+          "label": "Rename backup-2026.tar.gz while keeping public-read and 0.0.0.0/0 rules active as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Renaming files does not fix public bucket or firewall exposure."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "i5_r1",
+          "label": "Validate Infrastructure-as-Code compliance on STORAGE-S3-PROD and monitor CloudTrail alerts before closing the incident ticket.",
+          "is_correct": true,
+          "domain_id": "domain3",
+          "points": 10,
+          "explanation": "Ensures compliant configuration drift detection going forward."
+        },
+        {
+          "id": "i5_r2",
+          "label": "Disable cloud posture security guardrails for all production S3 buckets before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Turning off guardrails invites repeat misconfigurations."
+        },
+        {
+          "id": "i5_r3",
+          "label": "Share S3 access keys in the public engineering documentation wiki before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Publishing cloud keys leads to immediate account takeover."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การตั้งค่า Cloud Storage Bucket และ Security Group เปิดกว้างเกินจำเป็น",
+        "description": "ในฐานะ Junior SOC Analyst คุณกำลังตรวจสอบแจ้งเตือนบน STORAGE-S3-PROD\n\nCloudTrail ระบุว่า devops_temp เปลี่ยนสิทธิ์บัคเก็ตเป็น public-read และเปิดพอร์ต 5432 สู่ 0.0.0.0/0 ตามด้วยการดาวน์โหลดจาก 198.51.100.55\n\nหากไฟล์สำรองถูกเปิดสาธารณะ ข้อมูลสำคัญอาจรั่วไหลได้ แต่หากเป็นบัคเก็ตไฟล์ภาพสาธารณะ การปิดทันทีอาจกระทบหน้าเว็บ—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น True Positive เนื่องจาก STORAGE-S3-PROD ถูกตั้งเป็น public-read และ 198.51.100.55 ดาวน์โหลด backup-2026.tar.gz",
+        "findings": {
+          "i5_f1": {
+            "description": "devops_temp ตั้ง STORAGE-S3-PROD เป็น public-read และเปิดพอร์ต 5432 สู่ 0.0.0.0/0",
+            "explanation": "การเปิดทั้งบัคเก็ตและพอร์ตฐานข้อมูลสู่สาธารณะสร้างความเสี่ยงรุนแรง"
+          },
+          "i5_f2": {
+            "description": "IP 198.51.100.55 ดาวน์โหลด backup-2026.tar.gz แบบไม่ระบุตัวตน",
+            "explanation": "ยืนยันว่าข้อมูลสำรองถูกเข้าถึงจากภายนอกแล้ว"
+          }
+        },
+        "playbook_steps": {
+          "i5_c1": {
+            "label": "เปิด Block Public Access บน STORAGE-S3-PROD ปิดพอร์ต 5432 และบล็อก 198.51.100.55",
+            "explanation": "ปิดช่องโหว่การเข้าถึงสาธารณะทั้งสองจุดทันที"
+          },
+          "i5_c2": {
+            "label": "ปล่อย STORAGE-S3-PROD เป็นสาธารณะไว้จนกว่า devops_temp จะแก้ปัญหาเสร็จ",
+            "explanation": "เปิดช่องให้ข้อมูลสำรองรั่วไหลต่อเนื่อง"
+          },
+          "i5_c3": {
+            "label": "ลบบัคเก็ต STORAGE-S3-PROD ทิ้งทั้งหมดทันทีโดยไม่ตรวจไฟล์สำรอง",
+            "explanation": "ทำให้ข้อมูลสำคัญสูญหายถาวร"
+          },
+          "i5_e1": {
+            "label": "เพิกถอนคีย์ devops_temp หมุนเวียนรหัสใน backup-2026.tar.gz และบังคับเข้ารหัส KMS",
+            "explanation": "ป้องกันบัญชีที่เสี่ยงและข้อมูลในไฟล์สำรอง"
+          },
+          "i5_e2": {
+            "label": "ปิด S3 access logging เพื่อลดค่าใช้จ่ายคลาวด์",
+            "explanation": "ทำให้ไม่เห็นประวัติการดาวน์โหลดไฟล์"
+          },
+          "i5_e3": {
+            "label": "เปลี่ยนชื่อ backup-2026.tar.gz โดยยังคงสิทธิ์ public-read ไว้",
+            "explanation": "ไม่ได้แก้ปัญหาการเปิดสิทธิ์สาธารณะ"
+          },
+          "i5_r1": {
+            "label": "ตรวจยืนยันนโยบาย IaC บน STORAGE-S3-PROD และเฝ้าระวัง CloudTrail ต่อเนื่อง",
+            "explanation": "ป้องกันการตั้งค่าผิดพลาดซ้ำในอนาคต"
+          },
+          "i5_r2": {
+            "label": "ปิดการแจ้งเตือนความปลอดภัยคลาวด์สำหรับบัคเก็ตจริงทั้งหมด",
+            "explanation": "ทำให้มองไม่เห็นการตั้งค่าผิดพลาดครั้งต่อไป"
+          },
+          "i5_r3": {
+            "label": "วางรหัสผ่าน S3 ไว้ในวิกิสาธารณะของทีมวิศวกรรม",
+            "explanation": "ทำให้บัญชีคลาวด์ถูกยึดทันที"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Authorized Internal Vulnerability Scanner Probing Staging Subnet",
+    "description": "As a Junior SOC Analyst, you are triaging a port-scan NIDS alert targeting staging subnet 10.20.20.0/24.\n\nLogs show host SCANNER-01 (10.20.5.50) probing multiple TCP ports across STG-WEB01 and STG-DB01.\n\nIf an attacker pivoted inside the network, they could map staging services; however, if this is the scheduled weekly vulnerability scan, blocking SCANNER-01 could break security testing—verify the logs first.",
+    "domain_id": "domain3",
+    "difficulty": 2,
+    "difficulty_level": "intermediate",
+    "mitre_technique": "T1595",
+    "is_true_positive": false,
+    "tp_fp_explanation": "This is a False Positive because change ticket CR-5108 authorized internal scanner SCANNER-01 (10.20.5.50) to scan staging subnet 10.20.20.0/24.",
+    "source_ref": "[R16] NIST SP 800-207 — Zero Trust Architecture",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T03:00:00Z",
+        "source": "change_management",
+        "severity": "info",
+        "host": "SCANNER-01",
+        "src_ip": "10.20.5.50",
+        "user": "svc_nessus",
+        "message": "Approved change CR-5108: weekly authorized vulnerability scan of staging 10.20.20.0/24"
+      },
+      {
+        "timestamp": "2026-12-01T03:01:00Z",
+        "source": "nids",
+        "severity": "warning",
+        "host": "STG-WEB01",
+        "src_ip": "10.20.5.50",
+        "user": "svc_nessus",
+        "message": "TCP SYN scan detected from authorized asset SCANNER-01 (10.20.5.50) to STG-WEB01"
+      },
+      {
+        "timestamp": "2026-12-01T03:02:00Z",
+        "source": "nids",
+        "severity": "info",
+        "host": "STG-DB01",
+        "src_ip": "10.20.5.50",
+        "user": "svc_nessus",
+        "message": "Authenticated TLS cipher check completed by SCANNER-01 on STG-DB01"
+      },
+      {
+        "timestamp": "2026-12-01T03:03:00Z",
+        "source": "dns_server",
+        "severity": "info",
+        "host": "DNS-01",
+        "src_ip": "10.20.1.25",
+        "user": "system",
+        "message": "Internal DNS query stg-web01.corp resolved cleanly"
+      },
+      {
+        "timestamp": "2026-12-01T03:04:00Z",
+        "source": "edr",
+        "severity": "info",
+        "host": "STG-WEB01",
+        "src_ip": "10.20.20.11",
+        "user": "system",
+        "message": "EDR agent heartbeat normal on STG-WEB01"
+      },
+      {
+        "timestamp": "2026-12-01T03:05:00Z",
+        "source": "nginx",
+        "severity": "info",
+        "host": "STG-WEB01",
+        "src_ip": "10.20.5.50",
+        "user": "svc_nessus",
+        "message": "Scanner HTTP user-agent Nessus-Authorized logged cleanly on STG-WEB01"
+      },
+      {
+        "timestamp": "2026-12-01T03:06:00Z",
+        "source": "sysmon",
+        "severity": "info",
+        "host": "STG-DB01",
+        "src_ip": "10.20.20.12",
+        "user": "system",
+        "message": "Routine disk I/O check passed on STG-DB01"
+      },
+      {
+        "timestamp": "2026-12-01T03:07:00Z",
+        "source": "vpn_gateway",
+        "severity": "info",
+        "host": "VPN-01",
+        "src_ip": "10.20.4.19",
+        "user": "mchen",
+        "message": "VPN keepalive acknowledged for mchen"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "i6_f1",
+          "description": "Approved ticket CR-5108 scheduled SCANNER-01 (10.20.5.50) to scan 10.20.20.0/24",
+          "domain_id": "domain3",
+          "points": 10,
+          "evidence_log_indices": [
+            0
+          ],
+          "verdict_support": "benign",
+          "explanation": "Change record CR-5108 authorizes this exact scan source and staging target."
+        },
+        {
+          "id": "i6_f2",
+          "description": "Scan used authorized asset SCANNER-01 with Nessus-Authorized user-agent",
+          "domain_id": "domain3",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            5
+          ],
+          "verdict_support": "benign",
+          "explanation": "Known scanner host and authenticated checks confirm benign security testing."
+        }
+      ],
+      "noise_log_indices": [
+        2,
+        3,
+        4,
+        6,
+        7
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "i6_c1",
+          "label": "Confirm ticket CR-5108 for SCANNER-01 and allow the staging scan to finish.",
+          "is_correct": true,
+          "domain_id": "domain3",
+          "points": 10,
+          "explanation": "Avoids disrupting authorized vulnerability assessment."
+        },
+        {
+          "id": "i6_c2",
+          "label": "Block SCANNER-01 (10.20.5.50) on all internal firewalls and isolate STG-WEB01 during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Blocking the authorized scanner halts security posture checks."
+        },
+        {
+          "id": "i6_c3",
+          "label": "Shut down the entire staging subnet 10.20.20.0/24 immediately during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Shutting down staging servers is unnecessary for an approved scan."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "i6_e1",
+          "label": "Close the NIDS alert as a False Positive citing approved ticket CR-5108.",
+          "is_correct": true,
+          "domain_id": "domain3",
+          "points": 10,
+          "explanation": "Documents the authorized scan accurately."
+        },
+        {
+          "id": "i6_e2",
+          "label": "Decommission SCANNER-01 and uninstall svc_nessus from the security subnet as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Removing the vulnerability scanner blinds vulnerability management."
+        },
+        {
+          "id": "i6_e3",
+          "label": "Delete all NIDS logs from STG-WEB01 during the scan window as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Deleting telemetry breaks audit continuity."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "i6_r1",
+          "label": "Add a scoped SIEM suppression rule for SCANNER-01 during CR-5108 staging windows.",
+          "is_correct": true,
+          "domain_id": "domain3",
+          "points": 10,
+          "explanation": "Reduces false alerts while keeping external scan detection active."
+        },
+        {
+          "id": "i6_r2",
+          "label": "Disable all NIDS port-scan signatures across the entire enterprise network before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "Disabling all port-scan detection exposes production to real reconnaissance."
+        },
+        {
+          "id": "i6_r3",
+          "label": "Allow any external internet IP to run unauthenticated port scans against staging.",
+          "is_correct": false,
+          "domain_id": "domain3",
+          "points": 0,
+          "explanation": "External scanning should remain restricted and monitored."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การสแกนช่องโหว่ภายในที่ได้รับอนุญาตบนเครือข่าย Staging",
+        "description": "ในฐานะ Junior SOC Analyst คุณกำลังตรวจสอบแจ้งเตือน port-scan บนเครือข่าย staging 10.20.20.0/24\n\nLog แสดงว่าเครื่อง SCANNER-01 (10.20.5.50) สแกนพอร์ตบน STG-WEB01 และ STG-DB01\n\nหากผู้โจมตีแฝงตัวเข้าเครือข่ายจะใช้สแกนหาจุดอ่อนได้ แต่หากเป็นการสแกนช่องโหว่ประจำสัปดาห์ที่ได้รับอนุมัติ การบล็อก SCANNER-01 จะขัดขวางการทดสอบ—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น False Positive เนื่องจากใบคำขอ CR-5108 อนุมัติให้ SCANNER-01 (10.20.5.50) สแกนเครือข่าย 10.20.20.0/24",
+        "findings": {
+          "i6_f1": {
+            "description": "ใบคำขอ CR-5108 อนุมัติให้ SCANNER-01 (10.20.5.50) สแกน 10.20.20.0/24",
+            "explanation": "เอกสารอนุมัติระบุต้นทางและปลายทางตรงกัน"
+          },
+          "i6_f2": {
+            "description": "การสแกนมาจากเครื่อง SCANNER-01 พร้อม user-agent Nessus-Authorized",
+            "explanation": "ตัวตนเครื่องสแกนที่ถูกต้องยืนยันว่าเป็นงานทดสอบความปลอดภัย"
+          }
+        },
+        "playbook_steps": {
+          "i6_c1": {
+            "label": "ยืนยันใบคำขอ CR-5108 สำหรับ SCANNER-01 และปล่อยให้สแกนจนเสร็จ",
+            "explanation": "ไม่รบกวนการตรวจหาช่องโหว่ที่ได้รับอนุญาต"
+          },
+          "i6_c2": {
+            "label": "บล็อก SCANNER-01 (10.20.5.50) บนไฟร์วอลล์ทุกตัวและแยกเครื่อง STG-WEB01",
+            "explanation": "ขัดขวางงานตรวจสอบความปลอดภัยโดยไม่จำเป็น"
+          },
+          "i6_c3": {
+            "label": "ปิดเครือข่ายย่อย staging 10.20.20.0/24 ทั้งหมดทันที",
+            "explanation": "กระทบระบบทดสอบโดยไม่มีเหตุบุกรุก"
+          },
+          "i6_e1": {
+            "label": "ปิดแจ้งเตือน NIDS เป็น False Positive โดยอ้างอิง CR-5108",
+            "explanation": "บันทึกหลักฐานการสแกนที่ได้รับอนุญาต"
+          },
+          "i6_e2": {
+            "label": "ถอดถอน SCANNER-01 และลบบัญชี svc_nessus ออกจากระบบ",
+            "explanation": "ทำให้ทีมไม่สามารถสแกนหาช่องโหว่ได้"
+          },
+          "i6_e3": {
+            "label": "ลบ NIDS log ทั้งหมดบน STG-WEB01 ในช่วงเวลาสแกน",
+            "explanation": "ทำให้ขาดประวัติการตรวจสอบ"
+          },
+          "i6_r1": {
+            "label": "สร้างกฎลดแจ้งเตือนเฉพาะ SCANNER-01 ในช่วงเวลา CR-5108",
+            "explanation": "ลดแจ้งเตือนลวงโดยยังคงตรวจจับการสแกนจากภายนอก"
+          },
+          "i6_r2": {
+            "label": "ปิดกฎตรวจจับ port-scan บน NIDS ทั้งองค์กรถาวร",
+            "explanation": "ทำให้มองไม่เห็นการสแกนจากผู้โจมตีจริง"
+          },
+          "i6_r3": {
+            "label": "อนุญาตให้ IP ภายนอกทุกตัวสแกนพอร์ตเครือข่าย staging ได้",
+            "explanation": "เพิ่มความเสี่ยงจากการสำรวจระบบภายนอก"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Anomalous Outbound DNS Tunneling and HTTP C2 Beaconing",
+    "description": "As a Junior SOC Analyst, you are investigating egress alerts on developer workstation WS-ENG12.\n\nTelemetry shows an unsigned binary spawning from AppData, followed by high-entropy DNS TXT queries and periodic 60-second HTTP POST beacons to 198.51.100.99.\n\nIf WS-ENG12 has an active C2 implant, data could be exfiltrated; however, if a developer is testing a telemetry collector, isolating WS-ENG12 might interrupt a build—verify the logs first.",
+    "domain_id": "domain4",
+    "difficulty": 2,
+    "difficulty_level": "intermediate",
+    "mitre_technique": "T1071",
+    "is_true_positive": true,
+    "tp_fp_explanation": "This is a True Positive because unsigned binary updater.exe on WS-ENG12 generated high-entropy DNS TXT tunneling queries and 60s C2 beacons to 198.51.100.99.",
+    "source_ref": "[R16] NIST SP 800-61 Rev. 3 — Incident Response Recommendations",
+    "source_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T12:00:00Z",
+        "source": "edr",
+        "severity": "info",
+        "host": "WS-ENG10",
+        "src_ip": "10.20.8.10",
+        "user": "dpatel",
+        "message": "Signed build tool cargo.exe executed cleanly on WS-ENG10"
+      },
+      {
+        "timestamp": "2026-12-01T12:01:00Z",
+        "source": "edr",
+        "severity": "warning",
+        "host": "WS-ENG12",
+        "src_ip": "10.20.8.12",
+        "user": "thanawat",
+        "message": "Unsigned binary AppData\\Local\\updater.exe started on WS-ENG12"
+      },
+      {
+        "timestamp": "2026-12-01T12:02:00Z",
+        "source": "dns_server",
+        "severity": "high",
+        "host": "WS-ENG12",
+        "src_ip": "10.20.8.12",
+        "user": "thanawat",
+        "message": "High-entropy DNS TXT query a9f3c8d2.c2.example sent from WS-ENG12"
+      },
+      {
+        "timestamp": "2026-12-01T12:03:00Z",
+        "source": "proxy_gateway",
+        "severity": "high",
+        "host": "WS-ENG12",
+        "src_ip": "10.20.8.12",
+        "user": "thanawat",
+        "message": "Periodic 60s HTTP POST beacon from WS-ENG12 to 198.51.100.99:8443"
+      },
+      {
+        "timestamp": "2026-12-01T12:04:00Z",
+        "source": "nids",
+        "severity": "critical",
+        "host": "WS-ENG12",
+        "src_ip": "10.20.8.12",
+        "user": "thanawat",
+        "message": "Known C2 beacon signature matched on traffic to 198.51.100.99"
+      },
+      {
+        "timestamp": "2026-12-01T12:05:00Z",
+        "source": "dns_server",
+        "severity": "info",
+        "host": "WS-ENG14",
+        "src_ip": "10.20.8.14",
+        "user": "klee",
+        "message": "Normal DNS query registry.npmjs.org resolved cleanly from WS-ENG14"
+      },
+      {
+        "timestamp": "2026-12-01T12:06:00Z",
+        "source": "vpn_gateway",
+        "severity": "info",
+        "host": "VPN-01",
+        "src_ip": "10.20.4.25",
+        "user": "rlee",
+        "message": "VPN keepalive acknowledged for rlee"
+      },
+      {
+        "timestamp": "2026-12-01T12:07:00Z",
+        "source": "sysmon",
+        "severity": "info",
+        "host": "APP-01",
+        "src_ip": "10.20.6.11",
+        "user": "system",
+        "message": "Routine service health check passed on APP-01"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "i7_f1",
+          "description": "Unsigned binary updater.exe spawned on WS-ENG12 and sent high-entropy DNS TXT queries",
+          "domain_id": "domain4",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Unsigned AppData execution paired with encoded DNS TXT queries indicates covert tunneling."
+        },
+        {
+          "id": "i7_f2",
+          "description": "WS-ENG12 sent periodic 60s HTTP beacons matching a C2 signature to 198.51.100.99",
+          "domain_id": "domain4",
+          "points": 10,
+          "evidence_log_indices": [
+            3,
+            4
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Periodic HTTP POST beacons and NIDS C2 signature confirm active command-and-control."
+        }
+      ],
+      "noise_log_indices": [
+        0,
+        5,
+        6,
+        7
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "i7_c1",
+          "label": "Isolate WS-ENG12 via EDR and block outbound traffic to 198.51.100.99 on the firewall.",
+          "is_correct": true,
+          "domain_id": "domain4",
+          "points": 10,
+          "explanation": "Severs C2 communication and prevents lateral movement."
+        },
+        {
+          "id": "i7_c2",
+          "label": "Leave WS-ENG12 connected so updater.exe can finish its outbound transfer during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Allowing active C2 traffic risks data exfiltration."
+        },
+        {
+          "id": "i7_c3",
+          "label": "Block internal DNS server DNS-01 instead of external C2 IP 198.51.100.99 during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Blocking internal DNS breaks the whole company without stopping direct IP beacons."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "i7_e1",
+          "label": "Terminate updater.exe, remove scheduled persistence on WS-ENG12, and rotate thanawat's credentials as part of incident remediation.",
+          "is_correct": true,
+          "domain_id": "domain4",
+          "points": 10,
+          "explanation": "Eliminates the implant, persistence, and potentially stolen credentials."
+        },
+        {
+          "id": "i7_e2",
+          "label": "Delete EDR alert history on WS-ENG12 without removing updater.exe as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Leaving the binary in AppData allows re-execution."
+        },
+        {
+          "id": "i7_e3",
+          "label": "Reboot WS-ENG12 once without checking startup tasks or AppData as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Persistence mechanisms survive a simple reboot."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "i7_r1",
+          "label": "Reimage or verify WS-ENG12 clean state and monitor DNS/proxy logs for 198.51.100.99.",
+          "is_correct": true,
+          "domain_id": "domain4",
+          "points": 10,
+          "explanation": "Ensures full remediation and monitors for recurrence."
+        },
+        {
+          "id": "i7_r2",
+          "label": "Disable EDR behavioral blocking on WS-ENG12 after reconnecting to the LAN before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Removing EDR protection leaves the host blind to re-infection."
+        },
+        {
+          "id": "i7_r3",
+          "label": "Add 198.51.100.99 to the corporate proxy allowlist for developer testing before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Allowlisting a C2 IP invites repeat compromise."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การลักลอบส่งข้อมูลผ่าน DNS Tunneling และสัญญาณ HTTP C2 Beaconing",
+        "description": "ในฐานะ Junior SOC Analyst คุณกำลังตรวจสอบแจ้งเตือนทราฟฟิกขาออกบนเครื่อง WS-ENG12\n\nข้อมูลพบไฟล์ไม่มีลายเซ็นรันจาก AppData ตามด้วย DNS TXT ที่มีความสุ่มสูงและสัญญาณ HTTP POST ทุก 60 วินาทีไปยัง 198.51.100.99\n\nหากเครื่องติด C2 ข้อมูลอาจรั่วไหลได้ แต่หากนักพัฒนาทดสอบตัวเก็บ log การแยกเครื่องอาจกระทบงาน build—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น True Positive เนื่องจาก updater.exe บน WS-ENG12 ส่ง DNS TXT tunneling และสัญญาณ C2 ทุก 60 วินาทีไปยัง 198.51.100.99",
+        "findings": {
+          "i7_f1": {
+            "description": "ไฟล์ updater.exe ไม่มีลายเซ็นบน WS-ENG12 ส่ง DNS TXT ความสุ่มสูง",
+            "explanation": "การรันจาก AppData ร่วมกับ DNS TXT เข้ารหัสบ่งชี้ช่องทางลักลอบส่งข้อมูล"
+          },
+          "i7_f2": {
+            "description": "WS-ENG12 ส่ง HTTP beacon ทุก 60 วินาทีตรงลายเซ็น C2 ไปยัง 198.51.100.99",
+            "explanation": "ความถี่สม่ำเสมอและลายเซ็น NIDS ยืนยันการสื่อสาร C2 จริง"
+          }
+        },
+        "playbook_steps": {
+          "i7_c1": {
+            "label": "แยกเครื่อง WS-ENG12 ผ่าน EDR และบล็อกทราฟฟิกขาออกไปยัง 198.51.100.99",
+            "explanation": "ตัดการสื่อสาร C2 และป้องกันการแพร่กระจายทันที"
+          },
+          "i7_c2": {
+            "label": "ปล่อยให้ WS-ENG12 เชื่อมต่ออยู่เพื่อให้ updater.exe ส่งข้อมูลเสร็จ",
+            "explanation": "เปิดทางให้ข้อมูลรั่วไหลออกภายนอก"
+          },
+          "i7_c3": {
+            "label": "บล็อกเซิร์ฟเวอร์ DNS-01 ภายในแทนการบล็อก IP ภายนอก 198.51.100.99",
+            "explanation": "ทำให้ระบบภายในล่มโดยไม่หยุดสัญญาณไปยัง 198.51.100.99"
+          },
+          "i7_e1": {
+            "label": "หยุดโปรเซส updater.exe ลบการฝังตัวบน WS-ENG12 และเปลี่ยนรหัสผ่าน thanawat",
+            "explanation": "กำจัดมัลแวร์ จุดฝังตัว และรหัสผ่านที่อาจถูกขโมย"
+          },
+          "i7_e2": {
+            "label": "ลบประวัติแจ้งเตือน EDR บน WS-ENG12 โดยไม่ลบไฟล์ updater.exe",
+            "explanation": "ปล่อยให้มัลแวร์กลับมาทำงานได้อีก"
+          },
+          "i7_e3": {
+            "label": "รีสตาร์ต WS-ENG12 ครั้งเดียวโดยไม่ตรวจงานเริ่มต้นระบบใน AppData",
+            "explanation": "การฝังตัวยังทำงานซ้ำหลังรีสตาร์ต"
+          },
+          "i7_r1": {
+            "label": "ตรวจสอบความสะอาดของ WS-ENG12 และเฝ้าระวัง DNS/Proxy สำหรับ 198.51.100.99",
+            "explanation": "มั่นใจว่าเครื่องปลอดภัยและเฝ้าระวังซ้ำ"
+          },
+          "i7_r2": {
+            "label": "ปิดการบล็อกพฤติกรรมของ EDR บน WS-ENG12 หลังต่อเครือข่าย",
+            "explanation": "ลดการป้องกันหลังเกิดเหตุ"
+          },
+          "i7_r3": {
+            "label": "เพิ่ม 198.51.100.99 เข้าในรายการอนุญาตของพร็อกซีองค์กร",
+            "explanation": "เปิดช่องให้ C2 เชื่อมต่อได้ตลอดเวลา"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Planned Patch-Tuesday Maintenance Reboot and Log Forwarding Burst",
+    "description": "As a Junior SOC Analyst, you are reviewing a burst of service-stop and log-forwarder reconnect alerts across APP-01 and APP-02.\n\nTelemetry shows Windows services stopping simultaneously during an early morning window.\n\nIf an attacker impaired defenses to hide tampering, hosts are unprotected; however, if this is the scheduled Patch-Tuesday reboot window, triggering an incident containment lockout would disrupt production recovery—verify the logs first.",
+    "domain_id": "domain4",
+    "difficulty": 2,
+    "difficulty_level": "intermediate",
+    "mitre_technique": "T1562",
+    "is_true_positive": false,
+    "tp_fp_explanation": "This is a False Positive because change ticket CR-6021 authorized the Patch-Tuesday reboot on APP-01 and APP-02, and all security agents reconnected cleanly.",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc/cc-certification-exam-outline",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T04:00:00Z",
+        "source": "change_management",
+        "severity": "info",
+        "host": "APP-01",
+        "src_ip": "10.20.6.11",
+        "user": "svc_patch",
+        "message": "Approved change CR-6021: Patch-Tuesday reboot window for APP-01 and APP-02"
+      },
+      {
+        "timestamp": "2026-12-01T04:01:00Z",
+        "source": "windows_event",
+        "severity": "warning",
+        "host": "APP-01",
+        "src_ip": "10.20.6.11",
+        "user": "svc_patch",
+        "message": "Event 1074: Planned OS restart initiated by svc_patch on APP-01"
+      },
+      {
+        "timestamp": "2026-12-01T04:02:00Z",
+        "source": "edr",
+        "severity": "info",
+        "host": "APP-01",
+        "src_ip": "10.20.6.11",
+        "user": "system",
+        "message": "EDR agent reconnected and verified healthy after reboot on APP-01"
+      },
+      {
+        "timestamp": "2026-12-01T04:03:00Z",
+        "source": "edr",
+        "severity": "info",
+        "host": "APP-02",
+        "src_ip": "10.20.6.12",
+        "user": "system",
+        "message": "EDR agent reconnected and verified healthy after reboot on APP-02"
+      },
+      {
+        "timestamp": "2026-12-01T04:04:00Z",
+        "source": "dns_server",
+        "severity": "info",
+        "host": "DNS-01",
+        "src_ip": "10.20.1.25",
+        "user": "system",
+        "message": "Internal DNS lookup app-01.corp resolved cleanly"
+      },
+      {
+        "timestamp": "2026-12-01T04:05:00Z",
+        "source": "nginx",
+        "severity": "info",
+        "host": "APP-01",
+        "src_ip": "10.20.6.11",
+        "user": "www-data",
+        "message": "Health endpoint /readyz returned 200 OK on APP-01"
+      },
+      {
+        "timestamp": "2026-12-01T04:06:00Z",
+        "source": "vpn_gateway",
+        "severity": "info",
+        "host": "VPN-01",
+        "src_ip": "10.20.4.14",
+        "user": "sops",
+        "message": "VPN keepalive acknowledged for sops"
+      },
+      {
+        "timestamp": "2026-12-01T04:07:00Z",
+        "source": "sysmon",
+        "severity": "info",
+        "host": "DB-01",
+        "src_ip": "10.20.7.11",
+        "user": "system",
+        "message": "Routine DB heartbeat check passed on DB-01"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "i8_f1",
+          "description": "Approved ticket CR-6021 authorized the Patch-Tuesday reboot by svc_patch",
+          "domain_id": "domain4",
+          "points": 10,
+          "evidence_log_indices": [
+            0,
+            1
+          ],
+          "verdict_support": "benign",
+          "explanation": "Event 1074 initiated by svc_patch matches approved change CR-6021."
+        },
+        {
+          "id": "i8_f2",
+          "description": "EDR agents on APP-01 and APP-02 reconnected cleanly after reboot",
+          "domain_id": "domain4",
+          "points": 10,
+          "evidence_log_indices": [
+            2,
+            3
+          ],
+          "verdict_support": "benign",
+          "explanation": "Healthy post-reboot agent reconnection confirms no defense impairment occurred."
+        }
+      ],
+      "noise_log_indices": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "i8_c1",
+          "label": "Verify CR-6021 and allow APP-01 and APP-02 to complete post-patch startup during active Junior SOC triage.",
+          "is_correct": true,
+          "domain_id": "domain4",
+          "points": 10,
+          "explanation": "Prevents interrupting planned patching and service recovery."
+        },
+        {
+          "id": "i8_c2",
+          "label": "Quarantine APP-01 and APP-02 via EDR and revoke svc_patch credentials immediately during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Quarantining healthy servers breaks production availability."
+        },
+        {
+          "id": "i8_c3",
+          "label": "Force-power off all application nodes in the cluster during patch verification during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Powering off nodes causes unnecessary outage."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "i8_e1",
+          "label": "Close the alert as a False Positive linked to approved Patch-Tuesday CR-6021.",
+          "is_correct": true,
+          "domain_id": "domain4",
+          "points": 10,
+          "explanation": "Documents the planned reboot burst accurately."
+        },
+        {
+          "id": "i8_e2",
+          "label": "Uninstall the EDR agent from APP-01 so reboot alerts stop firing as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Removing EDR leaves the server unprotected."
+        },
+        {
+          "id": "i8_e3",
+          "label": "Roll back all Patch-Tuesday security updates on APP-01 and APP-02 as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Rolling back patches reintroduces known vulnerabilities."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "i8_r1",
+          "label": "Confirm all SIEM log forwarders on APP-01 and APP-02 are streaming normally.",
+          "is_correct": true,
+          "domain_id": "domain4",
+          "points": 10,
+          "explanation": "Verifies full telemetry visibility after patching."
+        },
+        {
+          "id": "i8_r2",
+          "label": "Disable all agent-disconnect alerts across production servers permanently before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Disabling disconnect alerts hides real defense-evasion attacks."
+        },
+        {
+          "id": "i8_r3",
+          "label": "Suspend Windows security patching for the next six months before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain4",
+          "points": 0,
+          "explanation": "Suspending patches creates severe security exposure."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การรีบูตบำรุงรักษา Patch-Tuesday ตามแผนและการส่ง Log เพิ่มขึ้นชั่วคราว",
+        "description": "ในฐานะ Junior SOC Analyst คุณกำลังตรวจสอบแจ้งเตือนบริการหยุดชั่วคราวบน APP-01 และ APP-02\n\nข้อมูลพบการรีบูตพร้อมกันในช่วงเช้ามืด\n\nหากผู้โจมตีปิดระบบป้องกันเพื่อซ่อนตัวเครื่องจะไร้การป้องกัน แต่หากเป็นรอบรีบูต Patch-Tuesday ตามแผน การสั่งกักกันเครื่องจะทำให้ระบบล่ม—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น False Positive เนื่องจากใบคำขอ CR-6021 อนุมัติการรีบูต Patch-Tuesday และตัวแทน EDR เชื่อมต่อกลับอย่างสมบูรณ์",
+        "findings": {
+          "i8_f1": {
+            "description": "ใบคำขอ CR-6021 อนุมัติให้ svc_patch รีบูตในรอบ Patch-Tuesday",
+            "explanation": "Event 1074 จาก svc_patch ตรงตามตารางเปลี่ยนแปลงที่อนุมัติ"
+          },
+          "i8_f2": {
+            "description": "ตัวแทน EDR บน APP-01 และ APP-02 เชื่อมต่อกลับปกติหลังรีบูต",
+            "explanation": "ยืนยันว่าระบบป้องกันไม่ได้ถูกทำลาย"
+          }
+        },
+        "playbook_steps": {
+          "i8_c1": {
+            "label": "ยืนยันใบคำขอ CR-6021 และปล่อยให้ APP-01 กับ APP-02 เริ่มทำงานหลังอัปเดต",
+            "explanation": "ไม่ขัดจังหวะการอัปเดตแพตช์ตามแผน"
+          },
+          "i8_c2": {
+            "label": "กักกัน APP-01 และ APP-02 ผ่าน EDR และเพิกถอนบัญชี svc_patch ทันที",
+            "explanation": "ทำให้บริการจริงหยุดชะงักโดยไม่จำเป็น"
+          },
+          "i8_c3": {
+            "label": "สั่งปิดเครื่องแอปพลิเคชันทั้งหมดในคลัสเตอร์ระหว่างตรวจแพตช์",
+            "explanation": "ทำให้ระบบล่มโดยไม่มีเหตุบุกรุก"
+          },
+          "i8_e1": {
+            "label": "ปิดแจ้งเตือนเป็น False Positive โดยอ้างอิง CR-6021",
+            "explanation": "บันทึกสาเหตุการรีบูตตามแผนอย่างถูกต้อง"
+          },
+          "i8_e2": {
+            "label": "ถอนการติดตั้งตัวแทน EDR ออกจาก APP-01 เพื่อไม่ให้แจ้งเตือนอีก",
+            "explanation": "ทำให้เซิร์ฟเวอร์ขาดการป้องกัน"
+          },
+          "i8_e3": {
+            "label": "ถอยแพตช์ความปลอดภัย Patch-Tuesday ทั้งหมดบน APP-01 และ APP-02",
+            "explanation": "ทำให้ช่องโหว่เดิมกลับมาอีก"
+          },
+          "i8_r1": {
+            "label": "ยืนยันว่าตัวส่ง Log บน APP-01 และ APP-02 กลับมาส่งข้อมูลตามปกติ",
+            "explanation": "มั่นใจว่ามองเห็นเหตุการณ์ครบถ้วนหลังรีบูต"
+          },
+          "i8_r2": {
+            "label": "ปิดการแจ้งเตือนเมื่อตัวแทนความปลอดภัยหลุดการเชื่อมต่อถาวร",
+            "explanation": "ทำให้ไม่เห็นการปิดระบบป้องกันโดยผู้โจมตีจริง"
+          },
+          "i8_r3": {
+            "label": "ระงับการอัปเดตความปลอดภัยของ Windows เป็นเวลา 6 เดือน",
+            "explanation": "เพิ่มความเสี่ยงต่อช่องโหว่อย่างรุนแรง"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Unauthorized Bulk Export of PII Records Violating Retention Policy",
+    "description": "As a Junior SOC Analyst, you are investigating a DLP alert on HR database server DB-HR01.\n\nTelemetry shows contractor account contractor_lee executing a 25,000-row PII query from 10.30.2.44 and attempting to upload hr_dump.csv externally.\n\nIf PII leaves the corporate boundary, it violates data protection laws; however, if HR requested a payroll export, blocking contractor_lee might delay salary processing—verify the logs first.",
+    "domain_id": "domain5",
+    "difficulty": 2,
+    "difficulty_level": "intermediate",
+    "mitre_technique": "T1005",
+    "is_true_positive": true,
+    "tp_fp_explanation": "This is a True Positive because contractor_lee exported 25,000 PII rows from DB-HR01 without DPO approval and attempted an external file-sharing upload.",
+    "source_ref": "[R15] OWASP Top 10:2021 — Web Application Security Risks",
+    "source_url": "https://owasp.org/Top10/",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T14:00:00Z",
+        "source": "postgresql",
+        "severity": "info",
+        "host": "DB-HR01",
+        "src_ip": "10.30.1.10",
+        "user": "svc_payroll",
+        "message": "Scheduled payroll summary view queried cleanly by svc_payroll"
+      },
+      {
+        "timestamp": "2026-12-01T14:01:00Z",
+        "source": "postgresql",
+        "severity": "warning",
+        "host": "DB-HR01",
+        "src_ip": "10.30.2.44",
+        "user": "contractor_lee",
+        "message": "Bulk SELECT * FROM employee_pii (25000 rows) executed by contractor_lee"
+      },
+      {
+        "timestamp": "2026-12-01T14:02:00Z",
+        "source": "dlp_sensor",
+        "severity": "high",
+        "host": "DB-HR01",
+        "src_ip": "10.30.2.44",
+        "user": "contractor_lee",
+        "message": "Unencrypted CSV export hr_dump.csv containing national IDs detected from 10.30.2.44"
+      },
+      {
+        "timestamp": "2026-12-01T14:03:00Z",
+        "source": "proxy_gateway",
+        "severity": "critical",
+        "host": "DB-HR01",
+        "src_ip": "10.30.2.44",
+        "user": "contractor_lee",
+        "message": "Blocked upload of hr_dump.csv to external file-share host from 10.30.2.44"
+      },
+      {
+        "timestamp": "2026-12-01T14:04:00Z",
+        "source": "dns_server",
+        "severity": "info",
+        "host": "DNS-01",
+        "src_ip": "10.20.1.25",
+        "user": "system",
+        "message": "Internal DNS lookup hr.corp resolved cleanly"
+      },
+      {
+        "timestamp": "2026-12-01T14:05:00Z",
+        "source": "edr",
+        "severity": "info",
+        "host": "WS-HR03",
+        "src_ip": "10.30.1.23",
+        "user": "nchan",
+        "message": "Routine EDR telemetry heartbeat received from WS-HR03"
+      },
+      {
+        "timestamp": "2026-12-01T14:06:00Z",
+        "source": "vpn_gateway",
+        "severity": "info",
+        "host": "VPN-01",
+        "src_ip": "10.20.4.31",
+        "user": "kpatel",
+        "message": "VPN keepalive acknowledged for kpatel"
+      },
+      {
+        "timestamp": "2026-12-01T14:07:00Z",
+        "source": "sysmon",
+        "severity": "info",
+        "host": "APP-02",
+        "src_ip": "10.20.6.12",
+        "user": "system",
+        "message": "Routine memory check passed on APP-02"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "i9_f1",
+          "description": "contractor_lee queried 25,000 employee_pii rows and created unencrypted hr_dump.csv",
+          "domain_id": "domain5",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Bulk unencrypted PII extraction by a contractor violates data minimization and retention policy."
+        },
+        {
+          "id": "i9_f2",
+          "description": "Proxy blocked external upload attempt of hr_dump.csv from 10.30.2.44",
+          "domain_id": "domain5",
+          "points": 10,
+          "evidence_log_indices": [
+            3
+          ],
+          "verdict_support": "malicious",
+          "explanation": "Attempting to upload PII to an external file-share confirms unauthorized exfiltration intent."
+        }
+      ],
+      "noise_log_indices": [
+        0,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "i9_c1",
+          "label": "Suspend contractor_lee's DB-HR01 access and quarantine hr_dump.csv on host 10.30.2.44 during active Junior SOC triage.",
+          "is_correct": true,
+          "domain_id": "domain5",
+          "points": 10,
+          "explanation": "Prevents further PII queries or alternative exfiltration paths."
+        },
+        {
+          "id": "i9_c2",
+          "label": "Allow contractor_lee to finish exporting PII before consulting the privacy officer during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Allowing ongoing PII export increases compliance breach severity."
+        },
+        {
+          "id": "i9_c3",
+          "label": "Shut down the production payroll service svc_payroll on DB-HR01 permanently during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Stopping payroll service disrupts legitimate operations unnecessarily."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "i9_e1",
+          "label": "Revoke contractor_lee credentials, securely delete hr_dump.csv, and notify the DPO as part of incident remediation.",
+          "is_correct": true,
+          "domain_id": "domain5",
+          "points": 10,
+          "explanation": "Removes access, eliminates the unencrypted dump, and triggers governance reporting."
+        },
+        {
+          "id": "i9_e2",
+          "label": "Disable DLP CSV inspection rules on DB-HR01 to stop alert generation as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Disabling DLP blinds the organization to PII leaks."
+        },
+        {
+          "id": "i9_e3",
+          "label": "Purge PostgreSQL query audit logs for contractor_lee on DB-HR01 as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Purging audit logs violates regulatory evidence retention."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "i9_r1",
+          "label": "Enforce least-privilege row limits on DB-HR01 and verify DLP blocking stays active.",
+          "is_correct": true,
+          "domain_id": "domain5",
+          "points": 10,
+          "explanation": "Prevents bulk contractor queries and confirms DLP enforcement."
+        },
+        {
+          "id": "i9_r2",
+          "label": "Grant unrestricted SELECT * PII export rights to all temporary contractors before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Violates least privilege and PDPA/GDPR principles."
+        },
+        {
+          "id": "i9_r3",
+          "label": "Disable proxy upload inspection for external file-sharing websites before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Removes the exact control that stopped data exfiltration."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การส่งออกข้อมูลส่วนบุคคล PII จำนวนมากโดยฝ่าฝืนนโยบายจัดเก็บ",
+        "description": "ในฐานะ Junior SOC Analyst คุณกำลังตรวจสอบแจ้งเตือน DLP บนเซิร์ฟเวอร์ DB-HR01\n\nข้อมูลพบ contractor_lee ดึงข้อมูล PII 25,000 แถวจาก 10.30.2.44 และพยายามอัปโหลด hr_dump.csv ออกภายนอก\n\nหาก PII รั่วไหลออกภายนอกจะละเมิดกฎหมายคุ้มครองข้อมูล แต่หาก HR ขอส่งออกเงินเดือน การล็อกบัญชีอาจกระทบการจ่ายเงิน—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น True Positive เนื่องจาก contractor_lee ส่งออกข้อมูล PII 25,000 แถวโดยไม่ได้รับอนุมัติและพยายามอัปโหลดออกภายนอก",
+        "findings": {
+          "i9_f1": {
+            "description": "contractor_lee ดึงข้อมูล employee_pii 25,000 แถวและสร้าง hr_dump.csv แบบไม่เข้ารหัส",
+            "explanation": "การดึงข้อมูลจำนวนมากโดยผู้รับเหมาละเมิดนโยบายข้อมูลส่วนบุคคล"
+          },
+          "i9_f2": {
+            "description": "พร็อกซีบล็อกการอัปโหลด hr_dump.csv ออกไปยังเว็บฝากไฟล์ภายนอก",
+            "explanation": "ยืนยันเจตนาการนำข้อมูลส่วนบุคคลออกนอกองค์กร"
+          }
+        },
+        "playbook_steps": {
+          "i9_c1": {
+            "label": "ระงับสิทธิ์ contractor_lee บน DB-HR01 และกักกันไฟล์ hr_dump.csv บน 10.30.2.44",
+            "explanation": "หยุดการดึงข้อมูลและการส่งออกผ่านช่องทางอื่นทันที"
+          },
+          "i9_c2": {
+            "label": "ปล่อยให้ contractor_lee ส่งออก PII ให้เสร็จก่อนค่อยแจ้ง DPO",
+            "explanation": "เพิ่มความรุนแรงของการละเมิดข้อมูล"
+          },
+          "i9_c3": {
+            "label": "ปิดบริการจ่ายเงินเดือน svc_payroll บน DB-HR01 ถาวร",
+            "explanation": "กระทบงานจ่ายเงินเดือนโดยไม่จำเป็น"
+          },
+          "i9_e1": {
+            "label": "เพิกถอนรหัส contractor_lee ลบ hr_dump.csv อย่างปลอดภัย และแจ้ง DPO",
+            "explanation": "ตัดสิทธิ์ ลบไฟล์เสี่ยง และรายงานตามกฎระเบียบ"
+          },
+          "i9_e2": {
+            "label": "ปิดกฎตรวจจับไฟล์ CSV ของ DLP บน DB-HR01",
+            "explanation": "ทำให้ไม่เห็นเหตุข้อมูลรั่วไหลในอนาคต"
+          },
+          "i9_e3": {
+            "label": "ลบประวัติคำสั่ง PostgreSQL ของ contractor_lee บน DB-HR01",
+            "explanation": "ทำลายหลักฐานการตรวจสอบตามกฎหมาย"
+          },
+          "i9_r1": {
+            "label": "จำกัดสิทธิ์การดึงข้อมูลบน DB-HR01 และตรวจสอบให้ DLP ทำงานต่อเนื่อง",
+            "explanation": "ป้องกันการดึงข้อมูลจำนวนมากซ้ำและคงการป้องกันไว้"
+          },
+          "i9_r2": {
+            "label": "ให้สิทธิ์ SELECT * PII แก่ผู้รับเหมาชั่วคราวทุกคน",
+            "explanation": "ขัดต่อหลัก least privilege และ PDPA"
+          },
+          "i9_r3": {
+            "label": "ปิดการตรวจสอบการอัปโหลดไปยังเว็บฝากไฟล์ภายนอกบนพร็อกซี",
+            "explanation": "ทำลายมาตรการป้องกันที่ช่วยหยุดเหตุครั้งนี้"
+          }
+        }
+      }
+    }
+  },
+  {
+    "title": "Scheduled Compliance SIEM Archive and Approved DPO Audit Query",
+    "description": "As a Junior SOC Analyst, you are reviewing a compliance query and archive transfer alert on SIEM-DB01.\n\nLogs show account dpo_audit running a read-only retention query and archiving encrypted compliance logs to cold storage.\n\nIf an attacker is enumerating audit records, logs could be exposed; however, if this is the approved monthly DPO compliance check, blocking dpo_audit would delay regulatory reporting—verify the logs first.",
+    "domain_id": "domain5",
+    "difficulty": 2,
+    "difficulty_level": "intermediate",
+    "mitre_technique": "T1087",
+    "is_true_positive": false,
+    "tp_fp_explanation": "This is a False Positive because audit ticket AUD-2026-12 authorized dpo_audit from 10.30.5.10 to run the monthly retention check and encrypted archive job.",
+    "source_ref": "[R14] ISC2 Certified in Cybersecurity (CC) Official Exam Outline",
+    "source_url": "https://www.isc2.org/certifications/cc",
+    "status": "active",
+    "initial_logs": [
+      {
+        "timestamp": "2026-12-01T05:00:00Z",
+        "source": "compliance_portal",
+        "severity": "info",
+        "host": "SIEM-DB01",
+        "src_ip": "10.30.5.10",
+        "user": "dpo_audit",
+        "message": "Approved audit AUD-2026-12: monthly retention check and SIEM archive by dpo_audit"
+      },
+      {
+        "timestamp": "2026-12-01T05:01:00Z",
+        "source": "postgresql",
+        "severity": "warning",
+        "host": "SIEM-DB01",
+        "src_ip": "10.30.5.10",
+        "user": "dpo_audit",
+        "message": "Read-only retention summary query executed on SIEM-DB01 from 10.30.5.10"
+      },
+      {
+        "timestamp": "2026-12-01T05:02:00Z",
+        "source": "backup_service",
+        "severity": "info",
+        "host": "SIEM-DB01",
+        "src_ip": "10.30.5.10",
+        "user": "dpo_audit",
+        "message": "Encrypted compliance archive stored in internal cold vault COLD-VAULT01"
+      },
+      {
+        "timestamp": "2026-12-01T05:03:00Z",
+        "source": "dns_server",
+        "severity": "info",
+        "host": "DNS-01",
+        "src_ip": "10.20.1.25",
+        "user": "system",
+        "message": "Internal DNS lookup cold-vault01.corp resolved cleanly"
+      },
+      {
+        "timestamp": "2026-12-01T05:04:00Z",
+        "source": "edr",
+        "severity": "info",
+        "host": "SIEM-DB01",
+        "src_ip": "10.30.5.10",
+        "user": "system",
+        "message": "EDR agent heartbeat normal on SIEM-DB01"
+      },
+      {
+        "timestamp": "2026-12-01T05:05:00Z",
+        "source": "proxy_gateway",
+        "severity": "info",
+        "host": "PROXY-01",
+        "src_ip": "10.20.2.10",
+        "user": "system",
+        "message": "Routine proxy health check passed on PROXY-01"
+      },
+      {
+        "timestamp": "2026-12-01T05:06:00Z",
+        "source": "vpn_gateway",
+        "severity": "info",
+        "host": "VPN-01",
+        "src_ip": "10.20.4.20",
+        "user": "mchen",
+        "message": "VPN keepalive acknowledged for mchen"
+      },
+      {
+        "timestamp": "2026-12-01T05:07:00Z",
+        "source": "sysmon",
+        "severity": "info",
+        "host": "APP-03",
+        "src_ip": "10.20.6.13",
+        "user": "system",
+        "message": "Routine disk space check passed on APP-03"
+      }
+    ],
+    "expected_outcomes": {
+      "key_findings": [
+        {
+          "id": "i10_f1",
+          "description": "Approved audit AUD-2026-12 authorized dpo_audit for the monthly retention check",
+          "domain_id": "domain5",
+          "points": 10,
+          "evidence_log_indices": [
+            0
+          ],
+          "verdict_support": "benign",
+          "explanation": "Compliance portal record AUD-2026-12 confirms authorized DPO audit activity."
+        },
+        {
+          "id": "i10_f2",
+          "description": "Query was read-only from 10.30.5.10 and archive went encrypted to COLD-VAULT01",
+          "domain_id": "domain5",
+          "points": 10,
+          "evidence_log_indices": [
+            1,
+            2
+          ],
+          "verdict_support": "benign",
+          "explanation": "Internal read-only query and encrypted cold-vault archival confirm benign compliance operations."
+        }
+      ],
+      "noise_log_indices": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "playbook_steps": {
+      "containment": [
+        {
+          "id": "i10_c1",
+          "label": "Confirm audit AUD-2026-12 and allow dpo_audit to complete the compliance archive during active Junior SOC triage.",
+          "is_correct": true,
+          "domain_id": "domain5",
+          "points": 10,
+          "explanation": "Supports scheduled regulatory compliance reporting without interruption."
+        },
+        {
+          "id": "i10_c2",
+          "label": "Lock dpo_audit immediately and isolate SIEM-DB01 from the internal network during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Isolating SIEM-DB01 disrupts security logging and DPO reporting."
+        },
+        {
+          "id": "i10_c3",
+          "label": "Delete all compliance archives inside COLD-VAULT01 immediately during active Junior SOC triage.",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Deleting compliance archives violates data retention laws."
+        }
+      ],
+      "eradication": [
+        {
+          "id": "i10_e1",
+          "label": "Close the alert as a False Positive referencing approved audit AUD-2026-12 as part of incident remediation.",
+          "is_correct": true,
+          "domain_id": "domain5",
+          "points": 10,
+          "explanation": "Accurately documents the authorized compliance check."
+        },
+        {
+          "id": "i10_e2",
+          "label": "Revoke dpo_audit read-only permissions on SIEM-DB01 permanently as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Removing DPO read-only access blocks future compliance audits."
+        },
+        {
+          "id": "i10_e3",
+          "label": "Purge PostgreSQL query history on SIEM-DB01 before verifying AUD-2026-12 as part of incident remediation.",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Purging audit history breaks compliance traceability."
+        }
+      ],
+      "recovery": [
+        {
+          "id": "i10_r1",
+          "label": "Verify encrypted archive integrity in COLD-VAULT01 and maintain normal SIEM monitoring before closing the incident ticket.",
+          "is_correct": true,
+          "domain_id": "domain5",
+          "points": 10,
+          "explanation": "Confirms retention integrity while keeping alerting active."
+        },
+        {
+          "id": "i10_r2",
+          "label": "Disable all SIEM database query alerts across the organization permanently before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Disabling query alerts blinds the SOC to real insider threats."
+        },
+        {
+          "id": "i10_r3",
+          "label": "Store unencrypted compliance archives on a public web server before closing the incident ticket.",
+          "is_correct": false,
+          "domain_id": "domain5",
+          "points": 0,
+          "explanation": "Publicly storing unencrypted logs causes severe data exposure."
+        }
+      ]
+    },
+    "translations": {
+      "th": {
+        "title": "การจัดเก็บ SIEM Archive ตามกำหนดและคำสั่งตรวจสอบที่ได้รับอนุมัติจาก DPO",
+        "description": "ในฐานะ Junior SOC Analyst คุณกำลังตรวจสอบแจ้งเตือนบน SIEM-DB01\n\nLog แสดงว่าบัญชี dpo_audit รันคำสั่งตรวจสอบแบบอ่านอย่างเดียวและจัดเก็บข้อมูลเข้ารหัสลงห้องเก็บ COLD-VAULT01\n\nหากผู้โจมตีกำลังสำรวจบันทึกตรวจสอบ ข้อมูลอาจรั่วไหลได้ แต่หากเป็นการตรวจประจำเดือนของ DPO การบล็อกจะทำให้รายงานล่าช้า—ควรตรวจ Log ก่อน",
+        "tp_fp_explanation": "เหตุการณ์นี้เป็น False Positive เนื่องจากเอกสาร AUD-2026-12 อนุมัติให้ dpo_audit จาก 10.30.5.10 ตรวจสอบการจัดเก็บและบันทึก archive แบบเข้ารหัส",
+        "findings": {
+          "i10_f1": {
+            "description": "เอกสาร AUD-2026-12 อนุมัติให้ dpo_audit ตรวจการจัดเก็บประจำเดือน",
+            "explanation": "บันทึกจากระบบ compliance ยืนยันการปฏิบัติงานที่ได้รับอนุญาต"
+          },
+          "i10_f2": {
+            "description": "คำสั่งเป็นแบบอ่านอย่างเดียวจาก 10.30.5.10 และจัดเก็บแบบเข้ารหัสลง COLD-VAULT01",
+            "explanation": "ไม่มีการนำข้อมูลออกภายนอกยืนยันว่าเป็นงานปกติ"
+          }
+        },
+        "playbook_steps": {
+          "i10_c1": {
+            "label": "ยืนยันเอกสาร AUD-2026-12 และให้ dpo_audit จัดเก็บ archive จนเสร็จ",
+            "explanation": "สนับสนุนการรายงานตามกฎหมายโดยไม่ขัดจังหวะ"
+          },
+          "i10_c2": {
+            "label": "ล็อกบัญชี dpo_audit ทันทีและตัด SIEM-DB01 ออกจากเครือข่าย",
+            "explanation": "ทำให้ระบบเก็บ Log หลักขององค์กรหยุดทำงาน"
+          },
+          "i10_c3": {
+            "label": "ลบไฟล์ archive ทั้งหมดใน COLD-VAULT01 ทันที",
+            "explanation": "ละเมิดกฎหมายการจัดเก็บข้อมูลจราจร"
+          },
+          "i10_e1": {
+            "label": "ปิดแจ้งเตือนเป็น False Positive โดยอ้างอิงเอกสาร AUD-2026-12",
+            "explanation": "บันทึกหลักฐานการตรวจสอบที่ถูกต้อง"
+          },
+          "i10_e2": {
+            "label": "ถอดสิทธิ์อ่านของ dpo_audit บน SIEM-DB01 ถาวร",
+            "explanation": "ขัดขวางการตรวจสอบประจำเดือนของ DPO"
+          },
+          "i10_e3": {
+            "label": "ลบประวัติคำสั่ง PostgreSQL บน SIEM-DB01 ก่อนตรวจ AUD-2026-12",
+            "explanation": "ทำลายความสามารถในการตรวจสอบย้อนหลัง"
+          },
+          "i10_r1": {
+            "label": "ยืนยันความสมบูรณ์ของ archive เข้ารหัสใน COLD-VAULT01 และเฝ้าระวังตามปกติ",
+            "explanation": "รักษาความถูกต้องของข้อมูลสำรองและระบบแจ้งเตือน"
+          },
+          "i10_r2": {
+            "label": "ปิดการแจ้งเตือนคำสั่งค้นหาฐานข้อมูล SIEM ทั้งองค์กรถาวร",
+            "explanation": "ทำให้ไม่เห็นภัยคุกคามจากภายในจริง"
+          },
+          "i10_r3": {
+            "label": "เก็บไฟล์ archive แบบไม่เข้ารหัสไว้บนเว็บเซิร์ฟเวอร์สาธารณะ",
+            "explanation": "ทำให้ข้อมูลความมั่นคงปลอดภัยรั่วไหล"
+          }
+        }
+      }
+    }
+  }
+]

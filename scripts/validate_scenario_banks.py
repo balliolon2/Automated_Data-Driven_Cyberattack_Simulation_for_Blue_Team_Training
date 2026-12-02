@@ -260,7 +260,7 @@ def main() -> int:
     parser.add_argument("--seed", type=Path, default=DEFAULT_SEED_PATH, help="Path to scenarios_seed.json")
     parser.add_argument(
         "--require-levels",
-        default="advanced,beginner",
+        default="advanced,beginner,intermediate",
         help="Comma-separated difficulty levels required to have >=10 valid scenarios",
     )
     args = parser.parse_args()
