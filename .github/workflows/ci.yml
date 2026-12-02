@@ -86,7 +86,7 @@ jobs:
 
       - name: Learning Theory Bilingual Curriculum Gate
         run: |
-          python scripts/load_theory_to_db.py --validate-only --require-all-th
+          python scripts/load_theory_to_db.py --validate-only --require-all-th --require-all-levels
           python scripts/test_theory_seeding.py
 
       - name: Multi-Level Cited Question Banks Gate (Issue #108)
@@ -154,7 +154,7 @@ jobs:
           DATABASE_URL: "postgres://postgres:password123@localhost:5432/cyber_sim?sslmode=disable"
         run: |
           python scripts/load_exams_to_db.py
-          python scripts/load_theory_to_db.py --require-all-th
+          python scripts/load_theory_to_db.py --require-all-th --require-all-levels
           python scripts/load_scenarios_to_db.py
 
       - name: Start Backend & Run Integration Test Harness

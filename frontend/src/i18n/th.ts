@@ -589,6 +589,7 @@ export const th = {
     markSubtopicCompleted: "ทำเครื่องหมายว่าเรียนจบหัวข้อย่อยนี้",
     attemptMoreToUnlock: "ทำข้อสอบอีก {{remaining}} ข้อเพื่อปลดล็อก",
     completedNextSubtopic: "เรียนจบแล้ว ✓ — หัวข้อถัดไป ({{subTopicId}})",
+    staffTrackSwitcherLabel: "ดูตัวอย่างหลักสูตร:",
   },
   simulation: {
     activeIncidentBadge: "เหตุการณ์ที่กำลังสืบสวน",

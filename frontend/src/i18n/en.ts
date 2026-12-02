@@ -587,6 +587,7 @@ export const en = {
     markSubtopicCompleted: "Mark Sub-topic as Completed",
     attemptMoreToUnlock: "Attempt {{remaining}} more question(s) to unlock",
     completedNextSubtopic: "Completed ✓ — Next Sub-topic ({{subTopicId}})",
+    staffTrackSwitcherLabel: "Preview Track:",
   },
   simulation: {
     activeIncidentBadge: "Active Incident",

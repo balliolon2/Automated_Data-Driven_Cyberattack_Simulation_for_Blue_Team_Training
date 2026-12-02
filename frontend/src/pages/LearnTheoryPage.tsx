@@ -24,6 +24,8 @@ import {
 import MarkdownView from "../components/MarkdownView";
 import QuestionCitationBadge from "../components/QuestionCitationBadge";
 import QuestionTranslationToggle from "../components/QuestionTranslationToggle";
+import TrainingLevelBadge from "../components/TrainingLevelBadge";
+import type { TrainingDifficultyLevel } from "../lib/trainingConfig";
 import { cn } from "../lib/utils";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError, resolveDomainName } from "../i18n/format.ts";
@@ -60,6 +62,7 @@ interface TheoryDomain {
 
 interface LearnDomainsPayload {
   unlocked: boolean;
+  training_level?: TrainingDifficultyLevel | string;
   theory_completed: boolean;
   completed_count: number;
   total_domains: number;
@@ -89,6 +92,7 @@ interface LearnSampleQuestion {
 interface LearnSubtopicDetail {
   sub_topic_id: string;
   domain_id: string;
+  training_level?: TrainingDifficultyLevel | string;
   order_index: number;
   title: string;
   content: string;
@@ -189,6 +193,16 @@ export default function LearnTheoryPage() {
   const [unlockNotice, setUnlockNotice] = useState<UnlockNoticeState>(null);
 
   const userRole = localStorage.getItem("userRole") || "learner";
+  const isStaff = userRole === "specialist" || userRole === "admin";
+  const rawQueryLevel = searchParams.get("level");
+  const staffSelectedLevel: TrainingDifficultyLevel | undefined =
+    isStaff &&
+    (rawQueryLevel === "beginner" ||
+      rawQueryLevel === "intermediate" ||
+      rawQueryLevel === "advanced")
+      ? rawQueryLevel
+      : undefined;
+
   const initialQueryDomainRef = useRef<string | null>(searchParams.get("domain"));
   const initialQueryTopicRef = useRef<string | null>(searchParams.get("topic"));
   const hasInitializedSelectionRef = useRef(false);
@@ -213,7 +227,9 @@ export default function LearnTheoryPage() {
         const res = await axios.get<LearnSubtopicDetail>(
           `/api/learn/subtopics/${encodeURIComponent(subTopicId)}`,
           {
-            params: { lang: activeLang },
+            params: staffSelectedLevel
+              ? { lang: activeLang, level: staffSelectedLevel }
+              : { lang: activeLang },
             headers: { Authorization: `Bearer ${token}` },
           }
         );
@@ -249,7 +265,7 @@ export default function LearnTheoryPage() {
         setSubLoading(false);
       }
     },
-    [navigate, locale]
+    [navigate, locale, staffSelectedLevel]
   );
 
   useEffect(() => {
@@ -263,7 +279,9 @@ export default function LearnTheoryPage() {
 
       try {
         const res = await axios.get<LearnDomainsPayload>("/api/learn/domains", {
-          params: { lang: locale },
+          params: staffSelectedLevel
+            ? { lang: locale, level: staffSelectedLevel }
+            : { lang: locale },
           headers: { Authorization: `Bearer ${token}` },
         });
         if (cancelled) return;
@@ -340,7 +358,34 @@ export default function LearnTheoryPage() {
     return () => {
       cancelled = true;
     };
-  }, [navigate, locale, loadSubtopicDetail]);
+  }, [navigate, locale, staffSelectedLevel, loadSubtopicDetail]);
+
+  const buildLearnSearchParams = (
+    domainId: string,
+    topic: string,
+    levelOverride?: TrainingDifficultyLevel
+  ) => {
+    const next: Record<string, string> = { domain: domainId, topic };
+    const effectiveLevel = levelOverride ?? staffSelectedLevel;
+    if (isStaff && effectiveLevel) {
+      next.level = effectiveLevel;
+    }
+    return next;
+  };
+
+  const handleStaffLevelChange = (nextLevel: TrainingDifficultyLevel) => {
+    if (!isStaff) return;
+    const targetDomain = selectedDomainId || "domain1";
+    setSelectedTopicId(null);
+    setSubDetail(null);
+    setSubErrorObj(null);
+    setActionErrorObj(null);
+    setUnlockNotice(null);
+    setOverviewDeepDiveOpen(false);
+    setSearchParams(buildLearnSearchParams(targetDomain, "overview", nextLevel), {
+      replace: true,
+    });
+  };
 
   const handleSelectOverview = (domainId: string) => {
     setSelectedDomainId(domainId);
@@ -351,7 +396,7 @@ export default function LearnTheoryPage() {
     setUnlockNotice(null);
     setOverviewDeepDiveOpen(false);
     setExpandedDomains((prev) => ({ ...prev, [domainId]: true }));
-    setSearchParams({ domain: domainId, topic: "overview" }, { replace: true });
+    setSearchParams(buildLearnSearchParams(domainId, "overview"), { replace: true });
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -367,7 +412,7 @@ export default function LearnTheoryPage() {
     setExpandedDomains((prev) => ({ ...prev, [resolvedDomain]: true }));
     setExpandedDeepDiveDomains((prev) => ({ ...prev, [resolvedDomain]: true }));
     setUnlockNotice(null);
-    setSearchParams({ domain: resolvedDomain, topic: subTopicId }, { replace: true });
+    setSearchParams(buildLearnSearchParams(resolvedDomain, subTopicId), { replace: true });
     window.scrollTo({ top: 0, behavior: "smooth" });
     loadSubtopicDetail(subTopicId);
   };
@@ -667,7 +712,13 @@ export default function LearnTheoryPage() {
   const totalDomains = Math.max(1, data.total_domains || 5);
   const completedDomainsCount = data.completed_count || 0;
   const progressPct = Math.round((completedDomainsCount / totalDomains) * 100);
-  const totalSubtopics = Math.max(1, data.total_subtopics || 28);
+  const totalSubtopics = data.total_subtopics || 0;
+  const activeTrackLevel: TrainingDifficultyLevel =
+    data.training_level === "beginner" ||
+    data.training_level === "intermediate" ||
+    data.training_level === "advanced"
+      ? data.training_level
+      : staffSelectedLevel || "advanced";
   const completedSubtopicsCount = data.completed_subtopic_count || 0;
   const showProficiencyMetrics =
     userRole === "learner" || data.domains.some((d) => d.proficiency_score > 0);
@@ -729,13 +780,47 @@ export default function LearnTheoryPage() {
     <div className="space-y-6 animate-fade-in">
       {/* Header & Progress Gate Banner */}
       <div className="bg-graphite-900 border border-graphite-800 rounded-lg p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-        <div className="space-y-2 flex-1 min-w-0">
-          <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
-            <BookOpen className="w-4 h-4" />
-            <span className="uppercase tracking-wider font-semibold">
-              {t("learn.curriculumBadge")}
-            </span>
+        <div className="space-y-2.5 flex-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
+              <BookOpen className="w-4 h-4" />
+              <span className="uppercase tracking-wider font-semibold">
+                {t("learn.curriculumBadge")}
+              </span>
+            </div>
+            <TrainingLevelBadge level={activeTrackLevel} />
           </div>
+          {isStaff && (
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              <span className="text-xs font-mono text-graphite-400">
+                {t("learn.staffTrackSwitcherLabel")}
+              </span>
+              <div
+                role="group"
+                aria-label={t("learn.staffTrackSwitcherLabel")}
+                className="inline-flex items-center rounded-md border border-graphite-700 bg-graphite-950 p-0.5 gap-0.5"
+              >
+                {(["beginner", "intermediate", "advanced"] as const).map((lvl) => {
+                  const active = activeTrackLevel === lvl;
+                  return (
+                    <button
+                      key={lvl}
+                      type="button"
+                      onClick={() => handleStaffLevelChange(lvl)}
+                      className={cn(
+                        "px-2.5 py-1 rounded text-xs font-mono font-semibold transition-colors cursor-pointer",
+                        active
+                          ? "bg-white text-black"
+                          : "text-graphite-300 hover:text-white hover:bg-graphite-800"
+                      )}
+                    >
+                      {t(`training.levels.${lvl}.label`)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
             {t("learn.hubTitle")}
           </h1>
