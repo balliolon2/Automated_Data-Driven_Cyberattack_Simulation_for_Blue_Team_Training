@@ -3025,7 +3025,11 @@ const docTemplate = `{
                         3
                     ]
                 },
-                "session": {}
+                "session": {},
+                "training_level": {
+                    "type": "string",
+                    "example": "beginner"
+                }
             }
         },
         "dto.AdminEvaluationRowDTO": {
@@ -6472,6 +6476,10 @@ const docTemplate = `{
                     "type": "integer",
                     "example": 2
                 },
+                "difficulty_level": {
+                    "type": "string",
+                    "example": "beginner"
+                },
                 "domain_id": {
                     "type": "string",
                     "example": "domain4"
@@ -6551,7 +6559,11 @@ const docTemplate = `{
                     "type": "integer",
                     "example": 5
                 },
-                "session": {}
+                "session": {},
+                "training_level": {
+                    "type": "string",
+                    "example": "beginner"
+                }
             }
         },
         "dto.SimulationStatusResponse": {

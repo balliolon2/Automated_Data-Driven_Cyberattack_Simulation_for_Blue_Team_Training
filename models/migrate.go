@@ -470,6 +470,12 @@ func RunMigrations(db *gorm.DB) error {
 	if err := db.Exec(`ALTER TABLE questions ADD COLUMN IF NOT EXISTS source_url TEXT`).Error; err != nil {
 		log.Printf("Warning adding questions.source_url column: %v", err)
 	}
+	if err := db.Exec(`ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS source_ref TEXT`).Error; err != nil {
+		log.Printf("Warning adding scenarios.source_ref column: %v", err)
+	}
+	if err := db.Exec(`ALTER TABLE scenarios ADD COLUMN IF NOT EXISTS source_url TEXT`).Error; err != nil {
+		log.Printf("Warning adding scenarios.source_url column: %v", err)
+	}
 	if err := db.Exec(`
 		UPDATE questions
 		SET source_ref = '[R1] CompTIA Security+ SY0-701 Practice Tests (Gorgotsias, 2024)'

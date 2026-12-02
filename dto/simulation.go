@@ -31,12 +31,13 @@ type SimulationStatusResponse struct {
 
 // ScenarioResponse represents the sanitized scenario presented to the learner
 type ScenarioResponse struct {
-	ScenarioID  string `json:"scenario_id" example:"sc-chiller-dos-01"`
-	Title       string `json:"title" example:"Industrial Chiller DoS Attack"`
-	Description string `json:"description" example:"Anomalous telemetry detected in OT cooling network."`
-	DomainID    string `json:"domain_id" example:"domain4"`
-	Difficulty  int    `json:"difficulty" example:"2"`
-	InitialLogs any    `json:"initial_logs"`
+	ScenarioID      string `json:"scenario_id" example:"sc-chiller-dos-01"`
+	Title           string `json:"title" example:"Industrial Chiller DoS Attack"`
+	Description     string `json:"description" example:"Anomalous telemetry detected in OT cooling network."`
+	DomainID        string `json:"domain_id" example:"domain4"`
+	Difficulty      int    `json:"difficulty" example:"2"`
+	DifficultyLevel string `json:"difficulty_level,omitempty" example:"beginner"`
+	InitialLogs     any    `json:"initial_logs"`
 	// PlaybookSteps is retained for frontend JSON contract compatibility
 	PlaybookSteps any `json:"playbook_steps"`
 	// ResponseActions is the canonical domain model representation
@@ -56,6 +57,7 @@ type ActiveSimulationResponse struct {
 	CompletedScenarios    int              `json:"completed_scenarios" example:"4"`
 	MaxScenarios          int              `json:"max_scenarios" example:"15"`
 	CurrentScenarioNumber int              `json:"current_scenario_number" example:"5"`
+	TrainingLevel         string           `json:"training_level,omitempty" example:"beginner"`
 }
 
 // LogQueryRequest defines the query string executed by the learner against telemetry logs
@@ -149,6 +151,7 @@ type SimulationResultResponse struct {
 	CompletedScenarios  int                         `json:"completed_scenarios" example:"5"`
 	MaxScenarios        int                         `json:"max_scenarios" example:"15"`
 	ScenarioOrderNumber int                         `json:"scenario_order_number" example:"5"`
+	TrainingLevel       string                      `json:"training_level,omitempty" example:"beginner"`
 }
 
 // ResearchSummaryResponse provides experimental analytics across pre-test, scenarios, and post-test

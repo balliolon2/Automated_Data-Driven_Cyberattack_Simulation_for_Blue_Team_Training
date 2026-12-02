@@ -18,6 +18,8 @@ type Scenario struct {
 	IsTruePositive   bool       `gorm:"not null" json:"is_true_positive"`
 	TpFpExplanation  string     `gorm:"type:text" json:"tp_fp_explanation"`
 	Translations     any        `gorm:"type:jsonb;serializer:json;not null;default:'{}'" json:"translations,omitempty"`
+	SourceRef        *string    `gorm:"type:text" json:"source_ref,omitempty"`
+	SourceURL        *string    `gorm:"type:text" json:"source_url,omitempty"`
 	Status           string     `gorm:"type:scenario_status;default:'active'" json:"status"`
 	CreatedAt        time.Time  `gorm:"default:now()" json:"created_at"`
 	UpdatedAt        *time.Time `json:"updated_at"`

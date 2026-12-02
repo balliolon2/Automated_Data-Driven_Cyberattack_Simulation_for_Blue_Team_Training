@@ -85,6 +85,8 @@ type aiMicroScenario struct {
 	SubTopicID          string                   `json:"sub_topic_id,omitempty"`
 	Archetype           string                   `json:"archetype,omitempty"`
 	BriefingStyle       string                   `json:"briefing_style,omitempty"`
+	DifficultyLevel     string                   `json:"difficulty_level,omitempty"`
+	MitreTechnique      string                   `json:"mitre_technique,omitempty"`
 	IsTruePositive      bool                     `json:"is_true_positive"`
 	TpFpExplanation     string                   `json:"tp_fp_explanation"`
 	TpFpExplanationTh   string                   `json:"tp_fp_explanation_th,omitempty"`
@@ -133,6 +135,7 @@ type ScenarioHistoryEntry struct {
 // ScenarioDiversityContext defines the target SY0-701 sub-topic, operational archetype,
 // narrative briefing style, target TP/FP verdict, and recent entity exclusions for LLM synthesis.
 type ScenarioDiversityContext struct {
+	DifficultyLevel      string
 	TargetSubTopicID     string
 	TargetSubTopicTitle  string
 	TargetArchetype      string
@@ -190,6 +193,28 @@ var subtopicArchetypes = map[string][2]string{
 	"5.4": {"Cleartext Regulated PII/PCI Transmission Compliance Breach", "Annual External Compliance Audit Evidence Collection"},
 	"5.5": {"Unauthorized Privilege Escalation Flagged During Internal Audit", "Pre-Authorized Penetration Test Audit Window"},
 	"5.6": {"Social Engineering Helpdesk MFA Reset & Account Takeover", "Verified Employee Helpdesk Onboarding Credential Reset"},
+	// Beginner sub-topics (b1.1-b5.2)
+	"b1.1": {"Leaked Account Credentials & Missing MFA Protection", "Authorized Password Change & Security Checkup"},
+	"b1.2": {"Weak Reused Password Login Alert from Unknown Location", "Verified New Device Sign-In with MFA Enrollment"},
+	"b2.1": {"Suspicious Phishing Email Link & Credential Harvest Attempt", "Official IT Security Awareness Training Reminder"},
+	"b2.2": {"Fake Software Installer Malware Download Warning", "Scheduled Operating System & Browser Security Update"},
+	"b3.1": {"Unsecured Public Wi-Fi Login & Misconfigured File Sharing", "Verified Home Router & Encrypted HTTPS Connection"},
+	"b3.2": {"Missing Backup & Unencrypted Sensitive Folder Sync", "Scheduled Automated Cloud Backup Verification"},
+	"b4.1": {"Unauthorized USB Drive Copy & Unusual Account Sign-In", "Routine Helpdesk Antivirus Scan & USB Check"},
+	"b4.2": {"Delayed Containment of Compromised Student/Staff Account", "Normal Account Recovery After Password Reset"},
+	"b5.1": {"Publicly Shared Personal Data Sheet (PDPA Privacy Risk)", "Approved Internal Privacy Policy Compliance Check"},
+	"b5.2": {"Unreported Suspicious Account Activity & Weak Habits", "Verified Phishing Report Submitted to IT Helpdesk"},
+	// Intermediate sub-topics (i1.1-i5.2)
+	"i1.1": {"Privileged IAM Role Escalation Without Change Ticket", "Approved IAM Role Assignment Under Change Control"},
+	"i1.2": {"Weak TLS Cipher & Expired Service Certificate Downgrade", "Scheduled Service Account Key & TLS Certificate Rotation"},
+	"i2.1": {"Web Application SQL Injection (SQLi) & XSS Probe", "Authorized Staging Web Vulnerability Scanner Sweep"},
+	"i2.2": {"SSH/RDP Brute-Force Spray Followed by Admin Login", "Verified Administrator VPN & SSH Maintenance Session"},
+	"i3.1": {"Misconfigured Cloud Storage Bucket & Over-Permissive SG", "Approved Infrastructure-as-Code Firewall Rule Update"},
+	"i3.2": {"Unencrypted Backup Snapshot Exposure in Cloud Bucket", "Scheduled Encrypted Offsite Backup Replication"},
+	"i4.1": {"Anomalous Outbound DNS Tunneling & HTTP C2 Beacon", "Planned Patch-Tuesday Reboot & Log Forwarding Burst"},
+	"i4.2": {"Endpoint Persistence Creation & Alert Suppression Attempt", "Authorized Endpoint Telemetry Agent Upgrade"},
+	"i5.1": {"Unauthorized Bulk PII Export Violating Retention Policy", "Scheduled Compliance SIEM Archive & DPO Audit Query"},
+	"i5.2": {"Unapproved Third-Party OAuth App Access to Corporate Data", "Annual Vendor Access Governance Review"},
 }
 
 func archetypeForSubtopic(subTopicID string, isTruePositive bool) string {
@@ -209,6 +234,13 @@ func archetypeForSubtopic(subTopicID string, isTruePositive bool) string {
 // BuildScenarioDiversityContext computes the next SY0-701 sub-topic, operational archetype,
 // briefing style, TP/FP cadence target (~70% TP / ~30% FP), and history exclusions from recent sessions.
 func BuildScenarioDiversityContext(weakestDomain string, history []ScenarioHistoryEntry) ScenarioDiversityContext {
+	return BuildScenarioDiversityContextForLevel(weakestDomain, models.DifficultyAdvanced, history)
+}
+
+// BuildScenarioDiversityContextForLevel computes the next level-scoped sub-topic, archetype,
+// briefing style, TP/FP cadence target (~70% TP / ~30% FP), and history exclusions.
+func BuildScenarioDiversityContextForLevel(weakestDomain string, difficultyLevel string, history []ScenarioHistoryEntry) ScenarioDiversityContext {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	if weakestDomain == "" {
 		weakestDomain = "domain4"
 	}
@@ -233,10 +265,13 @@ func BuildScenarioDiversityContext(weakestDomain string, history []ScenarioHisto
 		}
 	}
 
-	// 2. Sub-topic rotation across the domain's SY0-701 objectives (unvisited first, else LRU)
-	subs := SubtopicsForDomain(weakestDomain)
+	// 2. Sub-topic rotation across the domain's level-scoped objectives (unvisited first, else LRU)
+	subs := SubtopicsForDomainAndLevel(level, weakestDomain)
 	if len(subs) == 0 {
-		subs = SubtopicsForDomain("domain4")
+		subs = SubtopicsForDomainAndLevel(level, "domain4")
+	}
+	if len(subs) == 0 {
+		subs = SubtopicsForDomain(weakestDomain)
 	}
 
 	lastSeenIdx := make(map[string]int, len(subs))
@@ -324,6 +359,7 @@ func BuildScenarioDiversityContext(weakestDomain string, history []ScenarioHisto
 	}
 
 	return ScenarioDiversityContext{
+		DifficultyLevel:      level,
 		TargetSubTopicID:     chosen.SubTopicID,
 		TargetSubTopicTitle:  chosen.Title,
 		TargetArchetype:      archetypeForSubtopic(chosen.SubTopicID, targetTP),
@@ -384,7 +420,7 @@ func resolveLLMClientConfig() (llmClientConfig, error) {
 	}, nil
 }
 
-// GenerateLLMScenarioWithContext calls an OpenAI-compatible API using rotated SY0-701 sub-topic,
+// GenerateLLMScenarioWithContext calls an OpenAI-compatible API using rotated level-scoped sub-topic,
 // archetype, briefing style, TP/FP cadence, and session history exclusions.
 func GenerateLLMScenarioWithContext(ctx context.Context, weakestDomain string, domainName string, proficiency float64, profiles []models.UserSkillProfile, divCtx ScenarioDiversityContext) (*models.Scenario, error) {
 	cfg, err := resolveLLMClientConfig()
@@ -393,15 +429,145 @@ func GenerateLLMScenarioWithContext(ctx context.Context, weakestDomain string, d
 	}
 	cleanKey, url, model := cfg.APIKey, cfg.URL, cfg.Model
 
-	// Build user profile summary and diversity / exclusion directives
+	level := models.NormalizeDifficultyLevel(&divCtx.DifficultyLevel)
+	divCtx.DifficultyLevel = level
+	if divCtx.TargetSubTopicID == "" {
+		divCtx = BuildScenarioDiversityContextForLevel(weakestDomain, level, nil)
+	}
+
+	systemPrompt, userPrompt := buildLevelScenarioPrompts(weakestDomain, domainName, proficiency, profiles, divCtx)
+	messages := []chatMessage{
+		{Role: "system", Content: systemPrompt},
+		{Role: "user", Content: userPrompt},
+	}
+
+	llmStart := time.Now()
+	totalAttempts := 0
+	recordOutcome := func(outcome string, err error) {
+		reason := ""
+		if err != nil {
+			reason = strings.ReplaceAll(err.Error(), cleanKey, "[REDACTED]")
+		}
+		retries := 0
+		if totalAttempts > 1 {
+			retries = totalAttempts - 1
+		}
+		GlobalNFRTelemetry().RecordLLMCall(LLMCallRecord{
+			DurationMs:     float64(time.Since(llmStart).Microseconds()) / 1000.0,
+			Attempts:       totalAttempts,
+			Retries:        retries,
+			Outcome:        outcome,
+			FallbackReason: reason,
+			Provider:       url,
+			Model:          model,
+		})
+	}
+
+	rawJSON, attempts, err := callChatCompletionTracked(ctx, url, cleanKey, model, messages, 0.3)
+	totalAttempts += attempts
+	if err != nil {
+		recordOutcome("error", err)
+		return nil, err
+	}
+
+	micro, err := parseAIMicroScenario(rawJSON)
+	if err != nil {
+		recordOutcome("fallback", err)
+		return nil, err
+	}
+	micro.DifficultyLevel = level
+	enforceTargetVerdict(micro, divCtx.TargetIsTruePositive)
+
+	// Synthesize the full SIEM environment, validate the evidence contract once
+	// more with the LLM, then fall back to a deterministic single finding.
+	scenario, evidenceErrs := synthesizeWithEvidenceRetry(*micro, weakestDomain, domainName, func(validationErrors []string, availableMessages []string) (aiMicroScenario, error) {
+		retryMessages := make([]chatMessage, 0, len(messages)+1)
+		retryMessages = append(retryMessages, messages...)
+		retryMessages = append(retryMessages, chatMessage{
+			Role:    "user",
+			Content: buildEvidenceRetryPrompt(validationErrors, availableMessages),
+		})
+
+		retryRaw, retryAttempts, retryErr := callChatCompletionTracked(ctx, url, cleanKey, model, retryMessages, 0.1)
+		totalAttempts += retryAttempts
+		if retryErr != nil {
+			return aiMicroScenario{}, retryErr
+		}
+		revised, parseErr := parseAIMicroScenario(retryRaw)
+		if parseErr != nil {
+			return aiMicroScenario{}, parseErr
+		}
+		revised.DifficultyLevel = level
+		enforceTargetVerdict(revised, divCtx.TargetIsTruePositive)
+		return *revised, nil
+	})
+	if len(evidenceErrs) > 0 {
+		log.Printf("[LLM] Evidence contract not satisfied after retry; using deterministic fallback: %v", evidenceErrs)
+	}
+
+	// Validate candidate scenario against schema & referential contracts
+	if valErr := ValidateScenarioCandidate(scenario); valErr != nil {
+		valWrap := fmt.Errorf("scenario_validation_failed: %w", valErr)
+		recordOutcome("fallback", valWrap)
+		return nil, valWrap
+	}
+
+	recordOutcome("ai_success", nil)
+	return scenario, nil
+}
+
+type levelSimulationProfile struct {
+	DifficultyInt     int
+	MinLogs           int
+	MaxLogs           int // 0 means unbounded upper limit
+	MaxIncidentEvents int
+	MinDecoys         int
+	MaxDecoys         int
+}
+
+func simulationProfileForLevel(level string) levelSimulationProfile {
+	switch models.NormalizeDifficultyLevel(&level) {
+	case models.DifficultyBeginner:
+		return levelSimulationProfile{
+			DifficultyInt:     1,
+			MinLogs:           5,
+			MaxLogs:           7,
+			MaxIncidentEvents: 3,
+			MinDecoys:         0,
+			MaxDecoys:         0,
+		}
+	case models.DifficultyIntermediate:
+		return levelSimulationProfile{
+			DifficultyInt:     2,
+			MinLogs:           8,
+			MaxLogs:           12,
+			MaxIncidentEvents: 4,
+			MinDecoys:         0,
+			MaxDecoys:         1,
+		}
+	default:
+		return levelSimulationProfile{
+			DifficultyInt:     3,
+			MinLogs:           10,
+			MaxLogs:           0,
+			MaxIncidentEvents: 8,
+			MinDecoys:         2,
+			MaxDecoys:         4,
+		}
+	}
+}
+
+func buildLevelScenarioPrompts(weakestDomain string, domainName string, proficiency float64, profiles []models.UserSkillProfile, divCtx ScenarioDiversityContext) (string, string) {
+	level := models.NormalizeDifficultyLevel(&divCtx.DifficultyLevel)
+	if divCtx.TargetSubTopicID == "" {
+		divCtx = BuildScenarioDiversityContextForLevel(weakestDomain, level, nil)
+	}
+
 	var profileSummary strings.Builder
 	for _, p := range profiles {
 		profileSummary.WriteString(fmt.Sprintf("- Domain %s: %.1f%% proficiency\n", p.DomainID, p.ProficiencyScore))
 	}
 
-	if divCtx.TargetSubTopicID == "" {
-		divCtx = BuildScenarioDiversityContext(weakestDomain, nil)
-	}
 	verdictDirective := "true (True Positive — authentic security threat requiring containment and eradication)"
 	if !divCtx.TargetIsTruePositive {
 		verdictDirective = "false (False Positive — benign authorized business/maintenance activity backed by a Benign Context Log)"
@@ -422,7 +588,56 @@ func GenerateLLMScenarioWithContext(ctx context.Context, weakestDomain string, d
 		exclusionLines.WriteString(fmt.Sprintf("- Avoid reusing recent IP addresses: %s\n", strings.Join(divCtx.RecentAttackerIPs, ", ")))
 	}
 	if exclusionLines.Len() == 0 {
-		exclusionLines.WriteString("- None yet; choose fresh realistic enterprise hostnames, usernames, and RFC 5737 / internal IPs.\n")
+		exclusionLines.WriteString("- None yet; choose fresh realistic hostnames, usernames, and RFC 5737 / internal IPs.\n")
+	}
+
+	if level == models.DifficultyBeginner || level == models.DifficultyIntermediate {
+		blueprintHeader := fmt.Sprintf(`Target Scenario Blueprint:
+- Level: %s
+- Sub-Topic: %s (%s)
+- Operational Archetype: %s
+- Required Verdict (is_true_positive): %s
+- Narrative Briefing Style (%s): %s
+
+DO NOT REPEAT:
+%s
+Learner Profile:
+%s`,
+			level, divCtx.TargetSubTopicID, divCtx.TargetSubTopicTitle, divCtx.TargetArchetype, verdictDirective, divCtx.TargetBriefingStyle, styleGuide, exclusionLines.String(), profileSummary.String())
+
+		if level == models.DifficultyBeginner {
+			systemPrompt := "You are a friendly Beginner cybersecurity scenario generator (English + Thai) for high school and non-technical learners. Output ONLY raw JSON. Every scenario MUST author: (1) a plain-language 4-beat story (`story` EN and `story_th` TH) in second-person voice ('You...' / 'คุณ...') explaining technical terms gently without spoiling TP/FP, (2) 2 to 3 clear English-only incident_logs events (zero Thai characters in incident_logs) that the backend expands to 5 to 7 total logs with zero decoy warnings, (3) 2 clear Key Findings, (4) full Thai translations (*_th fields), and (5) 3 plain-language playbook options per phase (1 correct, 2 clear distractors, 8-18 words each)."
+			userPrompt := fmt.Sprintf(`Generate a Beginner-level everyday cybersecurity alert scenario for domain %s (%s). Current proficiency: %.1f%%.
+
+%s
+
+Rules for Beginner Storytelling & Telemetry:
+1. Provide BOTH "story" (EN) and "story_th" (TH) with exact keys: role_context, current_activity, what_happened, potential_impact. Keep target_host, attacker_ip, and primary_user verbatim in English. Describe Balanced Dual-Stakes evenly without hinting at TP/FP.
+2. Return 2 to 3 chronological English-only events in "incident_logs" (backend produces 5 to 7 total logs with simple baseline noise and 0 decoy warnings). Include: source, severity (info, low, warning, medium, high), host, src_ip, dst_ip, user, message, relative_offset_sec.
+3. If "is_true_positive" is false, include an obvious benign context log (e.g., source "it_helpdesk" or "system_update").
+4. Return 2 findings in "findings" whose evidence_log_messages match incident_logs[].message verbatim.
+5. Playbook Options (containment_steps, eradication_steps, recovery_steps): 3 options per phase (1 is_correct=true, 2 is_correct=false), 8-18 words each, everyday IT/cyber-hygiene language.
+6. "mitre_technique" is optional for Beginner (may be omitted or a basic technique like "T1566").
+7. Output ONLY valid JSON matching the standard bilingual schema (title, title_th, story, story_th, sub_topic_id, archetype, briefing_style, is_true_positive, tp_fp_explanation, tp_fp_explanation_th, attacker_ip, target_host, primary_user, incident_logs, findings, containment_steps, eradication_steps, recovery_steps).`,
+				weakestDomain, domainName, proficiency, blueprintHeader)
+			return systemPrompt, userPrompt
+		}
+
+		systemPrompt := "You are an Intermediate Junior SOC Analyst cybersecurity scenario generator (English + Thai) for CS/CPE learners. Output ONLY raw JSON. Every scenario MUST author: (1) a 4-beat narrative story (`story` EN and `story_th` TH) in second-person voice ('You...' / 'คุณ...') without spoiling TP/FP, (2) 3 to 4 realistic English-only incident_logs events (zero Thai characters in incident_logs) expanded by the backend to 8 to 12 total logs with moderate noise, (3) 2 to 3 Key Findings, (4) a valid MITRE ATT&CK technique ID (`mitre_technique`), (5) full Thai translations (*_th fields), and (6) 3 Junior SOC playbook options per IR phase (1 correct, 2 plausible technical distractors, 12-25 words each)."
+		userPrompt := fmt.Sprintf(`Generate an Intermediate Junior SOC scenario for domain %s (%s). Current proficiency: %.1f%%.
+
+%s
+
+Rules for Intermediate Storytelling & Telemetry:
+1. Provide BOTH "story" (EN) and "story_th" (TH) with exact keys: role_context, current_activity, what_happened, potential_impact. Keep target_host, attacker_ip, and primary_user verbatim in English. Describe Balanced Dual-Stakes evenly without hinting at TP/FP.
+2. Return 3 to 4 chronological English-only events in "incident_logs" (backend produces 8 to 12 total logs with moderate enterprise noise and 0-1 decoy warning). Include: source, severity (info, low, warning, medium, high, critical), host, src_ip, dst_ip, user, message, relative_offset_sec.
+3. If "is_true_positive" is false, include an authentic benign context log (e.g., source "change_management" or "itsm_ticketing" with approved ticket CR-XXXX).
+4. Return 2 to 3 findings in "findings" whose evidence_log_messages match incident_logs[].message verbatim.
+5. Playbook Options (containment_steps, eradication_steps, recovery_steps): 3 options per phase (1 is_correct=true, 2 is_correct=false), 12-25 words each referencing host/IP/account.
+6. Include a valid MITRE ATT&CK technique ID in "mitre_technique" (e.g., "T1078", "T1190", "T1110", "T1071", "T1530", "T1005").
+7. Output ONLY valid JSON matching the standard bilingual schema (title, title_th, story, story_th, mitre_technique, sub_topic_id, archetype, briefing_style, is_true_positive, tp_fp_explanation, tp_fp_explanation_th, attacker_ip, target_host, primary_user, incident_logs, findings, containment_steps, eradication_steps, recovery_steps).`,
+			weakestDomain, domainName, proficiency, blueprintHeader)
+		return systemPrompt, userPrompt
 	}
 
 	systemPrompt := "You are a specialized CompTIA Security+ 701 bilingual (English + Thai) cybersecurity scenario generator. Output ONLY raw JSON. Every scenario MUST author: (1) a smooth, friendly 4-beat narrative story (`story` in English and `story_th` in Thai) written in second-person voice ('You...' / 'คุณ...') positioning the learner as a SOC Analyst (explaining infrastructure/protocols plainly inline, preserving key host/IP/user tokens verbatim in English, and framing Balanced Dual-Stakes impact without spoiling the TP/FP verdict), (2) a realistic 4-to-8 event English-only incident_logs chain matching its domain and environment (never generic web/CORR-9901 boilerplate, zero Thai characters in incident_logs), (3) full Hybrid Bilingual Thai translations (*_th fields), and (4) 3 realistic SOC playbook options per IR phase (1 correct, 2 plausible technical distractors, 15-30 words each referencing entities)."
@@ -569,82 +784,7 @@ Output ONLY valid JSON matching this exact structure:
   ]
 }`, weakestDomain, domainName, proficiency, divCtx.TargetSubTopicID, divCtx.TargetSubTopicTitle, divCtx.TargetArchetype, verdictDirective, divCtx.TargetBriefingStyle, styleGuide, exclusionLines.String(), profileSummary.String(), divCtx.TargetSubTopicID, divCtx.TargetArchetype, divCtx.TargetBriefingStyle, divCtx.TargetIsTruePositive)
 
-	messages := []chatMessage{
-		{Role: "system", Content: systemPrompt},
-		{Role: "user", Content: userPrompt},
-	}
-
-	llmStart := time.Now()
-	totalAttempts := 0
-	recordOutcome := func(outcome string, err error) {
-		reason := ""
-		if err != nil {
-			reason = strings.ReplaceAll(err.Error(), cleanKey, "[REDACTED]")
-		}
-		retries := 0
-		if totalAttempts > 1 {
-			retries = totalAttempts - 1
-		}
-		GlobalNFRTelemetry().RecordLLMCall(LLMCallRecord{
-			DurationMs:     float64(time.Since(llmStart).Microseconds()) / 1000.0,
-			Attempts:       totalAttempts,
-			Retries:        retries,
-			Outcome:        outcome,
-			FallbackReason: reason,
-			Provider:       url,
-			Model:          model,
-		})
-	}
-
-	rawJSON, attempts, err := callChatCompletionTracked(ctx, url, cleanKey, model, messages, 0.3)
-	totalAttempts += attempts
-	if err != nil {
-		recordOutcome("error", err)
-		return nil, err
-	}
-
-	micro, err := parseAIMicroScenario(rawJSON)
-	if err != nil {
-		recordOutcome("fallback", err)
-		return nil, err
-	}
-	enforceTargetVerdict(micro, divCtx.TargetIsTruePositive)
-
-	// Synthesize the full SIEM environment, validate the evidence contract once
-	// more with the LLM, then fall back to a deterministic single finding.
-	scenario, evidenceErrs := synthesizeWithEvidenceRetry(*micro, weakestDomain, domainName, func(validationErrors []string, availableMessages []string) (aiMicroScenario, error) {
-		retryMessages := make([]chatMessage, 0, len(messages)+1)
-		retryMessages = append(retryMessages, messages...)
-		retryMessages = append(retryMessages, chatMessage{
-			Role:    "user",
-			Content: buildEvidenceRetryPrompt(validationErrors, availableMessages),
-		})
-
-		retryRaw, retryAttempts, retryErr := callChatCompletionTracked(ctx, url, cleanKey, model, retryMessages, 0.1)
-		totalAttempts += retryAttempts
-		if retryErr != nil {
-			return aiMicroScenario{}, retryErr
-		}
-		revised, parseErr := parseAIMicroScenario(retryRaw)
-		if parseErr != nil {
-			return aiMicroScenario{}, parseErr
-		}
-		enforceTargetVerdict(revised, divCtx.TargetIsTruePositive)
-		return *revised, nil
-	})
-	if len(evidenceErrs) > 0 {
-		log.Printf("[LLM] Evidence contract not satisfied after retry; using deterministic fallback: %v", evidenceErrs)
-	}
-
-	// Validate candidate scenario against schema & referential contracts
-	if valErr := ValidateScenarioCandidate(scenario); valErr != nil {
-		valWrap := fmt.Errorf("scenario_validation_failed: %w", valErr)
-		recordOutcome("fallback", valWrap)
-		return nil, valWrap
-	}
-
-	recordOutcome("ai_success", nil)
-	return scenario, nil
+	return systemPrompt, userPrompt
 }
 
 // callChatCompletion performs one OpenAI-compatible chat completion with network
@@ -775,11 +915,19 @@ func ValidateScenarioBaseCandidate(s *models.Scenario) error {
 		return fmt.Errorf("referential_validation_failed: unknown domain_id '%s'", s.DomainID)
 	}
 
+	level := models.NormalizeDifficultyLevel(&s.DifficultyLevel)
+	profile := simulationProfileForLevel(level)
+	if level == models.DifficultyIntermediate {
+		if s.MitreTechnique == nil || strings.TrimSpace(*s.MitreTechnique) == "" {
+			return fmt.Errorf("schema_validation_failed: mitre_technique is required for intermediate scenarios")
+		}
+	}
+
 	// Validate Logs length, zero-Thai rule, and anti-repetition rules
 	initialLogs := normalizePhaseStepSlice(s.InitialLogs)
 	logCount := len(initialLogs)
-	if logCount < 10 {
-		return fmt.Errorf("content_validation_failed: insufficient logs count (%d)", logCount)
+	if logCount < profile.MinLogs || (profile.MaxLogs > 0 && logCount > profile.MaxLogs) {
+		return fmt.Errorf("content_validation_failed: %s scenario logs count (%d) outside [%d,%d]", level, logCount, profile.MinLogs, profile.MaxLogs)
 	}
 	for idx, entry := range initialLogs {
 		if containsThaiInValue(entry) {
@@ -1377,6 +1525,17 @@ func buildContextualDistractors(phase string, domainID string, ai aiMicroScenari
 
 // GenerateFallbackScenario constructs a synthesized AI scenario when external LLM API is unavailable and static pool is exhausted.
 func GenerateFallbackScenario(weakestDomain string, domainName string) *models.Scenario {
+	return GenerateFallbackScenarioForLevel(weakestDomain, domainName, models.DifficultyAdvanced)
+}
+
+// GenerateFallbackScenarioForLevel constructs a level-calibrated synthesized scenario
+// when external LLM API is unavailable and the static pool for that level is exhausted.
+func GenerateFallbackScenarioForLevel(weakestDomain string, domainName string, difficultyLevel string) *models.Scenario {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
+	if level == models.DifficultyBeginner || level == models.DifficultyIntermediate {
+		tpl := levelFallbackMicroScenario(weakestDomain, level)
+		return synthesizeFullScenario(tpl, weakestDomain, domainName)
+	}
 	templates := map[string]aiMicroScenario{
 		"domain1": {
 			Title:   "Unauthorized Security Policy Override Attempt",
@@ -2160,13 +2319,21 @@ func UpgradeScenarioPlaybookSteps(s *models.Scenario) bool {
 	return true
 }
 
+func scenarioSeedMatchKey(sc models.Scenario) string {
+	return fmt.Sprintf("%s|%s|%s",
+		strings.ToLower(strings.TrimSpace(sc.Title)),
+		strings.TrimSpace(sc.DomainID),
+		models.NormalizeDifficultyLevel(&sc.DifficultyLevel),
+	)
+}
+
 // EnsureScenarioPlaybookQuality scans all stored Scenarios in the database and remediates any row that fails anti-predictability validation.
 func EnsureScenarioPlaybookQuality(db *gorm.DB, seedPath string) error {
 	if db == nil {
 		return nil
 	}
 
-	seedByTitle := make(map[string]models.Scenario)
+	seedByKey := make(map[string]models.Scenario)
 	if seedPath == "" {
 		seedPath = "scenarios_seed.json"
 	}
@@ -2174,7 +2341,7 @@ func EnsureScenarioPlaybookQuality(db *gorm.DB, seedPath string) error {
 		var seedScenarios []models.Scenario
 		if json.Unmarshal(rawBytes, &seedScenarios) == nil {
 			for _, sc := range seedScenarios {
-				seedByTitle[strings.ToLower(strings.TrimSpace(sc.Title))] = sc
+				seedByKey[scenarioSeedMatchKey(sc)] = sc
 			}
 		}
 	}
@@ -2194,8 +2361,8 @@ func EnsureScenarioPlaybookQuality(db *gorm.DB, seedPath string) error {
 			continue
 		}
 
-		// If title matches a static seed scenario, sync its canonical playbook_steps
-		if seedMatch, ok := seedByTitle[strings.ToLower(strings.TrimSpace(sc.Title))]; ok {
+		// If (title, domain_id, difficulty_level) matches a static seed scenario, sync its canonical playbook_steps
+		if seedMatch, ok := seedByKey[scenarioSeedMatchKey(*sc)]; ok {
 			sc.PlaybookSteps = seedMatch.PlaybookSteps
 		}
 

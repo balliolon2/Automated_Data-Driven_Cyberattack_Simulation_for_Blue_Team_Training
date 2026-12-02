@@ -22,6 +22,9 @@ definitions:
           type: integer
         type: array
       session: {}
+      training_level:
+        example: beginner
+        type: string
     type: object
   dto.AdminEvaluationRowDTO:
     properties:
@@ -2447,6 +2450,9 @@ definitions:
       difficulty:
         example: 2
         type: integer
+      difficulty_level:
+        example: beginner
+        type: string
       domain_id:
         example: domain4
         type: string
@@ -2508,6 +2514,9 @@ definitions:
         example: 5
         type: integer
       session: {}
+      training_level:
+        example: beginner
+        type: string
     type: object
   dto.SimulationStatusResponse:
     properties:

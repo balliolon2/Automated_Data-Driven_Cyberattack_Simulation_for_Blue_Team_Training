@@ -484,17 +484,39 @@ func buildScenarioLogsWithDomain(ai aiMicroScenario, domainID string, now time.T
 
 func assembleInterleavedScenarioLogs(ai aiMicroScenario, domainID string, incidentEvents []map[string]interface{}, now time.Time) []map[string]interface{} {
 	seed := scenarioSeedHash(ai, domainID)
-	decoyCount := 2 + int((seed>>8)%3) // 2..4 decoy warning/medium logs
-	decoys := buildDecoyWarningLogs(decoyCount, seed, ai.TargetHost, ai.AttackerIP, ai.PrimaryUser)
+	level := models.NormalizeDifficultyLevel(&ai.DifficultyLevel)
+	profile := simulationProfileForLevel(level)
 
-	targetTotal := 28 + int(seed%19) // 28..46 rows
-	minRequired := len(incidentEvents) + len(decoys) + 8
+	if profile.MaxIncidentEvents > 0 && len(incidentEvents) > profile.MaxIncidentEvents {
+		incidentEvents = incidentEvents[:profile.MaxIncidentEvents]
+	}
+
+	decoyRange := profile.MaxDecoys - profile.MinDecoys + 1
+	decoyCount := profile.MinDecoys
+	if decoyRange > 1 {
+		decoyCount += int((seed >> 8) % uint64(decoyRange))
+	}
+
+	var targetTotal int
+	if level == models.DifficultyBeginner {
+		targetTotal = 5 + int(seed%3) // 5..7 logs (2-3 evidence + 2-4 noise)
+	} else if level == models.DifficultyIntermediate {
+		targetTotal = 8 + int(seed%5) // 8..12 logs (3-4 evidence + 4-8 noise + 0-1 decoy)
+	} else {
+		targetTotal = 28 + int(seed%19) // 28..46 rows
+	}
+
+	minRequired := len(incidentEvents) + decoyCount + 2
+	if level == models.DifficultyAdvanced {
+		minRequired = len(incidentEvents) + decoyCount + 8
+	}
 	if targetTotal < minRequired {
 		targetTotal = minRequired
 	}
-	if targetTotal > 46 {
-		targetTotal = 46
+	if profile.MaxLogs > 0 && targetTotal > profile.MaxLogs {
+		targetTotal = profile.MaxLogs
 	}
+	decoys := buildDecoyWarningLogs(decoyCount, seed, ai.TargetHost, ai.AttackerIP, ai.PrimaryUser)
 
 	slots := make([]map[string]interface{}, targetTotal)
 	used := make([]bool, targetTotal)
@@ -1387,11 +1409,21 @@ func synthesizeFullScenarioWithErrors(ai aiMicroScenario, weakestDomain string, 
 		translations["th"] = thMap
 	}
 
+	level := models.NormalizeDifficultyLevel(&ai.DifficultyLevel)
+	profile := simulationProfileForLevel(level)
+
+	var mitrePtr *string
+	if trimmedMitre := strings.TrimSpace(ai.MitreTechnique); trimmedMitre != "" {
+		mitrePtr = &trimmedMitre
+	}
+
 	return &models.Scenario{
 		Title:            ai.Title,
 		Description:      ai.Description,
+		MitreTechnique:   mitrePtr,
 		DomainID:         weakestDomain,
-		Difficulty:       3,
+		Difficulty:       profile.DifficultyInt,
+		DifficultyLevel:  level,
 		IsTruePositive:   ai.IsTruePositive,
 		TpFpExplanation:  ai.TpFpExplanation,
 		Translations:     translations,

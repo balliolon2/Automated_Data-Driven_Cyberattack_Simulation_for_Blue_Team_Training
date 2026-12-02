@@ -601,6 +601,7 @@ func buildSimulationResultPayload(
 	maxScenarios int,
 	orderNumber int,
 ) gin.H {
+	level := models.NormalizeDifficultyLevel(&session.DifficultyLevel)
 	payload := gin.H{
 		"session":               session,
 		"scenario":              scenario,
@@ -610,6 +611,7 @@ func buildSimulationResultPayload(
 		"completed_scenarios":   completedCount,
 		"max_scenarios":         maxScenarios,
 		"scenario_order_number": orderNumber,
+		"training_level":        level,
 	}
 	if len(domainDeltas) > 0 {
 		payload["domain_deltas"] = domainDeltas
@@ -629,6 +631,7 @@ func buildActiveSimulationPayload(
 		selectedLogIndices = []int{}
 	}
 	progress := services.BuildActiveScenarioProgress(completedCount, maxScenarios)
+	level := models.NormalizeDifficultyLevel(&session.DifficultyLevel)
 	payload := gin.H{
 		"session":                 session,
 		"scenario":                sanitizeScenario(scenario, session.SessionID),
@@ -636,6 +639,7 @@ func buildActiveSimulationPayload(
 		"completed_scenarios":     progress.CompletedScenarios,
 		"max_scenarios":           progress.MaxScenarios,
 		"current_scenario_number": progress.CurrentScenarioNumber,
+		"training_level":          level,
 	}
 	if responseType != "" {
 		payload["type"] = responseType
@@ -881,8 +885,8 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 		}
 	}
 
-	history := sc.loadScenarioDiversityHistory(userID)
-	divCtx := services.BuildScenarioDiversityContext(weakestDomain, history)
+	history := sc.loadScenarioDiversityHistory(userID, trainingLevel)
+	divCtx := services.BuildScenarioDiversityContextForLevel(weakestDomain, trainingLevel, history)
 
 	var scenario models.Scenario
 	generationType, fallbackReason, selectionReason, aiScenario := sc.attemptDynamicScenarioGeneration(
@@ -898,10 +902,10 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 
 	// Fallback to static scenario pool if LLM was skipped or failed
 	if scenario.ScenarioID == "" {
-		// Get already-completed scenario IDs for this user
+		// Get already-completed scenario IDs for this user and training level
 		completedSubquery := sc.DB.Table("simulation_sessions").
 			Select("scenario_id").
-			Where("user_id = ? AND status IN ('completed', 'in_progress')", userID)
+			Where("user_id = ? AND difficulty_level = ? AND status IN ('completed', 'in_progress')", userID, trainingLevel)
 
 		// Try to find a scenario for the weakest domain that hasn't been done
 		err = sc.DB.Where("domain_id = ? AND difficulty_level = ? AND status = 'active' AND scenario_id NOT IN (?)", weakestDomain, trainingLevel, completedSubquery).
@@ -938,10 +942,10 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 		}
 	}
 
-	// Safety Net: Synthesize dynamic AI scenario if external LLM failed and static pool is exhausted
+	// Safety Net: Synthesize level-calibrated dynamic AI scenario if external LLM failed and static pool is exhausted
 	if scenario.ScenarioID == "" {
 		domainName := domainNames[weakestDomain]
-		fallbackScenario := services.GenerateFallbackScenario(weakestDomain, domainName)
+		fallbackScenario := services.GenerateFallbackScenarioForLevel(weakestDomain, domainName, trainingLevel)
 		if err := sc.DB.Create(fallbackScenario).Error; err == nil {
 			scenario = *fallbackScenario
 			generationType = "ai_generated"
@@ -977,6 +981,8 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 
 	sc.ensureScenarioRemediated(&scenario)
 
+	blueprintVersion := "blueprint-v2-" + trainingLevel
+
 	// Create simulation session with full audit fields
 	session := models.SimulationSession{
 		UserID:             userID.(string),
@@ -991,7 +997,7 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 		TimeLimitSeconds:   7200,
 		CalculationVersion: services.CalculationVersion,
 		RubricVersion:      services.RubricVersion,
-		BlueprintVersion:   "blueprint-v1",
+		BlueprintVersion:   blueprintVersion,
 		StartedAt:          time.Now(),
 	}
 
@@ -1018,8 +1024,8 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 		SourceType:       generationType,
 		Provider:         provider,
 		Model:            modelName,
-		PromptVersion:    "prompt-v1",
-		BlueprintVersion: "blueprint-v1",
+		PromptVersion:    "prompt-v2-multilevel",
+		BlueprintVersion: blueprintVersion,
 		RubricVersion:    services.RubricVersion,
 		ValidationStatus: "valid",
 		FallbackReason:   fallbackReason,
@@ -1712,12 +1718,13 @@ func sanitizeScenario(s models.Scenario, sessionID string) ScenarioResponse {
 	// The learner payload exposes only how many Key Findings exist. Evidence
 	// indices, descriptions, and verdict markers stay server-side.
 	return ScenarioResponse{
-		ScenarioID:    s.ScenarioID,
-		Title:         s.Title,
-		Description:   s.Description,
-		DomainID:      s.DomainID,
-		Difficulty:    s.Difficulty,
-		InitialLogs:   s.InitialLogs,
+		ScenarioID:      s.ScenarioID,
+		Title:           s.Title,
+		Description:     s.Description,
+		DomainID:        s.DomainID,
+		Difficulty:      s.Difficulty,
+		DifficultyLevel: models.NormalizeDifficultyLevel(&s.DifficultyLevel),
+		InitialLogs:     s.InitialLogs,
 		PlaybookSteps: sanitizedSteps,
 		TotalFindings: countKeyFindings(s.ExpectedOutcomes),
 		Translations:  sanitizeScenarioTranslations(s.Translations),
@@ -2191,13 +2198,14 @@ func evaluateStage2TheoryGate(bypassEnv, role string, totalSubtopics int, loadPr
 	}
 }
 
-func (sc *SimulationController) loadScenarioDiversityHistory(userID any) []services.ScenarioHistoryEntry {
+func (sc *SimulationController) loadScenarioDiversityHistory(userID any, trainingLevel string) []services.ScenarioHistoryEntry {
 	if sc.DB == nil {
 		return nil
 	}
+	level := models.NormalizeDifficultyLevel(&trainingLevel)
 	var sessions []models.SimulationSession
 	if err := sc.DB.
-		Where("user_id = ?", userID).
+		Where("user_id = ? AND difficulty_level = ?", userID, level).
 		Order("started_at DESC").
 		Limit(10).
 		Find(&sessions).Error; err != nil {
