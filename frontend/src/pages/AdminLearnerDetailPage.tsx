@@ -271,9 +271,16 @@ export default function AdminLearnerDetailPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {/* Pre-Test Card */}
               <div className="rounded-xl border border-graphite-800 bg-graphite-900 p-5 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-graphite-400">
-                  {t("admin.learners.dossier.preTestTitle")}
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-graphite-400">
+                    {t("admin.learners.dossier.preTestTitle")}
+                  </p>
+                  {data.exams.pre_test?.difficulty_level && (
+                    <span className="px-2 py-0.5 rounded text-xs font-medium bg-graphite-800 text-graphite-200 border border-graphite-700">
+                      {levelLabel(data.exams.pre_test.difficulty_level)}
+                    </span>
+                  )}
+                </div>
                 {data.exams.pre_test ? (
                   <>
                     <p className="text-3xl font-bold font-mono text-white">
@@ -302,9 +309,16 @@ export default function AdminLearnerDetailPage() {
 
               {/* Post-Test Card */}
               <div className="rounded-xl border border-graphite-800 bg-graphite-900 p-5 space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-graphite-400">
-                  {t("admin.learners.dossier.postTestTitle")}
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-graphite-400">
+                    {t("admin.learners.dossier.postTestTitle")}
+                  </p>
+                  {data.exams.post_test?.difficulty_level && (
+                    <span className="px-2 py-0.5 rounded text-xs font-medium bg-graphite-800 text-graphite-200 border border-graphite-700">
+                      {levelLabel(data.exams.post_test.difficulty_level)}
+                    </span>
+                  )}
+                </div>
                 {data.exams.post_test ? (
                   <>
                     <p className="text-3xl font-bold font-mono text-white">
@@ -404,6 +418,47 @@ export default function AdminLearnerDetailPage() {
                 <p className="text-sm text-graphite-400">
                   {t("admin.learners.dossier.historyChartEmpty")}
                 </p>
+              </div>
+            )}
+
+            {/* Training Track Transitions Timeline (shown for multi-track learners) */}
+            {data.level_transitions && data.level_transitions.length > 0 && (
+              <div className="rounded-xl border border-indigo-500/30 bg-graphite-900 overflow-hidden">
+                <div className="px-6 py-4 border-b border-graphite-800 flex items-center justify-between gap-2">
+                  <h2 className="text-lg font-semibold text-white">
+                    {t("admin.learners.dossier.transitionsTitle")}
+                  </h2>
+                </div>
+                <div className="divide-y divide-graphite-800">
+                  {data.level_transitions.map((tr) => (
+                    <div
+                      key={tr.transition_id}
+                      className="px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 text-sm"
+                    >
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-semibold text-white">
+                          {levelLabel(tr.from_level)} → {levelLabel(tr.to_level)}
+                        </span>
+                        <span className="px-2 py-0.5 rounded text-xs font-medium bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                          {tr.reason === "pre_test_early_pass"
+                            ? t("admin.learners.dossier.transitionReasonEarlyPass")
+                            : t("admin.learners.dossier.transitionReasonPostCompleted")}
+                        </span>
+                        {tr.previous_max_scenarios !== tr.new_max_scenarios && (
+                          <span className="text-xs text-graphite-300">
+                            {t("admin.learners.dossier.transitionCapDelta", {
+                              prev: tr.previous_max_scenarios,
+                              next: tr.new_max_scenarios,
+                            })}
+                          </span>
+                        )}
+                      </div>
+                      <span className="text-xs font-mono text-graphite-400">
+                        {formatDate(tr.created_at)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
 

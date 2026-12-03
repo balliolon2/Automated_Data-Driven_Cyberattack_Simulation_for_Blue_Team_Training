@@ -718,6 +718,105 @@ def run_tests():
 
     print("Questionnaire, Research Summary & Admin Evaluation/Statistics/Export VERIFIED!")
     verify_nfr_portal(headers)
+    verify_training_level_up_and_early_pass()
+
+
+def verify_training_level_up_and_early_pass():
+    """Verify Issue #111: Beginner 5/5 Pre-Test level-up to Intermediate & Advanced 1-scenario rule."""
+    print("Verifying Issue #111 Training Level-Up & Early-Pass Continuity...")
+
+    # Helper to register + login a fresh learner
+    def register_learner(prefix):
+        em = f"{prefix}_{uuid.uuid4().hex[:8]}@example.com"
+        pw = "password123"
+        r = requests.post(f"{BASE_URL}/register", json={"email": em, "password": pw})
+        if r.status_code != 201:
+            print(f"Error registering {prefix} user:", r.text)
+            sys.exit(1)
+        l = requests.post(f"{BASE_URL}/login", json={"email": em, "password": pw})
+        if l.status_code != 200:
+            print(f"Error logging in {prefix} user:", l.text)
+            sys.exit(1)
+        return {"Authorization": f"Bearer {l.json()['token']}"}
+
+    # (a) Beginner Pre-Test 5/5 early pass -> level_up_eligible -> POST /training/level-up -> Intermediate
+    beg_hdrs = register_learner("lvlup_beg")
+    cfg = requests.put(
+        f"{BASE_URL}/training/config",
+        headers=beg_hdrs,
+        json={"training_level": "beginner", "selected_max_scenarios": 10},
+    )
+    if cfg.status_code != 200:
+        print("Beginner setup failed:", cfg.status_code, cfg.text)
+        sys.exit(1)
+
+    beg_pre = requests.post(f"{BASE_URL}/exams/pre-test", headers=beg_hdrs)
+    if beg_pre.status_code != 201:
+        print("Beginner Pre-Test start failed:", beg_pre.status_code, beg_pre.text)
+        sys.exit(1)
+    beg_qs = beg_pre.json()["questions"]
+    for q in beg_qs:
+        opts = q.get("options") or {}
+        ans = sorted(opts.keys())[0] if isinstance(opts, dict) and opts else "A"
+        requests.post(
+            f"{BASE_URL}/exams/submit-answer",
+            headers=beg_hdrs,
+            json={
+                "session_id": beg_pre.json()["session"]["session_id"],
+                "question_id": q["question_id"],
+                "answer": ans,
+            },
+        )
+    requests.post(
+        f"{BASE_URL}/exams/sessions/{beg_pre.json()['session']['session_id']}/finalize",
+        headers=beg_hdrs,
+        json={},
+    )
+
+    beg_status = requests.get(f"{BASE_URL}/simulation/status", headers=beg_hdrs).json()
+    if beg_status.get("all_domains_passed"):
+        if not beg_status.get("level_up_eligible") or beg_status.get("next_training_level") != "intermediate":
+            print("Error: Expected beginner 5/5 early-pass to be level_up_eligible -> intermediate:", beg_status)
+            sys.exit(1)
+        up_res = requests.post(
+            f"{BASE_URL}/training/level-up",
+            headers=beg_hdrs,
+            json={"target_level": "intermediate", "selected_max_scenarios": 8},
+        )
+        if up_res.status_code != 200 or up_res.json().get("training_level") != "intermediate":
+            print("Error: POST /training/level-up failed:", up_res.status_code, up_res.text)
+            sys.exit(1)
+        # Verify prior beginner history preserved via ?level=beginner while active intermediate is clean
+        rs_beg = requests.get(f"{BASE_URL}/analytics/research-summary?level=beginner", headers=beg_hdrs)
+        rs_int = requests.get(f"{BASE_URL}/analytics/research-summary", headers=beg_hdrs)
+        if rs_beg.status_code != 200 or not rs_beg.json().get("has_pre_test"):
+            print("Error: Beginner Pre-Test record not preserved after level-up:", rs_beg.text)
+            sys.exit(1)
+        if rs_int.status_code != 200 or rs_int.json().get("has_pre_test"):
+            print("Error: Active Intermediate track should start clean after level-up:", rs_int.text)
+            sys.exit(1)
+        int_pre = requests.post(f"{BASE_URL}/exams/pre-test", headers=beg_hdrs)
+        if int_pre.status_code != 201 or len(int_pre.json().get("questions", [])) != 30:
+            print("Error: Intermediate Pre-Test after level-up failed:", int_pre.status_code, int_pre.text)
+            sys.exit(1)
+
+    # (b) Advanced learner: level_up_eligible must always be false
+    adv_hdrs = register_learner("lvlup_adv")
+    requests.put(
+        f"{BASE_URL}/training/config",
+        headers=adv_hdrs,
+        json={"training_level": "advanced", "selected_max_scenarios": 10},
+    )
+    adv_cfg = requests.get(f"{BASE_URL}/training/config", headers=adv_hdrs).json()
+    if adv_cfg.get("level_up_eligible") is not False:
+        print("Error: Advanced track must never be level_up_eligible:", adv_cfg)
+        sys.exit(1)
+    adv_up = requests.post(f"{BASE_URL}/training/level-up", headers=adv_hdrs, json={})
+    if adv_up.status_code != 409:
+        print("Error: Expected 409 ALREADY_AT_MAX_LEVEL for advanced:", adv_up.status_code, adv_up.text)
+        sys.exit(1)
+
+    print("Issue #111 Training Level-Up & Early-Pass Continuity VERIFIED!")
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:

@@ -802,3 +802,36 @@ func TestBuildSimulationResultPayload(t *testing.T) {
 		t.Fatalf("unexpected domain_deltas: %#v", payload["domain_deltas"])
 	}
 }
+
+func TestSimulationController_OptionalLevelQueryValidation(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	sc := NewSimulationController(nil)
+
+	for _, tc := range []struct {
+		name    string
+		path    string
+		handler func(*gin.Context)
+	}{
+		{"GetProficiencyHistory rejects invalid ?level=", "/api/simulation/proficiency-history?level=expert", sc.GetProficiencyHistory},
+		{"GetResearchSummary rejects invalid ?level=", "/api/analytics/research-summary?level=invalid", sc.GetResearchSummary},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			r := gin.New()
+			r.Use(func(c *gin.Context) {
+				c.Set("user_id", "u-test-level-query")
+				c.Next()
+			})
+			r.GET("/test", tc.handler)
+
+			w := doJSONReq(t, r, http.MethodGet, strings.Replace(tc.path, strings.Split(tc.path, "?")[0], "/test", 1), nil, nil)
+			if w.Code != http.StatusBadRequest {
+				t.Fatalf("expected 400 INVALID_TRAINING_LEVEL, got %d: %s", w.Code, w.Body.String())
+			}
+			var errResp dto.ErrorResponse
+			_ = json.Unmarshal(w.Body.Bytes(), &errResp)
+			if errResp.Code != "INVALID_TRAINING_LEVEL" {
+				t.Fatalf("expected INVALID_TRAINING_LEVEL, got %q", errResp.Code)
+			}
+		})
+	}
+}

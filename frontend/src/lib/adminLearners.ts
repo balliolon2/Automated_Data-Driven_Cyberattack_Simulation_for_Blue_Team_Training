@@ -178,6 +178,7 @@ export interface AdminLearnerDomainScoreItem {
 
 export interface AdminLearnerExamSummary {
   session_id: string;
+  difficulty_level?: LearnerDifficultyLevel | string;
   score: number;
   correct_count: number;
   total_questions: number;
@@ -223,6 +224,16 @@ export interface AdminLearnerScenarioItem {
   completed_at: string | null;
 }
 
+export interface AdminLearnerLevelTransition {
+  transition_id: string;
+  from_level: LearnerDifficultyLevel | string;
+  to_level: LearnerDifficultyLevel | string;
+  reason: "pre_test_early_pass" | "post_test_completed" | string;
+  previous_max_scenarios: number;
+  new_max_scenarios: number;
+  created_at: string;
+}
+
 export interface AdminLearnerHistoryResponse {
   learner: {
     user_id: string;
@@ -253,4 +264,5 @@ export interface AdminLearnerHistoryResponse {
     steps: import("./proficiencyHistory").ProficiencyHistoryStep[];
   };
   scenario_history: AdminLearnerScenarioItem[];
+  level_transitions?: AdminLearnerLevelTransition[];
 }

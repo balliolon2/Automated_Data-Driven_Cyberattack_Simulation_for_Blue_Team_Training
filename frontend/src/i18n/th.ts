@@ -945,6 +945,10 @@ export const th = {
         verdictCorrectFP: "ถูกต้อง (FP)",
         verdictIncorrectExpectedTP: "ไม่ถูกต้อง (ควรเป็น TP)",
         verdictIncorrectExpectedFP: "ไม่ถูกต้อง (ควรเป็น FP)",
+        transitionsTitle: "ประวัติการเลื่อนระดับการฝึก",
+        transitionReasonEarlyPass: "ผ่าน Pre-Test 5/5 ตั้งแต่แรก",
+        transitionReasonPostCompleted: "จบ Post-Test แล้ว",
+        transitionCapDelta: "จำนวนสถานการณ์สูงสุด: {{prev}} → {{next}}",
       },
     },
     trainingConfig: {

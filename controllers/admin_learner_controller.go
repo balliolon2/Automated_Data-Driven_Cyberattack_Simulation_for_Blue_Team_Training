@@ -87,7 +87,34 @@ func (s *gormAdminLearnerStore) ListActiveLearnerRows() ([]dto.AdminLearnerRowDT
 		return nil, err
 	}
 
-	// Index exam sessions per user
+	// Resolve each learner's active/effective track first so Pre/Post pairing,
+	// simulation counts, and skill profiles stay strictly within one track.
+	effectiveLevelByUser := make(map[string]string, len(users))
+	configuredLevelByUser := make(map[string]*string, len(users))
+	for i := range users {
+		u := &users[i]
+		if u.TrainingLevel != nil && strings.TrimSpace(*u.TrainingLevel) != "" {
+			lvl := models.NormalizeDifficultyLevel(u.TrainingLevel)
+			configuredLevelByUser[u.UserID] = &lvl
+			effectiveLevelByUser[u.UserID] = lvl
+		}
+	}
+	for i := range examSessions {
+		ex := &examSessions[i]
+		if _, ok := effectiveLevelByUser[ex.UserID]; !ok && ex.ExamType == "pre" && strings.TrimSpace(ex.DifficultyLevel) != "" {
+			lvl := models.NormalizeDifficultyLevel(&ex.DifficultyLevel)
+			configuredLevelByUser[ex.UserID] = &lvl
+			effectiveLevelByUser[ex.UserID] = lvl
+		}
+	}
+	for i := range users {
+		u := &users[i]
+		if _, ok := effectiveLevelByUser[u.UserID]; !ok {
+			effectiveLevelByUser[u.UserID] = models.DifficultyAdvanced
+		}
+	}
+
+	// Index exam sessions per user (strictly within effectiveLevel)
 	type examSummary struct {
 		latestPre        *models.ExamSession
 		latestPost       *models.ExamSession
@@ -97,6 +124,10 @@ func (s *gormAdminLearnerStore) ListActiveLearnerRows() ([]dto.AdminLearnerRowDT
 	examsByUser := make(map[string]*examSummary, len(userIDs))
 	for i := range examSessions {
 		ex := &examSessions[i]
+		exLevel := models.NormalizeDifficultyLevel(&ex.DifficultyLevel)
+		if exLevel != effectiveLevelByUser[ex.UserID] {
+			continue
+		}
 		es, ok := examsByUser[ex.UserID]
 		if !ok {
 			es = &examSummary{}
@@ -122,7 +153,7 @@ func (s *gormAdminLearnerStore) ListActiveLearnerRows() ([]dto.AdminLearnerRowDT
 		}
 	}
 
-	// Index simulation aggregates per user
+	// Index simulation aggregates per user (strictly within effectiveLevel)
 	type simAgg struct {
 		hasAny     bool
 		completed  int
@@ -131,6 +162,9 @@ func (s *gormAdminLearnerStore) ListActiveLearnerRows() ([]dto.AdminLearnerRowDT
 	simsByUser := make(map[string]*simAgg, len(userIDs))
 	for i := range simSessions {
 		ss := &simSessions[i]
+		if models.NormalizeDifficultyLevel(&ss.DifficultyLevel) != effectiveLevelByUser[ss.UserID] {
+			continue
+		}
 		agg, ok := simsByUser[ss.UserID]
 		if !ok {
 			agg = &simAgg{}
@@ -143,10 +177,13 @@ func (s *gormAdminLearnerStore) ListActiveLearnerRows() ([]dto.AdminLearnerRowDT
 		}
 	}
 
-	// Index skill profiles per user
+	// Index skill profiles per user (strictly within effectiveLevel)
 	profilesByUser := make(map[string]map[string]float64, len(userIDs))
 	for i := range skillProfiles {
 		sp := &skillProfiles[i]
+		if models.NormalizeDifficultyLevel(&sp.DifficultyLevel) != effectiveLevelByUser[sp.UserID] {
+			continue
+		}
 		m, ok := profilesByUser[sp.UserID]
 		if !ok {
 			m = make(map[string]float64, 5)
@@ -454,16 +491,34 @@ func (s *gormAdminLearnerStore) GetLearnerHistory(userID string) (*dto.AdminLear
 		return nil, err
 	}
 
-	var latestPre, latestPost *models.ExamSession
-	var anyPreLevel, postUnlockReason *string
+	var anyPreLevel *string
 	for i := range examSessions {
 		ex := &examSessions[i]
+		if ex.ExamType == "pre" && strings.TrimSpace(ex.DifficultyLevel) != "" {
+			lvl := ex.DifficultyLevel
+			anyPreLevel = &lvl
+			break
+		}
+	}
+
+	var difficultyLevel *string
+	if user.TrainingLevel != nil && strings.TrimSpace(*user.TrainingLevel) != "" {
+		lvl := *user.TrainingLevel
+		difficultyLevel = &lvl
+	} else if anyPreLevel != nil {
+		difficultyLevel = anyPreLevel
+	}
+	effectiveLevel := models.NormalizeDifficultyLevel(difficultyLevel)
+
+	var latestPre, latestPost *models.ExamSession
+	var postUnlockReason *string
+	for i := range examSessions {
+		ex := &examSessions[i]
+		if models.NormalizeDifficultyLevel(&ex.DifficultyLevel) != effectiveLevel {
+			continue
+		}
 		switch ex.ExamType {
 		case "pre":
-			if anyPreLevel == nil && strings.TrimSpace(ex.DifficultyLevel) != "" {
-				lvl := ex.DifficultyLevel
-				anyPreLevel = &lvl
-			}
 			if ex.Status == "completed" && isNewerExamSession(ex, latestPre) {
 				latestPre = ex
 			}
@@ -478,14 +533,6 @@ func (s *gormAdminLearnerStore) GetLearnerHistory(userID string) (*dto.AdminLear
 		}
 	}
 
-	var difficultyLevel *string
-	if user.TrainingLevel != nil && strings.TrimSpace(*user.TrainingLevel) != "" {
-		lvl := *user.TrainingLevel
-		difficultyLevel = &lvl
-	} else if anyPreLevel != nil {
-		difficultyLevel = anyPreLevel
-	}
-
 	var simSessions []models.SimulationSession
 	if err := s.DB.
 		Where("user_id = ?", userID).
@@ -494,15 +541,23 @@ func (s *gormAdminLearnerStore) GetLearnerHistory(userID string) (*dto.AdminLear
 		return nil, err
 	}
 
-	hasAnySim := len(simSessions) > 0
+	hasAnySim := false
+	activeCompletedCount := 0
 	completedSims := make([]models.SimulationSession, 0, len(simSessions))
 	totalElapsed := 0
 	scenarioIDSet := make(map[string]bool)
 	scenarioIDs := make([]string, 0)
 	for _, ss := range simSessions {
+		ssLevel := models.NormalizeDifficultyLevel(&ss.DifficultyLevel)
+		if ssLevel == effectiveLevel {
+			hasAnySim = true
+		}
 		if ss.Status == "completed" {
 			completedSims = append(completedSims, ss)
-			totalElapsed += ss.ElapsedSeconds
+			if ssLevel == effectiveLevel {
+				activeCompletedCount++
+				totalElapsed += ss.ElapsedSeconds
+			}
 			if !scenarioIDSet[ss.ScenarioID] {
 				scenarioIDSet[ss.ScenarioID] = true
 				scenarioIDs = append(scenarioIDs, ss.ScenarioID)
@@ -556,7 +611,7 @@ func (s *gormAdminLearnerStore) GetLearnerHistory(userID string) (*dto.AdminLear
 	}
 
 	var skillProfiles []models.UserSkillProfile
-	if err := s.DB.Where("user_id = ?", userID).Find(&skillProfiles).Error; err != nil {
+	if err := s.DB.Where("user_id = ? AND difficulty_level = ?", userID, effectiveLevel).Find(&skillProfiles).Error; err != nil {
 		return nil, err
 	}
 	profByDomain := make(map[string]models.UserSkillProfile, len(skillProfiles))
@@ -580,7 +635,7 @@ func (s *gormAdminLearnerStore) GetLearnerHistory(userID string) (*dto.AdminLear
 		})
 	}
 
-	profHistory, err := services.GetUserProficiencyHistory(s.DB, userID)
+	profHistory, err := services.GetUserProficiencyHistoryForLevel(s.DB, userID, effectiveLevel)
 	if err != nil {
 		return nil, err
 	}
@@ -637,6 +692,23 @@ func (s *gormAdminLearnerStore) GetLearnerHistory(userID string) (*dto.AdminLear
 		})
 	}
 
+	var dbTransitions []models.TrainingLevelTransition
+	if err := s.DB.Where("user_id = ?", userID).Order("created_at ASC, transition_id ASC").Find(&dbTransitions).Error; err != nil {
+		return nil, err
+	}
+	levelTransitions := make([]dto.AdminLearnerLevelTransitionDTO, 0, len(dbTransitions))
+	for _, tr := range dbTransitions {
+		levelTransitions = append(levelTransitions, dto.AdminLearnerLevelTransitionDTO{
+			TransitionID:         tr.TransitionID,
+			FromLevel:            tr.FromLevel,
+			ToLevel:              tr.ToLevel,
+			Reason:               tr.Reason,
+			PreviousMaxScenarios: tr.PreviousMaxScenarios,
+			NewMaxScenarios:      tr.NewMaxScenarios,
+			CreatedAt:            tr.CreatedAt,
+		})
+	}
+
 	return &dto.AdminLearnerHistoryResponseDTO{
 		Learner: dto.AdminLearnerDossierHeaderDTO{
 			UserID:                    user.UserID,
@@ -648,7 +720,7 @@ func (s *gormAdminLearnerStore) GetLearnerHistory(userID string) (*dto.AdminLear
 			LastLogin:                 user.LastLogin,
 			DifficultyLevel:           difficultyLevel,
 			SelectedMaxScenarios:      services.ResolveMaxScenariosFromState(&user, settings, envCap),
-			CompletedScenarios:        len(completedSims),
+			CompletedScenarios:        activeCompletedCount,
 			CurrentStage:              services.DeriveLearnerStage(questionnaireSubmitted, latestPost != nil, hasAnySim, latestPre != nil),
 			PostTestUnlockReason:      postUnlockReason,
 			QuestionnaireSubmitted:    questionnaireSubmitted,
@@ -658,6 +730,7 @@ func (s *gormAdminLearnerStore) GetLearnerHistory(userID string) (*dto.AdminLear
 		CurrentProficiency: currentProficiency,
 		ProficiencyHistory: *profHistory,
 		ScenarioHistory:    scenarioHistory,
+		LevelTransitions:   levelTransitions,
 	}, nil
 }
 
@@ -676,6 +749,7 @@ func (s *gormAdminLearnerStore) loadExamSummary(ex *models.ExamSession) (*servic
 	score := services.ComputeSessionScore(ex.Score, review.CorrectCount, ex.TotalQuestions)
 	return review, &dto.AdminLearnerExamSummaryDTO{
 		SessionID:        ex.SessionID,
+		DifficultyLevel:  models.NormalizeDifficultyLevel(&ex.DifficultyLevel),
 		Score:            score,
 		CorrectCount:     review.CorrectCount,
 		TotalQuestions:   ex.TotalQuestions,
@@ -693,6 +767,23 @@ func (s *gormAdminLearnerStore) GetExamDomainScoresByUser(userIDs []string) (map
 		return preMap, postMap, nil
 	}
 
+	var userLevels []struct {
+		UserID        string
+		TrainingLevel *string
+	}
+	if err := s.DB.Table("users").
+		Select("user_id, training_level").
+		Where("user_id IN ?", userIDs).
+		Scan(&userLevels).Error; err != nil {
+		return nil, nil, err
+	}
+	activeLevelByUser := make(map[string]string, len(userLevels))
+	for _, ul := range userLevels {
+		if ul.TrainingLevel != nil && strings.TrimSpace(*ul.TrainingLevel) != "" {
+			activeLevelByUser[ul.UserID] = models.NormalizeDifficultyLevel(ul.TrainingLevel)
+		}
+	}
+
 	var completedExams []models.ExamSession
 	if err := s.DB.
 		Where("user_id IN ? AND status = ?", userIDs, "completed").
@@ -701,10 +792,24 @@ func (s *gormAdminLearnerStore) GetExamDomainScoresByUser(userIDs []string) (map
 		return nil, nil, err
 	}
 
+	for i := range completedExams {
+		ex := &completedExams[i]
+		if _, hasActive := activeLevelByUser[ex.UserID]; !hasActive && ex.ExamType == "pre" && strings.TrimSpace(ex.DifficultyLevel) != "" {
+			activeLevelByUser[ex.UserID] = models.NormalizeDifficultyLevel(&ex.DifficultyLevel)
+		}
+	}
+
 	latestPreByUser := make(map[string]*models.ExamSession)
 	latestPostByUser := make(map[string]*models.ExamSession)
 	for i := range completedExams {
 		ex := &completedExams[i]
+		expectedLvl, hasActive := activeLevelByUser[ex.UserID]
+		if !hasActive {
+			expectedLvl = models.DifficultyAdvanced
+		}
+		if models.NormalizeDifficultyLevel(&ex.DifficultyLevel) != expectedLvl {
+			continue
+		}
 		if ex.ExamType == "pre" && isNewerExamSession(ex, latestPreByUser[ex.UserID]) {
 			latestPreByUser[ex.UserID] = ex
 		} else if ex.ExamType == "post" && isNewerExamSession(ex, latestPostByUser[ex.UserID]) {

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math"
 	"sort"
+	"strings"
 	"time"
 
 	"cybersim/dto"
@@ -372,9 +373,18 @@ func BuildProficiencyHistoryResponse(
 // timeline from user_proficiency_history, enriched with bilingual scenario titles.
 // Designed for reuse by both learner views and the Admin Learner Inspector (#105).
 func GetUserProficiencyHistory(db *gorm.DB, userID string) (*dto.ProficiencyHistoryResponse, error) {
+	return GetUserProficiencyHistoryForLevel(db, userID, "")
+}
+
+// GetUserProficiencyHistoryForLevel fetches a learner's chronological proficiency
+// timeline filtered to difficultyLevel when non-empty.
+func GetUserProficiencyHistoryForLevel(db *gorm.DB, userID, difficultyLevel string) (*dto.ProficiencyHistoryResponse, error) {
 	var rows []models.UserProficiencyHistory
-	if err := db.Where("user_id = ?", userID).
-		Order("step_index ASC, domain_id ASC").
+	q := db.Where("user_id = ?", userID)
+	if trimmed := strings.TrimSpace(strings.ToLower(difficultyLevel)); trimmed != "" {
+		q = q.Where("difficulty_level = ?", trimmed)
+	}
+	if err := q.Order("step_index ASC, domain_id ASC").
 		Find(&rows).Error; err != nil {
 		return nil, err
 	}

@@ -943,6 +943,10 @@ export const en = {
         verdictCorrectFP: "Correct (FP)",
         verdictIncorrectExpectedTP: "Incorrect (Expected TP)",
         verdictIncorrectExpectedFP: "Incorrect (Expected FP)",
+        transitionsTitle: "Training Track Transitions",
+        transitionReasonEarlyPass: "Pre-Test 5/5 Early Pass",
+        transitionReasonPostCompleted: "Post-Test Completed",
+        transitionCapDelta: "Max Scenarios: {{prev}} → {{next}}",
       },
     },
     trainingConfig: {

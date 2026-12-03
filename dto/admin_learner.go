@@ -80,6 +80,7 @@ type AdminLearnerDossierHeaderDTO struct {
 // AdminLearnerExamSummaryDTO summarizes a completed Pre-Test or Post-Test session.
 type AdminLearnerExamSummaryDTO struct {
 	SessionID        string           `json:"session_id"`
+	DifficultyLevel  string           `json:"difficulty_level,omitempty"`
 	Score            float64          `json:"score"`
 	CorrectCount     int64            `json:"correct_count"`
 	TotalQuestions   int              `json:"total_questions"`
@@ -127,13 +128,26 @@ type AdminLearnerScenarioItemDTO struct {
 	CompletedAt            *time.Time `json:"completed_at"`
 }
 
+// AdminLearnerLevelTransitionDTO records one upward training track promotion
+// in GET /api/admin/learners/:id/history.
+type AdminLearnerLevelTransitionDTO struct {
+	TransitionID         string    `json:"transition_id"`
+	FromLevel            string    `json:"from_level"`
+	ToLevel              string    `json:"to_level"`
+	Reason               string    `json:"reason"`
+	PreviousMaxScenarios int       `json:"previous_max_scenarios"`
+	NewMaxScenarios      int       `json:"new_max_scenarios"`
+	CreatedAt            time.Time `json:"created_at"`
+}
+
 // AdminLearnerHistoryResponseDTO is the read-only dossier payload for GET /api/admin/learners/:id/history.
 type AdminLearnerHistoryResponseDTO struct {
-	Learner            AdminLearnerDossierHeaderDTO   `json:"learner"`
-	Exams              AdminLearnerExamsBundleDTO     `json:"exams"`
-	CurrentProficiency []AdminLearnerCurrentDomainDTO `json:"current_proficiency"`
-	ProficiencyHistory ProficiencyHistoryResponse     `json:"proficiency_history"`
-	ScenarioHistory    []AdminLearnerScenarioItemDTO  `json:"scenario_history"`
+	Learner            AdminLearnerDossierHeaderDTO     `json:"learner"`
+	Exams              AdminLearnerExamsBundleDTO       `json:"exams"`
+	CurrentProficiency []AdminLearnerCurrentDomainDTO   `json:"current_proficiency"`
+	ProficiencyHistory ProficiencyHistoryResponse       `json:"proficiency_history"`
+	ScenarioHistory    []AdminLearnerScenarioItemDTO    `json:"scenario_history"`
+	LevelTransitions   []AdminLearnerLevelTransitionDTO `json:"level_transitions"`
 }
 
 // AdminLearnerExportItemDTO represents one pseudonymized 31-column research record (omits email PII).

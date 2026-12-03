@@ -35,8 +35,9 @@ type gormEvaluationStore struct {
 }
 
 func (s *gormEvaluationStore) FindLatestCompletedExam(userID, examType string) (*models.ExamSession, error) {
+	level, _, _, _, _ := services.ResolveUserTrainingLevel(s.DB, userID)
 	var session models.ExamSession
-	if err := s.DB.Where("user_id = ? AND exam_type = ? AND status = 'completed'", userID, examType).
+	if err := s.DB.Where("user_id = ? AND difficulty_level = ? AND exam_type = ? AND status = 'completed'", userID, level, examType).
 		Order("completed_at DESC, started_at DESC").
 		First(&session).Error; err != nil {
 		return nil, err
@@ -53,14 +54,15 @@ func (s *gormEvaluationStore) FindEvaluationMetricByUser(userID string) (*models
 }
 
 func (s *gormEvaluationStore) GetLearnerTrainingSnapshot(userID string) (int, []models.UserSkillProfile, error) {
+	level, _, _, _, _ := services.ResolveUserTrainingLevel(s.DB, userID)
 	var completedCount int64
 	if err := s.DB.Model(&models.SimulationSession{}).
-		Where("user_id = ? AND status = 'completed'", userID).
+		Where("user_id = ? AND difficulty_level = ? AND status = 'completed'", userID, level).
 		Count(&completedCount).Error; err != nil {
 		return 0, nil, err
 	}
 	var profiles []models.UserSkillProfile
-	if err := s.DB.Where("user_id = ?", userID).Order("domain_id ASC").Find(&profiles).Error; err != nil {
+	if err := s.DB.Where("user_id = ? AND difficulty_level = ?", userID, level).Order("domain_id ASC").Find(&profiles).Error; err != nil {
 		return 0, nil, err
 	}
 	return int(completedCount), profiles, nil
@@ -163,7 +165,7 @@ func (s *gormEvaluationStore) GetLearnerCohortFunnel(level string) (dto.Evaluati
 	var preCompleted int64
 	if err := applyLevelFilter(s.DB.Table("exam_sessions").
 		Joins("JOIN users ON users.user_id = exam_sessions.user_id").
-		Where("users.role = ? AND exam_sessions.exam_type = ? AND exam_sessions.status = ?", "learner", "pre", "completed")).
+		Where("users.role = ? AND exam_sessions.exam_type = ? AND exam_sessions.status = ? AND exam_sessions.difficulty_level::text = COALESCE(NULLIF(users.training_level::text, ''), 'advanced')", "learner", "pre", "completed")).
 		Distinct("exam_sessions.user_id").
 		Count(&preCompleted).Error; err != nil {
 		return dto.EvaluationCohortFunnelDTO{}, err
@@ -172,7 +174,7 @@ func (s *gormEvaluationStore) GetLearnerCohortFunnel(level string) (dto.Evaluati
 	var postCompleted int64
 	if err := applyLevelFilter(s.DB.Table("exam_sessions").
 		Joins("JOIN users ON users.user_id = exam_sessions.user_id").
-		Where("users.role = ? AND exam_sessions.exam_type = ? AND exam_sessions.status = ?", "learner", "post", "completed")).
+		Where("users.role = ? AND exam_sessions.exam_type = ? AND exam_sessions.status = ? AND exam_sessions.difficulty_level::text = COALESCE(NULLIF(users.training_level::text, ''), 'advanced')", "learner", "post", "completed")).
 		Distinct("exam_sessions.user_id").
 		Count(&postCompleted).Error; err != nil {
 		return dto.EvaluationCohortFunnelDTO{}, err

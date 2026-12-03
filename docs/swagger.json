@@ -1042,7 +1042,7 @@
                         "BearerAuth": []
                     }
                 ],
-                "description": "Returns structured research and experiment metrics across pre-test, scenario loop, and post-test pursuant to the evaluation protocol.",
+                "description": "Returns structured research and experiment metrics across pre-test, scenario loop, and post-test for the learner's active training_level (or ?level=beginner|intermediate|advanced).",
                 "consumes": [
                     "application/json"
                 ],
@@ -1053,11 +1053,25 @@
                     "Analytics"
                 ],
                 "summary": "Get research evaluation summary",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Optional training level filter (beginner, intermediate, advanced)",
+                        "name": "level",
+                        "in": "query"
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/dto.ResearchSummaryResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
                         }
                     },
                     "401": {
@@ -2229,7 +2243,7 @@
                         "BearerAuth": []
                     }
                 ],
-                "description": "Returns the authenticated learner's chronological proficiency history across Pre-Test and completed Simulation Scenarios with bilingual scenario titles and affected domain IDs.",
+                "description": "Returns the authenticated learner's chronological proficiency history across Pre-Test and completed Simulation Scenarios with bilingual scenario titles and affected domain IDs, defaulting to the learner's active training_level (or ?level=beginner|intermediate|advanced).",
                 "consumes": [
                     "application/json"
                 ],
@@ -2240,11 +2254,25 @@
                     "Simulation"
                 ],
                 "summary": "Get learner's chronological domain proficiency timeline",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Optional training level filter (beginner, intermediate, advanced)",
+                        "name": "level",
+                        "in": "query"
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/dto.ProficiencyHistoryResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
                         }
                     },
                     "401": {
@@ -3345,6 +3373,9 @@
                 "correct_count": {
                     "type": "integer"
                 },
+                "difficulty_level": {
+                    "type": "string"
+                },
                 "domain_scores": {
                     "type": "array",
                     "items": {
@@ -3522,6 +3553,12 @@
                 "learner": {
                     "$ref": "#/definitions/dto.AdminLearnerDossierHeaderDTO"
                 },
+                "level_transitions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.AdminLearnerLevelTransitionDTO"
+                    }
+                },
                 "proficiency_history": {
                     "$ref": "#/definitions/dto.ProficiencyHistoryResponse"
                 },
@@ -3530,6 +3567,32 @@
                     "items": {
                         "$ref": "#/definitions/dto.AdminLearnerScenarioItemDTO"
                     }
+                }
+            }
+        },
+        "dto.AdminLearnerLevelTransitionDTO": {
+            "type": "object",
+            "properties": {
+                "created_at": {
+                    "type": "string"
+                },
+                "from_level": {
+                    "type": "string"
+                },
+                "new_max_scenarios": {
+                    "type": "integer"
+                },
+                "previous_max_scenarios": {
+                    "type": "integer"
+                },
+                "reason": {
+                    "type": "string"
+                },
+                "to_level": {
+                    "type": "string"
+                },
+                "transition_id": {
+                    "type": "string"
                 }
             }
         },

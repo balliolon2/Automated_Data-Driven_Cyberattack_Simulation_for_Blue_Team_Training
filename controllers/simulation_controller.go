@@ -1704,14 +1704,28 @@ func (sc *SimulationController) GetResult(c *gin.Context) {
 	))
 }
 
+func (sc *SimulationController) resolveOptionalLevelQuery(c *gin.Context, userID any) (string, bool) {
+	raw := strings.TrimSpace(strings.ToLower(c.Query("level")))
+	if raw == "" {
+		return sc.userTrainingLevel(userID), true
+	}
+	if !models.IsValidDifficultyLevel(raw) {
+		writeSimError(c, http.StatusBadRequest, "INVALID_TRAINING_LEVEL", "Invalid training level filter")
+		return "", false
+	}
+	return raw, true
+}
+
 // GetProficiencyHistory godoc
 // @Summary Get learner's chronological domain proficiency timeline
-// @Description Returns the authenticated learner's chronological proficiency history across Pre-Test and completed Simulation Scenarios with bilingual scenario titles and affected domain IDs.
+// @Description Returns the authenticated learner's chronological proficiency history across Pre-Test and completed Simulation Scenarios with bilingual scenario titles and affected domain IDs, defaulting to the learner's active training_level (or ?level=beginner|intermediate|advanced).
 // @Tags Simulation
 // @Accept json
 // @Produce json
 // @Security BearerAuth
+// @Param level query string false "Optional training level filter (beginner, intermediate, advanced)"
 // @Success 200 {object} dto.ProficiencyHistoryResponse
+// @Failure 400 {object} dto.ErrorResponse
 // @Failure 401 {object} dto.ErrorResponse
 // @Failure 500 {object} dto.ErrorResponse
 // @Router /simulation/proficiency-history [get]
@@ -1722,7 +1736,12 @@ func (sc *SimulationController) GetProficiencyHistory(c *gin.Context) {
 		return
 	}
 
-	history, err := services.GetUserProficiencyHistory(sc.DB, userID.(string))
+	targetLevel, ok := sc.resolveOptionalLevelQuery(c, userID)
+	if !ok {
+		return
+	}
+
+	history, err := services.GetUserProficiencyHistoryForLevel(sc.DB, userID.(string), targetLevel)
 	if err != nil {
 		writeSimError(c, http.StatusInternalServerError, "SIM_HISTORY_LOAD_FAILED", "Failed to load proficiency history")
 		return
@@ -1938,12 +1957,14 @@ func resolveResearchPostTestStatusWithCap(
 
 // GetResearchSummary godoc
 // @Summary Get research evaluation summary
-// @Description Returns structured research and experiment metrics across pre-test, scenario loop, and post-test pursuant to the evaluation protocol.
+// @Description Returns structured research and experiment metrics across pre-test, scenario loop, and post-test for the learner's active training_level (or ?level=beginner|intermediate|advanced).
 // @Tags Analytics
 // @Accept json
 // @Produce json
 // @Security BearerAuth
+// @Param level query string false "Optional training level filter (beginner, intermediate, advanced)"
 // @Success 200 {object} dto.ResearchSummaryResponse
+// @Failure 400 {object} dto.ErrorResponse
 // @Failure 401 {object} dto.ErrorResponse
 // @Router /analytics/research-summary [get]
 func (sc *SimulationController) GetResearchSummary(c *gin.Context) {
@@ -1953,21 +1974,26 @@ func (sc *SimulationController) GetResearchSummary(c *gin.Context) {
 		return
 	}
 
-	// 1. Get Pre-test details
+	targetLevel, ok := sc.resolveOptionalLevelQuery(c, userID)
+	if !ok {
+		return
+	}
+
+	// 1. Get Pre-test details (strictly scoped to targetLevel)
 	var preExam models.ExamSession
-	hasPre := sc.DB.Where("user_id = ? AND exam_type = 'pre' AND status = 'completed'", userID).
+	hasPre := sc.DB.Where("user_id = ? AND difficulty_level = ? AND exam_type = 'pre' AND status = 'completed'", userID, targetLevel).
 		Order("completed_at DESC").
 		First(&preExam).Error == nil
 
-	// 2. Get Post-test details
+	// 2. Get Post-test details (strictly scoped to targetLevel)
 	var postExam models.ExamSession
-	hasPost := sc.DB.Where("user_id = ? AND exam_type = 'post' AND status = 'completed'", userID).
+	hasPost := sc.DB.Where("user_id = ? AND difficulty_level = ? AND exam_type = 'post' AND status = 'completed'", userID, targetLevel).
 		Order("completed_at DESC").
 		First(&postExam).Error == nil
 
-	// 3. Get User Skill Profiles
+	// 3. Get User Skill Profiles (strictly scoped to targetLevel)
 	var profiles []models.UserSkillProfile
-	sc.DB.Where("user_id = ?", userID).Find(&profiles)
+	sc.DB.Where("user_id = ? AND difficulty_level = ?", userID, targetLevel).Find(&profiles)
 
 	avgProficiency := 0.0
 	for _, p := range profiles {
@@ -1977,9 +2003,9 @@ func (sc *SimulationController) GetResearchSummary(c *gin.Context) {
 		avgProficiency = math.Round((avgProficiency/float64(len(profiles)))*100) / 100
 	}
 
-	// 4. Get simulation sessions count & total actions
+	// 4. Get simulation sessions count & total actions (strictly scoped to targetLevel)
 	var completedSessions []models.SimulationSession
-	sc.DB.Where("user_id = ? AND status = 'completed'", userID).Find(&completedSessions)
+	sc.DB.Where("user_id = ? AND difficulty_level = ? AND status = 'completed'", userID, targetLevel).Find(&completedSessions)
 
 	maxScenarios := sc.userMaxScenarios(userID)
 	allPassed, eligibleForPost, unlockReason := resolveResearchPostTestStatusWithCap(
