@@ -19,7 +19,7 @@ type Question struct {
 	SourceRef       *string   `gorm:"column:source_ref;type:text" json:"source_ref,omitempty"`
 	SourceURL       *string   `gorm:"column:source_url;type:text" json:"source_url,omitempty"`
 	MitreRef        *string   `gorm:"type:varchar" json:"mitre_ref"`
-	IsActive        bool      `gorm:"default:true" json:"is_active"`
+	IsActive        bool      `json:"is_active"`
 	CreatedAt       time.Time `gorm:"default:now()" json:"created_at"`
 }
 
