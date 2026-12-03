@@ -2,7 +2,9 @@ package controllers
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"net/http"
 	"reflect"
 	"strings"
 	"sync"
@@ -13,6 +15,8 @@ import (
 	"cybersim/dto"
 	"cybersim/models"
 	"cybersim/services"
+
+	"github.com/gin-gonic/gin"
 )
 
 func TestSanitizeScenario_DeterministicSessionScopedShuffleAndScoringInvariance(t *testing.T) {
