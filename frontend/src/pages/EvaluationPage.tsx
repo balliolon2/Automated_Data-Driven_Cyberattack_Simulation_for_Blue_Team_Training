@@ -10,13 +10,13 @@ import ScenarioProgress from "../components/ScenarioProgress";
 import TrainingLevelBadge from "../components/TrainingLevelBadge";
 import type { ProficiencyHistoryResponse, ProficiencyHistoryStep } from "../lib/proficiencyHistory";
 import type { QuestionnaireStatusResponse } from "../lib/questionnaire";
+import type { LearnerTrainingConfig, TrainingDifficultyLevel } from "../lib/trainingConfig";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError } from "../i18n/format.ts";
 import { formatSignedDelta, getExamTypeBadgeClass, type ExamHistoryItem, type ExamHistoryResponse } from "../lib/examReview";
 import {
   resolveEvaluationCtaMode,
   resolvePostTestEligibility,
-  shouldShowPreTestLevelUpCallout,
   type SimulationStatusEligibilityInput,
 } from "../lib/postTestUnlock";
 
@@ -44,6 +44,8 @@ export default function EvaluationPage() {
   const [questionnaireStatus, setQuestionnaireStatus] = useState<QuestionnaireStatusResponse | null>(null);
   const [historySteps, setHistorySteps] = useState<ProficiencyHistoryStep[]>([]);
   const [historyThreshold, setHistoryThreshold] = useState(70);
+  const [trainingConfig, setTrainingConfig] = useState<LearnerTrainingConfig | null>(null);
+  const [levelUpDismissed, setLevelUpDismissed] = useState(false);
   const [errorState, setErrorState] = useState<EvalErrorState>(null);
 
   const navigate = useNavigate();
@@ -57,7 +59,7 @@ export default function EvaluationPage() {
           return;
         }
 
-        const [statusRes, historyRes, qStatusRes, profHistoryRes] = await Promise.allSettled([
+        const [statusRes, historyRes, qStatusRes, profHistoryRes, cfgRes] = await Promise.allSettled([
           axios.get("/api/simulation/status", {
             headers: { Authorization: `Bearer ${token}` }
           }),
@@ -69,8 +71,15 @@ export default function EvaluationPage() {
           }),
           axios.get<ProficiencyHistoryResponse>("/api/simulation/proficiency-history", {
             headers: { Authorization: `Bearer ${token}` }
+          }),
+          axios.get<LearnerTrainingConfig>("/api/training/config", {
+            headers: { Authorization: `Bearer ${token}` }
           })
         ]);
+
+        if (cfgRes.status === "fulfilled" && cfgRes.value.data) {
+          setTrainingConfig(cfgRes.value.data);
+        }
 
         if (historyRes.status === "fulfilled" && historyRes.value.data) {
           setExamHistory(historyRes.value.data);
@@ -179,10 +188,18 @@ export default function EvaluationPage() {
     eligible: eligibility.eligible,
     hasCompletedPostTest: Boolean(latestPostExam),
   });
-  const showLevelUpCallout = shouldShowPreTestLevelUpCallout({
-    domains,
-    completedScenarios,
-  });
+  const activeTrack = (statusPayload.training_level ?? trainingConfig?.training_level ?? "advanced") as TrainingDifficultyLevel;
+  const showLevelUpCallout =
+    !levelUpDismissed &&
+    Boolean(statusPayload.level_up_eligible) &&
+    activeTrack !== "advanced" &&
+    Boolean(statusPayload.next_training_level) &&
+    Boolean(statusPayload.level_up_reason);
+
+  const showOneScenarioHint =
+    completedScenarios === 0 &&
+    (statusPayload.all_domains_passed || (domains.length >= 5 && failedDomains.length === 0)) &&
+    (activeTrack === "advanced" || levelUpDismissed);
 
   return (
     <div className="max-w-4xl mx-auto space-y-8 animate-fade-in">
@@ -231,7 +248,27 @@ export default function EvaluationPage() {
         </div>
       </div>
 
-      {showLevelUpCallout && <PreTestLevelUpCallout />}
+      {showLevelUpCallout &&
+        statusPayload.next_training_level &&
+        statusPayload.level_up_reason && (
+          <PreTestLevelUpCallout
+            currentLevel={activeTrack}
+            nextLevel={statusPayload.next_training_level}
+            reason={statusPayload.level_up_reason}
+            selectedMaxScenarios={trainingConfig?.selected_max_scenarios ?? maxScenarios ?? 10}
+            minAllowedScenarios={trainingConfig?.min_allowed_scenarios ?? 3}
+            maxAllowedScenarios={trainingConfig?.max_allowed_scenarios ?? 15}
+            onDismiss={() => setLevelUpDismissed(true)}
+          />
+        )}
+
+      {showOneScenarioHint && (
+        <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-5 py-4 text-sm text-sky-200 leading-relaxed">
+          {t("evaluation.levelUpCallout.oneScenarioHint", {
+            currentLevel: t(`training.levels.${activeTrack}.name`),
+          })}
+        </div>
+      )}
 
       <ProficiencyHistoryChart steps={historySteps} threshold={historyThreshold} />
 

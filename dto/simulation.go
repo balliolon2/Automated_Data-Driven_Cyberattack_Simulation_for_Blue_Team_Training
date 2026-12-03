@@ -21,6 +21,9 @@ type SimulationStatusResponse struct {
 	AllDomainsPassed       bool              `json:"all_domains_passed" example:"false"`
 	PostTestEligible       bool              `json:"post_test_eligible" example:"false"`
 	PostTestUnlockReason   string            `json:"post_test_unlock_reason" example:"all_domains_passed"`
+	LevelUpEligible        bool              `json:"level_up_eligible" example:"false"`
+	NextTrainingLevel      string            `json:"next_training_level" example:"intermediate"`
+	LevelUpReason          string            `json:"level_up_reason" example:"pre_test_early_pass"`
 	TheoryCompleted        bool              `json:"theory_completed" example:"true"`
 	CompletedTheoryDomains []string          `json:"completed_theory_domains"`
 	CompletedSubtopicCount int               `json:"completed_subtopic_count" example:"28"`

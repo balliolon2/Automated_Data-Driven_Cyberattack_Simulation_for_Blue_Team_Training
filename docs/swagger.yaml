@@ -1458,6 +1458,12 @@ definitions:
       default_training_level:
         example: advanced
         type: string
+      level_up_eligible:
+        example: false
+        type: boolean
+      level_up_reason:
+        example: pre_test_early_pass
+        type: string
       locked:
         example: false
         type: boolean
@@ -1470,6 +1476,9 @@ definitions:
       min_allowed_scenarios:
         example: 3
         type: integer
+      next_training_level:
+        example: intermediate
+        type: string
       presets:
         items:
           $ref: '#/definitions/dto.TrainingPresetDTO'
@@ -1508,6 +1517,39 @@ definitions:
       selectable:
         example: true
         type: boolean
+    type: object
+  dto.LevelUpTrainingTrackRequest:
+    properties:
+      selected_max_scenarios:
+        example: 10
+        type: integer
+      target_level:
+        example: intermediate
+        type: string
+    type: object
+  dto.LevelUpTrainingTrackResponse:
+    properties:
+      abandoned_sessions:
+        example: 0
+        type: integer
+      previous_level:
+        example: beginner
+        type: string
+      reason:
+        example: pre_test_early_pass
+        type: string
+      selected_max_scenarios:
+        example: 10
+        type: integer
+      training_level:
+        example: intermediate
+        type: string
+      transition_id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      transitioned_at:
+        example: "2026-12-03T10:00:00Z"
+        type: string
     type: object
   dto.LogQueryRequest:
     properties:
@@ -2593,12 +2635,21 @@ definitions:
       error:
         example: No skill profile found. Please complete the pre-test first.
         type: string
+      level_up_eligible:
+        example: false
+        type: boolean
+      level_up_reason:
+        example: pre_test_early_pass
+        type: string
       max_scenarios:
         example: 10
         type: integer
       needs_training:
         example: true
         type: boolean
+      next_training_level:
+        example: intermediate
+        type: string
       post_test_eligible:
         example: false
         type: boolean
@@ -5157,6 +5208,52 @@ paths:
       security:
       - BearerAuth: []
       summary: Update learner training track configuration
+      tags:
+      - Training
+  /training/level-up:
+    post:
+      consumes:
+      - application/json
+      description: Atomically promotes an eligible learner (pre_test_early_pass or
+        post_test_completed) from beginner->intermediate or intermediate->advanced,
+        auto-abandoning any in-progress sessions on the old track, preserving all
+        historical records, resetting config lock, and logging training_level_transitions.
+      parameters:
+      - description: Optional target_level and selected_max_scenarios override
+        in: body
+        name: payload
+        schema:
+          $ref: '#/definitions/dto.LevelUpTrainingTrackRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.LevelUpTrainingTrackResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Promote learner one-way upward to the next training track
       tags:
       - Training
   /user/language:

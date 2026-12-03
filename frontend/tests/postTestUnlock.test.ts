@@ -130,4 +130,13 @@ test("shouldShowPreTestLevelUpCallout shows only on 5/5 passed Pre-Test with 0 c
     shouldShowPreTestLevelUpCallout({ domains: fivePassing, completedScenarios: 1 }),
     false,
   );
+  assert.equal(
+    shouldShowPreTestLevelUpCallout({
+      examType: "pre",
+      domains: fivePassing,
+      completedScenarios: 0,
+      trainingLevel: "advanced",
+    }),
+    false,
+  );
 });

@@ -42,6 +42,27 @@ type LearnerTrainingConfigResponse struct {
 	DefaultTrainingLevel *string                `json:"default_training_level,omitempty" example:"advanced"`
 	Presets              []TrainingPresetDTO    `json:"presets"`
 	AvailableLevels      []LevelAvailabilityDTO `json:"available_levels"`
+	LevelUpEligible      bool                   `json:"level_up_eligible" example:"false"`
+	NextTrainingLevel    string                 `json:"next_training_level" example:"intermediate"`
+	LevelUpReason        string                 `json:"level_up_reason" example:"pre_test_early_pass"`
+}
+
+// LevelUpTrainingTrackRequest confirms promotion to the next upward track
+// with an optional bounded scenario cap override.
+type LevelUpTrainingTrackRequest struct {
+	TargetLevel          string `json:"target_level,omitempty" example:"intermediate"`
+	SelectedMaxScenarios *int   `json:"selected_max_scenarios,omitempty" example:"10"`
+}
+
+// LevelUpTrainingTrackResponse returns the completed track promotion details.
+type LevelUpTrainingTrackResponse struct {
+	PreviousLevel        string `json:"previous_level" example:"beginner"`
+	TrainingLevel        string `json:"training_level" example:"intermediate"`
+	SelectedMaxScenarios int    `json:"selected_max_scenarios" example:"10"`
+	Reason               string `json:"reason" example:"pre_test_early_pass"`
+	TransitionID         string `json:"transition_id" example:"550e8400-e29b-41d4-a716-446655440000"`
+	TransitionedAt       string `json:"transitioned_at" example:"2026-12-03T10:00:00Z"`
+	AbandonedSessions    int64  `json:"abandoned_sessions" example:"0"`
 }
 
 // UpdateLearnerTrainingConfigRequest updates the learner's Training Track and

@@ -5,9 +5,10 @@ import {
   Upload, Edit2, Loader2, ArrowRight, Globe, ClipboardCheck
 } from "lucide-react";
 import axios from "axios";
+import PreTestLevelUpCallout from "../components/PreTestLevelUpCallout";
 import QuestionnairePromptBanner from "../components/QuestionnairePromptBanner";
 import TrainingLevelBadge from "../components/TrainingLevelBadge";
-import type { TrainingDifficultyLevel } from "../lib/trainingConfig";
+import type { LearnerTrainingConfig, TrainingDifficultyLevel } from "../lib/trainingConfig";
 import type { QuestionnaireStatusResponse } from "../lib/questionnaire";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError } from "../i18n/format.ts";
@@ -66,6 +67,7 @@ export default function ProfilePage() {
   // Exam history & questionnaire state
   const [examHistory, setExamHistory] = useState<ExamHistoryItem[]>([]);
   const [questionnaireStatus, setQuestionnaireStatus] = useState<QuestionnaireStatusResponse | null>(null);
+  const [trainingConfig, setTrainingConfig] = useState<LearnerTrainingConfig | null>(null);
 
   // Specialist application form state
   const [showApplyForm, setShowApplyForm] = useState(false);
@@ -85,7 +87,7 @@ export default function ProfilePage() {
     }
     try {
       setLoading(true);
-      const [res, historyRes, qStatusRes] = await Promise.allSettled([
+      const [res, historyRes, qStatusRes, cfgRes] = await Promise.allSettled([
         axios.get("/api/user/profile", {
           headers: { Authorization: `Bearer ${token}` }
         }),
@@ -94,8 +96,14 @@ export default function ProfilePage() {
         }),
         axios.get<QuestionnaireStatusResponse>("/api/evaluation/questionnaire/status", {
           headers: { Authorization: `Bearer ${token}` }
+        }),
+        axios.get<LearnerTrainingConfig>("/api/training/config", {
+          headers: { Authorization: `Bearer ${token}` }
         })
       ]);
+      if (cfgRes.status === "fulfilled" && cfgRes.value.data) {
+        setTrainingConfig(cfgRes.value.data);
+      }
       if (historyRes.status === "fulfilled" && Array.isArray(historyRes.value.data?.sessions)) {
         setExamHistory(historyRes.value.data.sessions);
       }
@@ -332,6 +340,23 @@ export default function ProfilePage() {
           </div>
         </div>
       </div>
+
+      {trainingConfig?.level_up_eligible &&
+        trainingConfig.training_level &&
+        trainingConfig.next_training_level &&
+        trainingConfig.level_up_reason && (
+          <PreTestLevelUpCallout
+            currentLevel={trainingConfig.training_level}
+            nextLevel={trainingConfig.next_training_level}
+            reason={trainingConfig.level_up_reason}
+            selectedMaxScenarios={trainingConfig.selected_max_scenarios}
+            minAllowedScenarios={trainingConfig.min_allowed_scenarios}
+            maxAllowedScenarios={trainingConfig.max_allowed_scenarios}
+            onLeveledUp={() => {
+              fetchProfile();
+            }}
+          />
+        )}
 
       {error && (
         <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-mono">

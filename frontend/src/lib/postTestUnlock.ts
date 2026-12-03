@@ -1,3 +1,5 @@
+import type { LevelUpReason, TrainingDifficultyLevel } from "./trainingConfig";
+
 export type PostTestUnlockReason =
   | "all_domains_passed"
   | "max_scenarios_reached"
@@ -11,6 +13,9 @@ export interface SimulationStatusEligibilityInput {
   needs_training?: boolean;
   post_test_eligible?: boolean;
   post_test_unlock_reason?: string;
+  level_up_eligible?: boolean;
+  next_training_level?: TrainingDifficultyLevel | "";
+  level_up_reason?: LevelUpReason;
 }
 
 export interface ResolvedPostTestEligibility {
@@ -111,11 +116,16 @@ export function shouldShowPreTestLevelUpCallout({
   examType,
   domains,
   completedScenarios,
+  trainingLevel,
 }: {
   examType?: string;
   domains: ReadonlyArray<{ passed: boolean }>;
   completedScenarios?: number;
+  trainingLevel?: string | null;
 }): boolean {
+  if (trainingLevel === "advanced") {
+    return false;
+  }
   if (examType !== undefined && examType !== "pre") {
     return false;
   }

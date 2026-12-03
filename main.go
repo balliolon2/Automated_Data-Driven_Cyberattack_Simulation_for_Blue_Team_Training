@@ -184,6 +184,7 @@ func main() {
 		{
 			trainingGroup.GET("/config", trainingController.GetLearnerTrainingConfig)
 			trainingGroup.PUT("/config", trainingController.UpdateLearnerTrainingConfig)
+			trainingGroup.POST("/level-up", trainingController.LevelUpTrainingTrack)
 		}
 
 		// Protected specialist application routes

@@ -253,10 +253,26 @@ export const en = {
     viewTrainingSummary: "View Training Summary",
     viewCompletionCertificate: "View Completion Certificate",
     levelUpCallout: {
-      badge: "Coming Soon",
-      title: "Passed All 5 Domains on Your Pre-Test!",
-      description: "You already met the 70% threshold across all 5 security domains right from the start. Interested in leveling up to a higher training level for a greater challenge?",
-      comingSoonAction: "Level Up Training Track (Coming Soon)",
+      badge: "Level Up Available",
+      earlyPassTitle: "Passed All 5 Domains on Your Pre-Test!",
+      earlyPassDescription:
+        "You passed the 70% threshold across all 5 domains on your Pre-Test! Would you like to level up to {{nextLevel}} for a greater challenge?",
+      postTestTitle: "{{currentLevel}} Track Completed!",
+      postTestDescription:
+        "You completed the {{currentLevel}} track Post-Test! Would you like to level up to {{nextLevel}} for a greater challenge?",
+      actionButton: "Level Up to {{nextLevel}}",
+      continueButton: "Continue in Current Level",
+      oneScenarioHint:
+        "Staying on {{currentLevel}}: complete 1 verification scenario while keeping all 5 domains >= 70% to unlock the Post-Test immediately.",
+      modalTitle: "Confirm Training Track Level-Up",
+      modalSubtitle: "Promote your active training track from {{currentLevel}} to {{nextLevel}}.",
+      modalHistoryNotice:
+        "All of your previous {{currentLevel}} exam scores, simulation sessions, and proficiency history remain safely saved.",
+      modalScenariosLabel: "Target Scenarios for {{nextLevel}} ({{min}}–{{max}})",
+      modalConfirm: "Confirm Level Up",
+      modalConfirming: "Leveling Up...",
+      modalCancel: "Continue in Current Level",
+      modalError: "Unable to level up right now. Please try again.",
     },
     examReviews: {
       title: "Exam Answer Reviews",

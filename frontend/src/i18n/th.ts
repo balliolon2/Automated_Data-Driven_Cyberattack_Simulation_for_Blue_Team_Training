@@ -255,10 +255,26 @@ export const th = {
     viewTrainingSummary: "ดูสรุปผลการฝึก",
     viewCompletionCertificate: "ดูสรุปผลการฝึกสำเร็จ",
     levelUpCallout: {
-      badge: "เร็วๆ นี้",
-      title: "ผ่านเกณฑ์ 70% ครบทั้ง 5 โดเมนตั้งแต่ Pre-Test แล้ว!",
-      description: "คุณทำคะแนนถึงเกณฑ์ 70% ครบทุกโดเมนตั้งแต่เริ่มต้น สนใจเลื่อนระดับการฝึกสู่ระดับที่สูงขึ้นเพื่อรับความท้าทายใหม่ไหม?",
-      comingSoonAction: "เลื่อนระดับการฝึก (เร็วๆ นี้)",
+      badge: "เลื่อนระดับได้แล้ว",
+      earlyPassTitle: "ผ่านเกณฑ์ 70% ครบทั้ง 5 โดเมนตั้งแต่ Pre-Test แล้ว!",
+      earlyPassDescription:
+        "คุณผ่านเกณฑ์ 70% ครบทั้ง 5 โดเมนตั้งแต่ Pre-Test แล้ว! สนใจเลื่อนระดับการฝึกเป็น {{nextLevel}} เพื่อรับความท้าทายที่สูงขึ้นไหม?",
+      postTestTitle: "จบหลักสูตรระดับ {{currentLevel}} แล้ว!",
+      postTestDescription:
+        "คุณทำ Post-Test ระดับ {{currentLevel}} เสร็จสมบูรณ์แล้ว! สนใจเลื่อนระดับการฝึกเป็น {{nextLevel}} เพื่อฝึกทักษะขั้นสูงขึ้นไหม?",
+      actionButton: "เลื่อนระดับเป็น {{nextLevel}}",
+      continueButton: "ฝึกในระดับเดิมต่อ",
+      oneScenarioHint:
+        "เมื่อฝึกในระดับ {{currentLevel}} ต่อ: ทำสถานการณ์จำลองยืนยันผล 1 ข้อ หากคะแนนยังผ่าน 70% ครบทั้ง 5 โดเมน จะปลดล็อก Post-Test ได้ทันที",
+      modalTitle: "ยืนยันการเลื่อนระดับการฝึก",
+      modalSubtitle: "เลื่อนระดับแทร็กการฝึกจาก {{currentLevel}} เป็น {{nextLevel}}",
+      modalHistoryNotice:
+        "ผลคะแนน Pre-Test, Post-Test, สถานการณ์จำลอง และประวัติพัฒนาการทั้งหมดในระดับ {{currentLevel}} จะยังคงถูกบันทึกไว้อย่างครบถ้วน",
+      modalScenariosLabel: "จำนวนสถานการณ์จำลองสำหรับระดับ {{nextLevel}} ({{min}}–{{max}})",
+      modalConfirm: "ยืนยันเลื่อนระดับ",
+      modalConfirming: "กำลังเลื่อนระดับ...",
+      modalCancel: "ฝึกในระดับเดิมต่อ",
+      modalError: "ไม่สามารถเลื่อนระดับได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง",
     },
     examReviews: {
       title: "ทบทวนคำตอบและเฉลยข้อสอบ",

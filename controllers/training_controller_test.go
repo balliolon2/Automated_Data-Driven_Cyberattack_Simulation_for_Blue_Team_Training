@@ -17,9 +17,12 @@ import (
 
 type fakeTrainingStore struct {
 	settings        models.TrainingSettings
-	nicknamesByID   map[string]string
-	users           map[string]*models.User
-	availableLevels []services.LevelAvailability
+	nicknamesByID     map[string]string
+	users             map[string]*models.User
+	availableLevels   []services.LevelAvailability
+	levelUpEligByUser map[string]services.LevelUpEligibility
+	abandonedByUser   map[string]int64
+	transitions       []models.TrainingLevelTransition
 }
 
 func newFakeTrainingStore() *fakeTrainingStore {
@@ -34,6 +37,8 @@ func newFakeTrainingStore() *fakeTrainingStore {
 		nicknamesByID: map[string]string{
 			"admin-1": "lead_admin",
 		},
+		levelUpEligByUser: make(map[string]services.LevelUpEligibility),
+		abandonedByUser:   make(map[string]int64),
 	}
 }
 
@@ -78,6 +83,43 @@ func (f *fakeTrainingStore) SaveLearnerTrainingConfig(userID, level string, sele
 
 func (f *fakeTrainingStore) GetAvailableLevels() ([]services.LevelAvailability, error) {
 	return f.availableLevels, nil
+}
+
+func (f *fakeTrainingStore) GetLevelUpEligibility(userID, currentLevel string) (services.LevelUpEligibility, error) {
+	if elig, ok := f.levelUpEligByUser[userID]; ok {
+		return elig, nil
+	}
+	return services.LevelUpEligibility{}, nil
+}
+
+func (f *fakeTrainingStore) PromoteTrainingLevel(
+	userID, fromLevel, toLevel, reason string,
+	prevMaxScenarios, newMaxScenarios int,
+) (*models.TrainingLevelTransition, int64, error) {
+	u, ok := f.users[userID]
+	if !ok {
+		return nil, 0, gormErrNotFound()
+	}
+	lvl := toLevel
+	u.TrainingLevel = &lvl
+	u.SelectedMaxScenarios = newMaxScenarios
+	u.TrainingConfigLockedAt = nil
+	delete(f.levelUpEligByUser, userID)
+
+	tr := models.TrainingLevelTransition{
+		TransitionID:         "tr-1",
+		UserID:               userID,
+		FromLevel:            fromLevel,
+		ToLevel:              toLevel,
+		Reason:               reason,
+		PreviousMaxScenarios: prevMaxScenarios,
+		NewMaxScenarios:      newMaxScenarios,
+		CreatedAt:            time.Date(2026, 12, 3, 10, 0, 0, 0, time.UTC),
+	}
+	f.transitions = append(f.transitions, tr)
+	abandoned := f.abandonedByUser[userID]
+	f.abandonedByUser[userID] = 0
+	return &tr, abandoned, nil
 }
 
 func gormErrNotFound() error {
@@ -336,3 +378,140 @@ func TestLearnerTrainingConfigEndpoints(t *testing.T) {
 
 func strPtr(s string) *string { return &s }
 func timePtr(t time.Time) *time.Time { return &t }
+
+func TestLevelUpTrainingTrackEndpoint(t *testing.T) {
+	t.Setenv("JWT_SECRET", "training-test-secret")
+
+	makeStore := func() *fakeTrainingStore {
+		store := newFakeTrainingStore()
+		store.availableLevels = []services.LevelAvailability{
+			{Level: "beginner", Selectable: true, QuestionCount: 150},
+			{Level: "intermediate", Selectable: true, QuestionCount: 150},
+			{Level: "advanced", Selectable: true, QuestionCount: 540},
+		}
+		store.users = map[string]*models.User{
+			"u-beg": {
+				UserID:                 "u-beg",
+				TrainingLevel:          strPtr("beginner"),
+				SelectedMaxScenarios:   10,
+				TrainingConfigLockedAt: timePtr(time.Date(2026, 12, 1, 9, 0, 0, 0, time.UTC)),
+			},
+			"u-adv": {
+				UserID:                 "u-adv",
+				TrainingLevel:          strPtr("advanced"),
+				SelectedMaxScenarios:   10,
+				TrainingConfigLockedAt: timePtr(time.Date(2026, 12, 1, 9, 0, 0, 0, time.UTC)),
+			},
+		}
+		store.levelUpEligByUser["u-beg"] = services.LevelUpEligibility{
+			LevelUpEligible:   true,
+			NextTrainingLevel: "intermediate",
+			LevelUpReason:     models.LevelUpReasonPreTestEarlyPass,
+		}
+		store.abandonedByUser["u-beg"] = 1
+		return store
+	}
+
+	makeRouter := func(store *fakeTrainingStore) *gin.Engine {
+		gin.SetMode(gin.TestMode)
+		r := gin.New()
+		tc := NewTrainingControllerWithStore(nil, store)
+		grp := r.Group("/api/training", middlewares.AuthMiddleware())
+		grp.GET("/config", tc.GetLearnerTrainingConfig)
+		grp.POST("/level-up", tc.LevelUpTrainingTrack)
+		return r
+	}
+
+	t.Run("GET /config exposes level_up_eligible and POST /level-up promotes beginner -> intermediate atomically", func(t *testing.T) {
+		store := makeStore()
+		r := makeRouter(store)
+		headers := map[string]string{
+			"Authorization": "Bearer " + signTrainingRoleJWT(t, "u-beg", "learner", "beg"),
+		}
+
+		wCfg := doJSONReq(t, r, http.MethodGet, "/api/training/config", nil, headers)
+		if wCfg.Code != http.StatusOK {
+			t.Fatalf("expected 200 GET /config, got %d: %s", wCfg.Code, wCfg.Body.String())
+		}
+		var cfg dto.LearnerTrainingConfigResponse
+		_ = json.Unmarshal(wCfg.Body.Bytes(), &cfg)
+		if !cfg.LevelUpEligible || cfg.NextTrainingLevel != "intermediate" || cfg.LevelUpReason != "pre_test_early_pass" {
+			t.Fatalf("unexpected level-up fields in /config: %+v", cfg)
+		}
+
+		wUp := doJSONReq(t, r, http.MethodPost, "/api/training/level-up", map[string]any{
+			"target_level":           "intermediate",
+			"selected_max_scenarios": 12,
+		}, headers)
+		if wUp.Code != http.StatusOK {
+			t.Fatalf("expected 200 POST /level-up, got %d: %s", wUp.Code, wUp.Body.String())
+		}
+		var upResp dto.LevelUpTrainingTrackResponse
+		_ = json.Unmarshal(wUp.Body.Bytes(), &upResp)
+		if upResp.PreviousLevel != "beginner" || upResp.TrainingLevel != "intermediate" || upResp.SelectedMaxScenarios != 12 || upResp.AbandonedSessions != 1 {
+			t.Fatalf("unexpected level-up response: %+v", upResp)
+		}
+		if store.users["u-beg"].TrainingConfigLockedAt != nil {
+			t.Fatalf("expected training_config_locked_at to be cleared after level-up")
+		}
+		if len(store.transitions) != 1 || store.transitions[0].ToLevel != "intermediate" {
+			t.Fatalf("expected 1 transition recorded, got %+v", store.transitions)
+		}
+	})
+
+	t.Run("rejects advanced user with 409 ALREADY_AT_MAX_LEVEL", func(t *testing.T) {
+		store := makeStore()
+		r := makeRouter(store)
+		w := doJSONReq(t, r, http.MethodPost, "/api/training/level-up", map[string]any{}, map[string]string{
+			"Authorization": "Bearer " + signTrainingRoleJWT(t, "u-adv", "learner", "adv"),
+		})
+		if w.Code != http.StatusConflict {
+			t.Fatalf("expected 409, got %d: %s", w.Code, w.Body.String())
+		}
+		var errResp dto.ErrorResponse
+		_ = json.Unmarshal(w.Body.Bytes(), &errResp)
+		if errResp.Code != "ALREADY_AT_MAX_LEVEL" {
+			t.Fatalf("expected ALREADY_AT_MAX_LEVEL, got %q", errResp.Code)
+		}
+	})
+
+	t.Run("rejects target_level mismatch and out-of-bounds selected_max_scenarios", func(t *testing.T) {
+		store := makeStore()
+		r := makeRouter(store)
+		headers := map[string]string{
+			"Authorization": "Bearer " + signTrainingRoleJWT(t, "u-beg", "learner", "beg"),
+		}
+
+		wMismatch := doJSONReq(t, r, http.MethodPost, "/api/training/level-up", map[string]any{
+			"target_level": "advanced",
+		}, headers)
+		if wMismatch.Code != http.StatusConflict {
+			t.Fatalf("expected 409 LEVEL_UP_TARGET_MISMATCH, got %d", wMismatch.Code)
+		}
+
+		wBounds := doJSONReq(t, r, http.MethodPost, "/api/training/level-up", map[string]any{
+			"target_level":           "intermediate",
+			"selected_max_scenarios": 99,
+		}, headers)
+		if wBounds.Code != http.StatusBadRequest {
+			t.Fatalf("expected 400 INVALID_MAX_SCENARIOS, got %d", wBounds.Code)
+		}
+	})
+
+	t.Run("rejects when target level is unavailable in ComputeAvailableLevels", func(t *testing.T) {
+		store := makeStore()
+		store.availableLevels[1].Selectable = false
+		r := makeRouter(store)
+		w := doJSONReq(t, r, http.MethodPost, "/api/training/level-up", map[string]any{}, map[string]string{
+			"Authorization": "Bearer " + signTrainingRoleJWT(t, "u-beg", "learner", "beg"),
+		})
+		if w.Code != http.StatusConflict {
+			t.Fatalf("expected 409 NEXT_LEVEL_UNAVAILABLE, got %d", w.Code)
+		}
+		var errResp dto.ErrorResponse
+		_ = json.Unmarshal(w.Body.Bytes(), &errResp)
+		if errResp.Code != "NEXT_LEVEL_UNAVAILABLE" {
+			t.Fatalf("expected NEXT_LEVEL_UNAVAILABLE, got %q", errResp.Code)
+		}
+	})
+}

@@ -23,6 +23,8 @@ export interface LevelAvailability {
   reason?: string;
 }
 
+export type LevelUpReason = "pre_test_early_pass" | "post_test_completed" | "";
+
 export interface LearnerTrainingConfig {
   training_level: TrainingDifficultyLevel | null;
   selected_max_scenarios: number;
@@ -35,6 +37,19 @@ export interface LearnerTrainingConfig {
   default_training_level?: TrainingDifficultyLevel | null;
   presets: TrainingPresetDTO[];
   available_levels: LevelAvailability[];
+  level_up_eligible?: boolean;
+  next_training_level?: TrainingDifficultyLevel | "";
+  level_up_reason?: LevelUpReason;
+}
+
+export interface LevelUpTrainingTrackResponse {
+  previous_level: TrainingDifficultyLevel;
+  training_level: TrainingDifficultyLevel;
+  selected_max_scenarios: number;
+  reason: LevelUpReason;
+  transition_id: string;
+  transitioned_at: string;
+  abandoned_sessions: number;
 }
 
 export function resolveInitialSetupSelection(config: LearnerTrainingConfig): {

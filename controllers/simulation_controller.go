@@ -691,11 +691,14 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 			"training_level":          trainingLevel,
 			"post_test_eligible":      false,
 			"post_test_unlock_reason": "",
+			"level_up_eligible":       false,
+			"next_training_level":     "",
+			"level_up_reason":         "",
 		})
 		return
 	}
 
-	completedCount := sc.countCompletedScenarios(userID)
+	completedCount := sc.countCompletedScenariosForLevel(userID, trainingLevel)
 
 	completedTheoryDomains, completedSubtopics, theoryCompleted, _ := sc.getUserTheoryProgressSummary(userID)
 
@@ -709,6 +712,11 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 	)
 	statusResp.TrainingLevel = trainingLevel
 	statusResp.TotalSubtopics = sc.requiredTheorySubtopics(userID)
+	if levelUpElig, err := services.EvaluateLevelUpEligibility(sc.DB, fmt.Sprint(userID), trainingLevel); err == nil {
+		statusResp.LevelUpEligible = levelUpElig.LevelUpEligible
+		statusResp.NextTrainingLevel = levelUpElig.NextTrainingLevel
+		statusResp.LevelUpReason = levelUpElig.LevelUpReason
+	}
 	c.JSON(http.StatusOK, statusResp)
 }
 

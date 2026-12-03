@@ -1,6 +1,8 @@
 package controllers
 
 import (
+	"errors"
+	"io"
 	"net/http"
 	"strings"
 	"time"
@@ -22,6 +24,8 @@ type TrainingConfigStore interface {
 	GetLearnerTrainingState(userID string) (*models.User, bool, error)
 	SaveLearnerTrainingConfig(userID, level string, selectedMax int) error
 	GetAvailableLevels() ([]services.LevelAvailability, error)
+	GetLevelUpEligibility(userID, currentLevel string) (services.LevelUpEligibility, error)
+	PromoteTrainingLevel(userID, fromLevel, toLevel, reason string, prevMaxScenarios, newMaxScenarios int) (*models.TrainingLevelTransition, int64, error)
 }
 
 type gormTrainingConfigStore struct {
@@ -113,6 +117,66 @@ func (s *gormTrainingConfigStore) SaveLearnerTrainingConfig(userID, level string
 
 func (s *gormTrainingConfigStore) GetAvailableLevels() ([]services.LevelAvailability, error) {
 	return services.ComputeAvailableLevels(s.DB)
+}
+
+func (s *gormTrainingConfigStore) GetLevelUpEligibility(userID, currentLevel string) (services.LevelUpEligibility, error) {
+	return services.EvaluateLevelUpEligibility(s.DB, userID, currentLevel)
+}
+
+func (s *gormTrainingConfigStore) PromoteTrainingLevel(
+	userID, fromLevel, toLevel, reason string,
+	prevMaxScenarios, newMaxScenarios int,
+) (*models.TrainingLevelTransition, int64, error) {
+	var transition models.TrainingLevelTransition
+	var abandonedTotal int64
+
+	err := s.DB.Transaction(func(tx *gorm.DB) error {
+		now := time.Now().UTC()
+
+		examRes := tx.Model(&models.ExamSession{}).
+			Where("user_id = ? AND difficulty_level = ? AND status = 'in_progress'", userID, fromLevel).
+			Update("status", "abandoned")
+		if examRes.Error != nil {
+			return examRes.Error
+		}
+		abandonedTotal += examRes.RowsAffected
+
+		simRes := tx.Model(&models.SimulationSession{}).
+			Where("user_id = ? AND difficulty_level = ? AND status = 'in_progress'", userID, fromLevel).
+			Update("status", "abandoned")
+		if simRes.Error != nil {
+			return simRes.Error
+		}
+		abandonedTotal += simRes.RowsAffected
+
+		if err := tx.Model(&models.User{}).
+			Where("user_id = ?", userID).
+			Updates(map[string]any{
+				"training_level":            toLevel,
+				"selected_max_scenarios":    newMaxScenarios,
+				"training_config_locked_at": nil,
+			}).Error; err != nil {
+			return err
+		}
+
+		transition = models.TrainingLevelTransition{
+			UserID:               userID,
+			FromLevel:            fromLevel,
+			ToLevel:              toLevel,
+			Reason:               reason,
+			PreviousMaxScenarios: prevMaxScenarios,
+			NewMaxScenarios:      newMaxScenarios,
+			CreatedAt:            now,
+		}
+		if err := tx.Create(&transition).Error; err != nil {
+			return err
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, 0, err
+	}
+	return &transition, abandonedTotal, nil
 }
 
 type TrainingController struct {
@@ -295,6 +359,7 @@ func buildLearnerTrainingConfigResponse(
 	locked bool,
 	settings *models.TrainingSettings,
 	levels []services.LevelAvailability,
+	elig services.LevelUpEligibility,
 ) dto.LearnerTrainingConfigResponse {
 	configured := user.TrainingLevel != nil && strings.TrimSpace(*user.TrainingLevel) != ""
 	selectedMax := services.ResolveMaxScenariosFromState(user, *settings, services.ResolveMaxScenariosCap())
@@ -327,6 +392,9 @@ func buildLearnerTrainingConfigResponse(
 		DefaultTrainingLevel: settings.DefaultTrainingLevel,
 		Presets:              buildLearnerTrainingPresets(settings),
 		AvailableLevels:      availDTOs,
+		LevelUpEligible:      elig.LevelUpEligible,
+		NextTrainingLevel:    elig.NextTrainingLevel,
+		LevelUpReason:        elig.LevelUpReason,
 	}
 }
 
@@ -363,7 +431,16 @@ func (tc *TrainingController) GetLearnerTrainingConfig(c *gin.Context) {
 		return
 	}
 
-	c.JSON(http.StatusOK, buildLearnerTrainingConfigResponse(user, locked, settings, levels))
+	var elig services.LevelUpEligibility
+	if user.TrainingLevel != nil && strings.TrimSpace(*user.TrainingLevel) != "" {
+		elig, err = store.GetLevelUpEligibility(userIDStr, *user.TrainingLevel)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to evaluate level-up eligibility", "code": "INTERNAL_SERVER_ERROR"})
+			return
+		}
+	}
+
+	c.JSON(http.StatusOK, buildLearnerTrainingConfigResponse(user, locked, settings, levels, elig))
 }
 
 // UpdateLearnerTrainingConfig godoc
@@ -465,5 +542,133 @@ func (tc *TrainingController) UpdateLearnerTrainingConfig(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to reload training configuration", "code": "INTERNAL_SERVER_ERROR"})
 		return
 	}
-	c.JSON(http.StatusOK, buildLearnerTrainingConfigResponse(updatedUser, updatedLocked, settings, levels))
+	c.JSON(http.StatusOK, buildLearnerTrainingConfigResponse(updatedUser, updatedLocked, settings, levels, services.LevelUpEligibility{}))
+}
+
+// LevelUpTrainingTrack godoc
+// @Summary Promote learner one-way upward to the next training track
+// @Description Atomically promotes an eligible learner (pre_test_early_pass or post_test_completed) from beginner->intermediate or intermediate->advanced, auto-abandoning any in-progress sessions on the old track, preserving all historical records, resetting config lock, and logging training_level_transitions.
+// @Tags Training
+// @Accept json
+// @Produce json
+// @Security BearerAuth
+// @Param payload body dto.LevelUpTrainingTrackRequest false "Optional target_level and selected_max_scenarios override"
+// @Success 200 {object} dto.LevelUpTrainingTrackResponse
+// @Failure 400 {object} dto.ErrorResponse
+// @Failure 401 {object} dto.ErrorResponse
+// @Failure 404 {object} dto.ErrorResponse
+// @Failure 409 {object} dto.ErrorResponse
+// @Failure 500 {object} dto.ErrorResponse
+// @Router /training/level-up [post]
+func (tc *TrainingController) LevelUpTrainingTrack(c *gin.Context) {
+	userIDStr, store, ok := tc.requireLearnerStore(c)
+	if !ok {
+		return
+	}
+
+	var req dto.LevelUpTrainingTrackRequest
+	if c.Request.Body != nil {
+		if err := c.ShouldBindJSON(&req); err != nil && !errors.Is(err, io.EOF) {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid level-up payload", "code": "INVALID_REQUEST"})
+			return
+		}
+	}
+
+	user, _, err := store.GetLearnerTrainingState(userIDStr)
+	if err != nil {
+		c.JSON(http.StatusNotFound, gin.H{"error": "User not found", "code": "USER_NOT_FOUND"})
+		return
+	}
+	if user.TrainingLevel == nil || strings.TrimSpace(*user.TrainingLevel) == "" {
+		c.JSON(http.StatusConflict, gin.H{
+			"error": "Please select your initial Training Track before leveling up.",
+			"code":  "TRAINING_CONFIG_REQUIRED",
+		})
+		return
+	}
+
+	fromLevel := models.NormalizeDifficultyLevel(user.TrainingLevel)
+	nextLevel := services.ResolveNextTrainingLevel(fromLevel)
+	if nextLevel == "" {
+		c.JSON(http.StatusConflict, gin.H{
+			"error": "You are already on the highest Training Track (advanced).",
+			"code":  "ALREADY_AT_MAX_LEVEL",
+		})
+		return
+	}
+
+	if reqTarget := strings.TrimSpace(strings.ToLower(req.TargetLevel)); reqTarget != "" && reqTarget != nextLevel {
+		c.JSON(http.StatusConflict, gin.H{
+			"error": "Requested target_level does not match the next eligible upward track.",
+			"code":  "LEVEL_UP_TARGET_MISMATCH",
+		})
+		return
+	}
+
+	levels, err := store.GetAvailableLevels()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to evaluate available training levels", "code": "INTERNAL_SERVER_ERROR"})
+		return
+	}
+	nextSelectable := false
+	for _, item := range levels {
+		if strings.EqualFold(item.Level, nextLevel) {
+			nextSelectable = item.Selectable
+			break
+		}
+	}
+	if !nextSelectable {
+		c.JSON(http.StatusConflict, gin.H{
+			"error": "The target training track does not have enough seeded questions yet.",
+			"code":  "NEXT_LEVEL_UNAVAILABLE",
+		})
+		return
+	}
+
+	elig, err := store.GetLevelUpEligibility(userIDStr, fromLevel)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to evaluate level-up eligibility", "code": "INTERNAL_SERVER_ERROR"})
+		return
+	}
+	if !elig.LevelUpEligible || elig.NextTrainingLevel != nextLevel {
+		c.JSON(http.StatusConflict, gin.H{
+			"error": "You are not currently eligible to level up from this track.",
+			"code":  "LEVEL_UP_NOT_ELIGIBLE",
+		})
+		return
+	}
+
+	settings, _, err := store.GetAdminTrainingSettings()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to load training bounds", "code": "INTERNAL_SERVER_ERROR"})
+		return
+	}
+	prevMax := services.ResolveMaxScenariosFromState(user, *settings, services.ResolveMaxScenariosCap())
+	newMax := prevMax
+	if req.SelectedMaxScenarios != nil {
+		newMax = *req.SelectedMaxScenarios
+		if newMax < settings.MinAllowedScenarios || newMax > settings.MaxAllowedScenarios {
+			c.JSON(http.StatusBadRequest, gin.H{
+				"error": "selected_max_scenarios is outside the administrator-allowed range.",
+				"code":  "INVALID_MAX_SCENARIOS",
+			})
+			return
+		}
+	}
+
+	transition, abandoned, err := store.PromoteTrainingLevel(userIDStr, fromLevel, nextLevel, elig.LevelUpReason, prevMax, newMax)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to promote training track", "code": "INTERNAL_SERVER_ERROR"})
+		return
+	}
+
+	c.JSON(http.StatusOK, dto.LevelUpTrainingTrackResponse{
+		PreviousLevel:        fromLevel,
+		TrainingLevel:        nextLevel,
+		SelectedMaxScenarios: newMax,
+		Reason:               elig.LevelUpReason,
+		TransitionID:         transition.TransitionID,
+		TransitionedAt:       transition.CreatedAt.UTC().Format(time.RFC3339),
+		AbandonedSessions:    abandoned,
+	})
 }

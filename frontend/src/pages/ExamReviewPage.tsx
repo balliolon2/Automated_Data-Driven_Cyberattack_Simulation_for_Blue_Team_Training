@@ -25,9 +25,9 @@ import QuestionCitationBadge from "../components/QuestionCitationBadge";
 import QuestionTranslationToggle from "../components/QuestionTranslationToggle";
 import QuestionnairePromptBanner from "../components/QuestionnairePromptBanner";
 import type { QuestionnaireStatusResponse } from "../lib/questionnaire";
+import type { LearnerTrainingConfig } from "../lib/trainingConfig";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError, resolveDomainName } from "../i18n/format.ts";
-import { shouldShowPreTestLevelUpCallout } from "../lib/postTestUnlock";
 import { resolveLocalizedQuestion } from "../lib/questionLocale.ts";
 import { cn } from "../lib/utils";
 import {
@@ -492,6 +492,9 @@ export default function ExamReviewPage() {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
   const [highlightedOrderIdx, setHighlightedOrderIdx] = useState<number | null>(null);
   const [questionnaireStatus, setQuestionnaireStatus] = useState<QuestionnaireStatusResponse | null>(null);
+  const [trainingConfig, setTrainingConfig] = useState<LearnerTrainingConfig | null>(null);
+  const [completedScenarios, setCompletedScenarios] = useState<number | null>(null);
+  const [levelUpDismissed, setLevelUpDismissed] = useState(false);
 
   const cardRefs = useRef<Record<number, HTMLDivElement | null>>({});
 
@@ -521,6 +524,32 @@ export default function ExamReviewPage() {
         setReview(res.data);
         setExpandedIds(createInitialExpandedIds(res.data.results ?? []));
         setStatusFilter("all");
+
+        axios
+          .get<LearnerTrainingConfig>("/api/training/config", {
+            headers: { Authorization: `Bearer ${token}` },
+          })
+          .then((cfgRes) => {
+            if (!cancelled) {
+              setTrainingConfig(cfgRes.data);
+            }
+          })
+          .catch(() => {
+            // Fail-open so training config fetch never blocks exam review
+          });
+
+        axios
+          .get<{ completed_scenarios?: number }>("/api/simulation/status", {
+            headers: { Authorization: `Bearer ${token}` },
+          })
+          .then((stRes) => {
+            if (!cancelled && typeof stRes.data?.completed_scenarios === "number") {
+              setCompletedScenarios(stRes.data.completed_scenarios);
+            }
+          })
+          .catch(() => {
+            // Fail-open so simulation status fetch never blocks exam review
+          });
 
         if (res.data.session?.exam_type === "post") {
           axios
@@ -709,10 +738,23 @@ export default function ExamReviewPage() {
     passed: ds.passed,
     score_meta: `${ds.correct}/${ds.total}`,
   }));
-  const showPreTestLevelUp = shouldShowPreTestLevelUpCallout({
-    examType: session.exam_type,
-    domains: breakdownDomains,
-  });
+  const showInteractiveLevelUp =
+    !levelUpDismissed &&
+    Boolean(trainingConfig?.level_up_eligible) &&
+    Boolean(trainingConfig?.training_level) &&
+    Boolean(trainingConfig?.next_training_level) &&
+    Boolean(trainingConfig?.level_up_reason) &&
+    ((session.exam_type === "pre" &&
+      trainingConfig?.level_up_reason === "pre_test_early_pass") ||
+      (session.exam_type === "post" &&
+        trainingConfig?.level_up_reason === "post_test_completed"));
+
+  const showOneScenarioHint =
+    session.exam_type === "pre" &&
+    completedScenarios === 0 &&
+    breakdownDomains.length >= 5 &&
+    breakdownDomains.every((d) => d.passed) &&
+    (trainingConfig?.training_level === "advanced" || levelUpDismissed);
 
   return (
     <div className="max-w-6xl mx-auto space-y-8 animate-fade-in">
@@ -810,8 +852,30 @@ export default function ExamReviewPage() {
         )}
       </div>
 
-      {/* Non-blocking Early-Pass Pre-Test Level-Up Coming Soon Callout */}
-      {showPreTestLevelUp && <PreTestLevelUpCallout />}
+      {/* Interactive Level-Up Callout (Pre-Test Early Pass or Post-Test Completed) */}
+      {showInteractiveLevelUp &&
+        trainingConfig?.training_level &&
+        trainingConfig.next_training_level &&
+        trainingConfig.level_up_reason && (
+          <PreTestLevelUpCallout
+            currentLevel={trainingConfig.training_level}
+            nextLevel={trainingConfig.next_training_level}
+            reason={trainingConfig.level_up_reason}
+            selectedMaxScenarios={trainingConfig.selected_max_scenarios}
+            minAllowedScenarios={trainingConfig.min_allowed_scenarios}
+            maxAllowedScenarios={trainingConfig.max_allowed_scenarios}
+            onDismiss={() => setLevelUpDismissed(true)}
+          />
+        )}
+
+      {/* 1-Verification-Scenario Early-Pass Hint (Advanced or Declined Level-Up) */}
+      {showOneScenarioHint && trainingConfig?.training_level && (
+        <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-5 py-4 text-sm text-sky-200 leading-relaxed">
+          {t("evaluation.levelUpCallout.oneScenarioHint", {
+            currentLevel: t(`training.levels.${trainingConfig.training_level}.name`),
+          })}
+        </div>
+      )}
 
       {/* Post-Test Pre->Post Learning Gain Card */}
       {isPostTest && pre_comparison && (

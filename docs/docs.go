@@ -2922,6 +2922,74 @@ const docTemplate = `{
                 }
             }
         },
+        "/training/level-up": {
+            "post": {
+                "security": [
+                    {
+                        "BearerAuth": []
+                    }
+                ],
+                "description": "Atomically promotes an eligible learner (pre_test_early_pass or post_test_completed) from beginner-\u003eintermediate or intermediate-\u003eadvanced, auto-abandoning any in-progress sessions on the old track, preserving all historical records, resetting config lock, and logging training_level_transitions.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Training"
+                ],
+                "summary": "Promote learner one-way upward to the next training track",
+                "parameters": [
+                    {
+                        "description": "Optional target_level and selected_max_scenarios override",
+                        "name": "payload",
+                        "in": "body",
+                        "schema": {
+                            "$ref": "#/definitions/dto.LevelUpTrainingTrackRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.LevelUpTrainingTrackResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Not Found",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "409": {
+                        "description": "Conflict",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
         "/user/language": {
             "put": {
                 "security": [
@@ -5127,6 +5195,14 @@ const docTemplate = `{
                     "type": "string",
                     "example": "advanced"
                 },
+                "level_up_eligible": {
+                    "type": "boolean",
+                    "example": false
+                },
+                "level_up_reason": {
+                    "type": "string",
+                    "example": "pre_test_early_pass"
+                },
                 "locked": {
                     "type": "boolean",
                     "example": false
@@ -5142,6 +5218,10 @@ const docTemplate = `{
                 "min_allowed_scenarios": {
                     "type": "integer",
                     "example": 3
+                },
+                "next_training_level": {
+                    "type": "string",
+                    "example": "intermediate"
                 },
                 "presets": {
                     "type": "array",
@@ -5197,6 +5277,52 @@ const docTemplate = `{
                 "selectable": {
                     "type": "boolean",
                     "example": true
+                }
+            }
+        },
+        "dto.LevelUpTrainingTrackRequest": {
+            "type": "object",
+            "properties": {
+                "selected_max_scenarios": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "target_level": {
+                    "type": "string",
+                    "example": "intermediate"
+                }
+            }
+        },
+        "dto.LevelUpTrainingTrackResponse": {
+            "type": "object",
+            "properties": {
+                "abandoned_sessions": {
+                    "type": "integer",
+                    "example": 0
+                },
+                "previous_level": {
+                    "type": "string",
+                    "example": "beginner"
+                },
+                "reason": {
+                    "type": "string",
+                    "example": "pre_test_early_pass"
+                },
+                "selected_max_scenarios": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "training_level": {
+                    "type": "string",
+                    "example": "intermediate"
+                },
+                "transition_id": {
+                    "type": "string",
+                    "example": "550e8400-e29b-41d4-a716-446655440000"
+                },
+                "transitioned_at": {
+                    "type": "string",
+                    "example": "2026-12-03T10:00:00Z"
                 }
             }
         },
@@ -6709,6 +6835,14 @@ const docTemplate = `{
                     "type": "string",
                     "example": "No skill profile found. Please complete the pre-test first."
                 },
+                "level_up_eligible": {
+                    "type": "boolean",
+                    "example": false
+                },
+                "level_up_reason": {
+                    "type": "string",
+                    "example": "pre_test_early_pass"
+                },
                 "max_scenarios": {
                     "type": "integer",
                     "example": 10
@@ -6716,6 +6850,10 @@ const docTemplate = `{
                 "needs_training": {
                     "type": "boolean",
                     "example": true
+                },
+                "next_training_level": {
+                    "type": "string",
+                    "example": "intermediate"
                 },
                 "post_test_eligible": {
                     "type": "boolean",
