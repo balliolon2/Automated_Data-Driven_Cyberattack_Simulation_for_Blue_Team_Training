@@ -223,16 +223,19 @@ CREATE TABLE feedback_logs (
 CREATE TABLE user_skill_profiles (
   profile_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID REFERENCES users(user_id),
+  difficulty_level difficulty_level NOT NULL DEFAULT 'advanced',
   domain_id VARCHAR REFERENCES security_domains(domain_id),
   proficiency_score FLOAT DEFAULT 0,
   last_practiced TIMESTAMP,
   scenarios_completed INT DEFAULT 0,
-  UNIQUE (user_id, domain_id)
+  CONSTRAINT uq_user_skill_profiles_user_level_domain UNIQUE (user_id, difficulty_level, domain_id)
 );
+CREATE INDEX idx_user_skill_profiles_user_level ON user_skill_profiles(user_id, difficulty_level);
 
 CREATE TABLE user_proficiency_history (
   history_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+  difficulty_level difficulty_level NOT NULL DEFAULT 'advanced',
   domain_id VARCHAR(32) NOT NULL REFERENCES security_domains(domain_id),
   event_type VARCHAR(16) NOT NULL CHECK (event_type IN ('pre_test', 'scenario')),
   session_id UUID NOT NULL,
@@ -244,7 +247,24 @@ CREATE TABLE user_proficiency_history (
   CONSTRAINT uq_user_proficiency_history_user_session_domain UNIQUE (user_id, session_id, domain_id)
 );
 CREATE INDEX idx_user_proficiency_history_user_step ON user_proficiency_history(user_id, step_index, domain_id);
+CREATE INDEX idx_user_proficiency_history_user_level ON user_proficiency_history(user_id, difficulty_level, recorded_at);
 CREATE INDEX idx_user_proficiency_history_session ON user_proficiency_history(session_id);
+
+CREATE TABLE training_level_transitions (
+  transition_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+  from_level difficulty_level NOT NULL,
+  to_level difficulty_level NOT NULL,
+  reason VARCHAR(40) NOT NULL CHECK (reason IN ('pre_test_early_pass', 'post_test_completed')),
+  previous_max_scenarios INT NOT NULL CHECK (previous_max_scenarios BETWEEN 1 AND 50),
+  new_max_scenarios INT NOT NULL CHECK (new_max_scenarios BETWEEN 1 AND 50),
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT chk_training_level_transitions_upward CHECK (
+    (from_level = 'beginner' AND to_level = 'intermediate')
+    OR (from_level = 'intermediate' AND to_level = 'advanced')
+  )
+);
+CREATE INDEX idx_training_level_transitions_user ON training_level_transitions(user_id, created_at DESC);
 
 CREATE TABLE user_theory_progress (
   user_id UUID REFERENCES users(user_id) ON DELETE CASCADE,

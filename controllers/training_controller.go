@@ -90,10 +90,11 @@ func (s *gormTrainingConfigStore) GetLearnerTrainingState(userID string) (*model
 		return nil, false, err
 	}
 	hasPreTest := user.TrainingConfigLockedAt != nil
-	if !hasPreTest {
+	if !hasPreTest && user.TrainingLevel != nil && strings.TrimSpace(*user.TrainingLevel) != "" {
+		activeLevel := models.NormalizeDifficultyLevel(user.TrainingLevel)
 		var preCount int64
 		if err := s.DB.Model(&models.ExamSession{}).
-			Where("user_id = ? AND exam_type = 'pre'", userID).
+			Where("user_id = ? AND exam_type = 'pre' AND difficulty_level = ?", userID, activeLevel).
 			Count(&preCount).Error; err == nil && preCount > 0 {
 			hasPreTest = true
 		}

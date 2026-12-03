@@ -776,3 +776,29 @@
 97. **Automated 3-Track Verification & Push-Right Closure Checkpoint (`R2 Q5`)**:
     - Runs Go + Frontend unit/build tests, all 3-track content/seed validators (`validate_question_banks.py`, `load_theory_to_db.py --validate-only --require-all-th`, `validate_scenario_banks.py`, `validate_evidence_mapping.py`), and a live 3-track E2E sweep, then presents **1 Push-Right Closure Brief** for user approval before closing Epic `#106`.
     - See `workflows/multilevel_research_analytics_and_epic_closure.md`.
+
+
+## Canonical Terms (Issue #111: Training Level-Up Prompt & Multi-Track Continuity)
+
+- **Training Level-Up (การเลื่อนระดับแทร็กการฝึก)**: Strictly one-way upward track promotion (`beginner → intermediate → advanced`) within a single learner account via `POST /api/training/level-up`, preserving all prior track records while initializing a clean run on the target track.
+- **Level-Up Eligibility Reasons (`level_up_reason`)**: Dual backend-authoritative triggers evaluated on the learner's active `training_level` (when `next_training_level` is available in `ComputeAvailableLevels`):
+  - `pre_test_early_pass`: Learner scored `>= 70%` across all 5 domains on the active track's Pre-Test with `completed_scenarios === 0` and no completed Post-Test yet.
+  - `post_test_completed`: Learner completed the active track's Post-Test (any score, highest precedence).
+- **1-Verification-Scenario Early-Pass Rule**: When an `advanced` learner (no higher track, Level-Up callout hidden) or a `beginner`/`intermediate` learner who chooses **"Continue in Current Level"** scores `>= 70%` across all 5 domains on Pre-Test, they complete **1 simulation scenario** (`MinScenarios = 1`); if all 5 domains remain `>= 70%` afterward, Post-Test unlocks immediately.
+- **Level Transition Audit (`training_level_transitions`)**: Append-only table recording `(user_id, from_level, to_level, reason, previous_max_scenarios, new_max_scenarios, created_at)` for Admin Learner History and Research Analytics.
+
+## Settled Decisions (Issue #111: Training Level-Up Prompt — `/loop-me` R1–R2)
+
+98. **Dual Triggers, One-Way Progression & Target Availability Guard (`R1 Q1, Q4`, `R2 Q6, Q9`)**:
+    - Unlocks Level-Up for `beginner` and `intermediate` learners on either **`pre_test_early_pass`** (`>= 70%` all 5 domains on Pre-Test with `0` completed scenarios) or **`post_test_completed`** (any completed Post-Test on the current track), gated by `services.ComputeAvailableLevels(db)`.
+    - Strictly one-way upward (`beginner → intermediate → advanced`; no downgrading). Declining ("Continue in Current Level") is non-blocking and leaves Level-Up accessible from `EvaluationPage` and `ProfilePage` while `level_up_eligible === true`.
+    - On `advanced` (and declined `beginner`/`intermediate`) with 5/5 Pre-Test early pass, learners follow the **1-Verification-Scenario Early-Pass Rule** (`MinScenarios = 1` → immediate Post-Test unlock if all 5 domains remain `>= 70%`).
+
+99. **Per-Level Skill Profile Scoping, Auto-Abandon & Audit Trail (`R1 Q2, Q3`, `R2 Q7, Q8`)**:
+    - Adds `difficulty_level` to `user_skill_profiles` (`UNIQUE (user_id, difficulty_level, domain_id)`) and `user_proficiency_history` with idempotent backfill, adds `training_level_transitions`, and scopes all active-run queries (`GetStatus`, `StartScenario`, `StartPreTest`, `StartPostTest`, `GetLearnerTrainingState`, `GetResearchSummary`) to the learner's active `training_level`.
+    - `POST /api/training/level-up` atomically auto-abandons any `in_progress` exam/simulation sessions on the old track, updates `training_level` + optional bounded `selected_max_scenarios`, resets `training_config_locked_at = NULL`, logs `training_level_transitions`, and routes the learner to `/pre-test`.
+
+100. **Multi-Track Analytics Isolation & Interactive Bilingual UX (`R1 Q5`, `R2 Q10`)**:
+     - `GET /api/analytics/research-summary` defaults to active `training_level` (with optional `?level=`); Admin Learner Inspector and Paper Analytics enforce strict per-level Pre/Post pairing and display `level_transitions` + level badges in `/admin/learners/:id/history`.
+     - Upgrades `PreTestLevelUpCallout` (EN/TH) with confirmation modal + `selected_max_scenarios` confirmation across `ExamReviewPage`, `EvaluationPage`, and `ProfilePage`.
+     - See `workflows/training_level_up_prompt.md`.

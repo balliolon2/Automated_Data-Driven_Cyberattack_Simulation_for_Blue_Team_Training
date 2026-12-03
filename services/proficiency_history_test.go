@@ -165,3 +165,39 @@ func TestBuildProficiencyHistoryResponse_EmptyAndPopulatedSteps(t *testing.T) {
 		t.Fatalf("unexpected affected_domain_ids: %v", s1.AffectedDomainIDs)
 	}
 }
+
+func TestBuildHistoryRowsForLevel_StampsDifficultyLevel(t *testing.T) {
+	now := time.Date(2026, 12, 3, 10, 0, 0, 0, time.UTC)
+	preScores := []dto.DomainScoreDTO{
+		{DomainID: "domain1", Percentage: 75.0},
+		{DomainID: "domain2", Percentage: 80.0},
+	}
+
+	preRows := BuildPreTestHistoryRowsForLevel("user-1", "pre-beg", models.DifficultyBeginner, preScores, now)
+	if len(preRows) != 5 {
+		t.Fatalf("expected 5 pre rows, got %d", len(preRows))
+	}
+	for i, row := range preRows {
+		if row.DifficultyLevel != models.DifficultyBeginner {
+			t.Errorf("preRows[%d].DifficultyLevel = %q, want %q", i, row.DifficultyLevel, models.DifficultyBeginner)
+		}
+	}
+
+	scenRows := BuildScenarioHistoryRowsForLevel(
+		"user-1",
+		"scen-int",
+		models.DifficultyIntermediate,
+		1,
+		map[string]float64{"domain1": 70},
+		map[string]float64{"domain1": 75},
+		now,
+	)
+	if len(scenRows) != 5 {
+		t.Fatalf("expected 5 scenario rows, got %d", len(scenRows))
+	}
+	for i, row := range scenRows {
+		if row.DifficultyLevel != models.DifficultyIntermediate {
+			t.Errorf("scenRows[%d].DifficultyLevel = %q, want %q", i, row.DifficultyLevel, models.DifficultyIntermediate)
+		}
+	}
+}

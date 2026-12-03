@@ -27,13 +27,26 @@ func domainDisplayNameMap() map[string]string {
 }
 
 // BuildPreTestHistoryRows constructs the 5 canonical baseline rows (step_index = 0)
-// for a completed Pre-Test exam session.
+// for a completed Pre-Test exam session (defaulting to DifficultyAdvanced).
 func BuildPreTestHistoryRows(
 	userID string,
 	sessionID string,
 	domainScores []dto.DomainScoreDTO,
 	recordedAt time.Time,
 ) []models.UserProficiencyHistory {
+	return BuildPreTestHistoryRowsForLevel(userID, sessionID, models.DifficultyAdvanced, domainScores, recordedAt)
+}
+
+// BuildPreTestHistoryRowsForLevel constructs the 5 canonical baseline rows (step_index = 0)
+// for a completed Pre-Test exam session tagged with difficultyLevel.
+func BuildPreTestHistoryRowsForLevel(
+	userID string,
+	sessionID string,
+	difficultyLevel string,
+	domainScores []dto.DomainScoreDTO,
+	recordedAt time.Time,
+) []models.UserProficiencyHistory {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	scoreByDomain := make(map[string]float64, len(domainScores))
 	for _, ds := range domainScores {
 		scoreByDomain[ds.DomainID] = roundProficiency2(ds.Percentage)
@@ -42,22 +55,23 @@ func BuildPreTestHistoryRows(
 	rows := make([]models.UserProficiencyHistory, 0, len(OrderedTheoryDomains))
 	for _, spec := range OrderedTheoryDomains {
 		rows = append(rows, models.UserProficiencyHistory{
-			UserID:      userID,
-			DomainID:    spec.DomainID,
-			EventType:   "pre_test",
-			SessionID:   sessionID,
-			StepIndex:   0,
-			ScoreBefore: nil,
-			ScoreAfter:  scoreByDomain[spec.DomainID],
-			Delta:       0,
-			RecordedAt:  recordedAt,
+			UserID:          userID,
+			DifficultyLevel: level,
+			DomainID:        spec.DomainID,
+			EventType:       "pre_test",
+			SessionID:       sessionID,
+			StepIndex:       0,
+			ScoreBefore:     nil,
+			ScoreAfter:      scoreByDomain[spec.DomainID],
+			Delta:           0,
+			RecordedAt:      recordedAt,
 		})
 	}
 	return rows
 }
 
 // BuildScenarioHistoryRows constructs all 5 canonical domain snapshot rows for a
-// completed simulation scenario at stepIndex.
+// completed simulation scenario at stepIndex (defaulting to DifficultyAdvanced).
 func BuildScenarioHistoryRows(
 	userID string,
 	sessionID string,
@@ -66,6 +80,21 @@ func BuildScenarioHistoryRows(
 	afterScores map[string]float64,
 	recordedAt time.Time,
 ) []models.UserProficiencyHistory {
+	return BuildScenarioHistoryRowsForLevel(userID, sessionID, models.DifficultyAdvanced, stepIndex, beforeScores, afterScores, recordedAt)
+}
+
+// BuildScenarioHistoryRowsForLevel constructs all 5 canonical domain snapshot rows for a
+// completed simulation scenario at stepIndex tagged with difficultyLevel.
+func BuildScenarioHistoryRowsForLevel(
+	userID string,
+	sessionID string,
+	difficultyLevel string,
+	stepIndex int,
+	beforeScores map[string]float64,
+	afterScores map[string]float64,
+	recordedAt time.Time,
+) []models.UserProficiencyHistory {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	rows := make([]models.UserProficiencyHistory, 0, len(OrderedTheoryDomains))
 	for _, spec := range OrderedTheoryDomains {
 		beforeVal := roundProficiency2(beforeScores[spec.DomainID])
@@ -76,15 +105,16 @@ func BuildScenarioHistoryRows(
 		deltaVal := roundProficiency2(afterVal - beforeVal)
 		beforeCopy := beforeVal
 		rows = append(rows, models.UserProficiencyHistory{
-			UserID:      userID,
-			DomainID:    spec.DomainID,
-			EventType:   "scenario",
-			SessionID:   sessionID,
-			StepIndex:   stepIndex,
-			ScoreBefore: &beforeCopy,
-			ScoreAfter:  afterVal,
-			Delta:       deltaVal,
-			RecordedAt:  recordedAt,
+			UserID:          userID,
+			DifficultyLevel: level,
+			DomainID:        spec.DomainID,
+			EventType:       "scenario",
+			SessionID:       sessionID,
+			StepIndex:       stepIndex,
+			ScoreBefore:     &beforeCopy,
+			ScoreAfter:      afterVal,
+			Delta:           deltaVal,
+			RecordedAt:      recordedAt,
 		})
 	}
 	return rows
@@ -145,7 +175,20 @@ func RecordPreTestProficiencyHistory(
 	domainScores []dto.DomainScoreDTO,
 	recordedAt time.Time,
 ) error {
-	rows := BuildPreTestHistoryRows(userID, sessionID, domainScores, recordedAt)
+	return RecordPreTestProficiencyHistoryForLevel(tx, userID, sessionID, models.DifficultyAdvanced, domainScores, recordedAt)
+}
+
+// RecordPreTestProficiencyHistoryForLevel persists step_index = 0 baseline rows for
+// all 5 domains tagged with difficultyLevel.
+func RecordPreTestProficiencyHistoryForLevel(
+	tx *gorm.DB,
+	userID string,
+	sessionID string,
+	difficultyLevel string,
+	domainScores []dto.DomainScoreDTO,
+	recordedAt time.Time,
+) error {
+	rows := BuildPreTestHistoryRowsForLevel(userID, sessionID, difficultyLevel, domainScores, recordedAt)
 	return insertProficiencyHistoryRows(tx, rows)
 }
 
@@ -159,15 +202,30 @@ func RecordScenarioProficiencyHistory(
 	afterScores map[string]float64,
 	recordedAt time.Time,
 ) error {
+	return RecordScenarioProficiencyHistoryForLevel(tx, userID, sessionID, models.DifficultyAdvanced, beforeScores, afterScores, recordedAt)
+}
+
+// RecordScenarioProficiencyHistoryForLevel computes the next per-level step_index and
+// persists all 5 domain snapshot rows tagged with difficultyLevel.
+func RecordScenarioProficiencyHistoryForLevel(
+	tx *gorm.DB,
+	userID string,
+	sessionID string,
+	difficultyLevel string,
+	beforeScores map[string]float64,
+	afterScores map[string]float64,
+	recordedAt time.Time,
+) error {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	var maxStep int
 	if err := tx.Model(&models.UserProficiencyHistory{}).
-		Where("user_id = ?", userID).
+		Where("user_id = ? AND difficulty_level = ?", userID, level).
 		Select("COALESCE(MAX(step_index), 0)").
 		Scan(&maxStep).Error; err != nil {
 		return err
 	}
 	nextStep := maxStep + 1
-	rows := BuildScenarioHistoryRows(userID, sessionID, nextStep, beforeScores, afterScores, recordedAt)
+	rows := BuildScenarioHistoryRowsForLevel(userID, sessionID, level, nextStep, beforeScores, afterScores, recordedAt)
 	return insertProficiencyHistoryRows(tx, rows)
 }
 

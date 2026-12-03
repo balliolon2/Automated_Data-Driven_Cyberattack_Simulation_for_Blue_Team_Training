@@ -47,8 +47,9 @@ type gormLearnStore struct {
 }
 
 func (s *gormLearnStore) GetUserSkillProfiles(userID string) ([]models.UserSkillProfile, error) {
+	level, _, _, _, _ := services.ResolveUserTrainingLevel(s.DB, userID)
 	var profiles []models.UserSkillProfile
-	if err := s.DB.Where("user_id = ?", userID).Find(&profiles).Error; err != nil {
+	if err := s.DB.Where("user_id = ? AND difficulty_level = ?", userID, level).Find(&profiles).Error; err != nil {
 		return nil, err
 	}
 	return profiles, nil

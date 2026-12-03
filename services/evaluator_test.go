@@ -841,4 +841,31 @@ func TestEvaluatePostTestEligibility(t *testing.T) {
 			t.Fatalf("expected max_scenarios_reached, got %+v", atCap)
 		}
 	})
+
+	t.Run("one verification scenario early-pass rule (advanced or declined beginner/intermediate)", func(t *testing.T) {
+		// Step 0: Pre-Test passed >= 70% across all 5 domains, 0 scenarios completed -> must complete 1 scenario.
+		beforeSim := EvaluatePostTestEligibility(passing, 0, 10, MinScenarios, 70.0, false)
+		if !beforeSim.NeedsTraining || beforeSim.PostTestEligible {
+			t.Fatalf("expected NeedsTraining=true, PostTestEligible=false before 1 verification scenario, got %+v", beforeSim)
+		}
+
+		// Step 1a: After 1 scenario, all 5 domains remain >= 70% -> Post-Test unlocks immediately.
+		afterPass := EvaluatePostTestEligibility(passing, 1, 10, MinScenarios, 70.0, false)
+		if afterPass.NeedsTraining || !afterPass.PostTestEligible || afterPass.PostTestUnlockReason != PostTestUnlockReasonAllDomainsPassed {
+			t.Fatalf("expected immediate Post-Test unlock after 1 passing scenario, got %+v", afterPass)
+		}
+
+		// Step 1b: After 1 scenario, if one domain drops < 70% -> training continues.
+		dropped := makeProfiles(map[string]float64{
+			"domain1": 80,
+			"domain2": 75,
+			"domain3": 68,
+			"domain4": 82,
+			"domain5": 79,
+		})
+		afterDrop := EvaluatePostTestEligibility(dropped, 1, 10, MinScenarios, 70.0, false)
+		if !afterDrop.NeedsTraining || afterDrop.PostTestEligible {
+			t.Fatalf("expected training to continue when domain3 drops < 70%%, got %+v", afterDrop)
+		}
+	})
 }

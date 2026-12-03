@@ -80,9 +80,21 @@ func (f *fakeExamStore) seedExamPool(prefix string, countPerDomain map[string]in
 	}
 }
 
+func (f *fakeExamStore) activeLevel(userID string) string {
+	if lvl, ok := f.userLevels[userID]; ok && lvl != "" {
+		return models.NormalizeDifficultyLevel(&lvl)
+	}
+	return models.DifficultyAdvanced
+}
+
 func (f *fakeExamStore) GetActiveSessionForUser(userID string) (*models.ExamSession, error) {
+	lvl := f.activeLevel(userID)
 	for _, s := range f.sessions {
-		if s.UserID == userID && s.Status == "in_progress" {
+		sLvl := s.DifficultyLevel
+		if sLvl == "" {
+			sLvl = models.DifficultyAdvanced
+		}
+		if s.UserID == userID && sLvl == lvl && s.Status == "in_progress" {
 			c := *s
 			return &c, nil
 		}
@@ -91,8 +103,13 @@ func (f *fakeExamStore) GetActiveSessionForUser(userID string) (*models.ExamSess
 }
 
 func (f *fakeExamStore) HasCompletedPreTest(userID string) (bool, error) {
+	lvl := f.activeLevel(userID)
 	for _, s := range f.sessions {
-		if s.UserID == userID && s.ExamType == "pre" && s.Status == "completed" {
+		sLvl := s.DifficultyLevel
+		if sLvl == "" {
+			sLvl = models.DifficultyAdvanced
+		}
+		if s.UserID == userID && sLvl == lvl && s.ExamType == "pre" && s.Status == "completed" {
 			return true, nil
 		}
 	}
@@ -100,7 +117,14 @@ func (f *fakeExamStore) HasCompletedPreTest(userID string) (bool, error) {
 }
 
 func (f *fakeExamStore) GetUserSkillProfiles(userID string) ([]models.UserSkillProfile, error) {
-	return f.profiles[userID], nil
+	lvl := f.activeLevel(userID)
+	var out []models.UserSkillProfile
+	for _, p := range f.profiles[userID] {
+		if p.DifficultyLevel == "" || p.DifficultyLevel == lvl {
+			out = append(out, p)
+		}
+	}
+	return out, nil
 }
 
 func (f *fakeExamStore) CountCompletedSimulations(userID string) (int64, error) {
@@ -1366,6 +1390,75 @@ func TestExamController_LevelScopedQuestionSelectionAndPostTestStamp(t *testing.
 		if len(q.QuestionID) < 4 || q.QuestionID[:4] != "int-" {
 			t.Fatalf("expected intermediate question only, got %q", q.QuestionID)
 		}
+	}
+}
+
+func TestExamController_TwoTrackIsolation(t *testing.T) {
+	t.Setenv("JWT_SECRET", "exam-test-secret")
+	store := newFakeExamStore()
+	for _, dom := range []string{"domain1", "domain2", "domain3", "domain4", "domain5"} {
+		for i := 0; i < 8; i++ {
+			begID := "beg-iso-" + dom + "-" + string(rune('a'+i))
+			store.questions[begID] = models.Question{
+				QuestionID: begID, DomainID: dom, Type: "multiple_choice",
+				QuestionText: "Beginner Q " + begID, Options: map[string]string{"A": "A"},
+				CorrectAnswer: "A", DifficultyLevel: models.DifficultyBeginner, IsActive: true,
+			}
+			intID := "int-iso-" + dom + "-" + string(rune('a'+i))
+			store.questions[intID] = models.Question{
+				QuestionID: intID, DomainID: dom, Type: "multiple_choice",
+				QuestionText: "Intermediate Q " + intID, Options: map[string]string{"A": "A"},
+				CorrectAnswer: "A", DifficultyLevel: models.DifficultyIntermediate, IsActive: true,
+			}
+		}
+	}
+
+	uid := "u-two-track-1"
+	store.userLevels[uid] = models.DifficultyBeginner
+	ec := NewExamControllerWithStore(store)
+	r := makeExamRouter(ec)
+	headers := map[string]string{"Authorization": "Bearer " + signExamJWT(t, uid)}
+
+	// 1. Complete Beginner Pre-Test and establish Beginner skill profiles
+	wBegPre := doJSONReq(t, r, http.MethodPost, "/api/exams/pre-test", nil, headers)
+	if wBegPre.Code != http.StatusCreated {
+		t.Fatalf("expected 201 Beginner Pre-Test, got %d: %s", wBegPre.Code, wBegPre.Body.String())
+	}
+	var begPreResp struct {
+		Session models.ExamSession `json:"session"`
+	}
+	_ = json.Unmarshal(wBegPre.Body.Bytes(), &begPreResp)
+	store.sessions[begPreResp.Session.SessionID].Status = "completed"
+	store.profiles[uid] = []models.UserSkillProfile{
+		{UserID: uid, DifficultyLevel: models.DifficultyBeginner, DomainID: "domain1", ProficiencyScore: 85},
+		{UserID: uid, DifficultyLevel: models.DifficultyBeginner, DomainID: "domain2", ProficiencyScore: 85},
+		{UserID: uid, DifficultyLevel: models.DifficultyBeginner, DomainID: "domain3", ProficiencyScore: 85},
+		{UserID: uid, DifficultyLevel: models.DifficultyBeginner, DomainID: "domain4", ProficiencyScore: 85},
+		{UserID: uid, DifficultyLevel: models.DifficultyBeginner, DomainID: "domain5", ProficiencyScore: 85},
+	}
+
+	// 2. Promote active level to Intermediate; Beginner Pre-Test & profiles must NOT unlock Intermediate Post-Test
+	store.userLevels[uid] = models.DifficultyIntermediate
+	wIntPostBlocked := doJSONReq(t, r, http.MethodPost, "/api/exams/post-test", nil, headers)
+	if wIntPostBlocked.Code != http.StatusForbidden {
+		t.Fatalf("expected 403 EXAM_PRETEST_REQUIRED on new Intermediate track, got %d: %s", wIntPostBlocked.Code, wIntPostBlocked.Body.String())
+	}
+
+	// 3. Learner can start a fresh Intermediate Pre-Test while Beginner records remain intact
+	wIntPre := doJSONReq(t, r, http.MethodPost, "/api/exams/pre-test", nil, headers)
+	if wIntPre.Code != http.StatusCreated {
+		t.Fatalf("expected 201 Intermediate Pre-Test, got %d: %s", wIntPre.Code, wIntPre.Body.String())
+	}
+	var intPreResp struct {
+		Session   models.ExamSession `json:"session"`
+		Questions []QuestionResponse `json:"questions"`
+	}
+	_ = json.Unmarshal(wIntPre.Body.Bytes(), &intPreResp)
+	if intPreResp.Session.DifficultyLevel != models.DifficultyIntermediate {
+		t.Fatalf("expected intermediate session, got %q", intPreResp.Session.DifficultyLevel)
+	}
+	if store.sessions[begPreResp.Session.SessionID].Status != "completed" {
+		t.Fatalf("expected beginner Pre-Test session to remain preserved")
 	}
 }
 

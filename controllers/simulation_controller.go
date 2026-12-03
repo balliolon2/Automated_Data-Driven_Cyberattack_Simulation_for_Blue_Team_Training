@@ -574,17 +574,27 @@ func buildSimulationStatusResponseWithCap(
 }
 
 func (sc *SimulationController) countCompletedScenarios(userID any) int {
+	return sc.countCompletedScenariosForLevel(userID, sc.userTrainingLevel(userID))
+}
+
+func (sc *SimulationController) countCompletedScenariosForLevel(userID any, difficultyLevel string) int {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	var completedCount int64
 	sc.DB.Model(&models.SimulationSession{}).
-		Where("user_id = ? AND status = 'completed'", userID).
+		Where("user_id = ? AND difficulty_level = ? AND status = 'completed'", userID, level).
 		Count(&completedCount)
 	return int(completedCount)
 }
 
 func (sc *SimulationController) resolveScenarioOrderNumber(userID any, sessionID string) (int, int) {
+	return sc.resolveScenarioOrderNumberForLevel(userID, sessionID, sc.userTrainingLevel(userID))
+}
+
+func (sc *SimulationController) resolveScenarioOrderNumberForLevel(userID any, sessionID, difficultyLevel string) (int, int) {
+	level := models.NormalizeDifficultyLevel(&difficultyLevel)
 	var orderedIDs []string
 	sc.DB.Model(&models.SimulationSession{}).
-		Where("user_id = ? AND status = 'completed'", userID).
+		Where("user_id = ? AND difficulty_level = ? AND status = 'completed'", userID, level).
 		Order("COALESCE(completed_at, started_at) ASC, started_at ASC, session_id ASC").
 		Pluck("session_id", &orderedIDs)
 	return len(orderedIDs), services.ResolveScenarioOrderNumber(orderedIDs, sessionID)
@@ -667,9 +677,9 @@ func (sc *SimulationController) GetStatus(c *gin.Context) {
 	maxScenarios := sc.userMaxScenarios(userID)
 	trainingLevel := sc.userTrainingLevel(userID)
 
-	// Get all user skill profiles
+	// Get all user skill profiles for active training track
 	var profiles []models.UserSkillProfile
-	sc.DB.Where("user_id = ?", userID).Find(&profiles)
+	sc.DB.Where("user_id = ? AND difficulty_level = ?", userID, trainingLevel).Find(&profiles)
 
 	if len(profiles) == 0 {
 		c.JSON(http.StatusOK, gin.H{
@@ -789,9 +799,11 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 	unlock := sc.lockUserStart(fmt.Sprint(userID))
 	defer unlock()
 
-	// Check for existing in-progress session
+	trainingLevel := sc.userTrainingLevel(userID)
+
+	// Check for existing in-progress session on active training track
 	var activeSession models.SimulationSession
-	err := sc.DB.Where("user_id = ? AND status = 'in_progress'", userID).
+	err := sc.DB.Where("user_id = ? AND difficulty_level = ? AND status = 'in_progress'", userID, trainingLevel).
 		Order("started_at DESC").
 		First(&activeSession).Error
 	if err == nil {
@@ -803,7 +815,7 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 			return
 		}
 		sc.prepareSessionScenarioResponse(c, &scenario, fromSnapshot)
-		completedCount := sc.countCompletedScenarios(userID)
+		completedCount := sc.countCompletedScenariosForLevel(userID, trainingLevel)
 		maxScenarios := sc.userMaxScenarios(userID)
 		c.JSON(http.StatusOK, buildActiveSimulationPayload(
 			"",
@@ -818,7 +830,7 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 
 	// Check if training is still needed
 	var profiles []models.UserSkillProfile
-	sc.DB.Where("user_id = ?", userID).Find(&profiles)
+	sc.DB.Where("user_id = ? AND difficulty_level = ?", userID, trainingLevel).Find(&profiles)
 
 	if len(profiles) == 0 {
 		c.JSON(http.StatusOK, gin.H{
@@ -831,7 +843,6 @@ func (sc *SimulationController) StartScenario(c *gin.Context) {
 
 	// Stage 2 Theory Gate: Learners must complete all Domain Essentials before
 	// starting new simulation scenarios (unless BYPASS_THEORY_GATE=true or Staff).
-	trainingLevel := sc.userTrainingLevel(userID)
 	requiredSubtopics := services.CountRequiredSubtopicsForLevel(sc.DB, trainingLevel)
 	if gateErr := evaluateStage2TheoryGate(os.Getenv("BYPASS_THEORY_GATE"), c.GetString("role"), requiredSubtopics, func() ([]string, []string) {
 		completedTheoryDomains, completedSubtopics, _, _ := sc.getUserTheoryProgressSummary(userID)
@@ -1065,12 +1076,13 @@ func (sc *SimulationController) GetActiveSession(c *gin.Context) {
 		return
 	}
 
-	completedCount := sc.countCompletedScenarios(userID)
+	trainingLevel := sc.userTrainingLevel(userID)
+	completedCount := sc.countCompletedScenariosForLevel(userID, trainingLevel)
 	maxScenarios := sc.userMaxScenarios(userID)
 
-	// First, check for an in-progress session
+	// First, check for an in-progress session on active training track
 	var activeSession models.SimulationSession
-	err := sc.DB.Where("user_id = ? AND status = 'in_progress'", userID).
+	err := sc.DB.Where("user_id = ? AND difficulty_level = ? AND status = 'in_progress'", userID, trainingLevel).
 		Order("started_at DESC").
 		First(&activeSession).Error
 	if err == nil {
@@ -1096,7 +1108,7 @@ func (sc *SimulationController) GetActiveSession(c *gin.Context) {
 	// A session is "not acknowledged" if it's the most recent completed session
 	// and no newer in-progress session exists
 	var lastCompleted models.SimulationSession
-	err = sc.DB.Where("user_id = ? AND status = 'completed'", userID).
+	err = sc.DB.Where("user_id = ? AND difficulty_level = ? AND status = 'completed'", userID, trainingLevel).
 		Order("completed_at DESC").
 		First(&lastCompleted).Error
 	if err == nil {
@@ -1472,9 +1484,11 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 	session.TotalActions = findingsAction.StepOrder
 	session.ElapsedSeconds = int(time.Since(session.StartedAt).Seconds())
 
+	sessionLevel := models.NormalizeDifficultyLevel(&session.DifficultyLevel)
+
 	// Snapshot pre-update domain proficiency scores for history ledger
 	var existingProfiles []models.UserSkillProfile
-	if err := tx.Where("user_id = ?", userID).Find(&existingProfiles).Error; err != nil {
+	if err := tx.Where("user_id = ? AND difficulty_level = ?", userID, sessionLevel).Find(&existingProfiles).Error; err != nil {
 		tx.Rollback()
 		writeSimError(c, http.StatusInternalServerError, "SIM_PROFILE_UPDATE_FAILED", "Failed to update skill profile")
 		return
@@ -1489,11 +1503,12 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 	// Update user_skill_profiles with weighted average
 	for domainID, newScore := range result.DomainScoreMap {
 		var profile models.UserSkillProfile
-		err := tx.Where("user_id = ? AND domain_id = ?", userID, domainID).First(&profile).Error
+		err := tx.Where("user_id = ? AND difficulty_level = ? AND domain_id = ?", userID, sessionLevel, domainID).First(&profile).Error
 		if err != nil {
 			// Profile doesn't exist for this domain — create it
 			profile = models.UserSkillProfile{
 				UserID:             userID.(string),
+				DifficultyLevel:    sessionLevel,
 				DomainID:           domainID,
 				ProficiencyScore:   newScore,
 				ScenariosCompleted: 1,
@@ -1520,7 +1535,7 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 		afterScores[domainID] = profile.ProficiencyScore
 	}
 
-	if err := services.RecordScenarioProficiencyHistory(tx, userID.(string), session.SessionID, beforeScores, afterScores, now); err != nil {
+	if err := services.RecordScenarioProficiencyHistoryForLevel(tx, userID.(string), session.SessionID, sessionLevel, beforeScores, afterScores, now); err != nil {
 		tx.Rollback()
 		writeSimError(c, http.StatusInternalServerError, "SIM_PROFILE_UPDATE_FAILED", "Failed to record proficiency history")
 		return
@@ -1528,7 +1543,7 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 
 	// Re-evaluate full domain profiles after updates using the consolidated eligibility seam
 	var allProfiles []models.UserSkillProfile
-	if err := tx.Where("user_id = ?", userID).Find(&allProfiles).Error; err != nil {
+	if err := tx.Where("user_id = ? AND difficulty_level = ?", userID, sessionLevel).Find(&allProfiles).Error; err != nil {
 		tx.Rollback()
 		writeSimError(c, http.StatusInternalServerError, "SIM_PROFILE_UPDATE_FAILED", "Failed to update skill profile")
 		return
@@ -1536,7 +1551,7 @@ func (sc *SimulationController) SubmitScenario(c *gin.Context) {
 
 	// Determine completion reason based on stopping rules
 	var totalCompletedCount int64
-	if err := tx.Model(&models.SimulationSession{}).Where("user_id = ? AND status = 'completed'", userID).Count(&totalCompletedCount).Error; err != nil {
+	if err := tx.Model(&models.SimulationSession{}).Where("user_id = ? AND difficulty_level = ? AND status = 'completed'", userID, sessionLevel).Count(&totalCompletedCount).Error; err != nil {
 		tx.Rollback()
 		writeSimError(c, http.StatusInternalServerError, "SIM_SESSION_UPDATE_FAILED", "Failed to update session")
 		return
@@ -1643,9 +1658,11 @@ func (sc *SimulationController) GetResult(c *gin.Context) {
 		evalResult = services.ReconstructFromActions(scenario, actions)
 	}
 
-	// Get current proficiency scores
+	sessionLevel := models.NormalizeDifficultyLevel(&session.DifficultyLevel)
+
+	// Get current proficiency scores for the session's training track
 	var profiles []models.UserSkillProfile
-	sc.DB.Where("user_id = ?", userID).Find(&profiles)
+	sc.DB.Where("user_id = ? AND difficulty_level = ?", userID, sessionLevel).Find(&profiles)
 
 	domainProficiencies := make([]DomainStatus, 0, len(profiles))
 	for _, p := range profiles {
@@ -1663,7 +1680,7 @@ func (sc *SimulationController) GetResult(c *gin.Context) {
 		log.Printf("Failed to load domain deltas for session %s: %v", sessionID, deltaErr)
 	}
 
-	completedCount, orderNumber := sc.resolveScenarioOrderNumber(userID, session.SessionID)
+	completedCount, orderNumber := sc.resolveScenarioOrderNumberForLevel(userID, session.SessionID, sessionLevel)
 	maxScenarios := sc.userMaxScenarios(userID)
 
 	c.JSON(http.StatusOK, buildSimulationResultPayload(

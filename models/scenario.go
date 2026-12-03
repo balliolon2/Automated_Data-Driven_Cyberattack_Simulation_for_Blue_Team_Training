@@ -80,8 +80,9 @@ type SessionAction struct {
 
 type UserSkillProfile struct {
 	ProfileID          string     `gorm:"type:uuid;primaryKey;default:gen_random_uuid()" json:"profile_id"`
-	UserID             string     `gorm:"type:uuid;not null" json:"user_id"`
-	DomainID           string     `gorm:"type:varchar;not null" json:"domain_id"`
+	UserID             string     `gorm:"type:uuid;not null;uniqueIndex:uq_user_skill_profiles_user_level_domain,priority:1" json:"user_id"`
+	DifficultyLevel    string     `gorm:"type:difficulty_level;not null;default:'advanced';uniqueIndex:uq_user_skill_profiles_user_level_domain,priority:2" json:"difficulty_level"`
+	DomainID           string     `gorm:"type:varchar;not null;uniqueIndex:uq_user_skill_profiles_user_level_domain,priority:3" json:"domain_id"`
 	ProficiencyScore   float64    `gorm:"default:0" json:"proficiency_score"`
 	LastPracticed      *time.Time `json:"last_practiced"`
 	ScenariosCompleted int        `gorm:"default:0" json:"scenarios_completed"`

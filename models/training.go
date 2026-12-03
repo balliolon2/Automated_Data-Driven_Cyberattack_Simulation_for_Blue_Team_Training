@@ -9,6 +9,9 @@ const (
 	DifficultyBeginner     = "beginner"
 	DifficultyIntermediate = "intermediate"
 	DifficultyAdvanced     = "advanced"
+
+	LevelUpReasonPreTestEarlyPass  = "pre_test_early_pass"
+	LevelUpReasonPostTestCompleted = "post_test_completed"
 )
 
 // IsValidDifficultyLevel reports whether level is one of the canonical
@@ -49,4 +52,22 @@ type TrainingSettings struct {
 
 func (TrainingSettings) TableName() string {
 	return "training_settings"
+}
+
+// TrainingLevelTransition is an append-only audit record capturing one-way
+// upward track promotions (beginner -> intermediate -> advanced).
+type TrainingLevelTransition struct {
+	TransitionID         string    `gorm:"type:uuid;primaryKey;default:gen_random_uuid()" json:"transition_id"`
+	UserID               string    `gorm:"type:uuid;not null;index:idx_training_level_transitions_user,priority:1" json:"user_id"`
+	User                 *User     `gorm:"foreignKey:UserID;references:UserID;constraint:-" json:"user,omitempty"`
+	FromLevel            string    `gorm:"type:difficulty_level;not null" json:"from_level"`
+	ToLevel               string    `gorm:"type:difficulty_level;not null" json:"to_level"`
+	Reason                string    `gorm:"type:varchar(40);not null" json:"reason"`
+	PreviousMaxScenarios  int       `gorm:"not null" json:"previous_max_scenarios"`
+	NewMaxScenarios       int       `gorm:"not null" json:"new_max_scenarios"`
+	CreatedAt             time.Time `gorm:"not null;default:now();index:idx_training_level_transitions_user,priority:2,sort:desc" json:"created_at"`
+}
+
+func (TrainingLevelTransition) TableName() string {
+	return "training_level_transitions"
 }

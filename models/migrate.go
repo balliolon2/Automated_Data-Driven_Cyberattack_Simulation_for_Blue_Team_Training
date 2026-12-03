@@ -485,6 +485,72 @@ func RunMigrations(db *gorm.DB) error {
 		log.Printf("Warning backfilling questions.source_ref for legacy SY0-701 items: %v", err)
 	}
 
+	// 5c. Per-level user_skill_profiles & user_proficiency_history + training_level_transitions (Issue #111 / #145)
+	levelScopingMigrations := []string{
+		`DO $$ BEGIN
+			IF NOT EXISTS (
+				SELECT 1 FROM information_schema.columns
+				WHERE table_name = 'user_skill_profiles' AND column_name = 'difficulty_level'
+			) THEN
+				ALTER TABLE user_skill_profiles ADD COLUMN difficulty_level difficulty_level NOT NULL DEFAULT 'advanced';
+
+				UPDATE user_skill_profiles p
+				SET difficulty_level = COALESCE(
+					(
+						SELECT es.difficulty_level
+						FROM exam_sessions es
+						WHERE es.user_id = p.user_id
+						  AND es.exam_type = 'pre'
+						ORDER BY COALESCE(es.completed_at, es.started_at) DESC
+						LIMIT 1
+					),
+					(SELECT u.training_level FROM users u WHERE u.user_id = p.user_id),
+					'advanced'::difficulty_level
+				);
+			END IF;
+		END $$`,
+		`ALTER TABLE user_skill_profiles DROP CONSTRAINT IF EXISTS user_skill_profiles_user_id_domain_id_key`,
+		`CREATE UNIQUE INDEX IF NOT EXISTS uq_user_skill_profiles_user_level_domain ON user_skill_profiles (user_id, difficulty_level, domain_id)`,
+		`CREATE INDEX IF NOT EXISTS idx_user_skill_profiles_user_level ON user_skill_profiles (user_id, difficulty_level)`,
+		`DO $$ BEGIN
+			IF NOT EXISTS (
+				SELECT 1 FROM information_schema.columns
+				WHERE table_name = 'user_proficiency_history' AND column_name = 'difficulty_level'
+			) THEN
+				ALTER TABLE user_proficiency_history ADD COLUMN difficulty_level difficulty_level NOT NULL DEFAULT 'advanced';
+
+				UPDATE user_proficiency_history h
+				SET difficulty_level = COALESCE(
+					(SELECT es.difficulty_level FROM exam_sessions es WHERE es.session_id = h.session_id),
+					(SELECT ss.difficulty_level FROM simulation_sessions ss WHERE ss.session_id = h.session_id),
+					(SELECT u.training_level FROM users u WHERE u.user_id = h.user_id),
+					'advanced'::difficulty_level
+				);
+			END IF;
+		END $$`,
+		`CREATE INDEX IF NOT EXISTS idx_user_proficiency_history_user_level ON user_proficiency_history (user_id, difficulty_level, recorded_at)`,
+		`CREATE TABLE IF NOT EXISTS training_level_transitions (
+			transition_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+			user_id UUID NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+			from_level difficulty_level NOT NULL,
+			to_level difficulty_level NOT NULL,
+			reason VARCHAR(40) NOT NULL CHECK (reason IN ('pre_test_early_pass', 'post_test_completed')),
+			previous_max_scenarios INT NOT NULL CHECK (previous_max_scenarios BETWEEN 1 AND 50),
+			new_max_scenarios INT NOT NULL CHECK (new_max_scenarios BETWEEN 1 AND 50),
+			created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			CONSTRAINT chk_training_level_transitions_upward CHECK (
+				(from_level = 'beginner' AND to_level = 'intermediate')
+				OR (from_level = 'intermediate' AND to_level = 'advanced')
+			)
+		)`,
+		`CREATE INDEX IF NOT EXISTS idx_training_level_transitions_user ON training_level_transitions (user_id, created_at DESC)`,
+	}
+	for _, stmt := range levelScopingMigrations {
+		if err := db.Exec(stmt).Error; err != nil {
+			log.Printf("Warning applying Issue #111 level-scoping migration: %v", err)
+		}
+	}
+
 	log.Println("Database schema migration completed successfully.")
 	return nil
 }

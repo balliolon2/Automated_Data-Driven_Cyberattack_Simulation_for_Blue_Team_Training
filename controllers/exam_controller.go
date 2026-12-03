@@ -79,17 +79,24 @@ type gormExamStore struct {
 	DB *gorm.DB
 }
 
+func (s *gormExamStore) activeTrainingLevel(userID string) string {
+	level, _, _, _, _ := services.ResolveUserTrainingLevel(s.DB, userID)
+	return level
+}
+
 func (s *gormExamStore) GetActiveSessionForUser(userID string) (*models.ExamSession, error) {
+	level := s.activeTrainingLevel(userID)
 	var activeSession models.ExamSession
-	if err := s.DB.Where("user_id = ? AND status = 'in_progress'", userID).First(&activeSession).Error; err != nil {
+	if err := s.DB.Where("user_id = ? AND difficulty_level = ? AND status = 'in_progress'", userID, level).First(&activeSession).Error; err != nil {
 		return nil, err
 	}
 	return &activeSession, nil
 }
 
 func (s *gormExamStore) HasCompletedPreTest(userID string) (bool, error) {
+	level := s.activeTrainingLevel(userID)
 	var preTestSession models.ExamSession
-	if err := s.DB.Where("user_id = ? AND exam_type = 'pre' AND status = 'completed'", userID).First(&preTestSession).Error; err != nil {
+	if err := s.DB.Where("user_id = ? AND difficulty_level = ? AND exam_type = 'pre' AND status = 'completed'", userID, level).First(&preTestSession).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return false, nil
 		}
@@ -99,8 +106,9 @@ func (s *gormExamStore) HasCompletedPreTest(userID string) (bool, error) {
 }
 
 func (s *gormExamStore) GetUserSkillProfiles(userID string) ([]models.UserSkillProfile, error) {
+	level := s.activeTrainingLevel(userID)
 	var profiles []models.UserSkillProfile
-	if err := s.DB.Where("user_id = ?", userID).Find(&profiles).Error; err != nil {
+	if err := s.DB.Where("user_id = ? AND difficulty_level = ?", userID, level).Find(&profiles).Error; err != nil {
 		return nil, err
 	}
 	return profiles, nil
@@ -119,9 +127,10 @@ func (s *gormExamStore) GetUserTrainingSetup(userID string) (*string, error) {
 }
 
 func (s *gormExamStore) CountCompletedSimulations(userID string) (int64, error) {
+	level := s.activeTrainingLevel(userID)
 	var count int64
 	if err := s.DB.Model(&models.SimulationSession{}).
-		Where("user_id = ? AND status = 'completed'", userID).
+		Where("user_id = ? AND difficulty_level = ? AND status = 'completed'", userID, level).
 		Count(&count).Error; err != nil {
 		return 0, err
 	}
@@ -370,12 +379,14 @@ func (s *gormExamStore) finalizeSessionInternal(session *models.ExamSession, use
 
 		// Strictly preserve Proficiency Invariance: only Pre-Test updates user_skill_profiles.
 		if locked.ExamType == "pre" {
+			sessionLevel := models.NormalizeDifficultyLevel(&locked.DifficultyLevel)
 			for _, ds := range reviewData.DomainScores {
 				var profile models.UserSkillProfile
-				if err := tx.Where("user_id = ? AND domain_id = ?", userID, ds.DomainID).First(&profile).Error; err != nil {
+				if err := tx.Where("user_id = ? AND difficulty_level = ? AND domain_id = ?", userID, sessionLevel, ds.DomainID).First(&profile).Error; err != nil {
 					profileNow := time.Now()
 					profile = models.UserSkillProfile{
 						UserID:           userID,
+						DifficultyLevel:  sessionLevel,
 						DomainID:         ds.DomainID,
 						ProficiencyScore: ds.Percentage,
 						LastPracticed:    &profileNow,
@@ -392,7 +403,7 @@ func (s *gormExamStore) finalizeSessionInternal(session *models.ExamSession, use
 					}
 				}
 			}
-			if histErr := services.RecordPreTestProficiencyHistory(tx, userID, locked.SessionID, reviewData.DomainScores, now); histErr != nil {
+			if histErr := services.RecordPreTestProficiencyHistoryForLevel(tx, userID, locked.SessionID, sessionLevel, reviewData.DomainScores, now); histErr != nil {
 				return histErr
 			}
 		}
@@ -486,8 +497,9 @@ func (s *gormExamStore) GetCompletedExamHistory(userID string) ([]dto.ExamHistor
 }
 
 func (s *gormExamStore) GetLatestCompletedPreTestSession(userID string) (*models.ExamSession, error) {
+	level := s.activeTrainingLevel(userID)
 	var session models.ExamSession
-	if err := s.DB.Where("user_id = ? AND exam_type = 'pre' AND status = 'completed'", userID).
+	if err := s.DB.Where("user_id = ? AND difficulty_level = ? AND exam_type = 'pre' AND status = 'completed'", userID, level).
 		Order("completed_at DESC, started_at DESC").
 		First(&session).Error; err != nil {
 		return nil, err
