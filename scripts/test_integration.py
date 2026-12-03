@@ -764,7 +764,8 @@ def verify_training_level_up_and_early_pass():
             json={
                 "session_id": beg_pre.json()["session"]["session_id"],
                 "question_id": q["question_id"],
-                "answer": ans,
+                "user_answer": ans,
+                "time_spent_seconds": 1,
             },
         )
     requests.post(
