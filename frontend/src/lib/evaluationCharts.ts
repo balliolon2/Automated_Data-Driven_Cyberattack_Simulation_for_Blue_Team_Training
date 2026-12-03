@@ -99,6 +99,9 @@ export interface PrePostPairedSeries {
 
 export interface ParticipantScatterInput {
   participant_code: string;
+  training_level?: string;
+  completed_scenarios?: number;
+  selected_max_scenarios?: number;
   pre_score: number;
   post_score: number;
   improvement_pct: number;
@@ -108,6 +111,17 @@ export interface ParticipantScatterInput {
 
 export interface ScatterPlotPoint {
   participantCode: string;
+  x: number;
+  y: number;
+}
+
+export interface ScenarioVolumeScatterPoint {
+  participantCode: string;
+  trainingLevel: string;
+  completedScenarios: number;
+  selectedMaxScenarios: number;
+  preScore: number;
+  postScore: number;
   x: number;
   y: number;
 }
@@ -380,7 +394,43 @@ export function buildSpearmanScatterSeries(
   return { gainVsCsuq, gainVsTlx, csuqVsTlx };
 }
 
-/** Gates correlation scatter figures to require at least CORRELATION_MIN_PAIRS complete pairs. */
-export function isCorrelationChartUnlocked(pairCount: number): boolean {
-  return Number.isFinite(pairCount) && pairCount >= CORRELATION_MIN_PAIRS;
+/** Builds Completed Scenarios vs. Learning Gain scatter points with pseudonymized track metadata. */
+export function buildScenarioVolumeScatterSeries(
+  points: ParticipantScatterInput[] | null | undefined,
+): ScenarioVolumeScatterPoint[] {
+  const out: ScenarioVolumeScatterPoint[] = [];
+  for (const pt of points ?? []) {
+    if (
+      typeof pt.completed_scenarios !== "number" ||
+      !Number.isFinite(pt.completed_scenarios) ||
+      typeof pt.improvement_pct !== "number" ||
+      !Number.isFinite(pt.improvement_pct)
+    ) {
+      continue;
+    }
+    const completed = Math.max(0, Math.round(pt.completed_scenarios));
+    const gain = round2(pt.improvement_pct);
+    out.push({
+      participantCode: pt.participant_code,
+      trainingLevel: pt.training_level || "advanced",
+      completedScenarios: completed,
+      selectedMaxScenarios:
+        typeof pt.selected_max_scenarios === "number" && pt.selected_max_scenarios > 0
+          ? pt.selected_max_scenarios
+          : 10,
+      preScore: round2(pt.pre_score),
+      postScore: round2(pt.post_score),
+      x: completed,
+      y: gain,
+    });
+  }
+  return out;
+}
+
+/** Gates correlation scatter figures to require at least minRequired complete pairs. */
+export function isCorrelationChartUnlocked(
+  pairCount: number,
+  minRequired = CORRELATION_MIN_PAIRS,
+): boolean {
+  return Number.isFinite(pairCount) && pairCount >= minRequired;
 }

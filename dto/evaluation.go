@@ -276,17 +276,45 @@ type SpearmanCorrelationDTO struct {
 
 // ParticipantPlotPointDTO holds a pseudonymized respondent's plotted metrics for statistical figures (zero PII).
 type ParticipantPlotPointDTO struct {
-	ParticipantCode string   `json:"participant_code" example:"P-A1B2C3D4"`
-	PreScore        float64  `json:"pre_score" example:"46.7"`
-	PostScore       float64  `json:"post_score" example:"76.7"`
-	ImprovementPct  float64  `json:"improvement_pct" example:"30.0"`
-	CSUQOverall     *float64 `json:"csuq_overall,omitempty" example:"6.25"`
-	NASATLXOverall  *float64 `json:"nasa_tlx_overall,omitempty" example:"35.0"`
+	ParticipantCode      string   `json:"participant_code" example:"P-A1B2C3D4"`
+	TrainingLevel        string   `json:"training_level" example:"beginner"`
+	CompletedScenarios   int      `json:"completed_scenarios" example:"8"`
+	SelectedMaxScenarios int      `json:"selected_max_scenarios" example:"10"`
+	PreScore             float64  `json:"pre_score" example:"46.7"`
+	PostScore            float64  `json:"post_score" example:"76.7"`
+	ImprovementPct       float64  `json:"improvement_pct" example:"30.0"`
+	CSUQOverall          *float64 `json:"csuq_overall,omitempty" example:"6.25"`
+	NASATLXOverall       *float64 `json:"nasa_tlx_overall,omitempty" example:"35.0"`
+}
+
+// TrackComparisonRowDTO summarizes performance and usability metrics for one training track (Table 4).
+type TrackComparisonRowDTO struct {
+	TrainingLevel      string             `json:"training_level" example:"beginner"`
+	N                  int                `json:"n" example:"12"`
+	PreScore           DescriptiveStatDTO `json:"pre_score"`
+	PostScore          DescriptiveStatDTO `json:"post_score"`
+	LearningGain       DescriptiveStatDTO `json:"learning_gain"`
+	CompletedScenarios DescriptiveStatDTO `json:"completed_scenarios"`
+	CSUQOverall        DescriptiveStatDTO `json:"csuq_overall"`
+	NASATLXWorkload    DescriptiveStatDTO `json:"nasa_tlx_workload"`
+}
+
+// ScenarioVolumeBucketDTO summarizes Pre/Post/Gain metrics for one completed-scenario volume stratum.
+type ScenarioVolumeBucketDTO struct {
+	BucketKey          string             `json:"bucket_key" example:"6_10"`
+	MinScenarios       int                `json:"min_scenarios" example:"6"`
+	MaxScenarios       int                `json:"max_scenarios" example:"10"`
+	N                  int                `json:"n" example:"10"`
+	PreScore           DescriptiveStatDTO `json:"pre_score"`
+	PostScore          DescriptiveStatDTO `json:"post_score"`
+	LearningGain       DescriptiveStatDTO `json:"learning_gain"`
+	CompletedScenarios DescriptiveStatDTO `json:"completed_scenarios"`
 }
 
 // AdminPaperStatisticsResponse powers the Admin-only Paper-Ready Statistics workbench.
 type AdminPaperStatisticsResponse struct {
 	GeneratedAt          time.Time                   `json:"generated_at"`
+	ActiveLevel          string                      `json:"active_level" example:"all"`
 	ProtocolVersion      string                      `json:"protocol_version" example:"protocol-v1"`
 	CSUQSchemaVersion    string                      `json:"csuq_schema_version" example:"csuq-v3-asc-7"`
 	NASATLXSchemaVersion string                      `json:"nasa_tlx_schema_version" example:"nasa-tlx-rtlx-v1"`
@@ -298,6 +326,8 @@ type AdminPaperStatisticsResponse struct {
 	Reliability          []CronbachAlphaDTO          `json:"reliability"`
 	LearningGain         LearningGainStatisticsDTO   `json:"learning_gain"`
 	Correlations         []SpearmanCorrelationDTO    `json:"correlations"`
+	TrackComparison      []TrackComparisonRowDTO     `json:"track_comparison"`
+	VolumeBuckets        []ScenarioVolumeBucketDTO   `json:"volume_buckets"`
 	ParticipantPoints    []ParticipantPlotPointDTO   `json:"participant_points"`
 }
 

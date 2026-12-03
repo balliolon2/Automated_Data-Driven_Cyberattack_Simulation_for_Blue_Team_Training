@@ -3693,6 +3693,10 @@ const docTemplate = `{
         "dto.AdminPaperStatisticsResponse": {
             "type": "object",
             "properties": {
+                "active_level": {
+                    "type": "string",
+                    "example": "all"
+                },
                 "cohort": {
                     "$ref": "#/definitions/dto.EvaluationCohortFunnelDTO"
                 },
@@ -3752,6 +3756,18 @@ const docTemplate = `{
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/dto.CronbachAlphaDTO"
+                    }
+                },
+                "track_comparison": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.TrackComparisonRowDTO"
+                    }
+                },
+                "volume_buckets": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.ScenarioVolumeBucketDTO"
                     }
                 }
             }
@@ -6076,6 +6092,10 @@ const docTemplate = `{
         "dto.ParticipantPlotPointDTO": {
             "type": "object",
             "properties": {
+                "completed_scenarios": {
+                    "type": "integer",
+                    "example": 8
+                },
                 "csuq_overall": {
                     "type": "number",
                     "example": 6.25
@@ -6099,6 +6119,14 @@ const docTemplate = `{
                 "pre_score": {
                     "type": "number",
                     "example": 46.7
+                },
+                "selected_max_scenarios": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "training_level": {
+                    "type": "string",
+                    "example": "beginner"
                 }
             }
         },
@@ -6550,6 +6578,39 @@ const docTemplate = `{
                     "example": 2
                 },
                 "translations": {}
+            }
+        },
+        "dto.ScenarioVolumeBucketDTO": {
+            "type": "object",
+            "properties": {
+                "bucket_key": {
+                    "type": "string",
+                    "example": "6_10"
+                },
+                "completed_scenarios": {
+                    "$ref": "#/definitions/dto.DescriptiveStatDTO"
+                },
+                "learning_gain": {
+                    "$ref": "#/definitions/dto.DescriptiveStatDTO"
+                },
+                "max_scenarios": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "min_scenarios": {
+                    "type": "integer",
+                    "example": 6
+                },
+                "n": {
+                    "type": "integer",
+                    "example": 10
+                },
+                "post_score": {
+                    "$ref": "#/definitions/dto.DescriptiveStatDTO"
+                },
+                "pre_score": {
+                    "$ref": "#/definitions/dto.DescriptiveStatDTO"
+                }
             }
         },
         "dto.SelectLogRequest": {
@@ -7218,6 +7279,37 @@ const docTemplate = `{
                 "title": {
                     "type": "string",
                     "example": "Compare and contrast various types of security controls"
+                }
+            }
+        },
+        "dto.TrackComparisonRowDTO": {
+            "type": "object",
+            "properties": {
+                "completed_scenarios": {
+                    "$ref": "#/definitions/dto.DescriptiveStatDTO"
+                },
+                "csuq_overall": {
+                    "$ref": "#/definitions/dto.DescriptiveStatDTO"
+                },
+                "learning_gain": {
+                    "$ref": "#/definitions/dto.DescriptiveStatDTO"
+                },
+                "n": {
+                    "type": "integer",
+                    "example": 12
+                },
+                "nasa_tlx_workload": {
+                    "$ref": "#/definitions/dto.DescriptiveStatDTO"
+                },
+                "post_score": {
+                    "$ref": "#/definitions/dto.DescriptiveStatDTO"
+                },
+                "pre_score": {
+                    "$ref": "#/definitions/dto.DescriptiveStatDTO"
+                },
+                "training_level": {
+                    "type": "string",
+                    "example": "beginner"
                 }
             }
         },

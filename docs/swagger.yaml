@@ -441,6 +441,9 @@ definitions:
     type: object
   dto.AdminPaperStatisticsResponse:
     properties:
+      active_level:
+        example: all
+        type: string
       cohort:
         $ref: '#/definitions/dto.EvaluationCohortFunnelDTO'
       correlations:
@@ -482,6 +485,14 @@ definitions:
       reliability:
         items:
           $ref: '#/definitions/dto.CronbachAlphaDTO'
+        type: array
+      track_comparison:
+        items:
+          $ref: '#/definitions/dto.TrackComparisonRowDTO'
+        type: array
+      volume_buckets:
+        items:
+          $ref: '#/definitions/dto.ScenarioVolumeBucketDTO'
         type: array
     type: object
   dto.AdminTrainingConfigResponse:
@@ -2136,6 +2147,9 @@ definitions:
     type: object
   dto.ParticipantPlotPointDTO:
     properties:
+      completed_scenarios:
+        example: 8
+        type: integer
       csuq_overall:
         example: 6.25
         type: number
@@ -2154,6 +2168,12 @@ definitions:
       pre_score:
         example: 46.7
         type: number
+      selected_max_scenarios:
+        example: 10
+        type: integer
+      training_level:
+        example: beginner
+        type: string
     type: object
   dto.ProficiencyHistoryResponse:
     properties:
@@ -2480,6 +2500,29 @@ definitions:
         example: 2
         type: integer
       translations: {}
+    type: object
+  dto.ScenarioVolumeBucketDTO:
+    properties:
+      bucket_key:
+        example: "6_10"
+        type: string
+      completed_scenarios:
+        $ref: '#/definitions/dto.DescriptiveStatDTO'
+      learning_gain:
+        $ref: '#/definitions/dto.DescriptiveStatDTO'
+      max_scenarios:
+        example: 10
+        type: integer
+      min_scenarios:
+        example: 6
+        type: integer
+      "n":
+        example: 10
+        type: integer
+      post_score:
+        $ref: '#/definitions/dto.DescriptiveStatDTO'
+      pre_score:
+        $ref: '#/definitions/dto.DescriptiveStatDTO'
     type: object
   dto.SelectLogRequest:
     properties:
@@ -2949,6 +2992,27 @@ definitions:
         type: string
       title:
         example: Compare and contrast various types of security controls
+        type: string
+    type: object
+  dto.TrackComparisonRowDTO:
+    properties:
+      completed_scenarios:
+        $ref: '#/definitions/dto.DescriptiveStatDTO'
+      csuq_overall:
+        $ref: '#/definitions/dto.DescriptiveStatDTO'
+      learning_gain:
+        $ref: '#/definitions/dto.DescriptiveStatDTO'
+      "n":
+        example: 12
+        type: integer
+      nasa_tlx_workload:
+        $ref: '#/definitions/dto.DescriptiveStatDTO'
+      post_score:
+        $ref: '#/definitions/dto.DescriptiveStatDTO'
+      pre_score:
+        $ref: '#/definitions/dto.DescriptiveStatDTO'
+      training_level:
+        example: beginner
         type: string
     type: object
   dto.TrainingPresetDTO:

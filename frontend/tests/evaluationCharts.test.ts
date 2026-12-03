@@ -7,6 +7,7 @@ import {
   buildPersonalCSUQData,
   buildPersonalProgressData,
   buildPrePostPairedData,
+  buildScenarioVolumeScatterSeries,
   buildSpearmanScatterSeries,
   buildTLXRadarData,
   isCorrelationChartUnlocked,
@@ -288,4 +289,42 @@ test("buildSpearmanScatterSeries filters nulls and enforces n >= 3 scatter guard
 
   assert.equal(series.gainVsTlx.length, 2);
   assert.equal(series.csuqVsTlx.length, 1);
+});
+
+test("buildScenarioVolumeScatterSeries preserves track metadata and enforces n >= 5 threshold", () => {
+  assert.equal(isCorrelationChartUnlocked(4, 5), false);
+  assert.equal(isCorrelationChartUnlocked(5, 5), true);
+
+  const pts = buildScenarioVolumeScatterSeries([
+    {
+      participant_code: "P-001",
+      training_level: "beginner",
+      completed_scenarios: 4,
+      selected_max_scenarios: 5,
+      pre_score: 40,
+      post_score: 70,
+      improvement_pct: 30,
+    },
+    {
+      participant_code: "P-002",
+      training_level: "intermediate",
+      completed_scenarios: 10,
+      selected_max_scenarios: 10,
+      pre_score: 50,
+      post_score: 85,
+      improvement_pct: 35,
+    },
+  ]);
+
+  assert.equal(pts.length, 2);
+  assert.deepEqual(pts[0], {
+    participantCode: "P-001",
+    trainingLevel: "beginner",
+    completedScenarios: 4,
+    selectedMaxScenarios: 5,
+    preScore: 40,
+    postScore: 70,
+    x: 4,
+    y: 30,
+  });
 });

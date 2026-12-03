@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import axios from "axios";
 import {
   AlertTriangle,
@@ -26,9 +27,12 @@ import {
 import AdminPortalTabs from "../components/AdminPortalTabs";
 import ChartExportCard from "../components/ChartExportCard";
 import PairedPrePostChartCard from "../components/PairedPrePostChartCard";
+import TrainingLevelBadge from "../components/TrainingLevelBadge";
+import type { TrainingDifficultyLevel } from "../lib/trainingConfig";
 import {
   DARK_CHART_TOOLTIP_PROPS,
   buildPrePostPairedData,
+  buildScenarioVolumeScatterSeries,
   buildSpearmanScatterSeries,
   isCorrelationChartUnlocked,
 } from "../lib/evaluationCharts";
@@ -43,10 +47,14 @@ import {
   buildLatexTable1Items,
   buildLatexTable2,
   buildLatexTable3,
+  buildLatexTable4,
+  buildLatexVolumeBuckets,
   buildMarkdownTable1,
   buildMarkdownTable1Items,
   buildMarkdownTable2,
   buildMarkdownTable3,
+  buildMarkdownTable4,
+  buildMarkdownVolumeBuckets,
   isFiniteStat,
   type AdminPaperStatisticsResponse,
   type CronbachAlphaStat,
@@ -92,6 +100,13 @@ function statusGateLabel(
 
 export default function AdminStatisticsPage() {
   const { locale, t, formatDate } = useI18n();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawLevelParam = (searchParams.get("level") || "all").toLowerCase();
+  const levelFilter: "all" | TrainingDifficultyLevel =
+    rawLevelParam === "beginner" || rawLevelParam === "intermediate" || rawLevelParam === "advanced"
+      ? rawLevelParam
+      : "all";
+
   const [data, setData] = useState<AdminPaperStatisticsResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -103,6 +118,16 @@ export default function AdminStatisticsPage() {
   const token = localStorage.getItem("token");
   const userRole = localStorage.getItem("userRole");
 
+  const handleSelectLevel = (lvl: "all" | TrainingDifficultyLevel) => {
+    const next = new URLSearchParams(searchParams);
+    if (lvl === "all") {
+      next.delete("level");
+    } else {
+      next.set("level", lvl);
+    }
+    setSearchParams(next, { replace: true });
+  };
+
   useEffect(() => {
     let cancelled = false;
 
@@ -113,7 +138,8 @@ export default function AdminStatisticsPage() {
       }
       try {
         setLoading(true);
-        const res = await axios.get<AdminPaperStatisticsResponse>("/api/admin/evaluations/statistics", {
+        const query = levelFilter === "all" ? "" : `?level=${levelFilter}`;
+        const res = await axios.get<AdminPaperStatisticsResponse>(`/api/admin/evaluations/statistics${query}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!cancelled) {
@@ -135,7 +161,7 @@ export default function AdminStatisticsPage() {
     return () => {
       cancelled = true;
     };
-  }, [token, userRole, t]);
+  }, [token, userRole, levelFilter, t]);
 
   const pairedFigureSeries = useMemo(
     () =>
@@ -148,6 +174,11 @@ export default function AdminStatisticsPage() {
 
   const scatterSeries = useMemo(
     () => buildSpearmanScatterSeries(data?.participant_points ?? []),
+    [data],
+  );
+
+  const volumeScatterSeries = useMemo(
+    () => buildScenarioVolumeScatterSeries(data?.participant_points ?? []),
     [data],
   );
 
@@ -193,6 +224,12 @@ export default function AdminStatisticsPage() {
     const dim = NASA_TLX_DIMENSIONS.find((d) => d.key === key);
     if (!dim) return key;
     return locale === "th" ? dim.th.label : dim.en.label;
+  };
+
+  const fmtMeanSDCell = (s: DescriptiveStat) => {
+    if (!isFiniteStat(s.mean)) return "—";
+    if (!isFiniteStat(s.sd)) return `${fmtNum(s.mean)} (${statusGateLabel(s.status, 2, t)})`;
+    return `${fmtNum(s.mean)} ± ${fmtNum(s.sd)}`;
   };
 
   if (userRole !== "admin") {
@@ -320,6 +357,30 @@ export default function AdminStatisticsPage() {
             </button>
           </div>
         )}
+      </div>
+
+      {/* Track Filter Pills */}
+      <div className="print:hidden flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex flex-wrap rounded-md border border-graphite-800 bg-graphite-900 p-1 gap-1">
+          {(["all", "beginner", "intermediate", "advanced"] as const).map((lvl) => (
+            <button
+              key={lvl}
+              type="button"
+              onClick={() => handleSelectLevel(lvl)}
+              className={cn(
+                "px-3 py-1.5 rounded text-xs font-mono font-semibold transition-colors cursor-pointer",
+                levelFilter === lvl
+                  ? "bg-white text-black"
+                  : "text-graphite-300 hover:text-white",
+              )}
+            >
+              {lvl === "all"
+                ? t("admin.evaluations.table.filterAllTracks")
+                : t(`training.levels.${lvl}.label`)}
+            </button>
+          ))}
+        </div>
+        {levelFilter !== "all" && <TrainingLevelBadge level={levelFilter} />}
       </div>
 
       {error && (
@@ -795,30 +856,226 @@ export default function AdminStatisticsPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {data.correlations.map((corr) => (
-                      <tr key={corr.key} className="border-b border-graphite-800/70 text-sm">
-                        <td className="py-3 pr-4 font-medium text-graphite-100">
-                          {t(`admin.statistics.correlationPairs.${corr.key}`)}
-                        </td>
-                        <td className="py-3 px-2 font-mono text-graphite-300">{corr.n}</td>
-                        <td className="py-3 px-2 font-mono font-semibold text-white">
-                          {corr.status === "ok" ? fmtNum(corr.rho, 3) : statusGateLabel(corr.status, 3, t)}
-                        </td>
-                        <td className="py-3 px-2 font-mono text-emerald-400">
-                          {corr.status === "ok" ? fmtPValue(corr.p_value) : "—"}
-                        </td>
-                        <td className="py-3 pl-2 text-xs font-mono">
-                          <span className="px-2 py-0.5 rounded border border-graphite-700 bg-graphite-950 text-graphite-300">
-                            {t(`admin.statistics.bands.${corr.band}`)}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
+                    {data.correlations.map((corr) => {
+                      const minReq =
+                        corr.key === "completed_scenarios_vs_learning_gain" ||
+                        corr.key === "selected_max_scenarios_vs_learning_gain"
+                          ? 5
+                          : 3;
+                      return (
+                        <tr key={corr.key} className="border-b border-graphite-800/70 text-sm">
+                          <td className="py-3 pr-4 font-medium text-graphite-100">
+                            {t(`admin.statistics.correlationPairs.${corr.key}`)}
+                          </td>
+                          <td className="py-3 px-2 font-mono text-graphite-300">{corr.n}</td>
+                          <td className="py-3 px-2 font-mono font-semibold text-white">
+                            {corr.status === "ok" ? fmtNum(corr.rho, 3) : statusGateLabel(corr.status, minReq, t)}
+                          </td>
+                          <td className="py-3 px-2 font-mono text-emerald-400">
+                            {corr.status === "ok" ? fmtPValue(corr.p_value) : "—"}
+                          </td>
+                          <td className="py-3 pl-2 text-xs font-mono">
+                            <span className="px-2 py-0.5 rounded border border-graphite-700 bg-graphite-950 text-graphite-300">
+                              {t(`admin.statistics.bands.${corr.band}`)}
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
             </div>
           </section>
+
+          {/* Table 4: Cross-Track Comparison (shown in All Tracks mode) */}
+          {levelFilter === "all" && (data.track_comparison?.length ?? 0) > 0 && (
+            <section className="paper-report-section bg-graphite-900 border border-graphite-800 rounded-lg p-6 space-y-5">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <h2 className="text-lg font-semibold text-white">{t("admin.statistics.table4.title")}</h2>
+                  <p className="text-sm text-graphite-400">{t("admin.statistics.table4.subtitle")}</p>
+                </div>
+                {renderCopyActions("table4", buildLatexTable4(data), buildMarkdownTable4(data))}
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-graphite-800 text-xs font-mono text-graphite-400 uppercase">
+                      <th className="py-2 pr-4">{t("admin.statistics.table4.colTrack")}</th>
+                      <th className="py-2 px-2">n</th>
+                      <th className="py-2 px-2">{t("admin.statistics.table4.colPre")}</th>
+                      <th className="py-2 px-2">{t("admin.statistics.table4.colPost")}</th>
+                      <th className="py-2 px-2">{t("admin.statistics.table4.colGain")}</th>
+                      <th className="py-2 px-2">{t("admin.statistics.table4.colScenarios")}</th>
+                      <th className="py-2 px-2">{t("admin.statistics.table4.colCsuq")}</th>
+                      <th className="py-2 pl-2">{t("admin.statistics.table4.colTlx")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(data.track_comparison ?? []).map((row) => (
+                      <tr key={row.training_level} className="border-b border-graphite-800/70 text-sm">
+                        <td className="py-3 pr-4">
+                          <TrainingLevelBadge level={row.training_level} />
+                        </td>
+                        <td className="py-3 px-2 font-mono text-graphite-200">{row.n}</td>
+                        <td className="py-3 px-2 font-mono text-graphite-200">{fmtMeanSDCell(row.pre_score)}</td>
+                        <td className="py-3 px-2 font-mono text-graphite-200">{fmtMeanSDCell(row.post_score)}</td>
+                        <td className="py-3 px-2 font-mono font-semibold text-white">{fmtMeanSDCell(row.learning_gain)}</td>
+                        <td className="py-3 px-2 font-mono text-graphite-300">{fmtMeanSDCell(row.completed_scenarios)}</td>
+                        <td className="py-3 px-2 font-mono text-emerald-400">{fmtMeanSDCell(row.csuq_overall)}</td>
+                        <td className="py-3 pl-2 font-mono text-amber-300">{fmtMeanSDCell(row.nasa_tlx_workload)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* Section 4b: Scenario Volume vs. Learning Gain */}
+          {(data.volume_buckets?.length ?? 0) > 0 && (() => {
+            const volCorr = data.correlations.find((c) => c.key === "completed_scenarios_vs_learning_gain");
+            const volUnlocked =
+              isCorrelationChartUnlocked(volumeScatterSeries.length, 5) &&
+              volCorr?.status === "ok";
+            const bucketLabelMap: Record<string, string> = {
+              "0": t("admin.statistics.volumeBuckets.bucket0"),
+              "1_5": t("admin.statistics.volumeBuckets.bucket1_5"),
+              "6_10": t("admin.statistics.volumeBuckets.bucket6_10"),
+              "11_15": t("admin.statistics.volumeBuckets.bucket11_15"),
+            };
+
+            return (
+              <section className="paper-report-section bg-graphite-900 border border-graphite-800 rounded-lg p-6 space-y-6">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <h2 className="text-lg font-semibold text-white">{t("admin.statistics.volumeBuckets.title")}</h2>
+                    <p className="text-sm text-graphite-400">{t("admin.statistics.volumeBuckets.subtitle")}</p>
+                  </div>
+                  {renderCopyActions(
+                    "volume-buckets",
+                    buildLatexVolumeBuckets(data),
+                    buildMarkdownVolumeBuckets(data),
+                  )}
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-graphite-800 text-xs font-mono text-graphite-400 uppercase">
+                        <th className="py-2 pr-4">{t("admin.statistics.volumeBuckets.colBucket")}</th>
+                        <th className="py-2 px-2">n</th>
+                        <th className="py-2 px-2">{t("admin.statistics.table4.colPre")}</th>
+                        <th className="py-2 px-2">{t("admin.statistics.table4.colPost")}</th>
+                        <th className="py-2 pl-2">{t("admin.statistics.table4.colGain")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {(data.volume_buckets ?? []).map((b) => (
+                        <tr key={b.bucket_key} className="border-b border-graphite-800/70 text-sm">
+                          <td className="py-3 pr-4 font-mono text-graphite-100">
+                            {bucketLabelMap[b.bucket_key] ?? b.bucket_key}
+                          </td>
+                          <td className="py-3 px-2 font-mono text-graphite-200">{b.n}</td>
+                          <td className="py-3 px-2 font-mono text-graphite-200">{fmtMeanSDCell(b.pre_score)}</td>
+                          <td className="py-3 px-2 font-mono text-graphite-200">{fmtMeanSDCell(b.post_score)}</td>
+                          <td className="py-3 pl-2 font-mono font-semibold text-white">{fmtMeanSDCell(b.learning_gain)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <ChartExportCard
+                  className="paper-report-card"
+                  headingLevel="h3"
+                  title={t("admin.statistics.figures.fig3Title")}
+                  subtitle={t("admin.statistics.figures.fig3Subtitle")}
+                  exportFilename={`paper_figure3_scenario_volume_gain_${levelFilter}.svg`}
+                  chartHeightClass="h-72"
+                  isEmpty={!volUnlocked}
+                  emptyMessage={t("admin.statistics.figures.smallNVolumeScatterGuard", {
+                    n: volumeScatterSeries.length,
+                  })}
+                  badge={
+                    volCorr?.status === "ok" && isFiniteStat(volCorr.rho) ? (
+                      <span className="inline-block whitespace-nowrap px-2.5 py-0.5 rounded text-xs font-mono font-semibold border bg-emerald-500/15 text-emerald-300 border-emerald-500/30">
+                        {t("admin.statistics.figures.rhoBadge", {
+                          rho: volCorr.rho.toFixed(3),
+                          p:
+                            volCorr.p_value !== null && volCorr.p_value !== undefined
+                              ? volCorr.p_value < 0.0001
+                                ? "< 0.0001"
+                                : `= ${volCorr.p_value.toFixed(4)}`
+                              : "= —",
+                        })}
+                      </span>
+                    ) : (
+                      <span className="inline-block whitespace-nowrap px-2.5 py-0.5 rounded text-xs font-mono font-semibold border bg-amber-500/10 text-amber-300 border-amber-500/30">
+                        {statusGateLabel(volCorr?.status ?? "insufficient_n", 5, t)}
+                      </span>
+                    )
+                  }
+                >
+                  <ResponsiveContainer width="100%" height="100%">
+                    <ScatterChart margin={{ top: 10, right: 20, left: 4, bottom: 20 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
+                      <XAxis
+                        type="number"
+                        dataKey="x"
+                        name={t("admin.statistics.figures.axisCompletedScenarios")}
+                        allowDecimals={false}
+                        stroke="#a1a1aa"
+                        tick={{ fill: "#a1a1aa", fontSize: 12 }}
+                        label={{
+                          value: t("admin.statistics.figures.axisCompletedScenarios"),
+                          position: "insideBottom",
+                          offset: -12,
+                          fill: "#a1a1aa",
+                          fontSize: 12,
+                        }}
+                      />
+                      <YAxis
+                        type="number"
+                        dataKey="y"
+                        name={t("admin.statistics.figures.axisGainPct")}
+                        stroke="#a1a1aa"
+                        tick={{ fill: "#a1a1aa", fontSize: 12 }}
+                        label={{
+                          value: t("admin.statistics.figures.axisGainPct"),
+                          angle: -90,
+                          position: "insideLeft",
+                          fill: "#a1a1aa",
+                          fontSize: 12,
+                        }}
+                      />
+                      <ZAxis range={[60, 60]} />
+                      <Tooltip
+                        {...DARK_CHART_TOOLTIP_PROPS}
+                        formatter={(value: unknown, name: unknown) => [
+                          typeof value === "number" ? value.toFixed(1) : String(value ?? ""),
+                          String(name ?? ""),
+                        ]}
+                        labelFormatter={(_label, payload) => {
+                          const pt = payload?.[0]?.payload as
+                            | { participantCode?: string; trainingLevel?: string; completedScenarios?: number; selectedMaxScenarios?: number }
+                            | undefined;
+                          if (!pt?.participantCode) return "";
+                          return `${pt.participantCode} (${pt.trainingLevel ?? "advanced"}, ${pt.completedScenarios ?? 0}/${pt.selectedMaxScenarios ?? 10})`;
+                        }}
+                      />
+                      <Scatter
+                        name={t("admin.statistics.figures.participantsLegend")}
+                        data={volumeScatterSeries}
+                        fill="#10b981"
+                      />
+                    </ScatterChart>
+                  </ResponsiveContainer>
+                </ChartExportCard>
+              </section>
+            );
+          })()}
 
           {/* Section 5: Collapsible Bilingual Statistical Methodology & Formula Guide */}
           <section className="paper-report-section bg-graphite-900 border border-graphite-800 rounded-lg p-6 space-y-4">

@@ -555,7 +555,11 @@ func (ec *EvaluationController) GetAdminStatistics(c *gin.Context) {
 	if !ok {
 		return
 	}
-	c.JSON(http.StatusOK, services.BuildPaperStatisticsReport(records, cohort))
+	activeLevel := "all"
+	if level != "" {
+		activeLevel = level
+	}
+	c.JSON(http.StatusOK, services.BuildPaperStatisticsReportForLevel(records, cohort, activeLevel))
 }
 
 // ExportAdminEvaluations godoc

@@ -65,6 +65,9 @@ export interface SpearmanCorrelationStat {
 
 export interface ParticipantPlotPoint {
   participant_code: string;
+  training_level?: string;
+  completed_scenarios?: number;
+  selected_max_scenarios?: number;
   pre_score: number;
   post_score: number;
   improvement_pct: number;
@@ -72,8 +75,31 @@ export interface ParticipantPlotPoint {
   nasa_tlx_overall?: number | null;
 }
 
+export interface TrackComparisonRow {
+  training_level: string;
+  n: number;
+  pre_score: DescriptiveStat;
+  post_score: DescriptiveStat;
+  learning_gain: DescriptiveStat;
+  completed_scenarios: DescriptiveStat;
+  csuq_overall: DescriptiveStat;
+  nasa_tlx_workload: DescriptiveStat;
+}
+
+export interface ScenarioVolumeBucketRow {
+  bucket_key: string;
+  min_scenarios: number;
+  max_scenarios: number;
+  n: number;
+  pre_score: DescriptiveStat;
+  post_score: DescriptiveStat;
+  learning_gain: DescriptiveStat;
+  completed_scenarios: DescriptiveStat;
+}
+
 export interface AdminPaperStatisticsResponse {
   generated_at: string;
+  active_level?: string;
   protocol_version: string;
   csuq_schema_version: string;
   nasa_tlx_schema_version: string;
@@ -97,6 +123,8 @@ export interface AdminPaperStatisticsResponse {
     wilcoxon: WilcoxonTestStat;
   };
   correlations: SpearmanCorrelationStat[];
+  track_comparison?: TrackComparisonRow[];
+  volume_buckets?: ScenarioVolumeBucketRow[];
   participant_points?: ParticipantPlotPoint[];
 }
 
@@ -233,7 +261,38 @@ const CORR_LABELS: Record<string, string> = {
   learning_gain_vs_csuq_overall: "Learning Gain (Delta) vs. CSUQ Overall",
   learning_gain_vs_nasa_tlx_overall: "Learning Gain (Delta) vs. NASA-TLX Workload",
   csuq_overall_vs_nasa_tlx_overall: "CSUQ Overall vs. NASA-TLX Workload",
+  completed_scenarios_vs_learning_gain: "Completed Scenarios vs. Learning Gain (Delta)",
+  selected_max_scenarios_vs_learning_gain: "Selected Max Scenarios vs. Learning Gain (Delta)",
 };
+
+const TRACK_DISPLAY_LABELS: Record<string, string> = {
+  beginner: "Beginner",
+  intermediate: "Intermediate",
+  advanced: "Advanced",
+};
+
+const VOLUME_BUCKET_LABELS_EN: Record<string, string> = {
+  "0": "0 (Early-Pass)",
+  "1_5": "1–5 (Short)",
+  "6_10": "6–10 (Standard)",
+  "11_15": "11–15 (Extended)",
+};
+
+const VOLUME_BUCKET_LABELS_LATEX: Record<string, string> = Object.fromEntries(
+  Object.entries(VOLUME_BUCKET_LABELS_EN).map(([k, v]) => [k, v.replace("–", "--")]),
+);
+
+function fmtMeanSDCell(s: DescriptiveStat, decimals = 2): string {
+  if (!isFiniteStat(s.mean)) return "---";
+  if (!isFiniteStat(s.sd)) return `${s.mean.toFixed(decimals)} (n < 2)`;
+  return `${s.mean.toFixed(decimals)} $\\pm$ ${s.sd.toFixed(decimals)}`;
+}
+
+function fmtMdMeanSDCell(s: DescriptiveStat, decimals = 2): string {
+  if (!isFiniteStat(s.mean)) return "—";
+  if (!isFiniteStat(s.sd)) return `${s.mean.toFixed(decimals)} (Requires n ≥ 2)`;
+  return `${s.mean.toFixed(decimals)} ± ${s.sd.toFixed(decimals)}`;
+}
 
 /** Type guard confirming a nullable/optional numeric stat field is safe to format. */
 export function isFiniteStat(val: number | null | undefined): val is number {
@@ -459,8 +518,50 @@ export function buildLatexTable3(stats: AdminPaperStatisticsResponse): string {
   ].join("\n");
 }
 
-export function buildAllLatexTables(stats: AdminPaperStatisticsResponse): string {
+export function buildLatexTable4(stats: AdminPaperStatisticsResponse): string {
+  const rows = (stats.track_comparison ?? []).map((row) => {
+    const label = escapeLatex(TRACK_DISPLAY_LABELS[row.training_level] ?? row.training_level);
+    return `    ${label} & ${row.n} & ${fmtMeanSDCell(row.pre_score)} & ${fmtMeanSDCell(row.post_score)} & ${fmtMeanSDCell(row.learning_gain)} & ${fmtMeanSDCell(row.completed_scenarios)} & ${fmtMeanSDCell(row.csuq_overall)} & ${fmtMeanSDCell(row.nasa_tlx_workload)} \\\\`;
+  });
   return [
+    "\\begin{table*}[t]",
+    "  \\centering",
+    `  \\caption{Table IV: Cross-Track Performance and Usability Comparison ($N = ${stats.cohort.questionnaire_respondents}$)}`,
+    "  \\label{tab:track_comparison}",
+    "  \\begin{tabular}{lccccccc}",
+    "    \\toprule",
+    "    Track & $n$ & Pre (\\%) & Post (\\%) & Gain ($\\Delta$\\%) & Scenarios & CSUQ Overall & NASA-TLX \\\\",
+    "    \\midrule",
+    ...rows,
+    "    \\bottomrule",
+    "  \\end{tabular}",
+    "\\end{table*}",
+  ].join("\n");
+}
+
+export function buildLatexVolumeBuckets(stats: AdminPaperStatisticsResponse): string {
+  const rows = (stats.volume_buckets ?? []).map((b) => {
+    const label = escapeLatex(VOLUME_BUCKET_LABELS_LATEX[b.bucket_key] ?? b.bucket_key);
+    return `    ${label} & ${b.n} & ${fmtMeanSDCell(b.pre_score)} & ${fmtMeanSDCell(b.post_score)} & ${fmtMeanSDCell(b.learning_gain)} \\\\`;
+  });
+  return [
+    "\\begin{table}[t]",
+    "  \\centering",
+    `  \\caption{Scenario Volume Strata vs. Pre-to-Post Learning Gain ($N = ${stats.cohort.questionnaire_respondents}$)}`,
+    "  \\label{tab:scenario_volume_buckets}",
+    "  \\begin{tabular}{lcccc}",
+    "    \\toprule",
+    "    Scenario Volume & $n$ & Pre (\\%) & Post (\\%) & Gain ($\\Delta$\\%) \\\\",
+    "    \\midrule",
+    ...rows,
+    "    \\bottomrule",
+    "  \\end{tabular}",
+    "\\end{table}",
+  ].join("\n");
+}
+
+export function buildAllLatexTables(stats: AdminPaperStatisticsResponse): string {
+  const sections = [
     "% Auto-generated by CyberSim/SOC Trainer Paper Statistics (IEEEtran + booktabs)",
     buildLatexTable1(stats),
     "",
@@ -469,7 +570,15 @@ export function buildAllLatexTables(stats: AdminPaperStatisticsResponse): string
     buildLatexTable2(stats),
     "",
     buildLatexTable3(stats),
-  ].join("\n");
+  ];
+  const isAllTracks = !stats.active_level || stats.active_level === "all";
+  if (isAllTracks && (stats.track_comparison?.length ?? 0) > 0) {
+    sections.push("", buildLatexTable4(stats));
+  }
+  if ((stats.volume_buckets?.length ?? 0) > 0) {
+    sections.push("", buildLatexVolumeBuckets(stats));
+  }
+  return sections.join("\n");
 }
 
 export function buildMarkdownTable1(stats: AdminPaperStatisticsResponse): string {
@@ -553,6 +662,34 @@ export function buildMarkdownTable3(stats: AdminPaperStatisticsResponse): string
   return lines.join("\n");
 }
 
+export function buildMarkdownTable4(stats: AdminPaperStatisticsResponse): string {
+  const lines = [
+    "| Training Track | n | Pre-Test (%) | Post-Test (%) | Learning Gain (Δ%) | Completed Scenarios | CSUQ Overall | NASA-TLX Workload |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- |",
+  ];
+  for (const row of stats.track_comparison ?? []) {
+    const label = TRACK_DISPLAY_LABELS[row.training_level] ?? row.training_level;
+    lines.push(
+      `| ${label} | ${row.n} | ${fmtMdMeanSDCell(row.pre_score)} | ${fmtMdMeanSDCell(row.post_score)} | ${fmtMdMeanSDCell(row.learning_gain)} | ${fmtMdMeanSDCell(row.completed_scenarios)} | ${fmtMdMeanSDCell(row.csuq_overall)} | ${fmtMdMeanSDCell(row.nasa_tlx_workload)} |`,
+    );
+  }
+  return lines.join("\n");
+}
+
+export function buildMarkdownVolumeBuckets(stats: AdminPaperStatisticsResponse): string {
+  const lines = [
+    "| Scenario Volume | n | Pre-Test (%) | Post-Test (%) | Learning Gain (Δ%) |",
+    "| --- | --- | --- | --- | --- |",
+  ];
+  for (const b of stats.volume_buckets ?? []) {
+    const label = VOLUME_BUCKET_LABELS_EN[b.bucket_key] ?? b.bucket_key;
+    lines.push(
+      `| ${label} | ${b.n} | ${fmtMdMeanSDCell(b.pre_score)} | ${fmtMdMeanSDCell(b.post_score)} | ${fmtMdMeanSDCell(b.learning_gain)} |`,
+    );
+  }
+  return lines.join("\n");
+}
+
 export function buildAcademicResultsParagraph(
   stats: AdminPaperStatisticsResponse,
   lang: "en" | "th",
@@ -574,12 +711,18 @@ export function buildAcademicResultsParagraph(
   const corrGainCSUQ = stats.correlations.find((c) => c.key === "learning_gain_vs_csuq_overall");
   const corrGainTLX = stats.correlations.find((c) => c.key === "learning_gain_vs_nasa_tlx_overall");
   const corrCSUQTLX = stats.correlations.find((c) => c.key === "csuq_overall_vs_nasa_tlx_overall");
+  const corrVolGain = stats.correlations.find((c) => c.key === "completed_scenarios_vs_learning_gain");
+  const activeTrackLabel =
+    stats.active_level && stats.active_level !== "all"
+      ? (TRACK_DISPLAY_LABELS[stats.active_level] ?? stats.active_level)
+      : null;
 
   if (lang === "th") {
     const parts: string[] = [];
+    const trackSuffix = activeTrackLabel ? ` (เฉพาะแทร็ก ${activeTrackLabel})` : "";
     const pilotNote = stats.is_pilot_sample
-      ? `ในการศึกษาแบบกลุ่มตัวอย่างนำร่อง (Pilot Study, N = ${n} < 30)`
-      : `จากกลุ่มตัวอย่างผู้เรียนทั้งหมด N = ${n} คน`;
+      ? `ในการศึกษาแบบกลุ่มตัวอย่างนำร่อง${trackSuffix} (Pilot Study, N = ${n} < 30)`
+      : `จากกลุ่มตัวอย่างผู้เรียนทั้งหมด${trackSuffix} N = ${n} คน`;
     parts.push(
       `${pilotNote} (คิดเป็นอัตราการตอบกลับ ${stats.cohort.response_rate_pct.toFixed(1)}% จากผู้สอบ Post-Test ${stats.cohort.completed_post_test_learners} คน)`,
     );
@@ -639,8 +782,22 @@ export function buildAcademicResultsParagraph(
     if (corrCSUQTLX?.status === "ok" && isFiniteStat(corrCSUQTLX.rho) && isFiniteStat(corrCSUQTLX.p_value)) {
       thCorrParts.push(`CSUQ↔NASA-TLX (ρ = ${corrCSUQTLX.rho.toFixed(3)}, p = ${fmtMdP(corrCSUQTLX.p_value)})`);
     }
+    if (corrVolGain?.status === "ok" && isFiniteStat(corrVolGain.rho) && isFiniteStat(corrVolGain.p_value)) {
+      thCorrParts.push(`จำนวนสถานการณ์ที่ฝึกจบ↔พัฒนาการคะแนน (ρ = ${corrVolGain.rho.toFixed(3)}, p = ${fmtMdP(corrVolGain.p_value)})`);
+    }
     if (thCorrParts.length > 0) {
       parts.push(`ผลสหสัมพันธ์แบบอันดับ Spearman พบว่า ${thCorrParts.join("; ")}.`);
+    }
+    if (!activeTrackLabel && (stats.track_comparison?.length ?? 0) > 0) {
+      const trackSummaries = (stats.track_comparison ?? [])
+        .filter((r) => r.n > 0 && isFiniteStat(r.learning_gain.mean))
+        .map(
+          (r) =>
+            `${TRACK_DISPLAY_LABELS[r.training_level] ?? r.training_level} (n = ${r.n}, Δ = ${r.learning_gain.mean! > 0 ? "+" : ""}${r.learning_gain.mean!.toFixed(2)}%)`,
+        );
+      if (trackSummaries.length > 0) {
+        parts.push(`เมื่อจำแนกตามแทร็กการฝึกพบว่า ${trackSummaries.join(", ")}.`);
+      }
     }
 
     return parts.join(" ");
@@ -648,9 +805,10 @@ export function buildAcademicResultsParagraph(
 
   // Academic English (IEEE/APA style)
   const sentences: string[] = [];
+  const trackClause = activeTrackLabel ? ` in the ${activeTrackLabel} track` : "";
   const sampleLead = stats.is_pilot_sample
-    ? `In this pilot evaluation (N = ${n}, ${stats.cohort.response_rate_pct.toFixed(1)}% response rate among ${stats.cohort.completed_post_test_learners} Post-Test completers)`
-    : `Across the learner cohort (N = ${n}, ${stats.cohort.response_rate_pct.toFixed(1)}% response rate among ${stats.cohort.completed_post_test_learners} Post-Test completers)`;
+    ? `In this pilot evaluation${trackClause} (N = ${n}, ${stats.cohort.response_rate_pct.toFixed(1)}% response rate among ${stats.cohort.completed_post_test_learners} Post-Test completers)`
+    : `Across the learner cohort${trackClause} (N = ${n}, ${stats.cohort.response_rate_pct.toFixed(1)}% response rate among ${stats.cohort.completed_post_test_learners} Post-Test completers)`;
 
   if (isFiniteStat(csuqOverall?.mean)) {
     const details: string[] = [`M = ${csuqOverall.mean.toFixed(2)} / 7.00`];
@@ -705,10 +863,25 @@ export function buildAcademicResultsParagraph(
   if (corrCSUQTLX?.status === "ok" && isFiniteStat(corrCSUQTLX.rho) && isFiniteStat(corrCSUQTLX.p_value)) {
     corrClauses.push(`CSUQ overall vs. NASA-TLX workload ρ = ${corrCSUQTLX.rho.toFixed(3)} (p = ${fmtMdP(corrCSUQTLX.p_value)}, n = ${corrCSUQTLX.n})`);
   }
+  if (corrVolGain?.status === "ok" && isFiniteStat(corrVolGain.rho) && isFiniteStat(corrVolGain.p_value)) {
+    corrClauses.push(`completed scenarios vs. learning gain ρ = ${corrVolGain.rho.toFixed(3)} (p = ${fmtMdP(corrVolGain.p_value)}, n = ${corrVolGain.n})`);
+  }
   if (corrClauses.length > 0) {
     sentences.push(`Spearman's rank correlations showed ${corrClauses.join("; ")}.`);
   } else if (stats.correlations.length > 0) {
     sentences.push(`Spearman's rank correlations were deferred (${formatGateText(stats.correlations[0].status, 3)}).`);
+  }
+
+  if (!activeTrackLabel && (stats.track_comparison?.length ?? 0) > 0) {
+    const trackSummaries = (stats.track_comparison ?? [])
+      .filter((r) => r.n > 0 && isFiniteStat(r.learning_gain.mean))
+      .map(
+        (r) =>
+          `${TRACK_DISPLAY_LABELS[r.training_level] ?? r.training_level} (n = ${r.n}, mean Δ = ${r.learning_gain.mean! > 0 ? "+" : ""}${r.learning_gain.mean!.toFixed(2)}%)`,
+      );
+    if (trackSummaries.length > 0) {
+      sentences.push(`Across training tracks, learning gains were ${trackSummaries.join(", ")}.`);
+    }
   }
 
   if (stats.is_pilot_sample) {

@@ -192,7 +192,7 @@ func TestBuildPaperStatisticsReport_FullPipelineAndJSONSafety(t *testing.T) {
 	if len(report.CSUQSubscales) != 4 || len(report.CSUQItems) != 16 || len(report.NASATLX) != 8 {
 		t.Fatalf("unexpected descriptor counts: subscales=%d items=%d tlx=%d", len(report.CSUQSubscales), len(report.CSUQItems), len(report.NASATLX))
 	}
-	if len(report.Reliability) != 5 || len(report.Correlations) != 3 {
+	if len(report.Reliability) != 5 || len(report.Correlations) != 5 {
 		t.Fatalf("unexpected reliability/correlation counts: rel=%d corr=%d", len(report.Reliability), len(report.Correlations))
 	}
 
@@ -252,5 +252,99 @@ func TestBuildPaperStatisticsReport_FullPipelineAndJSONSafety(t *testing.T) {
 	full30 := BuildPaperStatisticsReport(cohort30, dto.EvaluationCohortFunnelDTO{QuestionnaireRespondents: 30})
 	if full30.IsPilotSample {
 		t.Fatalf("expected IsPilotSample=false when n=30")
+	}
+}
+
+func makeTrackVolumeRecord(uid, level string, pre, post float64, completed, selectedMax int) AdminLearnerEvaluationRecord {
+	rec := makeAdminLearnerRecord(uid, "nick-"+uid, pre, post, 6, 80, "")
+	rec.TrainingLevel = level
+	rec.SelectedMaxScenarios = selectedMax
+	if snap, ok := rec.Metric.SkillGapSummary.(dto.EvaluationSkillGapSnapshotDTO); ok {
+		snap.TrainingLevel = level
+		snap.SelectedMaxScenarios = selectedMax
+		snap.CompletedScenarios = completed
+		rec.Metric.SkillGapSummary = snap
+	}
+	return rec
+}
+
+func TestBuildPaperStatisticsReport_MultiLevelAndScenarioVolume(t *testing.T) {
+	records := []AdminLearnerEvaluationRecord{
+		makeTrackVolumeRecord("u1", "beginner", 50, 55, 0, 5),     // gain +5, bucket 0
+		makeTrackVolumeRecord("u2", "beginner", 50, 65, 3, 5),     // gain +15, bucket 1_5
+		makeTrackVolumeRecord("u3", "intermediate", 50, 70, 5, 10), // gain +20, bucket 1_5
+		makeTrackVolumeRecord("u4", "intermediate", 50, 75, 8, 10), // gain +25, bucket 6_10
+		makeTrackVolumeRecord("u5", "advanced", 50, 80, 10, 15),   // gain +30, bucket 6_10
+		makeTrackVolumeRecord("u6", "advanced", 50, 90, 14, 15),   // gain +40, bucket 11_15
+	}
+
+	report := BuildPaperStatisticsReportForLevel(records, dto.EvaluationCohortFunnelDTO{QuestionnaireRespondents: 6}, "all")
+	if report.ActiveLevel != "all" {
+		t.Fatalf("expected ActiveLevel=all, got %q", report.ActiveLevel)
+	}
+	if len(report.TrackComparison) != 3 {
+		t.Fatalf("expected 3 TrackComparison rows, got %d", len(report.TrackComparison))
+	}
+	if report.TrackComparison[0].TrainingLevel != "beginner" || report.TrackComparison[0].N != 2 ||
+		report.TrackComparison[1].TrainingLevel != "intermediate" || report.TrackComparison[1].N != 2 ||
+		report.TrackComparison[2].TrainingLevel != "advanced" || report.TrackComparison[2].N != 2 {
+		t.Fatalf("unexpected TrackComparison order/counts: %+v", report.TrackComparison)
+	}
+	if report.TrackComparison[0].LearningGain.Mean == nil || *report.TrackComparison[0].LearningGain.Mean != 10.0 {
+		t.Fatalf("expected beginner learning gain mean 10.0, got %+v", report.TrackComparison[0].LearningGain)
+	}
+
+	if len(report.VolumeBuckets) != 4 {
+		t.Fatalf("expected 4 VolumeBuckets rows, got %d", len(report.VolumeBuckets))
+	}
+	wantBuckets := []struct {
+		key string
+		n   int
+	}{
+		{"0", 1}, {"1_5", 2}, {"6_10", 2}, {"11_15", 1},
+	}
+	for i, wb := range wantBuckets {
+		b := report.VolumeBuckets[i]
+		if b.BucketKey != wb.key || b.N != wb.n {
+			t.Fatalf("bucket %d: got (%s, n=%d), want (%s, n=%d)", i, b.BucketKey, b.N, wb.key, wb.n)
+		}
+		if b.N == 1 && (b.LearningGain.Mean == nil || b.LearningGain.SD != nil) {
+			t.Fatalf("expected n=1 bucket %s to have Mean != nil and SD == nil, got %+v", b.BucketKey, b.LearningGain)
+		}
+	}
+
+	if len(report.Correlations) != 5 {
+		t.Fatalf("expected 5 Spearman correlations, got %d", len(report.Correlations))
+	}
+	corrCompleted := report.Correlations[3]
+	corrCap := report.Correlations[4]
+	if corrCompleted.Key != "completed_scenarios_vs_learning_gain" || corrCompleted.Status != "ok" || corrCompleted.Rho == nil || *corrCompleted.Rho < 0.99 {
+		t.Fatalf("expected strong completed_scenarios correlation, got %+v", corrCompleted)
+	}
+	if corrCap.Key != "selected_max_scenarios_vs_learning_gain" || corrCap.Status != "ok" || corrCap.Rho == nil || *corrCap.Rho <= 0 {
+		t.Fatalf("expected positive selected_max_scenarios correlation, got %+v", corrCap)
+	}
+
+	if len(report.ParticipantPoints) != 6 || report.ParticipantPoints[0].TrainingLevel != "beginner" || report.ParticipantPoints[0].SelectedMaxScenarios != 5 {
+		t.Fatalf("expected extended ParticipantPoints metadata, got %+v", report.ParticipantPoints[0])
+	}
+
+	// Small-n guard (n = 4 < 5) -> insufficient_n on scenario-volume correlations
+	smallReport := BuildPaperStatisticsReportForLevel(records[:4], dto.EvaluationCohortFunnelDTO{}, "all")
+	if smallReport.Correlations[3].Status != "insufficient_n" || smallReport.Correlations[4].Status != "insufficient_n" {
+		t.Fatalf("expected insufficient_n for n=4 scenario-volume correlations, got %+v / %+v", smallReport.Correlations[3], smallReport.Correlations[4])
+	}
+
+	// Zero-variance guard on constant selected_max_scenarios (n = 5, all 10)
+	constCap := []AdminLearnerEvaluationRecord{
+		makeTrackVolumeRecord("c1", "beginner", 40, 50, 1, 10),
+		makeTrackVolumeRecord("c2", "beginner", 40, 55, 2, 10),
+		makeTrackVolumeRecord("c3", "beginner", 40, 60, 3, 10),
+		makeTrackVolumeRecord("c4", "beginner", 40, 65, 4, 10),
+		makeTrackVolumeRecord("c5", "beginner", 40, 70, 5, 10),
+	}
+	constReport := BuildPaperStatisticsReportForLevel(constCap, dto.EvaluationCohortFunnelDTO{}, "beginner")
+	if constReport.ActiveLevel != "beginner" || constReport.Correlations[4].Status != "zero_variance" || constReport.Correlations[4].Rho != nil {
+		t.Fatalf("expected zero_variance on constant selected_max_scenarios, got %+v", constReport.Correlations[4])
 	}
 }

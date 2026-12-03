@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"cybersim/dto"
+	"cybersim/models"
 )
 
 const (
@@ -554,14 +555,23 @@ func bandSpearman(rho float64) string {
 	}
 }
 
-// ComputeSpearmanCorrelation computes tie-safe Spearman's rho and two-tailed Student-t p-value.
+// ComputeSpearmanCorrelation computes tie-safe Spearman's rho and two-tailed Student-t p-value (min n = 3).
 func ComputeSpearmanCorrelation(key string, x, y []float64) dto.SpearmanCorrelationDTO {
+	return ComputeSpearmanCorrelationWithMinN(key, x, y, 3)
+}
+
+// ComputeSpearmanCorrelationWithMinN computes tie-safe Spearman's rho and two-tailed Student-t p-value
+// requiring at least minN paired observations.
+func ComputeSpearmanCorrelationWithMinN(key string, x, y []float64, minN int) dto.SpearmanCorrelationDTO {
+	if minN < 3 {
+		minN = 3
+	}
 	n := len(x)
 	if len(y) < n {
 		n = len(y)
 	}
 	res := dto.SpearmanCorrelationDTO{Key: key, N: n}
-	if n < 3 {
+	if n < minN {
 		res.Band = "insufficient_n"
 		res.Status = "insufficient_n"
 		return res
@@ -686,45 +696,59 @@ type cohortMetricSeries struct {
 	postVals         []float64
 	impVals          []float64
 	diffVals         []float64
-	qualCount        int
-	gainVsCSUQ       pairedFloatSeries
-	gainVsTLX        pairedFloatSeries
-	csuqVsTLX        pairedFloatSeries
+	qualCount            int
+	gainVsCSUQ           pairedFloatSeries
+	gainVsTLX            pairedFloatSeries
+	csuqVsTLX            pairedFloatSeries
+	completedVsGain      pairedFloatSeries
+	selectedMaxVsGain    pairedFloatSeries
+	trainingLevels       []string
+	completedScenarios   []int
+	selectedMaxScenarios []int
 }
 
 func collectCohortMetricSeries(records []AdminLearnerEvaluationRecord) cohortMetricSeries {
 	n := len(records)
 	series := cohortMetricSeries{
-		summaries:        make([]dto.EvaluationMetricSummaryDTO, 0, n),
-		sysuseVals:       make([]float64, 0, n),
-		infoqualVals:     make([]float64, 0, n),
-		interqualVals:    make([]float64, 0, n),
-		csuqOverallVals:  make([]float64, 0, n),
-		itemBuckets:      make(map[string][]float64, len(CSUQItemKeys)),
-		mentalVals:       make([]float64, 0, n),
-		physicalVals:     make([]float64, 0, n),
-		temporalVals:     make([]float64, 0, n),
-		perfRatingVals:   make([]float64, 0, n),
-		perfWorkloadVals: make([]float64, 0, n),
-		effortVals:       make([]float64, 0, n),
-		frustrationVals:  make([]float64, 0, n),
-		tlxOverallVals:   make([]float64, 0, n),
-		tlxCompleteRows:  make([][]float64, 0, n),
-		preVals:          make([]float64, 0, n),
-		postVals:         make([]float64, 0, n),
-		impVals:          make([]float64, 0, n),
-		diffVals:         make([]float64, 0, n),
+		summaries:            make([]dto.EvaluationMetricSummaryDTO, 0, n),
+		sysuseVals:           make([]float64, 0, n),
+		infoqualVals:         make([]float64, 0, n),
+		interqualVals:        make([]float64, 0, n),
+		csuqOverallVals:      make([]float64, 0, n),
+		itemBuckets:          make(map[string][]float64, len(CSUQItemKeys)),
+		mentalVals:           make([]float64, 0, n),
+		physicalVals:         make([]float64, 0, n),
+		temporalVals:         make([]float64, 0, n),
+		perfRatingVals:       make([]float64, 0, n),
+		perfWorkloadVals:     make([]float64, 0, n),
+		effortVals:           make([]float64, 0, n),
+		frustrationVals:      make([]float64, 0, n),
+		tlxOverallVals:       make([]float64, 0, n),
+		tlxCompleteRows:      make([][]float64, 0, n),
+		preVals:              make([]float64, 0, n),
+		postVals:             make([]float64, 0, n),
+		impVals:              make([]float64, 0, n),
+		diffVals:             make([]float64, 0, n),
+		trainingLevels:       make([]string, 0, n),
+		completedScenarios:   make([]int, 0, n),
+		selectedMaxScenarios: make([]int, 0, n),
 	}
 
 	for _, rec := range records {
 		s := EvaluationMetricToSummaryDTO(rec.Metric)
 		series.summaries = append(series.summaries, s)
+		lvl, selectedMax := ResolveRecordTrackContext(rec)
+		series.trainingLevels = append(series.trainingLevels, lvl)
+		series.completedScenarios = append(series.completedScenarios, s.CompletedScenarios)
+		series.selectedMaxScenarios = append(series.selectedMaxScenarios, selectedMax)
 
 		series.preVals = append(series.preVals, s.PreScore)
 		series.postVals = append(series.postVals, s.PostScore)
 		series.impVals = append(series.impVals, s.ImprovementPct)
 		diff := s.PostScore - s.PreScore
 		series.diffVals = append(series.diffVals, diff)
+		series.completedVsGain.append(float64(s.CompletedScenarios), diff)
+		series.selectedMaxVsGain.append(float64(selectedMax), diff)
 
 		if strings.TrimSpace(s.Notes) != "" ||
 			strings.TrimSpace(s.QualitativeFeedback.MostImpressive) != "" ||
@@ -789,11 +813,141 @@ func finiteOrZero2(val float64) float64 {
 	return roundEval2(val)
 }
 
-// BuildPaperStatisticsReport computes the full IEEE/thesis statistical suite from learner evaluations.
+func buildTrackComparison(series cohortMetricSeries) []dto.TrackComparisonRowDTO {
+	type trackAcc struct {
+		n         int
+		pre       []float64
+		post      []float64
+		gain      []float64
+		completed []float64
+		csuq      []float64
+		tlx       []float64
+	}
+	tracks := []string{
+		models.DifficultyBeginner,
+		models.DifficultyIntermediate,
+		models.DifficultyAdvanced,
+	}
+	byTrack := make(map[string]*trackAcc, len(tracks))
+	for _, t := range tracks {
+		byTrack[t] = &trackAcc{}
+	}
+
+	for i, s := range series.summaries {
+		lvl := series.trainingLevels[i]
+		acc, ok := byTrack[lvl]
+		if !ok {
+			acc = byTrack[models.DifficultyAdvanced]
+		}
+		acc.n++
+		acc.pre = append(acc.pre, s.PreScore)
+		acc.post = append(acc.post, s.PostScore)
+		acc.gain = append(acc.gain, s.PostScore-s.PreScore)
+		acc.completed = append(acc.completed, float64(series.completedScenarios[i]))
+		if s.CSUQScores.Subscales.Overall != nil {
+			acc.csuq = append(acc.csuq, *s.CSUQScores.Subscales.Overall)
+		}
+		if s.NASATLXScores.SchemaVersion != "" {
+			acc.tlx = append(acc.tlx, s.NASATLXScores.OverallWorkload)
+		}
+	}
+
+	out := make([]dto.TrackComparisonRowDTO, 0, len(tracks))
+	for _, t := range tracks {
+		acc := byTrack[t]
+		out = append(out, dto.TrackComparisonRowDTO{
+			TrainingLevel:      t,
+			N:                  acc.n,
+			PreScore:           ComputeDescriptiveStat("pre_score", t, acc.pre, bandNone),
+			PostScore:          ComputeDescriptiveStat("post_score", t, acc.post, bandNone),
+			LearningGain:       ComputeDescriptiveStat("learning_gain", t, acc.gain, bandNone),
+			CompletedScenarios: ComputeDescriptiveStat("completed_scenarios", t, acc.completed, bandNone),
+			CSUQOverall:        ComputeDescriptiveStat("csuq_overall", t, acc.csuq, bandCSUQ),
+			NASATLXWorkload:    ComputeDescriptiveStat("nasa_tlx_workload", t, acc.tlx, bandTLX),
+		})
+	}
+	return out
+}
+
+func buildScenarioVolumeBuckets(series cohortMetricSeries) []dto.ScenarioVolumeBucketDTO {
+	type bucketSpec struct {
+		key string
+		min int
+		max int
+	}
+	specs := []bucketSpec{
+		{key: "0", min: 0, max: 0},
+		{key: "1_5", min: 1, max: 5},
+		{key: "6_10", min: 6, max: 10},
+		{key: "11_15", min: 11, max: 15},
+	}
+	type bucketAcc struct {
+		n         int
+		pre       []float64
+		post      []float64
+		gain      []float64
+		completed []float64
+	}
+	accs := make([]bucketAcc, len(specs))
+
+	for i, s := range series.summaries {
+		c := series.completedScenarios[i]
+		idx := 0
+		switch {
+		case c <= 0:
+			idx = 0
+		case c <= 5:
+			idx = 1
+		case c <= 10:
+			idx = 2
+		default:
+			idx = 3
+		}
+		accs[idx].n++
+		accs[idx].pre = append(accs[idx].pre, s.PreScore)
+		accs[idx].post = append(accs[idx].post, s.PostScore)
+		accs[idx].gain = append(accs[idx].gain, s.PostScore-s.PreScore)
+		accs[idx].completed = append(accs[idx].completed, float64(c))
+	}
+
+	out := make([]dto.ScenarioVolumeBucketDTO, 0, len(specs))
+	for i, sp := range specs {
+		acc := accs[i]
+		out = append(out, dto.ScenarioVolumeBucketDTO{
+			BucketKey:          sp.key,
+			MinScenarios:       sp.min,
+			MaxScenarios:       sp.max,
+			N:                  acc.n,
+			PreScore:           ComputeDescriptiveStat("pre_score", sp.key, acc.pre, bandNone),
+			PostScore:          ComputeDescriptiveStat("post_score", sp.key, acc.post, bandNone),
+			LearningGain:       ComputeDescriptiveStat("learning_gain", sp.key, acc.gain, bandNone),
+			CompletedScenarios: ComputeDescriptiveStat("completed_scenarios", sp.key, acc.completed, bandNone),
+		})
+	}
+	return out
+}
+
+// BuildPaperStatisticsReport computes the full IEEE/thesis statistical suite across all tracks.
 func BuildPaperStatisticsReport(
 	records []AdminLearnerEvaluationRecord,
 	cohort dto.EvaluationCohortFunnelDTO,
 ) dto.AdminPaperStatisticsResponse {
+	return BuildPaperStatisticsReportForLevel(records, cohort, "all")
+}
+
+// BuildPaperStatisticsReportForLevel computes the full IEEE/thesis statistical suite
+// with active_level metadata, 3-row Track Comparison, 4-row Scenario Volume Buckets,
+// and Scenario Volume Spearman correlations.
+func BuildPaperStatisticsReportForLevel(
+	records []AdminLearnerEvaluationRecord,
+	cohort dto.EvaluationCohortFunnelDTO,
+	activeLevel string,
+) dto.AdminPaperStatisticsResponse {
+	normalizedActive := strings.ToLower(strings.TrimSpace(activeLevel))
+	if !models.IsValidDifficultyLevel(normalizedActive) {
+		normalizedActive = "all"
+	}
+
 	orderedRecords := make([]AdminLearnerEvaluationRecord, len(records))
 	copy(orderedRecords, records)
 	sort.SliceStable(orderedRecords, func(i, j int) bool {
@@ -817,12 +971,15 @@ func BuildPaperStatisticsReport(
 			tlxOverall = safePtr2(s.NASATLXScores.OverallWorkload)
 		}
 		participantPoints = append(participantPoints, dto.ParticipantPlotPointDTO{
-			ParticipantCode: PseudonymizedParticipantCode(rec.UserID),
-			PreScore:        finiteOrZero2(s.PreScore),
-			PostScore:       finiteOrZero2(s.PostScore),
-			ImprovementPct:  finiteOrZero2(s.ImprovementPct),
-			CSUQOverall:     csuqOverall,
-			NASATLXOverall:  tlxOverall,
+			ParticipantCode:      PseudonymizedParticipantCode(rec.UserID),
+			TrainingLevel:        series.trainingLevels[i],
+			CompletedScenarios:   series.completedScenarios[i],
+			SelectedMaxScenarios: series.selectedMaxScenarios[i],
+			PreScore:             finiteOrZero2(s.PreScore),
+			PostScore:            finiteOrZero2(s.PostScore),
+			ImprovementPct:       finiteOrZero2(s.ImprovementPct),
+			CSUQOverall:          csuqOverall,
+			NASATLXOverall:       tlxOverall,
 		})
 	}
 
@@ -871,10 +1028,13 @@ func BuildPaperStatisticsReport(
 		ComputeSpearmanCorrelation("learning_gain_vs_csuq_overall", series.gainVsCSUQ.x, series.gainVsCSUQ.y),
 		ComputeSpearmanCorrelation("learning_gain_vs_nasa_tlx_overall", series.gainVsTLX.x, series.gainVsTLX.y),
 		ComputeSpearmanCorrelation("csuq_overall_vs_nasa_tlx_overall", series.csuqVsTLX.x, series.csuqVsTLX.y),
+		ComputeSpearmanCorrelationWithMinN("completed_scenarios_vs_learning_gain", series.completedVsGain.x, series.completedVsGain.y, 5),
+		ComputeSpearmanCorrelationWithMinN("selected_max_scenarios_vs_learning_gain", series.selectedMaxVsGain.x, series.selectedMaxVsGain.y, 5),
 	}
 
 	return dto.AdminPaperStatisticsResponse{
 		GeneratedAt:          time.Now().UTC(),
+		ActiveLevel:          normalizedActive,
 		ProtocolVersion:      "protocol-v1",
 		CSUQSchemaVersion:    CSUQSchemaVersion,
 		NASATLXSchemaVersion: NASATLXSchemaVersion,
@@ -886,6 +1046,8 @@ func BuildPaperStatisticsReport(
 		Reliability:          reliability,
 		LearningGain:         learningGain,
 		Correlations:         correlations,
+		TrackComparison:      buildTrackComparison(series),
+		VolumeBuckets:        buildScenarioVolumeBuckets(series),
 		ParticipantPoints:    participantPoints,
 	}
 }

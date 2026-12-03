@@ -7,10 +7,14 @@ import {
   buildLatexTable1Items,
   buildLatexTable2,
   buildLatexTable3,
+  buildLatexTable4,
+  buildLatexVolumeBuckets,
   buildMarkdownTable1,
   buildMarkdownTable1Items,
   buildMarkdownTable2,
   buildMarkdownTable3,
+  buildMarkdownTable4,
+  buildMarkdownVolumeBuckets,
   escapeLatex,
   type AdminPaperStatisticsResponse,
   type DescriptiveStat,
@@ -248,4 +252,110 @@ test("Omitted undefined stat fields (n=2 with n=1 Q16 N/A) render cleanly withou
   for (const out of outputs) {
     assert.ok(!out.includes("NaN") && !out.includes("undefined"));
   }
+});
+
+test("Table 4 (Track Comparison) and Volume Buckets render LaTeX, Markdown, and EN/TH Narrative cleanly", () => {
+  const stats = makeSampleStats(12, true);
+  stats.active_level = "all";
+  stats.track_comparison = [
+    {
+      training_level: "beginner",
+      n: 5,
+      pre_score: makeDesc("pre_score", 5, 45.0, 5.0),
+      post_score: makeDesc("post_score", 5, 78.0, 4.0),
+      learning_gain: makeDesc("learning_gain", 5, 33.0, 4.5),
+      completed_scenarios: makeDesc("completed_scenarios", 5, 6.2, 1.8),
+      csuq_overall: makeDesc("csuq_overall", 5, 6.4, 0.3),
+      nasa_tlx_workload: makeDesc("nasa_tlx_workload", 5, 28.0, 5.0),
+    },
+    {
+      training_level: "intermediate",
+      n: 4,
+      pre_score: makeDesc("pre_score", 4, 52.0, 6.0),
+      post_score: makeDesc("post_score", 4, 80.0, 5.0),
+      learning_gain: makeDesc("learning_gain", 4, 28.0, 4.0),
+      completed_scenarios: makeDesc("completed_scenarios", 4, 8.5, 2.0),
+      csuq_overall: makeDesc("csuq_overall", 4, 6.1, 0.4),
+      nasa_tlx_workload: makeDesc("nasa_tlx_workload", 4, 34.0, 6.0),
+    },
+    {
+      training_level: "advanced",
+      n: 3,
+      pre_score: makeDesc("pre_score", 3, 60.0, 7.0),
+      post_score: makeDesc("post_score", 3, 85.0, 4.5),
+      learning_gain: makeDesc("learning_gain", 3, 25.0, 3.5),
+      completed_scenarios: makeDesc("completed_scenarios", 3, 11.0, 2.5),
+      csuq_overall: makeDesc("csuq_overall", 3, 6.0, 0.5),
+      nasa_tlx_workload: makeDesc("nasa_tlx_workload", 3, 39.0, 7.0),
+    },
+  ];
+  stats.volume_buckets = [
+    {
+      bucket_key: "0",
+      min_scenarios: 0,
+      max_scenarios: 0,
+      n: 1,
+      pre_score: makeDesc("pre_score", 1, 75.0, null),
+      post_score: makeDesc("post_score", 1, 80.0, null),
+      learning_gain: makeDesc("learning_gain", 1, 5.0, null),
+      completed_scenarios: makeDesc("completed_scenarios", 1, 0, null),
+    },
+    {
+      bucket_key: "1_5",
+      min_scenarios: 1,
+      max_scenarios: 5,
+      n: 3,
+      pre_score: makeDesc("pre_score", 3, 46.0, 5.0),
+      post_score: makeDesc("post_score", 3, 68.0, 4.0),
+      learning_gain: makeDesc("learning_gain", 3, 22.0, 3.0),
+      completed_scenarios: makeDesc("completed_scenarios", 3, 3.5, 1.0),
+    },
+    {
+      bucket_key: "6_10",
+      min_scenarios: 6,
+      max_scenarios: 10,
+      n: 5,
+      pre_score: makeDesc("pre_score", 5, 50.0, 6.0),
+      post_score: makeDesc("post_score", 5, 81.0, 4.5),
+      learning_gain: makeDesc("learning_gain", 5, 31.0, 4.0),
+      completed_scenarios: makeDesc("completed_scenarios", 5, 8.2, 1.2),
+    },
+    {
+      bucket_key: "11_15",
+      min_scenarios: 11,
+      max_scenarios: 15,
+      n: 3,
+      pre_score: makeDesc("pre_score", 3, 48.0, 5.5),
+      post_score: makeDesc("post_score", 3, 86.0, 3.0),
+      learning_gain: makeDesc("learning_gain", 3, 38.0, 3.5),
+      completed_scenarios: makeDesc("completed_scenarios", 3, 13.0, 1.5),
+    },
+  ];
+  stats.correlations.push(
+    { key: "completed_scenarios_vs_learning_gain", n: 12, rho: 0.72, p_value: 0.008, band: "strong", status: "ok" },
+    { key: "selected_max_scenarios_vs_learning_gain", n: 12, rho: 0.51, p_value: 0.09, band: "strong", status: "ok" },
+  );
+
+  const ltx4 = buildLatexTable4(stats);
+  const md4 = buildMarkdownTable4(stats);
+  const ltxVol = buildLatexVolumeBuckets(stats);
+  const mdVol = buildMarkdownVolumeBuckets(stats);
+  const allLtx = buildAllLatexTables(stats);
+
+  assert.ok(ltx4.includes("Beginner") && ltx4.includes("Intermediate") && ltx4.includes("Advanced"));
+  assert.ok(md4.includes("| Beginner | 5 |"));
+  assert.ok(ltxVol.includes("0 (Early-Pass)") && ltxVol.includes("11--15 (Extended)"));
+  assert.ok(mdVol.includes("| 6–10 (Standard) | 5 |"));
+  assert.ok(allLtx.includes("Table IV") && allLtx.includes("Scenario Volume"));
+
+  // Single-track active_level omits Table 4 from buildAllLatexTables
+  const begOnly = { ...stats, active_level: "beginner" };
+  assert.ok(!buildAllLatexTables(begOnly).includes("Table IV"));
+
+  const enPara = buildAcademicResultsParagraph(stats, "en");
+  const thPara = buildAcademicResultsParagraph(stats, "th");
+  assert.ok(enPara.includes("completed scenarios vs. learning gain") && enPara.includes("0.720"));
+  assert.ok(enPara.includes("Across training tracks, learning gains were Beginner (n = 5, mean Δ = +33.00%)"));
+  assert.ok(thPara.includes("จำนวนสถานการณ์ที่ฝึกจบ↔พัฒนาการคะแนน") && thPara.includes("0.720"));
+  assert.ok(thPara.includes("เมื่อจำแนกตามแทร็กการฝึกพบว่า Beginner (n = 5, Δ = +33.00%)"));
 });
