@@ -80,14 +80,16 @@ type NASATLXScoresPayloadDTO struct {
 
 // EvaluationSkillGapSnapshotDTO stores the server-snapshotted training context in skill_gap_summary.
 type EvaluationSkillGapSnapshotDTO struct {
-	SnapshotVersion     string                 `json:"snapshot_version" example:"eval-snapshot-v1"`
-	SubmittedLocale     string                 `json:"submitted_locale" example:"en"`
-	PreSessionID        *string                `json:"pre_session_id,omitempty"`
-	PostSessionID       string                 `json:"post_session_id" example:"987e6543-e21b-12d3-a456-426614174000"`
-	CompletedScenarios  int                    `json:"completed_scenarios" example:"4"`
-	AverageProficiency  float64                `json:"average_proficiency" example:"78.4"`
-	Domains             []DomainStatusDTO      `json:"domains"`
-	QualitativeFeedback QualitativeFeedbackDTO `json:"qualitative_feedback"`
+	SnapshotVersion      string                 `json:"snapshot_version" example:"eval-snapshot-v1"`
+	SubmittedLocale      string                 `json:"submitted_locale" example:"en"`
+	TrainingLevel        string                 `json:"training_level,omitempty" example:"beginner"`
+	SelectedMaxScenarios int                    `json:"selected_max_scenarios,omitempty" example:"10"`
+	PreSessionID         *string                `json:"pre_session_id,omitempty"`
+	PostSessionID        string                 `json:"post_session_id" example:"987e6543-e21b-12d3-a456-426614174000"`
+	CompletedScenarios   int                    `json:"completed_scenarios" example:"4"`
+	AverageProficiency   float64                `json:"average_proficiency" example:"78.4"`
+	Domains              []DomainStatusDTO      `json:"domains"`
+	QualitativeFeedback  QualitativeFeedbackDTO `json:"qualitative_feedback"`
 }
 
 // EvaluationMetricSummaryDTO is the canonical read-only evaluation summary returned to learners.
@@ -160,20 +162,22 @@ type AdminEvaluationsSummaryDTO struct {
 
 // AdminEvaluationRowDTO represents a pseudonymized learner response row (never exposes email).
 type AdminEvaluationRowDTO struct {
-	EvalID              string                  `json:"eval_id"`
-	ParticipantCode     string                  `json:"participant_code" example:"P-123E4567"`
-	Nickname            string                  `json:"nickname" example:"shadow_analyst"`
-	SubmittedLocale     string                  `json:"submitted_locale" example:"en"`
-	EvalDate            time.Time               `json:"eval_date"`
-	PreScore            float64                 `json:"pre_score"`
-	PostScore           float64                 `json:"post_score"`
-	ImprovementPct      float64                 `json:"improvement_pct"`
-	CompletedScenarios  int                     `json:"completed_scenarios"`
-	AverageProficiency  float64                 `json:"average_proficiency"`
-	CSUQScores          CSUQScoresPayloadDTO    `json:"csuq_scores"`
-	NASATLXScores       NASATLXScoresPayloadDTO `json:"nasa_tlx_scores"`
-	QualitativeFeedback QualitativeFeedbackDTO  `json:"qualitative_feedback"`
-	Notes               string                  `json:"notes"`
+	EvalID               string                  `json:"eval_id"`
+	ParticipantCode      string                  `json:"participant_code" example:"P-123E4567"`
+	Nickname             string                  `json:"nickname" example:"shadow_analyst"`
+	SubmittedLocale      string                  `json:"submitted_locale" example:"en"`
+	TrainingLevel        string                  `json:"training_level" example:"beginner"`
+	SelectedMaxScenarios int                     `json:"selected_max_scenarios" example:"10"`
+	EvalDate             time.Time               `json:"eval_date"`
+	PreScore             float64                 `json:"pre_score"`
+	PostScore            float64                 `json:"post_score"`
+	ImprovementPct       float64                 `json:"improvement_pct"`
+	CompletedScenarios   int                     `json:"completed_scenarios"`
+	AverageProficiency   float64                 `json:"average_proficiency"`
+	CSUQScores           CSUQScoresPayloadDTO    `json:"csuq_scores"`
+	NASATLXScores        NASATLXScoresPayloadDTO `json:"nasa_tlx_scores"`
+	QualitativeFeedback  QualitativeFeedbackDTO  `json:"qualitative_feedback"`
+	Notes                string                  `json:"notes"`
 }
 
 // AdminEvaluationsResponse powers the Admin operational Post-Test Evaluations Dashboard.

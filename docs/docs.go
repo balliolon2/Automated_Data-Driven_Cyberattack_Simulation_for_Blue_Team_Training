@@ -36,11 +36,26 @@ const docTemplate = `{
                     "Admin"
                 ],
                 "summary": "List pseudonymized learner post-test evaluations and summary KPIs (Admin only)",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "all",
+                        "description": "Training level filter (all, beginner, intermediate, advanced)",
+                        "name": "level",
+                        "in": "query"
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/dto.AdminEvaluationsResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
                         }
                     },
                     "401": {
@@ -86,6 +101,13 @@ const docTemplate = `{
                         "default": "csv",
                         "description": "Export format (csv or json)",
                         "name": "format",
+                        "in": "query"
+                    },
+                    {
+                        "type": "string",
+                        "default": "all",
+                        "description": "Training level filter (all, beginner, intermediate, advanced)",
+                        "name": "level",
                         "in": "query"
                     }
                 ],
@@ -138,11 +160,26 @@ const docTemplate = `{
                     "Admin"
                 ],
                 "summary": "Get paper-ready statistical analysis report (Admin only)",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "default": "all",
+                        "description": "Training level filter (all, beginner, intermediate, advanced)",
+                        "name": "level",
+                        "in": "query"
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "OK",
                         "schema": {
                             "$ref": "#/definitions/dto.AdminPaperStatisticsResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ErrorResponse"
                         }
                     },
                     "401": {
@@ -3076,9 +3113,17 @@ const docTemplate = `{
                 "qualitative_feedback": {
                     "$ref": "#/definitions/dto.QualitativeFeedbackDTO"
                 },
+                "selected_max_scenarios": {
+                    "type": "integer",
+                    "example": 10
+                },
                 "submitted_locale": {
                     "type": "string",
                     "example": "en"
+                },
+                "training_level": {
+                    "type": "string",
+                    "example": "beginner"
                 }
             }
         },

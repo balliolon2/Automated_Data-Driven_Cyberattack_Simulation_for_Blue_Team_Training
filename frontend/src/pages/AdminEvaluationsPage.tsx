@@ -28,6 +28,8 @@ import ChartExportCard from "../components/ChartExportCard";
 import PairedPrePostChartCard from "../components/PairedPrePostChartCard";
 import QualitativeFeedbackList from "../components/QualitativeFeedbackList";
 import TLXWorkloadRadarCard from "../components/TLXWorkloadRadarCard";
+import TrainingLevelBadge from "../components/TrainingLevelBadge";
+import type { TrainingDifficultyLevel } from "../lib/trainingConfig";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError } from "../i18n/format.ts";
 import {
@@ -65,6 +67,8 @@ interface AdminEvaluationRow {
   participant_code: string;
   nickname: string;
   submitted_locale: string;
+  training_level: TrainingDifficultyLevel | string;
+  selected_max_scenarios: number;
   eval_date: string;
   pre_score: number;
   post_score: number;
@@ -109,6 +113,7 @@ export default function AdminEvaluationsPage() {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [localeFilter, setLocaleFilter] = useState<"all" | "en" | "th">("all");
+  const [levelFilter, setLevelFilter] = useState<"all" | TrainingDifficultyLevel>("all");
   const [csuqDistMode, setCsuqDistMode] = useState<CSUQDistributionMode>("subscales");
   const [expandedEvalIds, setExpandedEvalIds] = useState<Set<string>>(() => new Set());
 
@@ -125,7 +130,8 @@ export default function AdminEvaluationsPage() {
       }
       try {
         setLoading(true);
-        const res = await axios.get<AdminEvaluationsResponse>("/api/admin/evaluations", {
+        const query = levelFilter === "all" ? "" : `?level=${levelFilter}`;
+        const res = await axios.get<AdminEvaluationsResponse>(`/api/admin/evaluations${query}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!cancelled) {
@@ -147,14 +153,15 @@ export default function AdminEvaluationsPage() {
     return () => {
       cancelled = true;
     };
-  }, [token, userRole, t]);
+  }, [token, userRole, levelFilter, t]);
 
   const handleExport = async (format: "csv" | "json") => {
     if (!token || exporting) return;
     setExporting(format);
     setError("");
     try {
-      const res = await axios.get(`/api/admin/evaluations/export?format=${format}`, {
+      const levelQuery = levelFilter === "all" ? "" : `&level=${levelFilter}`;
+      const res = await axios.get(`/api/admin/evaluations/export?format=${format}${levelQuery}`, {
         headers: { Authorization: `Bearer ${token}` },
         responseType: "blob",
       });
@@ -309,13 +316,36 @@ export default function AdminEvaluationsPage() {
           </button>
 
           <Link
-            to="/admin/evaluations/statistics"
+            to={levelFilter === "all" ? "/admin/evaluations/statistics" : `/admin/evaluations/statistics?level=${levelFilter}`}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-white text-black text-sm font-semibold hover:bg-white/90 transition-colors"
           >
             <BarChart3 className="w-4 h-4" />
             <span>{t("admin.evaluations.openStatsCta")}</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
+        </div>
+      </div>
+
+      {/* Track Filter Pills */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex flex-wrap rounded-md border border-graphite-800 bg-graphite-900 p-1 gap-1">
+          {(["all", "beginner", "intermediate", "advanced"] as const).map((lvl) => (
+            <button
+              key={lvl}
+              type="button"
+              onClick={() => setLevelFilter(lvl)}
+              className={cn(
+                "px-3 py-1.5 rounded text-xs font-mono font-semibold transition-colors cursor-pointer",
+                levelFilter === lvl
+                  ? "bg-white text-black"
+                  : "text-graphite-300 hover:text-white",
+              )}
+            >
+              {lvl === "all"
+                ? t("admin.evaluations.table.filterAllTracks")
+                : t(`training.levels.${lvl}.label`)}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -576,6 +606,8 @@ export default function AdminEvaluationsPage() {
                   <thead>
                     <tr className="border-b border-graphite-800 text-xs font-mono text-graphite-400 uppercase">
                       <th className="py-3 pr-4">{t("admin.evaluations.table.colParticipant")}</th>
+                      <th className="py-3 pr-4">{t("admin.evaluations.table.colTrack")}</th>
+                      <th className="py-3 pr-4">{t("admin.evaluations.table.colScenarios")}</th>
                       <th className="py-3 pr-4">{t("admin.evaluations.table.colPrePost")}</th>
                       <th className="py-3 pr-4">{t("admin.evaluations.table.colCsuq")}</th>
                       <th className="py-3 pr-4">{t("admin.evaluations.table.colTlx")}</th>
@@ -598,6 +630,12 @@ export default function AdminEvaluationsPage() {
                             <td className="py-3.5 pr-4">
                               <div className="font-mono font-semibold text-white">{row.participant_code}</div>
                               <div className="text-xs text-graphite-400">{row.nickname}</div>
+                            </td>
+                            <td className="py-3.5 pr-4">
+                              <TrainingLevelBadge level={row.training_level} />
+                            </td>
+                            <td className="py-3.5 pr-4 font-mono text-graphite-200">
+                              {row.completed_scenarios} / {row.selected_max_scenarios}
                             </td>
                             <td className="py-3.5 pr-4 font-mono">
                               <span className="text-graphite-300">
@@ -644,7 +682,7 @@ export default function AdminEvaluationsPage() {
 
                           {isExpanded && (
                             <tr className="bg-graphite-950/70">
-                              <td colSpan={7} className="p-5 space-y-4">
+                              <td colSpan={9} className="p-5 space-y-4">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                   <div className="rounded-md border border-graphite-800 bg-graphite-900 p-4 space-y-2">
                                     <div className="text-xs font-mono text-emerald-400 uppercase font-semibold">

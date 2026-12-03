@@ -28,6 +28,8 @@ type fakeEvalStore struct {
 	completedScenarios map[string]int
 	userRoles          map[string]string
 	userNicknames      map[string]string
+	userTrainingLevels map[string]string
+	userMaxScenarios   map[string]int
 	nextEvalSeq        int
 }
 
@@ -39,6 +41,8 @@ func newFakeEvalStore() *fakeEvalStore {
 		completedScenarios: make(map[string]int),
 		userRoles:          make(map[string]string),
 		userNicknames:      make(map[string]string),
+		userTrainingLevels: make(map[string]string),
+		userMaxScenarios:   make(map[string]int),
 	}
 }
 
@@ -83,6 +87,20 @@ func (f *fakeEvalStore) GetLearnerTrainingSnapshot(userID string) (int, []models
 	return f.completedScenarios[userID], profiles, nil
 }
 
+func (f *fakeEvalStore) GetLearnerTrackContext(userID string) (string, int, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	level := f.userTrainingLevels[userID]
+	if !models.IsValidDifficultyLevel(level) {
+		level = models.DifficultyAdvanced
+	}
+	maxScen := f.userMaxScenarios[userID]
+	if maxScen <= 0 {
+		maxScen = services.DefaultMaxScenarios
+	}
+	return level, maxScen, nil
+}
+
 func (f *fakeEvalStore) CreateEvaluationMetricAtomic(metric *models.EvaluationMetric) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
@@ -114,23 +132,50 @@ func (f *fakeEvalStore) GetAdminLearnerEvaluations() ([]services.AdminLearnerEva
 		if nick == "" {
 			nick = uid
 		}
+		var userPtr *models.User
+		if ul, ok := f.userTrainingLevels[uid]; ok && models.IsValidDifficultyLevel(ul) {
+			lvl := ul
+			maxVal := f.userMaxScenarios[uid]
+			var lockedAt *time.Time
+			if maxVal > 0 {
+				now := time.Now().UTC()
+				lockedAt = &now
+			}
+			userPtr = &models.User{
+				TrainingLevel:          &lvl,
+				SelectedMaxScenarios:   maxVal,
+				TrainingConfigLockedAt: lockedAt,
+			}
+		}
+		level, maxScen := services.ResolveMetricTrackContext(*m, userPtr, models.TrainingSettings{}, services.DefaultMaxScenarios)
 		out = append(out, services.AdminLearnerEvaluationRecord{
-			UserID:   uid,
-			Nickname: nick,
-			Metric:   *m,
+			UserID:               uid,
+			Nickname:             nick,
+			TrainingLevel:        level,
+			SelectedMaxScenarios: maxScen,
+			Metric:               *m,
 		})
 	}
 	return out, nil
 }
 
-func (f *fakeEvalStore) GetLearnerCohortFunnel() (dto.EvaluationCohortFunnelDTO, error) {
+func (f *fakeEvalStore) GetLearnerCohortFunnel(level string) (dto.EvaluationCohortFunnelDTO, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
+	effectiveLevel := func(uid string) string {
+		if ul, ok := f.userTrainingLevels[uid]; ok && models.IsValidDifficultyLevel(ul) {
+			return ul
+		}
+		return models.DifficultyAdvanced
+	}
 	totalLearners := 0
 	preDone := 0
 	postDone := 0
 	for uid, role := range f.userRoles {
 		if role != "learner" {
+			continue
+		}
+		if level != "" && effectiveLevel(uid) != level {
 			continue
 		}
 		totalLearners++
@@ -155,6 +200,9 @@ func (f *fakeEvalStore) GetLearnerCohortFunnel() (dto.EvaluationCohortFunnelDTO,
 	for uid := range f.metricsByUser {
 		role := f.userRoles[uid]
 		if role == "" || role == "learner" {
+			if level != "" && effectiveLevel(uid) != level {
+				continue
+			}
 			respondents++
 		}
 	}
@@ -573,6 +621,165 @@ func TestSwaggerSpecDefinesParticipantPlotPoints(t *testing.T) {
 		if _, ok := pointDef.Properties[field]; !ok {
 			t.Fatalf("expected %s property in dto.ParticipantPlotPointDTO", field)
 		}
+	}
+}
+
+func TestAdminEvaluations_TrackSnapshotLegacyFallbackAndLevelFilter(t *testing.T) {
+	store := newFakeEvalStore()
+	ec := NewEvaluationControllerWithStore(store)
+
+	// 1. Beginner learner submits questionnaire -> snapshot should capture training_level & selected_max_scenarios
+	begUID := "11111111-1111-1111-1111-111111111111"
+	store.userRoles[begUID] = "learner"
+	store.userNicknames[begUID] = "beg_learner"
+	store.userTrainingLevels[begUID] = "beginner"
+	store.userMaxScenarios[begUID] = 5
+	store.completedScenarios[begUID] = 4
+	seedCompletedPreAndPost(store, begUID, 40.0, 75.0)
+
+	rBeg := setupEvalTestRouter(ec, begUID, "learner")
+	payload := `{
+		"locale": "th",
+		"csuq": {"q1":6,"q2":6,"q3":6,"q4":6,"q5":6,"q6":6,"q7":6,"q8":6,"q9":6,"q10":6,"q11":6,"q12":6,"q13":6,"q14":6,"q15":6,"q16":6},
+		"nasa_tlx": {"mental_demand":40,"physical_demand":10,"temporal_demand":30,"performance_rating":80,"effort":45,"frustration":20}
+	}`
+	wSub := httptest.NewRecorder()
+	reqSub := httptest.NewRequest(http.MethodPost, "/api/evaluation/questionnaire", bytes.NewBufferString(payload))
+	reqSub.Header.Set("Content-Type", "application/json")
+	rBeg.ServeHTTP(wSub, reqSub)
+	if wSub.Code != http.StatusCreated {
+		t.Fatalf("expected 201 for beginner submission, got %d: %s", wSub.Code, wSub.Body.String())
+	}
+	savedMetric := store.metricsByUser[begUID]
+	if savedMetric == nil {
+		t.Fatalf("expected savedMetric for beginner submission")
+	}
+	var savedSnap dto.EvaluationSkillGapSnapshotDTO
+	if err := services.DecodeJSONBInto(savedMetric.SkillGapSummary, &savedSnap); err != nil {
+		t.Fatalf("decode saved SkillGapSummary: %v", err)
+	}
+	if savedSnap.TrainingLevel != "beginner" || savedSnap.SelectedMaxScenarios != 5 {
+		t.Fatalf("expected JSONB snapshot training_level=beginner and selected_max_scenarios=5, got %+v", savedSnap)
+	}
+
+	// 2. Legacy intermediate learner with pre-existing EvaluationMetric missing JSONB snapshot fields
+	intUID := "22222222-2222-2222-2222-222222222222"
+	store.userRoles[intUID] = "learner"
+	store.userNicknames[intUID] = "int_legacy"
+	store.userTrainingLevels[intUID] = "intermediate"
+	store.userMaxScenarios[intUID] = 12
+	seedCompletedPreAndPost(store, intUID, 55.0, 80.0)
+	v6 := 6
+	v50 := 50
+	v15 := 15
+	v40 := 40
+	v75 := 75
+	v25 := 25
+	csuqPayload, _ := services.ValidateAndScoreCSUQ(map[string]*int{
+		"q1": &v6, "q2": &v6, "q3": &v6, "q4": &v6, "q5": &v6, "q6": &v6, "q7": &v6, "q8": &v6,
+		"q9": &v6, "q10": &v6, "q11": &v6, "q12": &v6, "q13": &v6, "q14": &v6, "q15": &v6, "q16": &v6,
+	}, "en")
+	tlxPayload, _ := services.ValidateAndScoreNASATLX(dto.NASATLXInputDTO{
+		MentalDemand: &v50, PhysicalDemand: &v15, TemporalDemand: &v40,
+		PerformanceRating: &v75, Effort: &v50, Frustration: &v25,
+	})
+	store.metricsByUser[intUID] = &models.EvaluationMetric{
+		EvalID:         "eval-legacy-int",
+		UserID:         intUID,
+		PreScore:       55.0,
+		PostScore:      80.0,
+		ImprovementPct: 25.0,
+		CSUQScores:     csuqPayload,
+		NASATLXScores:  tlxPayload,
+		SkillGapSummary: dto.EvaluationSkillGapSnapshotDTO{
+			SnapshotVersion:    services.EvalSnapshotVersion,
+			SubmittedLocale:    "en",
+			PostSessionID:      "post-int",
+			CompletedScenarios: 8,
+		},
+		EvalDate: time.Now().UTC(),
+	}
+
+	rAdmin := setupEvalTestRouter(ec, "admin-1", "admin")
+
+	// 3. Invalid ?level= must return 400 EVALUATION_INVALID_TRAINING_LEVEL on all 3 endpoints
+	for _, path := range []string{
+		"/api/admin/evaluations?level=expert",
+		"/api/admin/evaluations/statistics?level=expert",
+		"/api/admin/evaluations/export?format=csv&level=expert",
+	} {
+		wBad := httptest.NewRecorder()
+		rAdmin.ServeHTTP(wBad, httptest.NewRequest(http.MethodGet, path, nil))
+		if wBad.Code != http.StatusBadRequest || !bytes.Contains(wBad.Body.Bytes(), []byte("EVALUATION_INVALID_TRAINING_LEVEL")) {
+			t.Fatalf("expected 400 EVALUATION_INVALID_TRAINING_LEVEL for %s, got %d: %s", path, wBad.Code, wBad.Body.String())
+		}
+	}
+
+	// 4. ?level=beginner filters dashboard rows and cohort funnel
+	wBegDash := httptest.NewRecorder()
+	rAdmin.ServeHTTP(wBegDash, httptest.NewRequest(http.MethodGet, "/api/admin/evaluations?level=beginner", nil))
+	if wBegDash.Code != http.StatusOK {
+		t.Fatalf("expected 200 on ?level=beginner, got %d: %s", wBegDash.Code, wBegDash.Body.String())
+	}
+	var begDash dto.AdminEvaluationsResponse
+	if err := json.Unmarshal(wBegDash.Body.Bytes(), &begDash); err != nil {
+		t.Fatalf("unmarshal beginner dashboard: %v", err)
+	}
+	if len(begDash.Responses) != 1 || begDash.Responses[0].TrainingLevel != "beginner" || begDash.Responses[0].SelectedMaxScenarios != 5 {
+		t.Fatalf("expected 1 beginner row with selected_max_scenarios=5, got %+v", begDash.Responses)
+	}
+	if begDash.Cohort.TotalLearners != 1 || begDash.Cohort.QuestionnaireRespondents != 1 {
+		t.Fatalf("expected beginner cohort funnel 1/1, got %+v", begDash.Cohort)
+	}
+
+	// 5. ?level=intermediate returns legacy fallback record
+	wIntDash := httptest.NewRecorder()
+	rAdmin.ServeHTTP(wIntDash, httptest.NewRequest(http.MethodGet, "/api/admin/evaluations?level=intermediate", nil))
+	if wIntDash.Code != http.StatusOK {
+		t.Fatalf("expected 200 on ?level=intermediate, got %d: %s", wIntDash.Code, wIntDash.Body.String())
+	}
+	var intDash dto.AdminEvaluationsResponse
+	if err := json.Unmarshal(wIntDash.Body.Bytes(), &intDash); err != nil {
+		t.Fatalf("unmarshal intermediate dashboard: %v", err)
+	}
+	if len(intDash.Responses) != 1 || intDash.Responses[0].TrainingLevel != "intermediate" || intDash.Responses[0].SelectedMaxScenarios != 12 {
+		t.Fatalf("expected 1 legacy intermediate row with selected_max_scenarios=12, got %+v", intDash.Responses)
+	}
+
+	// 6. ?level=beginner CSV export includes track-tagged filename and new columns
+	wCSV := httptest.NewRecorder()
+	rAdmin.ServeHTTP(wCSV, httptest.NewRequest(http.MethodGet, "/api/admin/evaluations/export?format=csv&level=beginner", nil))
+	if wCSV.Code != http.StatusOK {
+		t.Fatalf("expected 200 on filtered CSV export, got %d", wCSV.Code)
+	}
+	if disp := wCSV.Header().Get("Content-Disposition"); !bytes.Contains([]byte(disp), []byte("_beginner_")) {
+		t.Fatalf("expected _beginner_ in Content-Disposition, got %q", disp)
+	}
+	if !bytes.Contains(wCSV.Body.Bytes(), []byte("training_level,selected_max_scenarios")) {
+		t.Fatalf("expected training_level,selected_max_scenarios in CSV header")
+	}
+	if !bytes.Contains(wCSV.Body.Bytes(), []byte("beg_learner")) || bytes.Contains(wCSV.Body.Bytes(), []byte("int_legacy")) {
+		t.Fatalf("expected only beginner row in filtered CSV export")
+	}
+
+	// 7. ?level=intermediate JSON export includes track-tagged filename, resolved fields, and zero email PII
+	wJSON := httptest.NewRecorder()
+	rAdmin.ServeHTTP(wJSON, httptest.NewRequest(http.MethodGet, "/api/admin/evaluations/export?format=json&level=intermediate", nil))
+	if wJSON.Code != http.StatusOK {
+		t.Fatalf("expected 200 on filtered JSON export, got %d: %s", wJSON.Code, wJSON.Body.String())
+	}
+	if disp := wJSON.Header().Get("Content-Disposition"); !bytes.Contains([]byte(disp), []byte("_intermediate_")) {
+		t.Fatalf("expected _intermediate_ in JSON Content-Disposition, got %q", disp)
+	}
+	if bytes.Contains(wJSON.Body.Bytes(), []byte("email")) {
+		t.Fatalf("JSON export must not contain email PII")
+	}
+	var jsonExport dto.AdminEvaluationsExportJSONResponse
+	if err := json.Unmarshal(wJSON.Body.Bytes(), &jsonExport); err != nil {
+		t.Fatalf("unmarshal filtered JSON export: %v", err)
+	}
+	if len(jsonExport.Responses) != 1 || jsonExport.Responses[0].TrainingLevel != "intermediate" || jsonExport.Responses[0].SelectedMaxScenarios != 12 {
+		t.Fatalf("expected 1 intermediate JSON export row with selected_max_scenarios=12, got %+v", jsonExport.Responses)
 	}
 }
 

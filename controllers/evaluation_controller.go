@@ -24,9 +24,10 @@ type EvaluationStore interface {
 	FindLatestCompletedExam(userID, examType string) (*models.ExamSession, error)
 	FindEvaluationMetricByUser(userID string) (*models.EvaluationMetric, error)
 	GetLearnerTrainingSnapshot(userID string) (int, []models.UserSkillProfile, error)
+	GetLearnerTrackContext(userID string) (string, int, error)
 	CreateEvaluationMetricAtomic(metric *models.EvaluationMetric) error
 	GetAdminLearnerEvaluations() ([]services.AdminLearnerEvaluationRecord, error)
-	GetLearnerCohortFunnel() (dto.EvaluationCohortFunnelDTO, error)
+	GetLearnerCohortFunnel(level string) (dto.EvaluationCohortFunnelDTO, error)
 }
 
 type gormEvaluationStore struct {
@@ -63,6 +64,11 @@ func (s *gormEvaluationStore) GetLearnerTrainingSnapshot(userID string) (int, []
 		return 0, nil, err
 	}
 	return int(completedCount), profiles, nil
+}
+
+func (s *gormEvaluationStore) GetLearnerTrackContext(userID string) (string, int, error) {
+	level, _, _, selectedMax, err := services.ResolveUserTrainingLevel(s.DB, userID)
+	return level, selectedMax, err
 }
 
 func (s *gormEvaluationStore) CreateEvaluationMetricAtomic(metric *models.EvaluationMetric) error {
@@ -104,61 +110,78 @@ func (s *gormEvaluationStore) GetAdminLearnerEvaluations() ([]services.AdminLear
 		}
 	}
 
-	var users []struct {
-		UserID   string `gorm:"column:user_id"`
-		Nickname string `gorm:"column:nickname"`
-	}
+	var users []models.User
 	if err := s.DB.Model(&models.User{}).
-		Select("user_id, nickname").
+		Select("user_id, nickname, training_level, selected_max_scenarios, training_config_locked_at").
 		Where("user_id IN ?", userIDs).
-		Scan(&users).Error; err != nil {
+		Find(&users).Error; err != nil {
 		return nil, err
 	}
 
-	nickByUser := make(map[string]string, len(users))
+	userByID := make(map[string]models.User, len(users))
 	for _, u := range users {
-		nickByUser[u.UserID] = u.Nickname
+		userByID[u.UserID] = u
 	}
+
+	settings, _ := services.GetTrainingSettings(s.DB)
+	envCap := services.ResolveMaxScenariosCap()
 
 	records := make([]services.AdminLearnerEvaluationRecord, 0, len(metrics))
 	for _, m := range metrics {
+		var uPtr *models.User
+		nickname := ""
+		if u, hasUser := userByID[m.UserID]; hasUser {
+			uCopy := u
+			uPtr = &uCopy
+			nickname = u.Nickname
+		}
+		level, selectedMax := services.ResolveMetricTrackContext(m, uPtr, settings, envCap)
 		records = append(records, services.AdminLearnerEvaluationRecord{
-			UserID:   m.UserID,
-			Nickname: nickByUser[m.UserID],
-			Metric:   m,
+			UserID:               m.UserID,
+			Nickname:             nickname,
+			TrainingLevel:        level,
+			SelectedMaxScenarios: selectedMax,
+			Metric:               m,
 		})
 	}
 	return records, nil
 }
 
-func (s *gormEvaluationStore) GetLearnerCohortFunnel() (dto.EvaluationCohortFunnelDTO, error) {
+func (s *gormEvaluationStore) GetLearnerCohortFunnel(level string) (dto.EvaluationCohortFunnelDTO, error) {
+	applyLevelFilter := func(q *gorm.DB) *gorm.DB {
+		if level != "" {
+			return q.Where("COALESCE(NULLIF(users.training_level::text, ''), 'advanced') = ?", level)
+		}
+		return q
+	}
+
 	var totalLearners int64
-	if err := s.DB.Model(&models.User{}).Where("role = ?", "learner").Count(&totalLearners).Error; err != nil {
+	if err := applyLevelFilter(s.DB.Model(&models.User{}).Where("users.role = ?", "learner")).Count(&totalLearners).Error; err != nil {
 		return dto.EvaluationCohortFunnelDTO{}, err
 	}
 
 	var preCompleted int64
-	if err := s.DB.Table("exam_sessions").
+	if err := applyLevelFilter(s.DB.Table("exam_sessions").
 		Joins("JOIN users ON users.user_id = exam_sessions.user_id").
-		Where("users.role = ? AND exam_sessions.exam_type = ? AND exam_sessions.status = ?", "learner", "pre", "completed").
+		Where("users.role = ? AND exam_sessions.exam_type = ? AND exam_sessions.status = ?", "learner", "pre", "completed")).
 		Distinct("exam_sessions.user_id").
 		Count(&preCompleted).Error; err != nil {
 		return dto.EvaluationCohortFunnelDTO{}, err
 	}
 
 	var postCompleted int64
-	if err := s.DB.Table("exam_sessions").
+	if err := applyLevelFilter(s.DB.Table("exam_sessions").
 		Joins("JOIN users ON users.user_id = exam_sessions.user_id").
-		Where("users.role = ? AND exam_sessions.exam_type = ? AND exam_sessions.status = ?", "learner", "post", "completed").
+		Where("users.role = ? AND exam_sessions.exam_type = ? AND exam_sessions.status = ?", "learner", "post", "completed")).
 		Distinct("exam_sessions.user_id").
 		Count(&postCompleted).Error; err != nil {
 		return dto.EvaluationCohortFunnelDTO{}, err
 	}
 
 	var respondents int64
-	if err := s.DB.Table("evaluation_metrics").
+	if err := applyLevelFilter(s.DB.Table("evaluation_metrics").
 		Joins("JOIN users ON users.user_id = evaluation_metrics.user_id").
-		Where("users.role = ?", "learner").
+		Where("users.role = ?", "learner")).
 		Distinct("evaluation_metrics.user_id").
 		Count(&respondents).Error; err != nil {
 		return dto.EvaluationCohortFunnelDTO{}, err
@@ -233,13 +256,35 @@ const (
 	ineligiblePostTestRequired      = "post_test_required"
 )
 
-func (ec *EvaluationController) fetchAdminCohortData(c *gin.Context) ([]services.AdminLearnerEvaluationRecord, dto.EvaluationCohortFunnelDTO, bool) {
+func parseAdminLevelFilter(c *gin.Context) (string, bool) {
+	raw := strings.ToLower(strings.TrimSpace(c.Query("level")))
+	if raw == "" || raw == "all" {
+		return "", true
+	}
+	if !models.IsValidDifficultyLevel(raw) {
+		respondAPIError(c, http.StatusBadRequest, "EVALUATION_INVALID_TRAINING_LEVEL", "Invalid training level filter. Expected 'all', 'beginner', 'intermediate', or 'advanced'.")
+		return "", false
+	}
+	return raw, true
+}
+
+func (ec *EvaluationController) fetchAdminCohortData(c *gin.Context, level string) ([]services.AdminLearnerEvaluationRecord, dto.EvaluationCohortFunnelDTO, bool) {
 	records, err := ec.store.GetAdminLearnerEvaluations()
 	if err != nil {
 		respondAPIError(c, http.StatusInternalServerError, "INTERNAL_SERVER_ERROR", "Failed to load evaluation metrics")
 		return nil, dto.EvaluationCohortFunnelDTO{}, false
 	}
-	cohort, err := ec.store.GetLearnerCohortFunnel()
+	if level != "" {
+		filtered := make([]services.AdminLearnerEvaluationRecord, 0, len(records))
+		for _, rec := range records {
+			recLevel, _ := services.ResolveRecordTrackContext(rec)
+			if recLevel == level {
+				filtered = append(filtered, rec)
+			}
+		}
+		records = filtered
+	}
+	cohort, err := ec.store.GetLearnerCohortFunnel(level)
 	if err != nil {
 		respondAPIError(c, http.StatusInternalServerError, "INTERNAL_SERVER_ERROR", "Failed to load learner cohort metrics")
 		return nil, dto.EvaluationCohortFunnelDTO{}, false
@@ -412,16 +457,28 @@ func (ec *EvaluationController) SubmitQuestionnaire(c *gin.Context) {
 		avgProf = roundMetric2(sumProf / float64(len(profiles)))
 	}
 
+	trainingLevel, selectedMax, trackErr := ec.store.GetLearnerTrackContext(userID)
+	if trackErr != nil {
+		if !models.IsValidDifficultyLevel(trainingLevel) {
+			trainingLevel = models.DifficultyAdvanced
+		}
+		if selectedMax <= 0 {
+			selectedMax = services.DefaultMaxScenarios
+		}
+	}
+
 	locale := services.NormalizeQuestionnaireLocale(input.Locale)
 	snapshot := dto.EvaluationSkillGapSnapshotDTO{
-		SnapshotVersion:     services.EvalSnapshotVersion,
-		SubmittedLocale:     locale,
-		PreSessionID:        preSessionID,
-		PostSessionID:       postExam.SessionID,
-		CompletedScenarios:  completedScenarios,
-		AverageProficiency:  avgProf,
-		Domains:             domainStatuses,
-		QualitativeFeedback: cleanedFeedback,
+		SnapshotVersion:      services.EvalSnapshotVersion,
+		SubmittedLocale:      locale,
+		TrainingLevel:        trainingLevel,
+		SelectedMaxScenarios: selectedMax,
+		PreSessionID:         preSessionID,
+		PostSessionID:        postExam.SessionID,
+		CompletedScenarios:   completedScenarios,
+		AverageProficiency:   avgProf,
+		Domains:              domainStatuses,
+		QualitativeFeedback:  cleanedFeedback,
 	}
 
 	metric := models.EvaluationMetric{
@@ -457,13 +514,19 @@ func (ec *EvaluationController) SubmitQuestionnaire(c *gin.Context) {
 // @Tags Admin
 // @Produce json
 // @Security BearerAuth
+// @Param level query string false "Training level filter (all, beginner, intermediate, advanced)" default(all)
 // @Success 200 {object} dto.AdminEvaluationsResponse
+// @Failure 400 {object} dto.ErrorResponse
 // @Failure 401 {object} dto.ErrorResponse
 // @Failure 403 {object} dto.ErrorResponse
 // @Failure 500 {object} dto.ErrorResponse
 // @Router /admin/evaluations [get]
 func (ec *EvaluationController) GetAdminEvaluations(c *gin.Context) {
-	records, cohort, ok := ec.fetchAdminCohortData(c)
+	level, ok := parseAdminLevelFilter(c)
+	if !ok {
+		return
+	}
+	records, cohort, ok := ec.fetchAdminCohortData(c, level)
 	if !ok {
 		return
 	}
@@ -476,13 +539,19 @@ func (ec *EvaluationController) GetAdminEvaluations(c *gin.Context) {
 // @Tags Admin
 // @Produce json
 // @Security BearerAuth
+// @Param level query string false "Training level filter (all, beginner, intermediate, advanced)" default(all)
 // @Success 200 {object} dto.AdminPaperStatisticsResponse
+// @Failure 400 {object} dto.ErrorResponse
 // @Failure 401 {object} dto.ErrorResponse
 // @Failure 403 {object} dto.ErrorResponse
 // @Failure 500 {object} dto.ErrorResponse
 // @Router /admin/evaluations/statistics [get]
 func (ec *EvaluationController) GetAdminStatistics(c *gin.Context) {
-	records, cohort, ok := ec.fetchAdminCohortData(c)
+	level, ok := parseAdminLevelFilter(c)
+	if !ok {
+		return
+	}
+	records, cohort, ok := ec.fetchAdminCohortData(c, level)
 	if !ok {
 		return
 	}
@@ -497,6 +566,7 @@ func (ec *EvaluationController) GetAdminStatistics(c *gin.Context) {
 // @Produce application/json
 // @Security BearerAuth
 // @Param format query string false "Export format (csv or json)" default(csv)
+// @Param level query string false "Training level filter (all, beginner, intermediate, advanced)" default(all)
 // @Success 200 {object} dto.AdminEvaluationsExportJSONResponse
 // @Failure 400 {object} dto.ErrorResponse
 // @Failure 401 {object} dto.ErrorResponse
@@ -509,17 +579,25 @@ func (ec *EvaluationController) ExportAdminEvaluations(c *gin.Context) {
 		respondAPIError(c, http.StatusBadRequest, "EVALUATION_INVALID_EXPORT_FORMAT", "Unsupported export format. Expected 'csv' or 'json'.")
 		return
 	}
+	level, ok := parseAdminLevelFilter(c)
+	if !ok {
+		return
+	}
 
-	records, cohort, ok := ec.fetchAdminCohortData(c)
+	records, cohort, ok := ec.fetchAdminCohortData(c, level)
 	if !ok {
 		return
 	}
 
 	dashboard := services.BuildAdminEvaluationsResponse(records, cohort)
 	dateTag := time.Now().UTC().Format("20060102")
+	levelTag := ""
+	if level != "" {
+		levelTag = "_" + level
+	}
 
 	if format == "json" {
-		c.Header("Content-Disposition", "attachment; filename=\"soc_trainer_evaluations_"+dateTag+".json\"")
+		c.Header("Content-Disposition", "attachment; filename=\"soc_trainer_evaluations"+levelTag+"_"+dateTag+".json\"")
 		c.JSON(http.StatusOK, dto.AdminEvaluationsExportJSONResponse{
 			ExportedAt: time.Now().UTC(),
 			Cohort:     dashboard.Cohort,
@@ -534,7 +612,7 @@ func (ec *EvaluationController) ExportAdminEvaluations(c *gin.Context) {
 		respondAPIError(c, http.StatusInternalServerError, "INTERNAL_SERVER_ERROR", "Failed to generate CSV export")
 		return
 	}
-	c.Header("Content-Disposition", "attachment; filename=\"soc_trainer_evaluations_"+dateTag+".csv\"")
+	c.Header("Content-Disposition", "attachment; filename=\"soc_trainer_evaluations"+levelTag+"_"+dateTag+".csv\"")
 	c.Data(http.StatusOK, "text/csv; charset=utf-8", csvBytes)
 }
 

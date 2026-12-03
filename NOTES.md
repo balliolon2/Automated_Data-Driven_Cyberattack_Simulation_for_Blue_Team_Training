@@ -754,3 +754,25 @@
     - Stamps `difficulty_level = trainingLevel`, `prompt_version = "prompt-v2-multilevel"`, and `blueprint_version = "blueprint-v2-" + trainingLevel` on new sessions/snapshots.
     - Displays a shared read-only **Active Track Badge** (no mid-simulation track switcher) on `SimulationPage.tsx` and `ScenarioResultPage.tsx`, keeps `SimulationBeginnerGuide` toggleable across all Beginner scenarios (expanded on Scenario 1), and adds zero-spoiler client-side EN+TH inline term tooltips for Beginner learners.
     - See `workflows/multilevel_adaptive_simulation.md`.
+
+
+## Canonical Terms (Epic #106 Closure: Multi-Level & Scenario-Volume Research Analytics)
+
+- **Track Comparison Table (ตารางเปรียบเทียบข้ามแทร็ก / Table 4)**: Publication-ready 3-row summary (`beginner`, `intermediate`, `advanced`) on `AdminStatisticsPage` comparing `n`, Pre-Test, Post-Test, Learning Gain, Completed Scenarios, CSUQ Overall, and NASA-TLX Workload over the Evaluated Cohort.
+- **Scenario Volume Buckets (ช่วงปริมาณสถานการณ์)**: Four fixed `completed_scenarios` strata (`0` Early-Pass / No Simulation, `1–5` Short, `6–10` Standard, `11–15` Extended) isolating early-passers from simulated cohorts when analyzing Pre→Post Learning Gain.
+- **Scenario-Volume Spearman Correlations (สหสัมพันธ์สเปียร์แมนปริมาณสถานการณ์กับพัฒนาการ)**: Dual non-parametric rank correlations (`n >= 5` and zero-variance guarded): primary `completed_scenarios_vs_learning_gain` (plotted as an SVG-exportable Scatter Figure) and secondary `selected_max_scenarios_vs_learning_gain` (intent-to-treat cap analysis).
+
+## Settled Decisions (Epic #106 Closure: Multi-Level Research Analytics & 3-Track Acceptance — `/loop-me` R1–R3)
+
+95. **Epic #106 Closure Scope & Boundary with `#111` (`R1 Q1–Q2`)**:
+    - All 4 sub-issues (`#107`–`#110`) are already closed; closing Epic `#106` adds the remaining Multi-Level & Scenario-Volume Research Analytics to Admin Paper Statistics/Evaluations and runs a full 3-track E2E acceptance sweep.
+    - `#111` (`Training Level-Up Prompt`) remains strictly out of scope as an independent follow-up feature.
+
+96. **Zero-DDL Snapshot, Uniform `?level=` Filter & Evaluated Cohort Alignment (`R2 Q1–Q4`, `R3 Q1–Q3`)**:
+    - Snapshots `training_level` and `selected_max_scenarios` inside `evaluation_metrics.skill_gap_summary` JSONB on new submissions (zero `init.sql` changes), falling back to joined `users` + `ResolveMaxScenariosFromState` for legacy records.
+    - Supports `?level=all|beginner|intermediate|advanced` (`400 EVALUATION_INVALID_TRAINING_LEVEL` on invalid input) uniformly across `/api/admin/evaluations/statistics`, `/api/admin/evaluations`, and `/api/admin/evaluations/export` (with `training_level` and `selected_max_scenarios` columns in CSV/JSON).
+    - Keeps Paper Statistics strictly on the **Evaluated Cohort** for 100% `n` parity across Tables 1–4, 4 Volume Buckets (`0`, `1–5`, `6–10`, `11–15`), Spearman correlations (`completed_scenarios` primary + `selected_max_scenarios` secondary), Scatter SVG export, Copy LaTeX/Markdown, and EN/TH Academic Results Paragraph.
+
+97. **Automated 3-Track Verification & Push-Right Closure Checkpoint (`R2 Q5`)**:
+    - Runs Go + Frontend unit/build tests, all 3-track content/seed validators (`validate_question_banks.py`, `load_theory_to_db.py --validate-only --require-all-th`, `validate_scenario_banks.py`, `validate_evidence_mapping.py`), and a live 3-track E2E sweep, then presents **1 Push-Right Closure Brief** for user approval before closing Epic `#106`.
+    - See `workflows/multilevel_research_analytics_and_epic_closure.md`.

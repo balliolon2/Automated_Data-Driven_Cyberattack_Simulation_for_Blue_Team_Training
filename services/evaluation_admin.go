@@ -14,9 +14,59 @@ import (
 
 // AdminLearnerEvaluationRecord pairs a learner's EvaluationMetric row with pseudonymized identity fields.
 type AdminLearnerEvaluationRecord struct {
-	UserID   string
-	Nickname string
-	Metric   models.EvaluationMetric
+	UserID               string
+	Nickname             string
+	TrainingLevel        string
+	SelectedMaxScenarios int
+	Metric               models.EvaluationMetric
+}
+
+// ResolveMetricTrackContext resolves the effective training level and selected_max_scenarios
+// from a persisted EvaluationMetric's JSONB snapshot first, falling back to the
+// learner's User record and training settings when snapshot fields are absent.
+func ResolveMetricTrackContext(
+	metric models.EvaluationMetric,
+	user *models.User,
+	settings models.TrainingSettings,
+	envCap int,
+) (string, int) {
+	var snap dto.EvaluationSkillGapSnapshotDTO
+	_ = DecodeJSONBInto(metric.SkillGapSummary, &snap)
+
+	level := strings.ToLower(strings.TrimSpace(snap.TrainingLevel))
+	if !models.IsValidDifficultyLevel(level) {
+		if user != nil {
+			level = models.NormalizeDifficultyLevel(user.TrainingLevel)
+		} else {
+			level = models.DifficultyAdvanced
+		}
+	}
+
+	selectedMax := snap.SelectedMaxScenarios
+	if selectedMax <= 0 {
+		selectedMax = ResolveMaxScenariosFromState(user, settings, envCap)
+	}
+	return level, selectedMax
+}
+
+// ResolveRecordTrackContext returns the effective training level and selected_max_scenarios
+// for an evaluation record, prioritizing the record's resolved fields and falling back
+// to the JSONB snapshot and canonical defaults ("advanced", DefaultMaxScenarios).
+func ResolveRecordTrackContext(rec AdminLearnerEvaluationRecord) (string, int) {
+	level := strings.ToLower(strings.TrimSpace(rec.TrainingLevel))
+	selectedMax := rec.SelectedMaxScenarios
+	if models.IsValidDifficultyLevel(level) && selectedMax > 0 {
+		return level, selectedMax
+	}
+
+	snapLevel, snapMax := ResolveMetricTrackContext(rec.Metric, nil, models.TrainingSettings{}, ResolveMaxScenariosCap())
+	if !models.IsValidDifficultyLevel(level) {
+		level = snapLevel
+	}
+	if selectedMax <= 0 {
+		selectedMax = snapMax
+	}
+	return level, selectedMax
 }
 
 // PseudonymizedParticipantCode generates a deterministic privacy-preserving code (P-XXXXXXXX).
@@ -63,21 +113,24 @@ func BuildAdminEvaluationsResponse(
 	responses := make([]dto.AdminEvaluationRowDTO, 0, len(records))
 	for i, rec := range records {
 		summary := series.summaries[i]
+		trainingLevel, selectedMax := ResolveRecordTrackContext(rec)
 		responses = append(responses, dto.AdminEvaluationRowDTO{
-			EvalID:              summary.EvalID,
-			ParticipantCode:     PseudonymizedParticipantCode(rec.UserID),
-			Nickname:            rec.Nickname,
-			SubmittedLocale:     summary.SubmittedLocale,
-			EvalDate:            summary.EvalDate,
-			PreScore:            summary.PreScore,
-			PostScore:           summary.PostScore,
-			ImprovementPct:      summary.ImprovementPct,
-			CompletedScenarios:  summary.CompletedScenarios,
-			AverageProficiency:  summary.AverageProficiency,
-			CSUQScores:          summary.CSUQScores,
-			NASATLXScores:       summary.NASATLXScores,
-			QualitativeFeedback: summary.QualitativeFeedback,
-			Notes:               summary.Notes,
+			EvalID:               summary.EvalID,
+			ParticipantCode:      PseudonymizedParticipantCode(rec.UserID),
+			Nickname:             rec.Nickname,
+			SubmittedLocale:      summary.SubmittedLocale,
+			TrainingLevel:        trainingLevel,
+			SelectedMaxScenarios: selectedMax,
+			EvalDate:             summary.EvalDate,
+			PreScore:             summary.PreScore,
+			PostScore:            summary.PostScore,
+			ImprovementPct:       summary.ImprovementPct,
+			CompletedScenarios:   summary.CompletedScenarios,
+			AverageProficiency:   summary.AverageProficiency,
+			CSUQScores:           summary.CSUQScores,
+			NASATLXScores:        summary.NASATLXScores,
+			QualitativeFeedback:  summary.QualitativeFeedback,
+			Notes:                summary.Notes,
 		})
 	}
 
@@ -157,6 +210,7 @@ func BuildEvaluationsCSV(rows []dto.AdminEvaluationRowDTO) ([]byte, error) {
 	w := csv.NewWriter(&buf)
 	headers := []string{
 		"participant_code", "nickname", "eval_date", "locale",
+		"training_level", "selected_max_scenarios",
 		"pre_score", "post_score", "improvement_pct",
 		"csuq_q1", "csuq_q2", "csuq_q3", "csuq_q4", "csuq_q5", "csuq_q6",
 		"csuq_q7", "csuq_q8", "csuq_q9", "csuq_q10", "csuq_q11", "csuq_q12",
@@ -178,6 +232,8 @@ func BuildEvaluationsCSV(rows []dto.AdminEvaluationRowDTO) ([]byte, error) {
 			NeutralizeCSVFormula(r.Nickname),
 			r.EvalDate.UTC().Format(time.RFC3339),
 			r.SubmittedLocale,
+			r.TrainingLevel,
+			fmt.Sprintf("%d", r.SelectedMaxScenarios),
 			fmt.Sprintf("%.2f", r.PreScore),
 			fmt.Sprintf("%.2f", r.PostScore),
 			fmt.Sprintf("%.2f", r.ImprovementPct),

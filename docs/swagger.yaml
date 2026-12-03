@@ -56,8 +56,14 @@ definitions:
         type: number
       qualitative_feedback:
         $ref: '#/definitions/dto.QualitativeFeedbackDTO'
+      selected_max_scenarios:
+        example: 10
+        type: integer
       submitted_locale:
         example: en
+        type: string
+      training_level:
+        example: beginner
         type: string
     type: object
   dto.AdminEvaluationsExportJSONResponse:
@@ -3163,6 +3169,12 @@ paths:
     get:
       description: Returns learner cohort funnel counts, aggregate CSUQ/NASA-TLX summary
         stats, and pseudonymized individual evaluation rows without email PII.
+      parameters:
+      - default: all
+        description: Training level filter (all, beginner, intermediate, advanced)
+        in: query
+        name: level
+        type: string
       produces:
       - application/json
       responses:
@@ -3170,6 +3182,10 @@ paths:
           description: OK
           schema:
             $ref: '#/definitions/dto.AdminEvaluationsResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
         "401":
           description: Unauthorized
           schema:
@@ -3198,6 +3214,11 @@ paths:
         description: Export format (csv or json)
         in: query
         name: format
+        type: string
+      - default: all
+        description: Training level filter (all, beginner, intermediate, advanced)
+        in: query
+        name: level
         type: string
       produces:
       - text/csv
@@ -3234,6 +3255,12 @@ paths:
       description: Computes descriptive statistics (Student-t 95% CI, R-7 IQR), Cronbach's
         alpha, Pre-to-Post Paired t-test (Cohen's d_z) and Wilcoxon signed-rank (rank-biserial
         r_rb), and Spearman rank correlations over learner evaluations.
+      parameters:
+      - default: all
+        description: Training level filter (all, beginner, intermediate, advanced)
+        in: query
+        name: level
+        type: string
       produces:
       - application/json
       responses:
@@ -3241,6 +3268,10 @@ paths:
           description: OK
           schema:
             $ref: '#/definitions/dto.AdminPaperStatisticsResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
         "401":
           description: Unauthorized
           schema:

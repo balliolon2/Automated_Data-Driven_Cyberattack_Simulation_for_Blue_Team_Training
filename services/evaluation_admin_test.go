@@ -124,14 +124,20 @@ func TestNeutralizeCSVFormulaAndBuildCSV(t *testing.T) {
 	if header[0] != "participant_code" || header[len(header)-1] != "notes" {
 		t.Fatalf("unexpected CSV header boundaries: first=%s last=%s", header[0], header[len(header)-1])
 	}
+	if header[4] != "training_level" || header[5] != "selected_max_scenarios" {
+		t.Fatalf("expected training_level and selected_max_scenarios at cols 4-5, got %q, %q", header[4], header[5])
+	}
+	if row[4] != "advanced" || row[5] != "10" {
+		t.Fatalf("expected default track context advanced/10, got %q/%q", row[4], row[5])
+	}
 	if row[1] != "'+evil_nick" {
 		t.Fatalf("expected formula-neutralized nickname, got %q", row[1])
 	}
 	if !strings.HasPrefix(row[len(row)-4], "'=1+1") {
 		t.Fatalf("expected formula-neutralized most_impressive, got %q", row[len(row)-4])
 	}
-	// q7 was nil (N/A) in makeValidCSUQInput -> empty cell
-	if row[13] != "" {
-		t.Fatalf("expected empty cell for N/A q7, got %q", row[13])
+	// q7 was nil (N/A) in makeValidCSUQInput -> empty cell (index 15 after training_level, selected_max_scenarios)
+	if header[15] != "csuq_q7" || row[15] != "" {
+		t.Fatalf("expected empty cell for N/A csuq_q7 (col 15=%s), got %q", header[15], row[15])
 	}
 }
