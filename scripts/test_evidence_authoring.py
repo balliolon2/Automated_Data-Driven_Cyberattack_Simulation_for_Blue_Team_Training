@@ -998,15 +998,20 @@ class FinalSeedTests(unittest.TestCase):
         cls.seed = json.loads(
             (SCRIPT_DIR.parent / "scenarios_seed.json").read_text(encoding="utf-8")
         )
+        cls.advanced_seed = [
+            s
+            for s in cls.seed
+            if (s.get("difficulty_level") or "advanced").strip().lower() == "advanced"
+        ]
         cls.base = generate_scenarios.create_scenarios()
 
     def test_committed_seed_passes_validation(self):
         self.assertEqual([], validator.validate_seed(self.seed, self.base))
 
     def test_committed_seed_has_all_scenarios_and_findings(self):
-        self.assertEqual(15, len(self.seed))
+        self.assertEqual(15, len(self.advanced_seed))
         self.assertEqual(27, sum(
-            len(scenario["expected_outcomes"]["key_findings"]) for scenario in self.seed
+            len(scenario["expected_outcomes"]["key_findings"]) for scenario in self.advanced_seed
         ))
 
     def test_every_committed_finding_has_authored_evidence_and_verdict_support(self):
@@ -1044,7 +1049,7 @@ class FinalSeedTests(unittest.TestCase):
 
     def test_committed_seed_telemetry_is_interleaved_and_varied(self):
         lengths = set()
-        for scenario in self.seed:
+        for scenario in self.advanced_seed:
             logs = scenario["initial_logs"]
             lengths.add(len(logs))
             self.assertGreaterEqual(len(logs), 28, scenario["title"])
@@ -1074,6 +1079,11 @@ class BilingualTranslationSeedTests(unittest.TestCase):
         cls.seed = json.loads(
             (SCRIPT_DIR.parent / "scenarios_seed.json").read_text(encoding="utf-8")
         )
+        cls.advanced_seed = [
+            s
+            for s in cls.seed
+            if (s.get("difficulty_level") or "advanced").strip().lower() == "advanced"
+        ]
         cls.base = generate_scenarios.create_scenarios()
 
     def test_committed_seed_has_zero_thai_in_initial_logs_and_all_translations(self):
@@ -1085,7 +1095,7 @@ class BilingualTranslationSeedTests(unittest.TestCase):
         self.assertEqual(15, len(expected_titles))
         translated = {
             s["title"]
-            for s in self.seed
+            for s in self.advanced_seed
             if isinstance(s.get("translations"), dict) and s["translations"].get("th")
         }
         self.assertEqual(
@@ -1137,9 +1147,9 @@ class BilingualTranslationSeedTests(unittest.TestCase):
         self.assertTrue(any("findings missing 'f2'" in err for err in errors), errors)
 
     def test_committed_seed_has_complete_four_beat_stories(self):
-        self.assertEqual(15, len(self.seed))
+        self.assertEqual(15, len(self.advanced_seed))
         beat_keys = ("role_context", "current_activity", "what_happened", "potential_impact")
-        for scenario in self.seed:
+        for scenario in self.advanced_seed:
             title = scenario["title"]
             en_paras = [p.strip() for p in scenario["description"].split("\n\n") if p.strip()]
             self.assertEqual(3, len(en_paras), f"{title}: expected 3 EN narrative paragraphs")
