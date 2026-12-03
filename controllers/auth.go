@@ -314,6 +314,7 @@ func validateAndPrepareNewUser(
 		PasswordHash:      string(hashedPassword),
 		Role:              "learner",
 		PreferredLanguage: preferredLang,
+		IsActive:          true,
 	}
 	rawToken, err := initUserVerification(&user, requireVerify)
 	if err != nil {

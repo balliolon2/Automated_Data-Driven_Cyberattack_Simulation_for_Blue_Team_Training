@@ -781,3 +781,29 @@ func TestRegisterInitializesTrainingDefaults(t *testing.T) {
 		t.Fatalf("expected SelectedMaxScenarios=12 from default, got %d", u.SelectedMaxScenarios)
 	}
 }
+
+func TestRegisterInitializesIsActiveTrue(t *testing.T) {
+	t.Setenv("JWT_SECRET", "auth-test-secret")
+	t.Setenv("REQUIRE_EMAIL_VERIFICATION", "false")
+
+	store := newFakeAuthStore()
+	ac := NewAuthControllerWithStore(store)
+	r := makeAuthRouter(ac)
+
+	w := doJSONReq(t, r, http.MethodPost, "/api/register", map[string]any{
+		"email":    "activelearner@soc.local",
+		"password": "Password123!",
+		"nickname": "activelearner",
+	}, nil)
+	if w.Code != http.StatusCreated {
+		t.Fatalf("expected 201 Created, got %d: %s", w.Code, w.Body.String())
+	}
+
+	u, err := store.FindUserByEmail("activelearner@soc.local")
+	if err != nil {
+		t.Fatalf("expected user in store, got %v", err)
+	}
+	if !u.IsActive {
+		t.Fatalf("expected newly registered user to have IsActive=true, got false")
+	}
+}

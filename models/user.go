@@ -22,5 +22,5 @@ type User struct {
 	VerificationExpiresAt *time.Time `json:"-"`
 	CreatedAt             time.Time  `gorm:"default:now()" json:"created_at"`
 	LastLogin             *time.Time `json:"last_login"`
-	IsActive              bool       `gorm:"default:true" json:"is_active"`
+	IsActive              bool       `json:"is_active"`
 }
