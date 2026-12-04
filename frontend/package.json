@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "test": "node --test tests/i18n.test.ts tests/siemShortcuts.test.ts tests/typography.test.ts tests/markdownParser.test.ts tests/examReview.test.ts tests/questionLocale.test.ts tests/questionnaire.test.ts tests/paperStatistics.test.ts tests/evaluationCharts.test.ts tests/nfrReport.test.ts tests/landingMiniCase.test.ts tests/simulationGuide.test.ts tests/postTestUnlock.test.ts tests/scenarioProgress.test.ts tests/proficiencyHistory.test.ts tests/trainingConfig.test.ts tests/adminLearners.test.ts tests/questionCitation.test.ts tests/beginnerGlossary.test.ts",
+    "test": "node --test tests/i18n.test.ts tests/siemShortcuts.test.ts tests/typography.test.ts tests/markdownParser.test.ts tests/examFlags.test.ts tests/examReview.test.ts tests/questionLocale.test.ts tests/questionnaire.test.ts tests/paperStatistics.test.ts tests/evaluationCharts.test.ts tests/nfrReport.test.ts tests/landingMiniCase.test.ts tests/simulationGuide.test.ts tests/postTestUnlock.test.ts tests/scenarioProgress.test.ts tests/proficiencyHistory.test.ts tests/trainingConfig.test.ts tests/adminLearners.test.ts tests/questionCitation.test.ts tests/beginnerGlossary.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

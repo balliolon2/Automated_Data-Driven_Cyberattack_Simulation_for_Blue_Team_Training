@@ -315,6 +315,8 @@ export const en = {
     timesUpNotice: "Time's up! You can review your answers but cannot change them. Please submit.",
     autoSubmittingNotice: "Time's up! Submitting your recorded answers and finalizing your exam review...",
     flagForReview: "Flag for review",
+    flaggedForReview: "Flagged for review",
+    flaggedCount: "Flagged ({{count}})",
     previous: "Previous",
     next: "Next",
     confirmUnansweredSubmit: "You have {{count}} unanswered questions. Unanswered questions will be marked incorrect when you submit and finalize your exam. Are you sure you want to submit now?",

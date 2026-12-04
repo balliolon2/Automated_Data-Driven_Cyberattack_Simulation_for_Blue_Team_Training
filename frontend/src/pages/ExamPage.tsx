@@ -9,6 +9,11 @@ import type { LearnerTrainingConfig } from "../lib/trainingConfig";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError } from "../i18n/format.ts";
 import { EXAM_MAX_DURATION_SECONDS, getSortedOptionEntries } from "../lib/examReview";
+import {
+  loadFlaggedQuestions,
+  saveFlaggedQuestions,
+  toggleFlaggedQuestion,
+} from "../lib/examFlags";
 import { resolveLocalizedQuestion, type QuestionTranslationsMap } from "../lib/questionLocale.ts";
 
 const EXAM_DURATION_SECONDS = 30 * 60;
@@ -39,6 +44,7 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [session, setSession] = useState<ExamSession | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [flaggedIds, setFlaggedIds] = useState<Set<string>>(() => new Set());
   const [timeLeft, setTimeLeft] = useState(EXAM_DURATION_SECONDS);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -83,6 +89,7 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
           }
           setSession(res.data.session);
           setQuestions(res.data.questions);
+          setFlaggedIds(loadFlaggedQuestions(res.data.session.session_id));
 
           const initialAnswers: Record<string, string> = {};
           res.data.questions.forEach((q: Question) => {
@@ -96,6 +103,7 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
           setSession(null);
           setQuestions([]);
           setAnswers({});
+          setFlaggedIds(new Set());
           if (mode === "pre") {
             try {
               const cfgRes = await axios.get<LearnerTrainingConfig>("/api/training/config", {
@@ -116,6 +124,7 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
           setSession(null);
           setQuestions([]);
           setAnswers({});
+          setFlaggedIds(new Set());
         }
       } finally {
         if (!cancelled) {
@@ -151,6 +160,16 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
 
   const handleAnswerSelect = (qId: string, answer: string) => {
     setAnswers(prev => ({ ...prev, [qId]: answer }));
+  };
+
+  const handleToggleFlag = (qId: string) => {
+    setFlaggedIds((prev) => {
+      const next = toggleFlaggedQuestion(prev, qId);
+      if (session?.session_id) {
+        saveFlaggedQuestions(session.session_id, next);
+      }
+      return next;
+    });
   };
 
   const submitAndFinalize = useCallback(async (skipConfirm: boolean) => {
@@ -247,6 +266,7 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
       setSession(res.data.session);
       setQuestions(res.data.questions);
       setAnswers({});
+      setFlaggedIds(loadFlaggedQuestions(res.data.session.session_id));
       setCurrentQuestionIdx(0);
       setTimeLeft(EXAM_DURATION_SECONDS);
     } catch (err: unknown) {
@@ -391,6 +411,8 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
   const localizedQ = resolveLocalizedQuestion(currentQ, locale, showOriginalEn);
   const totalQuestions = questions.length;
   const answeredCount = questions.filter(q => !!answers[q.question_id]).length;
+  const flaggedCount = questions.filter(q => flaggedIds.has(q.question_id)).length;
+  const isCurrentFlagged = flaggedIds.has(currentQ.question_id);
   const progressPercent = totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0;
   const isComplete = totalQuestions > 0 && answeredCount === totalQuestions;
 
@@ -399,17 +421,24 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
       {/* Sidebar: Navigator */}
       <div className="lg:col-span-1 bg-graphite-900 border border-graphite-800 rounded-lg p-4 flex flex-col justify-between">
         <div>
-          <div className="flex items-center justify-between mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <h3 className="font-semibold text-sm text-white">{t("exam.navigatorTitle")}</h3>
-            <span
-              className={`text-xs font-mono px-2 py-0.5 rounded border transition-colors ${
-                isComplete
-                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 font-medium'
-                  : 'bg-graphite-950 border-graphite-800 text-graphite-300'
-              }`}
-            >
-              {t("exam.answeredCount", { answered: answeredCount, total: totalQuestions })}
-            </span>
+            <div className="flex items-center gap-1.5">
+              {flaggedCount > 0 && (
+                <span className="text-xs font-mono px-2 py-0.5 rounded border bg-amber-500/10 border-amber-500/30 text-amber-300">
+                  {t("exam.flaggedCount", { count: flaggedCount })}
+                </span>
+              )}
+              <span
+                className={`text-xs font-mono px-2 py-0.5 rounded border transition-colors ${
+                  isComplete
+                    ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 font-medium'
+                    : 'bg-graphite-950 border-graphite-800 text-graphite-300'
+                }`}
+              >
+                {t("exam.answeredCount", { answered: answeredCount, total: totalQuestions })}
+              </span>
+            </div>
           </div>
 
           {/* Micro Progress Bar */}
@@ -428,7 +457,8 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
               {questions.map((q, i) => {
                 const isAnswered = !!answers[q.question_id];
                 const isCurrent = currentQuestionIdx === i;
-                
+                const isFlagged = flaggedIds.has(q.question_id);
+
                 let btnStyles = "bg-graphite-950 border-graphite-800 text-graphite-400 hover:border-graphite-700";
                 if (isCurrent) {
                   btnStyles = "bg-white/10 border-white text-white";
@@ -439,10 +469,24 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
                 return (
                   <button
                     key={q.question_id}
+                    type="button"
                     onClick={() => goToQuestion(i)}
-                    className={`w-10 h-10 rounded text-xs font-mono border transition-colors flex items-center justify-center ${btnStyles}`}
+                    aria-label={
+                      isFlagged
+                        ? `${t("exam.questionOf", { current: i + 1, total: totalQuestions })} (${t("exam.flaggedForReview")})`
+                        : t("exam.questionOf", { current: i + 1, total: totalQuestions })
+                    }
+                    className={`relative w-10 h-10 rounded text-xs font-mono border transition-colors flex items-center justify-center ${btnStyles} ${
+                      isFlagged && !isCurrent ? "border-amber-500/60" : ""
+                    }`}
                   >
                     {(i + 1).toString().padStart(2, '0')}
+                    {isFlagged && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 ring-2 ring-graphite-900"
+                      />
+                    )}
                   </button>
                 );
               })}
@@ -555,8 +599,18 @@ export default function ExamPage({ mode }: { mode: "pre" | "post" }) {
         </div>
 
         <div className="flex justify-between items-center mt-12 pt-4 border-t border-graphite-800">
-          <button className="px-3 py-2 flex items-center gap-2 text-sm text-graphite-400 hover:text-white transition-colors cursor-pointer">
-            <Flag className="w-4 h-4" /> {t("exam.flagForReview")}
+          <button
+            type="button"
+            onClick={() => handleToggleFlag(currentQ.question_id)}
+            aria-pressed={isCurrentFlagged}
+            className={`px-3 py-2 rounded-md border flex items-center gap-2 text-sm transition-colors cursor-pointer ${
+              isCurrentFlagged
+                ? "text-amber-300 bg-amber-500/10 border-amber-500/40 hover:bg-amber-500/15 font-medium"
+                : "text-graphite-400 border-transparent hover:text-white hover:bg-graphite-800/60"
+            }`}
+          >
+            <Flag className={isCurrentFlagged ? "w-4 h-4 fill-current text-amber-400" : "w-4 h-4"} />
+            <span>{isCurrentFlagged ? t("exam.flaggedForReview") : t("exam.flagForReview")}</span>
           </button>
           <div className="flex gap-3">
             <button 
