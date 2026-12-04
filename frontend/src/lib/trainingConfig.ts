@@ -1,5 +1,12 @@
 export type TrainingDifficultyLevel = "beginner" | "intermediate" | "advanced";
 
+export function getTrainingLevelLabel(
+  level: TrainingDifficultyLevel,
+  t: (key: string) => string,
+): string {
+  return t(`training.levels.${level}.label`);
+}
+
 export type TrainingPresetKey = "quick" | "standard" | "intensive";
 
 export interface TrainingPresetState {

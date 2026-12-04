@@ -224,3 +224,29 @@ Update all active-run queries to filter by `difficulty_level = activeTrainingLev
      - `beginner` Pre-Test 5/5 early pass → `level_up_eligible: true` → `POST /api/training/level-up` to `intermediate` → clean `intermediate` Pre-Test with prior `beginner` history preserved.
      - `advanced` Pre-Test 5/5 early pass → `level_up_eligible: false` → 1 verification scenario → immediate Post-Test unlock when all 5 domains remain `>= 70%`.
      - Zero-overlap policy and 4/7/5/8/6 domain distribution remain intact.
+
+---
+
+## 7. Addendum: Level-Up i18n Label Fix & Static Key Guard (Issue #150)
+
+### 7.1 Root Cause
+`frontend/src/i18n/en.ts` and `th.ts` define training track labels under `training.levels.{beginner,intermediate,advanced}.label` (not `.name`). Three call sites referenced the nonexistent ``training.levels.${level}.name`` key, causing raw key fallback strings (e.g., `training.levels.intermediate.name`) to render in the Level-Up CTA button, callout copy, confirmation modal, and 1-verification-scenario hint:
+1. `frontend/src/components/PreTestLevelUpCallout.tsx` (`formatTrackLabel`)
+2. `frontend/src/pages/EvaluationPage.tsx` (`oneScenarioHint`)
+3. `frontend/src/pages/ExamReviewPage.tsx` (`oneScenarioHint`)
+
+### 7.2 Implementation Specification
+1. **Shared Typed Helper (`frontend/src/lib/trainingConfig.ts`)**:
+   - Export `getTrainingLevelLabel(level: TrainingDifficultyLevel, t: (key: string) => string): string` returning `t(\`training.levels.${level}.label\`)`.
+   - Resolves consistently to canonical localized track labels:
+     - **EN**: `"Beginner"`, `"Intermediate"`, `"Advanced"` (e.g., button `"Level Up to Intermediate"`).
+     - **TH**: `"Beginner (เริ่มต้น)"`, `"Intermediate (ระดับกลาง)"`, `"Advanced (ระดับสูง)"` (e.g., button `"เลื่อนระดับเป็น Intermediate (ระดับกลาง)"`).
+2. **Fix All 3 Call Sites**:
+   - Replace `formatTrackLabel` in `PreTestLevelUpCallout.tsx` and inline `t(\`training.levels.${...}.name\`)` in `EvaluationPage.tsx` and `ExamReviewPage.tsx` with `getTrainingLevelLabel(...)`.
+3. **Static i18n Key Guard & Unit Tests (`frontend/tests/i18n.test.ts`)**:
+   - Unit test `getTrainingLevelLabel` for `beginner`, `intermediate`, and `advanced` in both `en` and `th`, asserting resolved labels match `training.levels.*.label` and never leak raw key strings (`training.levels.*`).
+   - Static source scan over `frontend/src/**/*.{ts,tsx}` verifying that every literal `t("...")` / `t('...')` key and every dynamic ``t(`training.levels.${...}.<suffix>`)`` key resolves to an existing key in both `en` and `th` dictionaries (failing `npm test` and CI on any missing key).
+
+### 7.3 Verification & Delivery
+- **Execution Mode**: Autonomous (no mid-flight checkpoint); report a concise Verification Brief upon completion.
+- **Definition of Done**: `npm test`, `npm run tsc` (TypeScript check), and `npm run build` in `frontend/` all pass with zero errors.

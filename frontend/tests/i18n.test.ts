@@ -1,7 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { en } from "../src/i18n/en.ts";
 import { th } from "../src/i18n/th.ts";
+import { getTrainingLevelLabel, type TrainingDifficultyLevel } from "../src/lib/trainingConfig.ts";
 import {
   interpolate,
   translate,
@@ -337,4 +341,92 @@ test("resolveGuestDefaultLocale falls back to configured default only when expli
   assert.equal(resolveGuestDefaultLocale(null, "en"), "en");
   assert.equal(resolveGuestDefaultLocale("en", "th"), "en");
   assert.equal(resolveGuestDefaultLocale("th", "en"), "th");
+});
+
+test("getTrainingLevelLabel resolves canonical en/th labels without raw key leaks (Issue #150)", () => {
+  const levels: TrainingDifficultyLevel[] = ["beginner", "intermediate", "advanced"];
+  const enT = (key: string) => translate("en", key);
+  const thT = (key: string) => translate("th", key);
+
+  assert.equal(getTrainingLevelLabel("beginner", enT), "Beginner");
+  assert.equal(getTrainingLevelLabel("intermediate", enT), "Intermediate");
+  assert.equal(getTrainingLevelLabel("advanced", enT), "Advanced");
+
+  assert.equal(getTrainingLevelLabel("beginner", thT), "Beginner (เริ่มต้น)");
+  assert.equal(getTrainingLevelLabel("intermediate", thT), "Intermediate (ระดับกลาง)");
+  assert.equal(getTrainingLevelLabel("advanced", thT), "Advanced (ระดับสูง)");
+
+  for (const level of levels) {
+    assert.ok(!getTrainingLevelLabel(level, enT).includes("training.levels."));
+    assert.ok(!getTrainingLevelLabel(level, thT).includes("training.levels."));
+  }
+
+  assert.equal(
+    translate("en", "evaluation.levelUpCallout.actionButton", {
+      nextLevel: getTrainingLevelLabel("intermediate", enT),
+    }),
+    "Level Up to Intermediate",
+  );
+  assert.equal(
+    translate("th", "evaluation.levelUpCallout.actionButton", {
+      nextLevel: getTrainingLevelLabel("intermediate", thT),
+    }),
+    "เลื่อนระดับเป็น Intermediate (ระดับกลาง)",
+  );
+});
+
+function collectFrontendTsFiles(dir: string): string[] {
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const abs = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectFrontendTsFiles(abs));
+    } else if (/\.(ts|tsx)$/.test(entry.name)) {
+      results.push(abs);
+    }
+  }
+  return results.sort();
+}
+
+test("all static t() keys and dynamic training.levels.* keys in frontend/src exist in en and th dictionaries", () => {
+  const __dirname = path.dirname(fileURLToPath(import.meta.url));
+  const frontendRoot = path.resolve(__dirname, "..");
+  const srcRoot = path.join(frontendRoot, "src");
+
+  const flatEn = flattenDict(en as unknown as Record<string, unknown>);
+  const flatTh = flattenDict(th as unknown as Record<string, unknown>);
+
+  const files = collectFrontendTsFiles(srcRoot);
+  const missing: string[] = [];
+
+  const staticKeyRe = /(?<![.\w])t\(\s*["']([a-zA-Z0-9_.-]+)["']\s*(?:,|\))/g;
+  const dynamicLevelRe = /(?<![.\w])t\(\s*`training\.levels\.\$\{[^}]+\}\.([a-zA-Z0-9_]+)`/g;
+  const levels: TrainingDifficultyLevel[] = ["beginner", "intermediate", "advanced"];
+
+  for (const absPath of files) {
+    const relPath = path.relative(frontendRoot, absPath).replace(/\\/g, "/");
+    if (relPath.startsWith("src/i18n/")) {
+      continue;
+    }
+    const content = fs.readFileSync(absPath, "utf8");
+
+    for (const match of content.matchAll(staticKeyRe)) {
+      const key = match[1];
+      if (!(key in flatEn) || !(key in flatTh)) {
+        missing.push(`${relPath}: missing static key "${key}"`);
+      }
+    }
+
+    for (const match of content.matchAll(dynamicLevelRe)) {
+      const suffix = match[1];
+      for (const lvl of levels) {
+        const key = `training.levels.${lvl}.${suffix}`;
+        if (!(key in flatEn) || !(key in flatTh)) {
+          missing.push(`${relPath}: missing dynamic level key "${key}"`);
+        }
+      }
+    }
+  }
+
+  assert.deepEqual(missing, [], `Unresolved i18n keys detected:\n${missing.join("\n")}`);
 });

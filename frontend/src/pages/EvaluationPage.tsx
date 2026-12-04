@@ -10,7 +10,11 @@ import ScenarioProgress from "../components/ScenarioProgress";
 import TrainingLevelBadge from "../components/TrainingLevelBadge";
 import type { ProficiencyHistoryResponse, ProficiencyHistoryStep } from "../lib/proficiencyHistory";
 import type { QuestionnaireStatusResponse } from "../lib/questionnaire";
-import type { LearnerTrainingConfig, TrainingDifficultyLevel } from "../lib/trainingConfig";
+import {
+  getTrainingLevelLabel,
+  type LearnerTrainingConfig,
+  type TrainingDifficultyLevel,
+} from "../lib/trainingConfig";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError } from "../i18n/format.ts";
 import { formatSignedDelta, getExamTypeBadgeClass, type ExamHistoryItem, type ExamHistoryResponse } from "../lib/examReview";
@@ -265,7 +269,7 @@ export default function EvaluationPage() {
       {showOneScenarioHint && (
         <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-5 py-4 text-sm text-sky-200 leading-relaxed">
           {t("evaluation.levelUpCallout.oneScenarioHint", {
-            currentLevel: t(`training.levels.${activeTrack}.name`),
+            currentLevel: getTrainingLevelLabel(activeTrack, t),
           })}
         </div>
       )}

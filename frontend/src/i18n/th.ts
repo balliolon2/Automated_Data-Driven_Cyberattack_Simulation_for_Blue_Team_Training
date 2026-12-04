@@ -23,6 +23,7 @@ export const th = {
   nav: {
     exam: "ข้อสอบ",
     learn: "บทเรียน",
+    simulation: "จำลองเหตุการณ์",
     evaluation: "ผลประเมิน",
     discussions: "กระทู้วิเคราะห์",
     reviews: "ตรวจงานผู้เรียน",

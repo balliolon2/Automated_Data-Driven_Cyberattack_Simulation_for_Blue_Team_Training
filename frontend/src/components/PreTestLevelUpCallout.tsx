@@ -3,9 +3,10 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { ArrowRight, CheckCircle2, Sparkles, X } from "lucide-react";
 import { useI18n } from "../i18n/index.tsx";
-import type {
-  LevelUpTrainingTrackResponse,
-  TrainingDifficultyLevel,
+import {
+  getTrainingLevelLabel,
+  type LevelUpTrainingTrackResponse,
+  type TrainingDifficultyLevel,
 } from "../lib/trainingConfig";
 import { cn } from "../lib/utils";
 
@@ -19,10 +20,6 @@ export interface PreTestLevelUpCalloutProps {
   onLeveledUp?: (resp: LevelUpTrainingTrackResponse) => void;
   onDismiss?: () => void;
   className?: string;
-}
-
-function formatTrackLabel(level: TrainingDifficultyLevel, t: (key: string) => string): string {
-  return t(`training.levels.${level}.name`);
 }
 
 export default function PreTestLevelUpCallout({
@@ -50,8 +47,8 @@ export default function PreTestLevelUpCallout({
     return null;
   }
 
-  const currentLabel = formatTrackLabel(currentLevel, t);
-  const nextLabel = formatTrackLabel(nextLevel, t);
+  const currentLabel = getTrainingLevelLabel(currentLevel, t);
+  const nextLabel = getTrainingLevelLabel(nextLevel, t);
 
   const title =
     reason === "post_test_completed"

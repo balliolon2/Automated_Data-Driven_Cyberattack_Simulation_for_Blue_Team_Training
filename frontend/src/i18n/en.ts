@@ -21,6 +21,7 @@ export const en = {
   nav: {
     exam: "Exam",
     learn: "Learn",
+    simulation: "Simulation",
     evaluation: "Evaluation",
     discussions: "Discussions",
     reviews: "Reviews",

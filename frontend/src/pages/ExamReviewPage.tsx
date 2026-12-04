@@ -25,7 +25,10 @@ import QuestionCitationBadge from "../components/QuestionCitationBadge";
 import QuestionTranslationToggle from "../components/QuestionTranslationToggle";
 import QuestionnairePromptBanner from "../components/QuestionnairePromptBanner";
 import type { QuestionnaireStatusResponse } from "../lib/questionnaire";
-import type { LearnerTrainingConfig } from "../lib/trainingConfig";
+import {
+  getTrainingLevelLabel,
+  type LearnerTrainingConfig,
+} from "../lib/trainingConfig";
 import { useI18n } from "../i18n/index.tsx";
 import { resolveApiError, resolveDomainName } from "../i18n/format.ts";
 import { resolveLocalizedQuestion } from "../lib/questionLocale.ts";
@@ -872,7 +875,7 @@ export default function ExamReviewPage() {
       {showOneScenarioHint && trainingConfig?.training_level && (
         <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-5 py-4 text-sm text-sky-200 leading-relaxed">
           {t("evaluation.levelUpCallout.oneScenarioHint", {
-            currentLevel: t(`training.levels.${trainingConfig.training_level}.name`),
+            currentLevel: getTrainingLevelLabel(trainingConfig.training_level, t),
           })}
         </div>
       )}
